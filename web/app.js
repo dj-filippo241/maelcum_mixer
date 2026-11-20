@@ -331,6 +331,32 @@ STRUMENTI.forEach((st, i) => {
   });
 });
 
+// prove d'ascolto, sotto gli strumenti: selettori che non stanno sul pannello
+// GROWL MEDI (2026-11-20, todo 340): spinta dei medi del GROWL col pot (OGGI) o fissa
+{
+  const PROVE = [["5-WAY · GROWL MEDI", par("five", "gmed"), ["OGGI", "FISSI +6", "FISSI +3"]]];
+  const YA = YS + HP + 14 + 14;
+  testo(XP, YA - 4, "PROVE D'ASCOLTO (non sul pannello) · clic per cambiare", "eti", svg).style.textAnchor = "start";
+  PROVE.forEach(([eti, b, voci], j) => {
+    const x = XP, y = YA + j * 20, w = 2 * WP + 4;
+    const g = el("g", {});
+    el("rect", { x, y, width: w, height: 16, rx: 3, class: "modulo" }, g);
+    const gc = el("g", { class: "bottone click" }, g);
+    const c = { tipo: "bottone", nome: eti, x: x + w / 2, y: y + 8 };
+    const ctl = { c, b, val: b.def, g: gc, dove: "PROVA" };
+    el("rect", { x: x + 4, y: y + 3, width: w - 8, height: 10, rx: 1 }, gc);
+    const t = testo(c.x, c.y + 0.8, "", "eti", gc);
+    ctl.aggiorna = () => {
+      t.textContent = `${eti}: ${voci[ctl.val]}`;
+      gc.classList.toggle("on", ctl.val > 0);
+    };
+    ctl.aggiorna();
+    gc.addEventListener("pointerenter", () => mostra(ctl));
+    gc.addEventListener("click", () => imposta(ctl, (ctl.val + 1) % voci.length));
+    comandi.push(ctl);
+  });
+}
+
 // ---------------------------------------------------------------- interazione
 const mostra = (ctl) =>
   (lettura.textContent = `${ctl.dove ?? "PEDALE"} · ${ctl.c.etichetta || ctl.c.nome}` +

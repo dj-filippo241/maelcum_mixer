@@ -273,6 +273,7 @@ Param w_4(50, min=0, max=100);
 Param w_5(50, min=0, max=100);
 Param growl(0, min=0, max=100);
 Param nastro(0, min=0, max=100);
+Param gmed(0, min=0, max=2);
 Data sv(128);
 Data sa(80);
 Data zk(30);  // kill allo zero: per lato e via stato, campione prima, conteggio
@@ -385,7 +386,12 @@ gnb = pow(10, 0.6 * tb);
 wgb = s_growl > 0.001;
 // GROWL A BANDE: LP4 250 Hz al basso, LP1 2500 Hz ai medi; spinta 0 -> +20 / +6 dB col pot
 rbl = 10000 / pow(10, 1.0 * mg);
-rbm = 10000 / pow(10, 0.3 * mg);
+// GROWL MEDI: 0 = spinta col pot (OGGI), 1 = fissa +6 dB, 2 = fissa +3 dB;
+// fissa: il guadagno del ramo si ritara a pari livello a piccolo segnale
+fmx = 6.0 - 3.0 * (gmed >= 1.5);
+fmd = fmx * ((gmed < 0.5) * mg + (gmed >= 0.5));
+rbm = 10000 / pow(10, fmd / 20);
+kbm = 1 / (1.0 * pow(10, fmx / 20));
 gbf = tan(pi * 250.0 / sr4);
 gbfm = tan(pi * 2500.0 / sr4);
 gbh = tan(pi * 1.0 / sr4);
@@ -550,7 +556,7 @@ if (wgb > 0) {
 gbl = svlp(sv, 60, xa, gbf, 1.4142135623730951);
 gbl = svlp(sv, 62, gbl, gbf, 1.4142135623730951);
 gbm = op1(sa, 23, xa - gbl, gbfm);
-dgb = 0.9 * hp1(sa, 24, clipbl(gbl, rbl), gbh) - gbl + 0.5011872336272724 * hp1(sa, 25, clipbm(gbm, rbm), gbh) - gbm;
+dgb = 0.9 * hp1(sa, 24, clipbl(gbl, rbl), gbh) - gbl + kbm * hp1(sa, 25, clipbm(gbm, rbm), gbh) - gbm;
 }
 dg = dg + wgb * (dgb - dg);
 y1 = xa + mg * dg;
@@ -727,7 +733,7 @@ if (wgb > 0) {
 gbl = svlp(sv, 60, xa, gbf, 1.4142135623730951);
 gbl = svlp(sv, 62, gbl, gbf, 1.4142135623730951);
 gbm = op1(sa, 23, xa - gbl, gbfm);
-dgb = 0.9 * hp1(sa, 24, clipbl(gbl, rbl), gbh) - gbl + 0.5011872336272724 * hp1(sa, 25, clipbm(gbm, rbm), gbh) - gbm;
+dgb = 0.9 * hp1(sa, 24, clipbl(gbl, rbl), gbh) - gbl + kbm * hp1(sa, 25, clipbm(gbm, rbm), gbh) - gbm;
 }
 dg = dg + wgb * (dgb - dg);
 y1 = xa + mg * dg;
@@ -904,7 +910,7 @@ if (wgb > 0) {
 gbl = svlp(sv, 60, xa, gbf, 1.4142135623730951);
 gbl = svlp(sv, 62, gbl, gbf, 1.4142135623730951);
 gbm = op1(sa, 23, xa - gbl, gbfm);
-dgb = 0.9 * hp1(sa, 24, clipbl(gbl, rbl), gbh) - gbl + 0.5011872336272724 * hp1(sa, 25, clipbm(gbm, rbm), gbh) - gbm;
+dgb = 0.9 * hp1(sa, 24, clipbl(gbl, rbl), gbh) - gbl + kbm * hp1(sa, 25, clipbm(gbm, rbm), gbh) - gbm;
 }
 dg = dg + wgb * (dgb - dg);
 y1 = xa + mg * dg;
@@ -1081,7 +1087,7 @@ if (wgb > 0) {
 gbl = svlp(sv, 60, xa, gbf, 1.4142135623730951);
 gbl = svlp(sv, 62, gbl, gbf, 1.4142135623730951);
 gbm = op1(sa, 23, xa - gbl, gbfm);
-dgb = 0.9 * hp1(sa, 24, clipbl(gbl, rbl), gbh) - gbl + 0.5011872336272724 * hp1(sa, 25, clipbm(gbm, rbm), gbh) - gbm;
+dgb = 0.9 * hp1(sa, 24, clipbl(gbl, rbl), gbh) - gbl + kbm * hp1(sa, 25, clipbm(gbm, rbm), gbh) - gbm;
 }
 dg = dg + wgb * (dgb - dg);
 y1 = xa + mg * dg;
@@ -1341,7 +1347,7 @@ if (wgb > 0) {
 gbl = svlp(sv, 124, xa, gbf, 1.4142135623730951);
 gbl = svlp(sv, 126, gbl, gbf, 1.4142135623730951);
 gbm = op1(sa, 63, xa - gbl, gbfm);
-dgb = 0.9 * hp1(sa, 64, clipbl(gbl, rbl), gbh) - gbl + 0.5011872336272724 * hp1(sa, 65, clipbm(gbm, rbm), gbh) - gbm;
+dgb = 0.9 * hp1(sa, 64, clipbl(gbl, rbl), gbh) - gbl + kbm * hp1(sa, 65, clipbm(gbm, rbm), gbh) - gbm;
 }
 dg = dg + wgb * (dgb - dg);
 y1 = xa + mg * dg;
@@ -1518,7 +1524,7 @@ if (wgb > 0) {
 gbl = svlp(sv, 124, xa, gbf, 1.4142135623730951);
 gbl = svlp(sv, 126, gbl, gbf, 1.4142135623730951);
 gbm = op1(sa, 63, xa - gbl, gbfm);
-dgb = 0.9 * hp1(sa, 64, clipbl(gbl, rbl), gbh) - gbl + 0.5011872336272724 * hp1(sa, 65, clipbm(gbm, rbm), gbh) - gbm;
+dgb = 0.9 * hp1(sa, 64, clipbl(gbl, rbl), gbh) - gbl + kbm * hp1(sa, 65, clipbm(gbm, rbm), gbh) - gbm;
 }
 dg = dg + wgb * (dgb - dg);
 y1 = xa + mg * dg;
@@ -1695,7 +1701,7 @@ if (wgb > 0) {
 gbl = svlp(sv, 124, xa, gbf, 1.4142135623730951);
 gbl = svlp(sv, 126, gbl, gbf, 1.4142135623730951);
 gbm = op1(sa, 63, xa - gbl, gbfm);
-dgb = 0.9 * hp1(sa, 64, clipbl(gbl, rbl), gbh) - gbl + 0.5011872336272724 * hp1(sa, 65, clipbm(gbm, rbm), gbh) - gbm;
+dgb = 0.9 * hp1(sa, 64, clipbl(gbl, rbl), gbh) - gbl + kbm * hp1(sa, 65, clipbm(gbm, rbm), gbh) - gbm;
 }
 dg = dg + wgb * (dgb - dg);
 y1 = xa + mg * dg;
@@ -1872,7 +1878,7 @@ if (wgb > 0) {
 gbl = svlp(sv, 124, xa, gbf, 1.4142135623730951);
 gbl = svlp(sv, 126, gbl, gbf, 1.4142135623730951);
 gbm = op1(sa, 63, xa - gbl, gbfm);
-dgb = 0.9 * hp1(sa, 64, clipbl(gbl, rbl), gbh) - gbl + 0.5011872336272724 * hp1(sa, 65, clipbm(gbm, rbm), gbh) - gbm;
+dgb = 0.9 * hp1(sa, 64, clipbl(gbl, rbl), gbh) - gbl + kbm * hp1(sa, 65, clipbm(gbm, rbm), gbh) - gbm;
 }
 dg = dg + wgb * (dgb - dg);
 y1 = xa + mg * dg;

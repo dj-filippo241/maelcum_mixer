@@ -43,6 +43,9 @@ POS = [(f"p_{i + 1}", f"EQ{i + 1} POS") for i in range(5)]
 WID = [(f"w_{i + 1}", f"EQ{i + 1} WIDTH") for i in range(5)]
 SAT = [("growl", "GROWL"), ("nastro", "NASTRO")]
 GV = ("gv", "GROWL VER", ["DEC.99", "LIBERO", "BANDE"])
+# GROWL MEDI (prova d'ascolto del 2026-11-20, todo 340, solo nel -S): spinta dei
+# medi col pot (OGGI) o fissa, per un pot a 4 sezioni uguali invece di 6
+GM = ("gmed", "GROWL MEDI", ["OGGI", "FISSI +6", "FISSI +3"])
 NV = ("nver", "NASTRO VER", ["OGGI", "COMPLETO", "EXCITER", "CLASSE A",
                             "LIBERO", "COMPL. MEDI", "BANDE"])
 XO = ("xo", "CROSSOVER", list(fw.VARIANTI_XO))
@@ -268,8 +271,9 @@ def growl_bande(r, b0, sa0, kq):
     r(f"gbl = svlp(sv, {i}, xa, gbf, {kq!r});")
     r(f"gbl = svlp(sv, {i + 2}, gbl, gbf, {kq!r});")
     r(f"gbm = op1(sa, {s}, xa - gbl, gbfm);")
+    kmt = "kbm" if SEMPLICE else repr(km)
     r(f"dgb = {lo_[5]!r} * hp1(sa, {s + 1}, clipbl(gbl, rbl), gbh) - gbl"
-      f" + {km!r} * hp1(sa, {s + 2}, clipbm(gbm, rbm), gbh) - gbm;")
+      f" + {kmt} * hp1(sa, {s + 2}, clipbm(gbm, rbm), gbh) - gbm;")
     r("}")
     r("dg = dg + wgb * (dgb - dg);")
 
@@ -347,6 +351,8 @@ def genexpr():
         r(f"Param {nome}(50, min=0, max=100);")  # dec. 117: continuo
     for nome, _ in SAT:
         r(f"Param {nome}(0, min=0, max=100);")
+    if SEMPLICE:
+        r(f"Param {GM[0]}(0, min=0, max={len(GM[2]) - 1});")
     if not SEMPLICE:
         r(f"Param {XO[0]}(0, min=0, max={len(XO[2]) - 1});")
         r(f"Param {GV[0]}(0, min=0, max={len(GV[2]) - 1});")
@@ -454,7 +460,16 @@ def genexpr():
         r(f"// GROWL A BANDE: LP4 {GB['FL']} Hz al basso, LP1 {GB['FM']} Hz ai"
           f" medi; spinta 0 -> +{lo_[0]:g} / +{mi_[0]:g} dB col pot")
         r(f"rbl = 10000 / pow(10, {lo_[0] / 20!r} * mg);")
-        r(f"rbm = 10000 / pow(10, {mi_[0] / 20!r} * mg);")
+        if SEMPLICE:
+            r(f"// GROWL MEDI: 0 = spinta col pot (OGGI), 1 = fissa +{mi_[0]:g} dB,"
+              f" 2 = fissa +{mi_[0] / 2:g} dB;")
+            r("// fissa: il guadagno del ramo si ritara a pari livello a piccolo segnale")
+            r(f"fmx = {mi_[0]!r} - {mi_[0] / 2!r} * (gmed >= 1.5);")
+            r("fmd = fmx * ((gmed < 0.5) * mg + (gmed >= 0.5));")
+            r(f"rbm = 10000 / pow(10, fmd / 20);")
+            r(f"kbm = 1 / ({mi_[1] / 10e3!r} * pow(10, fmx / 20));")
+        else:
+            r(f"rbm = 10000 / pow(10, {mi_[0] / 20!r} * mg);")
         r(f"gbf = tan(pi * {float(GB['FL'])!r} / sr4);")
         r(f"gbfm = tan(pi * {float(GB['FM'])!r} / sr4);")
         r("gbh = tan(pi * 1.0 / sr4);")
@@ -740,6 +755,9 @@ def patch(codice):
                          patching_rect=[20, 520, 490, 18],
                          text="Semplice (dec. 175): CROSSOVER H 60/250/1,2k/8k, "
                               "GROWL BANDE, NASTRO BANDE B9. 0 dBu = -12 dBFS."))
+        tab(GM[0], GM[1], GM[2], 0, [432, 4, 64, 42])
+        boxes[-2]["box"]["num_lines_presentation"] = len(GM[2])
+        boxes[-2]["box"]["num_lines_patching"] = len(GM[2])
         return finestra(boxes, lines, parametri)
     tab(XO[0], XO[1], XO[2], 0, [312, 78, 114, 66])
     boxes[-2]["box"]["num_lines_presentation"] = len(XO[2])

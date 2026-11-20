@@ -241,7 +241,7 @@ function jstep(vg, vs2, vc, idd) {
 	df = 1 + dgs * 150.0 + dds * (1605.0392860607237);
 	return max(idd - (idd - i) / df, 0);
 }
-export const PARAMS = {"k_sub":{"def":0,"min":0,"max":1},"k_kick":{"def":0,"min":0,"max":1},"k_mid":{"def":0,"min":0,"max":1},"k_high":{"def":0,"min":0,"max":1},"k_super":{"def":0,"min":0,"max":1},"g_1":{"def":50,"min":0,"max":100},"g_2":{"def":50,"min":0,"max":100},"g_3":{"def":50,"min":0,"max":100},"g_4":{"def":50,"min":0,"max":100},"g_5":{"def":50,"min":0,"max":100},"p_1":{"def":50,"min":0,"max":100},"p_2":{"def":50,"min":0,"max":100},"p_3":{"def":50,"min":0,"max":100},"p_4":{"def":50,"min":0,"max":100},"p_5":{"def":50,"min":0,"max":100},"w_1":{"def":50,"min":0,"max":100},"w_2":{"def":50,"min":0,"max":100},"w_3":{"def":50,"min":0,"max":100},"w_4":{"def":50,"min":0,"max":100},"w_5":{"def":50,"min":0,"max":100},"growl":{"def":0,"min":0,"max":100},"nastro":{"def":0,"min":0,"max":100}};
+export const PARAMS = {"k_sub":{"def":0,"min":0,"max":1},"k_kick":{"def":0,"min":0,"max":1},"k_mid":{"def":0,"min":0,"max":1},"k_high":{"def":0,"min":0,"max":1},"k_super":{"def":0,"min":0,"max":1},"g_1":{"def":50,"min":0,"max":100},"g_2":{"def":50,"min":0,"max":100},"g_3":{"def":50,"min":0,"max":100},"g_4":{"def":50,"min":0,"max":100},"g_5":{"def":50,"min":0,"max":100},"p_1":{"def":50,"min":0,"max":100},"p_2":{"def":50,"min":0,"max":100},"p_3":{"def":50,"min":0,"max":100},"p_4":{"def":50,"min":0,"max":100},"p_5":{"def":50,"min":0,"max":100},"w_1":{"def":50,"min":0,"max":100},"w_2":{"def":50,"min":0,"max":100},"w_3":{"def":50,"min":0,"max":100},"w_4":{"def":50,"min":0,"max":100},"w_5":{"def":50,"min":0,"max":100},"growl":{"def":0,"min":0,"max":100},"nastro":{"def":0,"min":0,"max":100},"gmed":{"def":0,"min":0,"max":2}};
 const HISTORY = {"s_g_1":50,"s_g_2":50,"s_g_3":50,"s_g_4":50,"s_g_5":50,"s_p_1":50,"s_p_2":50,"s_p_3":50,"s_p_4":50,"s_p_5":50,"s_w_1":50,"s_w_2":50,"s_w_3":50,"s_w_4":50,"s_w_5":50,"s_growl":50,"s_nastro":0};
 export class Dispositivo {
 	constructor() {
@@ -255,14 +255,14 @@ export class Dispositivo {
 	// ingresso: [L, R]; uscite: un [L, R] per coppia stereo. Il meter tiene il picco del blocco.
 	process(iL, iR, uscite, n) {
 		const o1 = uscite[0][0], o2 = uscite[0][1];
-		const { k_sub, k_kick, k_mid, k_high, k_super, g_1, g_2, g_3, g_4, g_5, p_1, p_2, p_3, p_4, p_5, w_1, w_2, w_3, w_4, w_5, growl, nastro } = this.P;
+		const { k_sub, k_kick, k_mid, k_high, k_super, g_1, g_2, g_3, g_4, g_5, p_1, p_2, p_3, p_4, p_5, w_1, w_2, w_3, w_4, w_5, growl, nastro, gmed } = this.P;
 		let { s_g_1, s_g_2, s_g_3, s_g_4, s_g_5, s_p_1, s_p_2, s_p_3, s_p_4, s_p_5, s_w_1, s_w_2, s_w_3, s_w_4, s_w_5, s_growl, s_nastro } = this.H;
 		const { sv, sa, zk, hb } = this.D;
 		const M = this.meter;
 		M.fill(0);
 		for (let __k = 0; __k < n; __k++) {
 			const in1 = iL[__k], in2 = iR[__k];
-			let out1 = 0, t1 = 0, t10 = 0, t20 = 0, sr4 = 0, gx0 = 0, gx1 = 0, gx2 = 0, gx3 = 0, a0 = 0, a1 = 0, a2 = 0, a3 = 0, a4 = 0, ztm = 0, th = 0, gl = 0, b1 = 0, ge1 = 0, tw = 0, aw = 0, ke1 = 0, b2 = 0, ge2 = 0, ke2 = 0, b3 = 0, ge3 = 0, ke3 = 0, b4 = 0, ge4 = 0, ke4 = 0, b5 = 0, ge5 = 0, ke5 = 0, mg = 0, tn = 0, mt = 0, gnl = 0, tb = 0, mtb = 0, gnb = 0, wgb = 0, rbl = 0, rbm = 0, gbf = 0, gbfm = 0, gbh = 0, glp = 0, ghg = 0, kcb = 0, kc = 0, wn6 = 0, gnp = 0, gna = 0, gnh = 0, gnq = 0, gnt = 0, gnu = 0, gcp = 0, gcz = 0, gmp = 0, gmz = 0, ghb = 0, gex = 0, kce = 0, kcc = 0, L_e = 0, L_o = 0, L_u0 = 0, L_u1 = 0, L_u2 = 0, L_u3 = 0, xa = 0, p0 = 0, p1 = 0, p2 = 0, p3 = 0, p4 = 0, ya = 0, v0 = 0, v1 = 0, v2 = 0, v3 = 0, zv = 0, zs = 0, zn = 0, zt = 0, zc = 0, zw = 0, z0 = 0, z1 = 0, z2 = 0, z3 = 0, z4 = 0, dg = 0, dgb = 0, gbl = 0, gbm = 0, y1 = 0, dnb = 0, nbu = 0, nbp = 0, qvin = 0, qvs2 = 0, qid = 0, qvc = 0, qig = 0, qvg = 0, qvd = 0, qtac = 0, nbw = 0, L_y0 = 0, L_y1 = 0, L_y2 = 0, L_y3 = 0, d0 = 0, d1 = 0, L_v0 = 0, L_v1 = 0, L_w = 0;
+			let out1 = 0, t1 = 0, t10 = 0, t20 = 0, sr4 = 0, gx0 = 0, gx1 = 0, gx2 = 0, gx3 = 0, a0 = 0, a1 = 0, a2 = 0, a3 = 0, a4 = 0, ztm = 0, th = 0, gl = 0, b1 = 0, ge1 = 0, tw = 0, aw = 0, ke1 = 0, b2 = 0, ge2 = 0, ke2 = 0, b3 = 0, ge3 = 0, ke3 = 0, b4 = 0, ge4 = 0, ke4 = 0, b5 = 0, ge5 = 0, ke5 = 0, mg = 0, tn = 0, mt = 0, gnl = 0, tb = 0, mtb = 0, gnb = 0, wgb = 0, rbl = 0, fmx = 0, fmd = 0, rbm = 0, kbm = 0, gbf = 0, gbfm = 0, gbh = 0, glp = 0, ghg = 0, kcb = 0, kc = 0, wn6 = 0, gnp = 0, gna = 0, gnh = 0, gnq = 0, gnt = 0, gnu = 0, gcp = 0, gcz = 0, gmp = 0, gmz = 0, ghb = 0, gex = 0, kce = 0, kcc = 0, L_e = 0, L_o = 0, L_u0 = 0, L_u1 = 0, L_u2 = 0, L_u3 = 0, xa = 0, p0 = 0, p1 = 0, p2 = 0, p3 = 0, p4 = 0, ya = 0, v0 = 0, v1 = 0, v2 = 0, v3 = 0, zv = 0, zs = 0, zn = 0, zt = 0, zc = 0, zw = 0, z0 = 0, z1 = 0, z2 = 0, z3 = 0, z4 = 0, dg = 0, dgb = 0, gbl = 0, gbm = 0, y1 = 0, dnb = 0, nbu = 0, nbp = 0, qvin = 0, qvs2 = 0, qid = 0, qvc = 0, qig = 0, qvg = 0, qvd = 0, qtac = 0, nbw = 0, L_y0 = 0, L_y1 = 0, L_y2 = 0, L_y3 = 0, d0 = 0, d1 = 0, L_v0 = 0, L_v1 = 0, L_w = 0;
 			t1 = exp(-1 / (0.001 * samplerate));
 			t10 = exp(-1 / (0.010 * samplerate));
 			t20 = exp(-1 / (0.020 * samplerate));
@@ -338,7 +338,10 @@ export class Dispositivo {
 			gnb = pow(10, 0.6 * tb);
 			wgb = s_growl > 0.001;
 			rbl = 10000 / pow(10, 1.0 * mg);
-			rbm = 10000 / pow(10, 0.3 * mg);
+			fmx = 6.0 - 3.0 * (gmed >= 1.5);
+			fmd = fmx * ((gmed < 0.5) * mg + (gmed >= 0.5));
+			rbm = 10000 / pow(10, fmd / 20);
+			kbm = 1 / (1.0 * pow(10, fmx / 20));
 			gbf = tan(pi * 250.0 / sr4);
 			gbfm = tan(pi * 2500.0 / sr4);
 			gbh = tan(pi * 1.0 / sr4);
@@ -492,7 +495,7 @@ export class Dispositivo {
 			gbl = svlp(sv, 60, xa, gbf, 1.4142135623730951);
 			gbl = svlp(sv, 62, gbl, gbf, 1.4142135623730951);
 			gbm = op1(sa, 23, xa - gbl, gbfm);
-			dgb = 0.9 * hp1(sa, 24, clipbl(gbl, rbl), gbh) - gbl + 0.5011872336272724 * hp1(sa, 25, clipbm(gbm, rbm), gbh) - gbm;
+			dgb = 0.9 * hp1(sa, 24, clipbl(gbl, rbl), gbh) - gbl + kbm * hp1(sa, 25, clipbm(gbm, rbm), gbh) - gbm;
 			}
 			dg = dg + wgb * (dgb - dg);
 			y1 = xa + mg * dg;
@@ -651,7 +654,7 @@ export class Dispositivo {
 			gbl = svlp(sv, 60, xa, gbf, 1.4142135623730951);
 			gbl = svlp(sv, 62, gbl, gbf, 1.4142135623730951);
 			gbm = op1(sa, 23, xa - gbl, gbfm);
-			dgb = 0.9 * hp1(sa, 24, clipbl(gbl, rbl), gbh) - gbl + 0.5011872336272724 * hp1(sa, 25, clipbm(gbm, rbm), gbh) - gbm;
+			dgb = 0.9 * hp1(sa, 24, clipbl(gbl, rbl), gbh) - gbl + kbm * hp1(sa, 25, clipbm(gbm, rbm), gbh) - gbm;
 			}
 			dg = dg + wgb * (dgb - dg);
 			y1 = xa + mg * dg;
@@ -810,7 +813,7 @@ export class Dispositivo {
 			gbl = svlp(sv, 60, xa, gbf, 1.4142135623730951);
 			gbl = svlp(sv, 62, gbl, gbf, 1.4142135623730951);
 			gbm = op1(sa, 23, xa - gbl, gbfm);
-			dgb = 0.9 * hp1(sa, 24, clipbl(gbl, rbl), gbh) - gbl + 0.5011872336272724 * hp1(sa, 25, clipbm(gbm, rbm), gbh) - gbm;
+			dgb = 0.9 * hp1(sa, 24, clipbl(gbl, rbl), gbh) - gbl + kbm * hp1(sa, 25, clipbm(gbm, rbm), gbh) - gbm;
 			}
 			dg = dg + wgb * (dgb - dg);
 			y1 = xa + mg * dg;
@@ -969,7 +972,7 @@ export class Dispositivo {
 			gbl = svlp(sv, 60, xa, gbf, 1.4142135623730951);
 			gbl = svlp(sv, 62, gbl, gbf, 1.4142135623730951);
 			gbm = op1(sa, 23, xa - gbl, gbfm);
-			dgb = 0.9 * hp1(sa, 24, clipbl(gbl, rbl), gbh) - gbl + 0.5011872336272724 * hp1(sa, 25, clipbm(gbm, rbm), gbh) - gbm;
+			dgb = 0.9 * hp1(sa, 24, clipbl(gbl, rbl), gbh) - gbl + kbm * hp1(sa, 25, clipbm(gbm, rbm), gbh) - gbm;
 			}
 			dg = dg + wgb * (dgb - dg);
 			y1 = xa + mg * dg;
