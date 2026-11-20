@@ -14,7 +14,7 @@
  },
  "drc": {
   "violations/warning/silk_edge_clearance": 36,
-  "violations/warning/silk_overlap": 4,
+  "violations/warning/silk_overlap": 3,
   "violations/warning/silk_over_copper": 4,
   "atteso/warning/net_conflict": 8
  },
@@ -23,45 +23,38 @@
    "A1": [
     {
      "regola": "A1",
-     "oggetto": "U22.1 (+5V)",
-     "misura": 9.65,
-     "soglia": 3.0,
-     "nota": "pad-pad verso C22, pista 10.9 mm"
-    },
-    {
-     "regola": "A1",
      "oggetto": "U10.1 (+9V)",
      "misura": 14.53,
      "soglia": 10.0,
      "nota": "regolatore, C piu' vicino C3"
+    },
+    {
+     "regola": "A1",
+     "oggetto": "U22.1 (+5V)",
+     "misura": 9.65,
+     "soglia": 3.0,
+     "nota": "pad-pad verso C22, pista 10.9 mm"
     }
    ],
    "A2": [
     {
      "regola": "A2",
      "oggetto": "HPN",
-     "misura": 35.75,
+     "misura": 39.83,
      "soglia": 25.0,
      "nota": "lunghezza di pista (mm)"
     },
     {
      "regola": "A2",
      "oggetto": "SATD",
-     "misura": 49.94,
+     "misura": 40.52,
      "soglia": 25.0,
      "nota": "lunghezza di pista (mm)"
-    },
-    {
-     "regola": "A2",
-     "oggetto": "SATD",
-     "misura": 2,
-     "soglia": 1,
-     "nota": "numero di via"
     },
     {
      "regola": "A2",
      "oggetto": "SATN",
-     "misura": 30.47,
+     "misura": 31.21,
      "soglia": 25.0,
      "nota": "lunghezza di pista (mm)"
     },
@@ -69,20 +62,6 @@
      "regola": "A2",
      "oggetto": "SATN",
      "misura": 2,
-     "soglia": 1,
-     "nota": "numero di via"
-    },
-    {
-     "regola": "A2",
-     "oggetto": "SUMN",
-     "misura": 29.12,
-     "soglia": 25.0,
-     "nota": "lunghezza di pista (mm)"
-    },
-    {
-     "regola": "A2",
-     "oggetto": "SUMN",
-     "misura": 3,
      "soglia": 1,
      "nota": "numero di via"
     }
@@ -90,24 +69,24 @@
    "A3": [
     {
      "regola": "A3",
-     "oggetto": "R23.2 (BBD1IN)",
-     "misura": 6.32,
-     "soglia": 6.0,
-     "nota": "dal pin U20.7, pista 10.4 mm"
-    },
-    {
-     "regola": "A3",
      "oggetto": "C19.2 (BBD1IN)",
      "misura": 6.88,
      "soglia": 6.0,
-     "nota": "dal pin U20.7, pista 6.9 mm"
+     "nota": "dal pin U20.13, pista 8.0 mm"
+    },
+    {
+     "regola": "A3",
+     "oggetto": "R23.2 (BBD1IN)",
+     "misura": 6.32,
+     "soglia": 6.0,
+     "nota": "dal pin U20.13, pista 7.8 mm"
     },
     {
      "regola": "A3",
      "oggetto": "C25.2 (HPN)",
      "misura": 29.97,
      "soglia": 6.0,
-     "nota": "dal pin U6.5, pista 32.9 mm"
+     "nota": "dal pin U6.5, pista 35.6 mm"
     },
     {
      "regola": "A3",
@@ -121,21 +100,21 @@
      "oggetto": "R31.1 (SATD)",
      "misura": 23.01,
      "soglia": 6.0,
-     "nota": "dal pin U7.3, pista 46.9 mm"
+     "nota": "dal pin U7.3, pista 30.7 mm"
     },
     {
      "regola": "A3",
      "oggetto": "R32.1 (SATN)",
      "misura": 20.0,
      "soglia": 6.0,
-     "nota": "dal pin U7.2, pista 30.0 mm"
+     "nota": "dal pin U7.2, pista 29.3 mm"
     },
     {
      "regola": "A3",
      "oggetto": "R18.2 (SUMN)",
      "misura": 10.37,
      "soglia": 6.0,
-     "nota": "dal pin U5.6, pista 13.0 mm"
+     "nota": "dal pin U5.6, pista 11.9 mm"
     }
    ],
    "A4": [],
@@ -160,12 +139,12 @@
     "U22.1 (+5V) -> C22"
    ],
    "A2_lunghezza_max_mm": [
-    49.94,
+    40.52,
     "SATD"
    ],
    "A2_via_max": [
-    3,
-    "SUMN"
+    2,
+    "SATN"
    ],
    "A3_distanza_max_mm": [
     29.97,
@@ -176,13 +155,13 @@
     ""
    ],
    "A5_distanza_min_mm": [
-    89.59,
+    89.61,
     "SUMN vicino a U10"
    ]
   },
   "conteggio": {
    "A1": 2,
-   "A2": 7,
+   "A2": 4,
    "A3": 7,
    "A4": 0,
    "A5": 0
@@ -214,7 +193,7 @@
   "blocco «LFO CD4069UB: trigger di Schmitt + integ»: x 46-95, y 13-54, 5 pin di connettore",
   "blocco «VOLUME, SOMMA DEL GIRO, ATTENUATORE -14 »: x 133-160, y 30-47, 5 pin di connettore",
   "blocco «LED SOLO A FIRE PREMUTO (dec. 200)»: x 96-131, y 13-22, 3 pin di connettore",
-  "blocco «ECO: un V3205D, un V3102 (TEMPO), dec. 1»: x 204-232, y 13-75, 3 pin di connettore",
+  "blocco «ECO: un V3205D, un V3102 (TEMPO), dec. 1»: x 204-232, y 13-80, 3 pin di connettore",
   "blocco «VCO CD4046B (ALTEZZA)»: x 1-45, y 44-63, 1 pin di connettore",
   "blocco «ALIMENTAZIONE 12 V -> +9 V e +5 V»: x 18-80, y 63-87, 3 pin di connettore",
   "fanout di massa: 31 via, 1 senza posto libero",
@@ -223,7 +202,5 @@
  ],
  "esito": "PASSA",
  "errori": [],
- "peggiorato": [
-  "controllo audio A2: 4 -> 7"
- ]
+ "peggiorato": []
 }

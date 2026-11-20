@@ -25,6 +25,11 @@ SOIC8 = "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
 SOIC14 = "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm"
 SOIC16 = "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm"
 DIP8 = "Package_DIP:DIP-8_W7.62mm"
+# V3205D/SD: contenitore speciale a 8 piedini (datasheet p. 4, Mechanical Specification): corpo 19,2 mm,
+# piedini 1-2 e 8-7 da un capo, 3-4 e 6-5 dall'altro, 15,24 mm fra il piedino 1 e il 4. Non entra in un
+# DIP-8: impronta DIP-14 coi soli fori 1, 2, 6, 7, 8, 9, 13, 14 (todo 384, 2026-11-20).
+DIP14 = "Package_DIP:DIP-14_W7.62mm"
+V3205_PAD = {"1": "1", "2": "2", "3": "6", "4": "7", "5": "8", "6": "9", "7": "13", "8": "14"}
 C12 = "Capacitor_SMD:C_1206_3216Metric"
 TRIM = "Potentiometer_THT:Potentiometer_Bourns_3266W_Vertical"
 POT_FP = "Potentiometer_THT:Potentiometer_Alps_RK09L_Single_Horizontal"
@@ -54,10 +59,12 @@ CD4046 = boxsym("CD4046B", [
     ("16", "VDD", "power_in")], fp=SOIC16,
     desc="PLL usato solo come VCO. Pinout TI SCHS043B (rev. luglio 2003) p. 1, Terminal assignment")
 V3205 = boxsym("V3205D", [
-    ("7", "IN", "input"), ("6", "CP1", "input"), ("2", "CP2", "input"), ("8", "VGG", "input"),
-    ("1", "GND", "power_in")], [
-    ("3", "OUT1", "output"), ("4", "OUT2", "output"), ("5", "VDD", "power_in")], fp=DIP8,
-    desc="BBD 4096 stadi. Pinout CoolAudio V3205D/SD datasheet, Pin Configuration (copia cricklewoodelectronics.com)")
+    (V3205_PAD["7"], "IN", "input"), (V3205_PAD["6"], "CP1", "input"), (V3205_PAD["2"], "CP2", "input"),
+    (V3205_PAD["8"], "VGG", "input"), (V3205_PAD["1"], "GND", "power_in")], [
+    (V3205_PAD["3"], "OUT1", "output"), (V3205_PAD["4"], "OUT2", "output"), (V3205_PAD["5"], "VDD", "power_in")],
+    fp=DIP14,
+    desc="BBD 4096 stadi. Pinout CoolAudio V3205D/SD datasheet, Pin Configuration (copia cricklewoodelectronics.com). "
+         "Numeri = fori della DIP-14 (contenitore speciale, p. 4): piedino 1->1, 2->2, 3->6, 4->7, 5->8, 6->9, 7->13, 8->14")
 V3102 = boxsym("V3102", [
     ("7", "OX1", "input"), ("6", "OX2", "output"), ("5", "OX3", "output"), ("3", "GND", "power_in")], [
     ("2", "CP1", "output"), ("4", "CP2", "output"), ("8", "VGG_OUT", "output"), ("1", "VDD", "power_in")],
@@ -229,8 +236,9 @@ d.C("ATT", "BBD1IN", "1u", C12, note="dal dominio 9 V al BBD a 5 V")
 trim("+5V", "BIAS1", "AGND", "10k", "NOTA: polarizzazione dell'ingresso del BBD 1, da tarare sul pezzo")
 d.R("BIAS1", "BBD1IN", "100k")
 d.C("BIAS1", "AGND", "1u", C12, note="NOTA: tiene pulita la polarizzazione")
-d.part("U", V3205, "V3205D", DIP8, {7: "BBD1IN", 6: "CP1A", 2: "CP2A", 8: "VGGA", 1: "AGND",
-                                    3: "B1O1", 4: "B1O2", 5: "+5V"}, ref="U20", note="BBD 1")
+d.part("U", V3205, "V3205D", DIP14, {int(V3205_PAD[str(k)]): v for k, v in {
+    7: "BBD1IN", 6: "CP1A", 2: "CP2A", 8: "VGGA", 1: "AGND", 3: "B1O1", 4: "B1O2", 5: "+5V"}.items()},
+    ref="U20", note="BBD 1; contenitore speciale lungo 19,2 mm sui fori 1-2, 6-9, 13-14 della DIP-14")
 d.C("+5V", "AGND", "100n")
 d.R("B1O1", "AGND", "100k", note="carico delle uscite a source follower: RL 100k del datasheet V3205D")
 d.R("B1O2", "AGND", "100k")

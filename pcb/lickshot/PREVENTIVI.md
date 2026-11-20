@@ -101,6 +101,30 @@ Da verificare prima di comprare: il codice Alps orizzontale con le curve giuste 
 500k potrebbero non esserci nella serie RK09L); il V3205SD è il V3205D del progetto o un altro
 contenitore; un venditore europeo dei CoolAudio.
 
+### Verifica del 2026-11-20 (todo 384)
+
+- **V3205D e V3205SD: stesso chip, un solo datasheet** («V3205D/SD», copia cricklewoodelectronics.com,
+  4 pagine). Il contenitore NON è un DIP-8: è lo «Special 8-Lead Dual-In-Line Plastic Package» di p. 4,
+  corpo 19,2 x 6,4 mm, piedini 1-2 e 8-7 da un capo, 3-4 e 6-5 dall'altro, 15,24 mm fra il piedino 1 e
+  il 4, file a 7,62 mm. La scheda aveva l'impronta DIP-8: il chip non ci entrava. Corretto in
+  `lickshot.py`: impronta DIP-14 coi soli fori 1, 2, 6, 7, 8, 9, 13, 14 (piedino 1->1, 2->2, 3->6,
+  4->7, 5->8, 6->9, 7->13, 8->14), collegamenti ricontrollati sul PCB; scheda PASSA al giro 1.
+  Lo zoccolo, se serve, è un DIP-14. Il V3102 (gemello MN3102) resta DIP-8 standard.
+- **Venditore europeo dei CoolAudio: nessuno con pezzi a magazzino.** OP Electronics (Santo Stefano di
+  Magra, SP) ha a catalogo V3205SD (11,30 €) e MN3102 (4,50 €), ma il 2026-11-21 sono esauriti
+  (controllo di Filippo; la pagina non lo scrive in chiaro). Cricklewood (Regno Unito), 2026-11-21: V3205D 4,50 £
+  + IVA «OUT OF STOCK»; MN3102 7,50 £ + IVA, la pagina non scrive la disponibilità. Disponibile con quantità scritta: StompBoxParts (Michigan),
+  V3205SD 10,00 $ da 6 pezzi, 257 a magazzino il 2026-11-20. V3102D 4,00 $ da 2 pezzi, 1552 a magazzino
+  il 2026-11-21. StompBoxParts non spedisce in Italia (Filippo): consegna a un indirizzo negli USA. Nessun pezzo nuovo dalla Cina: solo
+  MN3205 usati o rimarcati su eBay.
+- **Alps RK09L orizzontale: a catalogo solo 10k lineare.** Catalogo Alps RK09L (Update 2510,
+  tech.alpsalpine.com): singoli orizzontali RK09L1120A5F (albero 15 mm), RK09L1120A0Z (20 mm), più le
+  versioni a scatto centrale 036 e 03S, tutti 10k curva 1B. Gli altri valori «su richiesta», a vassoi
+  da 1000 pezzi. Coperti: PROFONDITÀ e RIPETIZIONI (10k B). Il 10k A singolo orizzontale (VOLUME,
+  LIVELLO ECO) compare solo da un rivenditore (RK09L1120A2S, curva 15A, Master Electronics), non nel
+  catalogo. **Mancano ALTEZZA 100k C, VELOCITÀ 500k B, TEMPO 250k B**: serve un'altra serie da 9 mm
+  con la stessa impronta, o un cambio di valori nel circuito (todo 384).
+
 ## Dove si risparmia (base: B, ~432 € per 5)
 
 In ordine di risparmio. «Suono» dice se la scelta tocca la macchina: quelle le decide Filippo.
