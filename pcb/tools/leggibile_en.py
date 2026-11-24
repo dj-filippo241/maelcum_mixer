@@ -251,6 +251,20 @@ BLOCKS = {
         "OVERDRIVE v0.2 with DRIVE on a dual pot and DC servo (§5ter, od2-pot-tran.cir, od2-servo-dc.cir)",
     "MUTO della sezione (bit FILT_MODE, §2bis) e driver verso il DJ bus":
         "SECTION MUTE (FILT_MODE bits, §2bis) and driver to the DJ bus",
+    # lickshot (FLETCHER)
+    "ALIMENTAZIONE 12 V -> +9 V e +5 V": "POWER 12 V -> +9 V and +5 V",
+    "VDD/2: partitore e buffer": "VDD/2: divider and buffer",
+    "LFO CD4069UB: trigger di Schmitt + integratore, LED": "LFO CD4069UB: Schmitt trigger + integrator, LED",
+    "LED SOLO A FIRE PREMUTO (dec. 200)": "LED ONLY WHILE FIRE IS HELD (dec. 200)",
+    "BUFFER DELLA RAMPA, VDD/2 e PROFONDITA (TLC2272)": "RAMP BUFFER, VDD/2 and DEPTH (TLC2272)",
+    "VCO CD4046B (ALTEZZA)": "VCO CD4046B (PITCH)",
+    "COLPO: passa-alto 14,5 Hz, guadagno a 0 dBu, FIRE": "STRIKE: 14.5 Hz high-pass, gain to 0 dBu, FIRE",
+    "VOLUME, SOMMA DEL GIRO, ATTENUATORE -14 dB (TLC2272)": "VOLUME, LOOP SUM, -14 dB ATTENUATOR (TLC2272)",
+    "ECO: un V3205D, un V3102 (TEMPO), dec. 198": "ECHO: one V3205D, one V3102 (TIME), dec. 198",
+    "MAKE-UP x5, PASSA-ALTO 150 Hz, SATURAZIONE (TLC2272)": "MAKE-UP x5, 150 Hz HIGH-PASS, SATURATION (TLC2272)",
+    "MIX E USCITA 0 dBu (TLC2272)": "MIX AND 0 dBu OUTPUT (TLC2272)",
+    "COMANDI DEL PANNELLO (pot orizzontali)": "PANEL CONTROLS (horizontal pots)",
+    "FORI DI FISSAGGIO": "MOUNTING HOLES",
 }
 
 VALUES = {
@@ -293,6 +307,10 @@ VALUES = {
     "2x28 cavo piatto": "2x28 ribbon cable",
     "1k log doppio": "1k log dual",
     "10k lin doppio, scatto": "10k lin dual, centre detent",
+    "ingresso DC (cavo)": "DC input (cable)",
+    "accensione (cavo)": "power switch (cable)",
+    "FIRE (cavo)": "FIRE (cable)",
+    "uscita (cavo)": "output (cable)",
 }
 
 # Words that mean the value is Italian prose, not a part number: a value with one of them and
