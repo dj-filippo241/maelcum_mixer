@@ -41,8 +41,8 @@ Rigenerare (~4 minuti; con `--solo-schema` pochi secondi):
   DRC e controllo audio non lo vedono: si controlla guardando la scheda dal lato del pannello.
 - **Incavo** di 18 x 22 mm nel bordo davanti (`d.tacche`, nuovo in `pcbgen.py`): ci stanno il corpo
   e i fili della levetta FIRE, che ha l'asse a 6,5 mm dal piano della scheda.
-- Pot Alpha **RD901F-20-15R1** (albero parallelo alla scheda, a 6,5 mm dal piano; boccola M7 che si
-  avvita al pannello e regge la scheda). Impronta in `pcb/tools/maelcum_fp.pretty`, quote dal disegno
+- Pot Alpha **RD901F-20-15R1** (albero parallelo alla scheda, a 6,5 mm dal piano; boccola M7 lunga 5 mm: con un
+  frontale da 4 mm il dado non entra e la scheda la reggono i distanziali). Impronta in `pcb/tools/maelcum_fp.pretty`, quote dal disegno
   Alpha TW-700147. Il fronte del corpo sporge 1,6 mm dal bordo. Al posto dei Bourns PTV09 scelti il
   21/11: i Bourns non hanno il 250k e il 100k C non si trova a magazzino. Il LED da 3 mm è a 90
   gradi (impronta Z 6 mm) e sporge 4 mm.
