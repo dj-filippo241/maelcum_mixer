@@ -1,5 +1,42 @@
 # FLETCHER (lickshot, dec. 197): due preventivi per 5 schede (2026-11-19)
 
+## Preventivo completo per 1 e per 6 (2026-12-18, scheda v0.2, richiesta di Filippo)
+
+Prezzi in euro, IVA compresa dove il venditore la scrive. [V] letto oggi dal venditore, [S] stima. Margine sul
+totale: circa ±15 % (stima). «Senza telaio» è una macchina che suona, coi comandi e l'alimentatore ma senza
+contenitore. Il lavoro di saldatura non è contato.
+
+| Voce | 1 | 6 | Fonte |
+|---|---|---|---|
+| Circuito stampato (minimo 5 pezzi; per 6 se ne prendono 10) | 69,00 | 105,00 | S: 280x80 letto 63 € il 19/11, qui 280x95 |
+| Montaggio SMD JLCPCB coi pezzi, IVA compresa (minimo 2 schede) | 38,00 | 57,00 | listino V, quantità S |
+| Chip dell'eco V3205SD + MN3102/V3102D, Musikding | 17,25 | 103,50 | V |
+| 7 pot Alpha, Retroamplis | 22,85 | 137,10 | V |
+| Altri pezzi a foro passante, TME | 15,00 | 77,00 | V/S |
+| Pezzi a pannello: 7 manopole 1,35, FIRE ~4, accensione 1,25, jack 1,55, presa DC 1,95, alimentatore 12 V 9,65, fili ~3 | 31,00 | 186,00 | V, FIRE e fili S |
+| Spedizioni Musikding, Retroamplis, TME | 35,00 | 40,00 | S |
+| **Senza telaio** | **228,10** | **705,60** (117,60 l'una) | |
+| Telaio Modushop Slim Line 01/170 1U, frontale 4 mm | 68,32 | 409,92 | V |
+| Foratura CNC del frontale, fino a 10 fori | 30,50 | 183,00 | V |
+| Stampa digitale del frontale | 36,60 | 219,60 | V |
+| Distanziali e viti | 4,00 | 24,00 | S |
+| Spedizione Modushop | 15,00 | 30,00 | S |
+| **Telaio** | **154,42** | **866,52** (144,42 l'uno) | |
+| **Totale col telaio** | **382,52** | **1572,12** (262,02 l'una) | |
+
+- La tassa «Large Size» di JLCPCB vale sopra 650 cm²: la scheda è 266 cm², non si paga [V].
+- Telaio: interno 415 x 170 x 40 mm [V], la scheda da 280 x 95 ci sta. I 2 fori dietro e i 4 nel fondo si fanno a
+  mano; la foratura CNC del pannello dietro costa altri 30,50 € l'uno [V].
+- Frontale: 7 pot, 2 levette, LED = 10 fori, il massimo della fascia base.
+- **Il frontale è da 4 mm, la boccola dei pot è lunga 5 mm e il dado 1,8 mm: il dado non entra.** I pot passano nel
+  foro senza dado e la scheda la reggono i distanziali.
+- Levetta FIRE: candidato Multicomp Pro 1MS5T1B1M1QE, ON-OFF-(ON), Farnell; prezzo non letto.
+- Forando e decorando il frontale in proprio: -67,10 € a macchina.
+- Fonti: modushop.biz (product_id 490 foratura; ricerca «01/170» e «printing»), retroamplis.com, musikding.de,
+  https://jlcpcb.com/help/article/pcb-assembly-price
+
+## Preventivi del 2026-11-19 (5 schede, storico)
+
 **Dopo la dec. 198 (un BBD e un clock):** BBD e clock scendono da ~190 a ~100 € per 5 schede
 (5 V3205SD + 5 V3102D, 76 $ + spedizione e IVA d'importazione [S]), e spariscono un trimmer
 3266W, un V3205 e un V3102 per scheda. Totali aggiornati: **A ~455 €** (~91 € a scheda),
