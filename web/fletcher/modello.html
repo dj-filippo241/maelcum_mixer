@@ -60,7 +60,7 @@ ul{margin:20px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:
 </script>
 <script>
 {
-const COM=[["ALTEZZA","alt",112,"Q","A"],["VELOCITÀ","vel",146,"W","S"],["PROFONDITÀ","prof",190,"E","D"],["VOLUME","vol",224,"R","F"],["TEMPO","tempo",300,"T","G"],["RIPETIZIONI","rip",334,"Y","H"],["LIVELLO ECO","eco",368,"U","J"]];
+const COM=[["ALTEZZA","alt",92,"Q","A"],["VELOCITÀ","vel",126,"W","S"],["PROFONDITÀ","prof",168,"E","D"],["VOLUME","vol",202,"R","F"],["TEMPO","tempo",290,"T","G"],["RIPETIZIONI","rip",324,"Y","H"],["LIVELLO ECO","eco",358,"U","J"]];
 const INI={alt:71,vel:50,prof:67,vol:100,tempo:33,rip:40,eco:40};
 const $=i=>document.getElementById(i),p={...INI};
 let acceso=true,fuoco=new Set(),fisso=false,led=0,ctx=null,motore=null,pronto=false;
@@ -81,24 +81,24 @@ const mostra={
 const T=(x,y,t,s=2.9,c="#1d1d1b",a="middle",w=400)=>`<text x="${x}" y="${y}" font-size="${s}" fill="${c}" text-anchor="${a}" font-weight="${w}">${t}</text>`;
 const asola=x=>[6.35,38.1].map(y=>`<rect x="${x-3.25}" y="${y-1.6}" width="6.5" height="3.2" rx="1.6" fill="#4f120e"/>`).join("");
 const gruppo=(n,a,b)=>`<line x1="${a}" y1="5.6" x2="${b}" y2="5.6" stroke="#7a7a74" stroke-width=".3"/><rect x="${(a+b)/2-8}" y="3" width="16" height="5" fill="#e9e4dc"/>`+T((a+b)/2,6.6,n,2.6,"#55554f");
-const mano=([n,k,x])=>`<g role="slider" tabindex="0" data-k="${k}" aria-label="${n}" aria-valuemin="0" aria-valuemax="100"><rect x="${x-16}" y="9" width="32" height="33" fill="transparent"/><circle class="fuoco" cx="${x}" cy="27" r="9.1" fill="none" stroke="#6a6a65" stroke-width=".25" stroke-dasharray=".6 1.2"/><circle cx="${x}" cy="27.7" r="7.6" fill="#b5afa5"/><circle cx="${x}" cy="27" r="7.5" fill="${x<262?"#2f2b27":"#272b2f"}"/><line class="ind" x1="${x}" y1="25" x2="${x}" y2="20.5" stroke="#f4f4f0" stroke-width=".9" stroke-linecap="round"/>${T(x,14,n,3)}</g>`;
+const mano=([n,k,x])=>`<g role="slider" tabindex="0" data-k="${k}" aria-label="${n}" aria-valuemin="0" aria-valuemax="100"><rect x="${x-16}" y="9" width="32" height="33" fill="transparent"/><circle class="fuoco" cx="${x}" cy="27" r="9.1" fill="none" stroke="#6a6a65" stroke-width=".25" stroke-dasharray=".6 1.2"/><circle cx="${x}" cy="27.7" r="7.6" fill="#b5afa5"/><circle cx="${x}" cy="27" r="7.5" fill="${x<246?"#2f2b27":"#272b2f"}"/><line class="ind" x1="${x}" y1="25" x2="${x}" y2="20.5" stroke="#f4f4f0" stroke-width=".9" stroke-linecap="round"/>${T(x,14,n,3)}</g>`;
 const fondo=(x,w)=>`<rect x="${x}" width="${w}" height="44.45" rx=".8" fill="#e9e4dc"/>`;
-const SIN=asola(8.1)+T(24,28,"FLETCHER",7.5,"#1c1c1a","start",700)+T(24.4,34.5,"maelcum",3,"#55554f","start")
- +`<g id="leva" role="switch" tabindex="0" aria-label="Accensione"><rect x="75" y="9" width="14" height="33" fill="transparent"/><circle class="fuoco" cx="82" cy="27" r="4.2" fill="none" stroke="#191917" stroke-width=".5"/><circle cx="82" cy="27" r="3" fill="#191917"/><line id="asta" x1="82" y1="27" x2="82" y2="20" stroke="#8d8d88" stroke-width="2.6" stroke-linecap="round"/>${T(82,14,"ON",2.6,"#55554f")}${T(82,38.5,"OFF",2.6,"#55554f")}</g>`
- +gruppo("SUONO",96,240)+COM.slice(0,4).map(mano).join("")+T(166,14,"LFO",2.6,"#55554f")+`<circle id="led" cx="166" cy="27" r="1.7" fill="#5a1a10" stroke="#191917" stroke-width=".3"/>`
- +T(262,14,"FIRE",3.8,"#1d1d1b","middle",700)
- +`<circle cx="262" cy="27" r="6.2" fill="#121210"/><circle cx="262" cy="27" r="4.6" fill="#8d8d88"/><circle cx="262" cy="27" r="3" fill="#191917"/><line id="gambo" x1="262" y1="27" x2="262" y2="27" stroke="#c9c6bf" stroke-width="3.4" stroke-linecap="round"/><circle id="pomo" cx="262" cy="27" r="3.3" fill="#c8352a"/>`
- +`<g id="su" role="switch" tabindex="0" aria-label="FIRE fisso"><rect class="fuoco" x="250" y="10" width="24" height="15.5" fill="transparent"/></g><g id="tasto" role="button" tabindex="0" aria-label="FIRE a molla"><rect class="fuoco" x="250" y="25.5" width="24" height="17.5" fill="transparent"/></g>`;
-const DES=asola(474.5)+gruppo("ECO",284,384)+COM.slice(4).map(mano).join("");
+const SIN=asola(8.1)
+ +`<g id="leva" role="switch" tabindex="0" aria-label="Accensione"><rect x="43" y="9" width="14" height="33" fill="transparent"/><circle class="fuoco" cx="50" cy="27" r="4.2" fill="none" stroke="#191917" stroke-width=".5"/><circle cx="50" cy="27" r="3" fill="#191917"/><line id="asta" x1="50" y1="27" x2="50" y2="20" stroke="#8d8d88" stroke-width="2.6" stroke-linecap="round"/>${T(50,14,"ON",2.6,"#55554f")}${T(50,38.5,"OFF",2.6,"#55554f")}</g>`
+ +gruppo("SUONO",76,218)+COM.slice(0,4).map(mano).join("")+T(147,14,"LFO",2.6,"#55554f")+`<circle id="led" cx="147" cy="27" r="1.7" fill="#5a1a10" stroke="#191917" stroke-width=".3"/>`
+ +T(246,14,"FIRE",3.8,"#1d1d1b","middle",700)
+ +`<circle cx="246" cy="27" r="6.2" fill="#121210"/><circle cx="246" cy="27" r="4.6" fill="#8d8d88"/><circle cx="246" cy="27" r="3" fill="#191917"/><line id="gambo" x1="246" y1="27" x2="246" y2="27" stroke="#c9c6bf" stroke-width="3.4" stroke-linecap="round"/><circle id="pomo" cx="246" cy="27" r="3.3" fill="#c8352a"/>`
+ +`<g id="su" role="switch" tabindex="0" aria-label="FIRE fisso"><rect class="fuoco" x="234" y="10" width="24" height="15.5" fill="transparent"/></g><g id="tasto" role="button" tabindex="0" aria-label="FIRE a molla"><rect class="fuoco" x="234" y="25.5" width="24" height="17.5" fill="transparent"/></g>`;
+const DES=asola(474.5)+T(396,28,"FLETCHER",7.5,"#1c1c1a","start",700)+T(396.4,34.5,"maelcum",3,"#55554f","start")+gruppo("ECO",274,374)+COM.slice(4).map(mano).join("");
 const svg=$("pan");
 svg.innerHTML=`<g id="gs"></g><g id="gd"></g>`;
 $("gs").innerHTML=`<g class="fs"></g>`+SIN;$("gd").innerHTML=`<g class="fd"></g>`+DES;
 function disponi(){
  const largo=innerWidth>=960;
- svg.setAttribute("viewBox",largo?"0 0 482.6 44.45":"0 0 281 93");
- $("gd").setAttribute("transform",largo?"":"translate(-201.6 48.5)");
- svg.querySelector(".fs").innerHTML=largo?fondo(0,482.6):fondo(0,281);
- svg.querySelector(".fd").innerHTML=largo?"":fondo(201.6,281);
+ svg.setAttribute("viewBox",largo?"0 0 482.6 44.45":"0 0 266 93");
+ $("gd").setAttribute("transform",largo?"":"translate(-216.6 48.5)");
+ svg.querySelector(".fs").innerHTML=largo?fondo(0,482.6):fondo(0,266);
+ svg.querySelector(".fd").innerHTML=largo?"":fondo(216.6,266);
 }
 disponi();addEventListener("resize",disponi);
 

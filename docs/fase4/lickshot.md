@@ -193,7 +193,7 @@ foglio CoolAudio o sul pezzo comprato (lezione del LSK389, todo 339).
 
 Rack 1U (44,45 mm), largo 19". Sul pannello: 7 pot, LED, FIRE.
 Disposizione della dec. 196 («simile a quella Klementz»), con FIRE a
-levetta fra SUONO ed ECO e il gruppo ECO 28 mm più a destra (dec. 201):
+levetta fra SUONO ed ECO e il logo a destra (dec. 201):
 `docs/pannelli/lickshot-1u.svg` e coordinate `lickshot-1u.json`, da
 `docs/pannelli/lickshot_1u.py`.
 Dietro: jack d'uscita e ingresso DC. Una scheda orizzontale dietro il

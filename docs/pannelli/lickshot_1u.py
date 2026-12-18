@@ -42,11 +42,11 @@ C.update({
 assert len(set(v.lower() for v in C.values())) == len(C), "colore ripetuto"
 INK, SOFT = C["t_comando"], C["t_piccolo"]
 
-SUONO = [("ALTEZZA", 112.0), ("VELOCITÀ", 146.0), ("PROFONDITÀ", 190.0), ("VOLUME", 224.0)]
-LED = ("LFO", 166.0)
-ECO = [("TEMPO", 300.0), ("RIPETIZIONI", 334.0), ("LIVELLO ECO", 368.0)]
-FIRE = ("FIRE", 262.0)       # dec. 201: levetta ON-OFF-(ON) fra SUONO ed ECO
-ACCENSIONE = ("ACCENSIONE", 82.0)   # dec. 199: levetta a sinistra, dopo il nome
+SUONO = [("ALTEZZA", 92.0), ("VELOCITÀ", 126.0), ("PROFONDITÀ", 168.0), ("VOLUME", 202.0)]
+LED = ("LFO", 147.0)
+ECO = [("TEMPO", 290.0), ("RIPETIZIONI", 324.0), ("LIVELLO ECO", 358.0)]
+FIRE = ("FIRE", 246.0)       # dec. 201: levetta ON-OFF-(ON) fra SUONO ed ECO
+ACCENSIONE = ("ACCENSIONE", 50.0)   # dec. 199: levetta a sinistra; dal 2026-12-18 il logo sta a destra
 
 el, comandi = [], []
 
@@ -87,9 +87,10 @@ for x in (ORECCHIA, W - ORECCHIA):
     el.append(f"<line x1='{x}' y1='2' x2='{x}' y2='{H - 2}' stroke='{C['s_quote']}' "
               f"stroke-width='0.2' stroke-dasharray='1 1'/>")
 
-# nome
-testo(26, 27.5, "FLETCHER", 7.5, "bold", C["t_modulo"], "start", 0.6)
-testo(26.4, 34.5, "maelcum", 3.0, colore=SOFT, anchor="start", spazio=0.5)
+# nome: spazio libero per il logo di Filippo da x 382 a 464 mm
+LOGO_X = 396.0
+testo(LOGO_X, 27.5, "FLETCHER", 7.5, "bold", C["t_modulo"], "start", 0.6)
+testo(LOGO_X + 0.4, 34.5, "maelcum", 3.0, colore=SOFT, anchor="start", spazio=0.5)
 
 # accensione (dec. 199): levetta ON/OFF, niente LED di accensione
 nome, x = ACCENSIONE
@@ -99,8 +100,8 @@ el.append(f"<circle cx='{x}' cy='{Y_POT}' r='1.6' fill='{C['p_lickshot']}' strok
 testo(x, Y_ETI, "ON", 2.4, colore=SOFT)
 testo(x, Y_POT + 9.5, "OFF", 2.4, colore=SOFT)
 
-gruppo("SUONO", 96, 240)
-gruppo("ECO", 284, 384)
+gruppo("SUONO", 76, 218)
+gruppo("ECO", 274, 374)
 for nome, x in SUONO:
     manopola(nome, x, "k_lick_suono")
 for nome, x in ECO:
