@@ -35,6 +35,7 @@ con GROWL e NASTRO alzati il suono si interrompe.
 | `costanti.js` | blocco, ritardo, anello e mappa della memoria condivisa, comuni a pagina, motore e Worker | a mano |
 | `pedali.js` | eco a nastro, eco ping-pong, molla, riverbero | dai pedali di Federico |
 | `tools/prova.mjs` | prova a banco in node: suono, numeri validi, peso | a mano |
+| `fletcher/index.html` | la FLETCHER da sola, suonata con la tastiera, in un file unico (artifact privato https://claude.ai/artifact/5NFtvawvVn1j1jJ8MV6LyU) | `tools/genera_fletcher.mjs` (motore da `strumenti.js`, pagina da `fletcher/modello.html`) |
 | `tools/dump_lickshot.mjs` | campioni della LICKSHOT per `prova_lickshot.py --web` (confronto col modello di MC-LICKSHOT) | a mano |
 
 Dopo un cambio in `proto-max` o nei pannelli:

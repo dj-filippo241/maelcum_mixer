@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FLETCHER da suonare</title>
+<meta name="claude:search" content="Una lickshot dub in rack 1U da suonare nel browser con la tastiera del computer. La barra spaziatrice spara, sette coppie di tasti girano le manopole di suono ed eco. Pannello color crema su fondo rosso scuro. Altri nomi: dub siren, sirena dub, sintetizzatore web.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#7d1f18;--scuro:#4f120e;--ink:#f6eee3;--crema:#e9e4dc;--nero:#1d1d1b;--fuoco:#e2492b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:auto;padding:clamp(18px,3vw,40px) 16px 48px}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 6px;font-weight:800}
+p{margin:0;max-width:66ch}
+#pan{display:block;width:100%;margin:24px 0 22px;filter:none;touch-action:none;user-select:none;-webkit-user-select:none}
+#pan text{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+#pan [role]{cursor:pointer;outline:none}
+#pan [role]:focus-visible .fuoco{stroke:var(--fuoco);stroke-width:1;stroke-dasharray:none}
+#tasti{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.col{display:grid;gap:6px;text-align:center}
+.col b{font-size:clamp(13px,1.3vw,15px);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+output{font-size:clamp(13px,1.6vw,19px);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+button{font:800 clamp(16px,2vw,24px)/1 Archivo,Arial,sans-serif;color:var(--nero);background:var(--crema);border:0;border-radius:8px;box-shadow:0 5px 0 var(--scuro);min-height:56px;padding:0 4px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+button small{font-weight:600;font-size:13px;margin-left:4px}
+button.giu{transform:translateY(4px);box-shadow:0 1px 0 var(--scuro);background:#fff}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#sotto{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,4fr) minmax(0,1fr);gap:8px;margin-top:18px}
+#fire{background:var(--fuoco);color:#1a0906;min-height:76px}
+#fire.giu{background:#ff6a48}
+#sotto button small{display:block;margin:5px 0 0}
+#stato{min-height:24px;margin-top:20px;font-weight:600}
+ul{margin:20px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:10px 28px}
+@media(max-width:620px){.col b{font-size:13px;writing-mode:vertical-rl;transform:rotate(180deg);height:96px;justify-self:center;text-align:left}#tasti{gap:5px}button small{display:none}output{font-size:13px;white-space:normal;line-height:1.15;min-height:30px}#sotto{grid-template-columns:1fr 1fr}#fire{grid-column:1/-1;grid-row:1}}
+</style>
+</head>
+<body>
+<main>
+<h1>Suona la FLETCHER</h1>
+<p>Tieni premuta la barra spaziatrice per sparare. Le due file di lettere girano le manopole: sopra alza, sotto abbassa.</p>
+<svg id="pan" role="group" aria-label="Pannello della FLETCHER"></svg>
+<div id="tasti"></div>
+<div id="sotto">
+<button id="acc" type="button">Invio<small>accensione</small></button>
+<button id="fire" type="button">Spazio<small>FIRE, premi e tieni</small></button>
+<button id="reset" type="button">0<small>come all'inizio</small></button>
+</div>
+<p id="stato" role="status"></p>
+<ul>
+<li>Con Maiusc la manopola gira piano, per i ritocchi.</li>
+<li>Le manopole si girano anche col mouse: trascina in su o in giù, doppio clic per tornare al valore iniziale.</li>
+<li>Con RIPETIZIONI oltre il 91 % l'eco non si spegne più e si regge da sola.</li>
+<li>È un modello della macchina: il fruscio e il fischio del chip dell'eco qui non ci sono.</li>
+</ul>
+</main>
+<script id="motore">
+// LICKSHOT (dec. 179-189): copia di proto-max/coefficienti/lickshot.py, che è la fonte dei numeri
+// e il documento delle scelte (nucleo di Nold dal KiCad di Orald-0, CD4046 dal datasheet TI,
+// eco a un BBD senza filtri, dec. 191 e 198). prova_lickshot.py --web confronta questa classe col modello campione per
+// campione (dump da web/tools/dump_lickshot.mjs). Uscita in volt al jack.
+const L = {
+  VDD: 8.6, VOFF: 1.0, K_F0: 0.7, C_VCO: 100e-9, R_VCO: 10e3, P_VCO: 100e3,
+  C_LFO: 1e-6, R_LFO: 33e3, P_LFO: 500e3, T_SU: 5e-4, F_HP_OUT: 14.5, V_NOM: 0.775, V_LED: 2.4,
+  N_BBD: 4096, F_HP_GIRO: 150, V_SAT: 1.5, G_MAX: 1.1, T_LISCIO: 0.05,
+};
+L.LO = (6 / 22) * L.VDD;
+L.A_MAX = (15 / 17) * (L.VDD / 2 - L.VOFF); // PROFONDITÀ a fondo corsa: ~4 ottave (dec. 190)
+L.HI = (16 / 22) * L.VDD;
+L.T_MIN = L.N_BBD / (2 * 50e3); // dec. 198: un BBD, clock 50-5 kHz
+L.T_MAX = L.N_BBD / (2 * 5e3);
+const LISCI_L = ["alt", "vel", "prof", "vol", "tempo", "rip", "eco"];
+const tempoEco = (t) => L.T_MIN + (L.T_MAX - L.T_MIN) * t / 100; // dec. 193: pot lineare
+
+class Lickshot {
+  constructor(fs) {
+    this.fs = fs;
+    this.p = { alt: 71, vel: 50, prof: 67, vol: 100, trig: 0, tempo: 33, rip: 40, eco: 40 };
+    this.s = {};
+    for (const k of LISCI_L) this.s[k] = this.p[k];
+    this.vi = L.VDD / 2; // uscita dell'integratore (U1C) = VCOin
+    this.su = false; // risalita veloce in corso
+    this.fase = 0;
+    this.hpx = 0; this.hpy = 0; this.gx = 0; this.gy = 0;
+    this.ck = 0; this.hin = 0; this.hout = 0; // clock dei BBD e tenute (niente filtri, dec. 191)
+    this.n = Math.floor(0.5 * fs) + 4;
+    this.buf = new Float64Array(this.n);
+    this.w = 0;
+    this.td = tempoEco(this.p.tempo) * fs;
+    this.led = 0;
+  }
+
+  set(k, v) { this.p[k] = v; }
+
+  process(out, n) {
+    const p = this.p, s = this.s, fs = this.fs;
+    const t10 = Math.exp(-1 / (0.010 * fs));
+    const khp = 1 / (1 + (2 * Math.PI * L.F_HP_OUT) / fs);
+    const kg = 1 / (1 + (2 * Math.PI * L.F_HP_GIRO) / fs);
+    const kt = 1 - Math.exp(-1 / (L.T_LISCIO * fs));
+    const su = (L.HI - L.LO) / L.T_SU / fs;
+    let ledMax = 0;
+    for (let k = 0; k < n; k++) {
+      for (const q of LISCI_L) s[q] = p[q] + t10 * (s[q] - p[q]);
+      const fz = L.K_F0 / (L.R_VCO * Math.pow((L.R_VCO + L.P_VCO) / L.R_VCO, 1 - s.alt / 100) * L.C_VCO); // dec. 194
+      const giu = L.VDD / 2 / ((L.R_LFO + (1 - s.vel / 100) * L.P_LFO) * L.C_LFO) / fs;
+      if (this.su) {
+        this.vi += su;
+        if (this.vi >= L.HI) { this.vi = L.HI; this.su = false; }
+      } else {
+        this.vi -= giu;
+        if (this.vi <= L.LO) { this.vi = L.LO; this.su = true; }
+      }
+      const vco = L.VDD / 2 + (s.prof / 100) * L.A_MAX * (this.vi - L.VDD / 2) / ((L.HI - L.LO) / 2); // PROFONDITÀ
+      const f = (fz * Math.max(0, vco - L.VOFF)) / (L.VDD / 2 - L.VOFF);
+      const x = quadra(this.fase, Math.max(f / fs, 1e-9));
+      this.fase += f / fs;
+      if (this.fase >= 1) this.fase -= 1;
+      this.hpy = khp * (this.hpy + x - this.hpx); // C 1 uF su 1k + 100 ohm
+      this.hpx = x;
+      const vv = s.vol / 100;
+      const dry = this.hpy * (p.trig > 0.5 ? 1 : 0) * L.V_NOM * vv * vv;
+      // eco: un BBD (dec. 198)
+      this.td += (tempoEco(s.tempo) * fs - this.td) * kt;
+      this.ck += L.N_BBD / (2 * this.td / fs) / fs; // clock del BBD
+      const tick = this.ck >= 1;
+      if (tick) this.ck -= 1;
+      let rpos = this.w - this.td;
+      while (rpos < 0) rpos += this.n;
+      const i0 = Math.floor(rpos), fr = rpos - i0;
+      const rd = this.buf[i0 % this.n] * (1 - fr) + this.buf[(i0 + 1) % this.n] * fr;
+      if (tick) this.hout = rd; // i BBD tengono il campione fino al clock dopo
+      const post = this.hout;
+      this.gy = kg * (this.gy + post - this.gx); // passa-alto nel giro
+      this.gx = post;
+      const fb = L.V_SAT * Math.tanh((L.G_MAX * (s.rip / 100) * this.gy) / L.V_SAT); // saturazione
+      if (tick) this.hin = dry + fb;
+      this.buf[this.w] = this.hin;
+      this.w = (this.w + 1) % this.n;
+      const ve = s.eco / 100;
+      out[k] = dry + ve * ve * post;
+      const l = (this.vi - L.V_LED) / (L.HI - L.V_LED); // Q1 + LED
+      if (p.trig > 0.5 && l > ledMax) ledMax = l; // dec. 200: LED solo a FIRE premuto
+    }
+    this.led = Math.max(this.led, Math.min(1, Math.max(0, ledMax)));
+  }
+}
+
+// onda quadra con PolyBLEP (meno ripiegamento sopra Nyquist)
+function quadra(t, dt) {
+  let y = t < 0.5 ? 1 : -1;
+  y += blep(t, dt);
+  let t2 = t + 0.5;
+  if (t2 >= 1) t2 -= 1;
+  y -= blep(t2, dt);
+  return y;
+}
+function blep(t, dt) {
+  if (t < dt) { t /= dt; return t + t - t * t - 1; }
+  if (t > 1 - dt) { t = (t - 1) / dt; return t * t + t + t + 1; }
+  return 0;
+}
+
+// la macchina al jack: accensione, e volt portati nella scala della scheda audio (3,33 V = fondo scala)
+class Banco {
+  constructor(fs) { this.fs = fs; this.l = new Lickshot(fs); this.on = 1; this.g = 1; this.k = 1 - Math.exp(-1 / (0.005 * fs)); }
+  msg({ k, v }) { if (k === "acceso") this.on = v ? 1 : 0; else this.l.set(k, v); }
+  led() { const x = this.on ? this.l.led : 0; this.l.led = 0; return x; }
+  rendi(out) {
+    if (!this.on && this.g < 1e-4) { // spenta: l'eco si svuota
+      if (!this.vuota) { const p = this.l.p; this.l = new Lickshot(this.fs); this.l.p = p; this.vuota = true; }
+      out.fill(0); return;
+    }
+    this.vuota = false;
+    this.l.process(out, out.length);
+    for (let i = 0; i < out.length; i++) { this.g += (this.on - this.g) * this.k; out[i] = Math.max(-1, Math.min(1, out[i] * 0.3 * this.g)); }
+  }
+}
+</script>
+<script>
+{
+const COM=[["ALTEZZA","alt",112,"Q","A"],["VELOCITÀ","vel",146,"W","S"],["PROFONDITÀ","prof",190,"E","D"],["VOLUME","vol",224,"R","F"],["TEMPO","tempo",272,"T","G"],["RIPETIZIONI","rip",306,"Y","H"],["LIVELLO ECO","eco",340,"U","J"]];
+const INI={alt:71,vel:50,prof:67,vol:100,tempo:33,rip:40,eco:40};
+const $=i=>document.getElementById(i),p={...INI};
+let acceso=true,fuoco=new Set(),led=0,ctx=null,motore=null,pronto=false;
+const CHIAVE="fletcher-manopole";
+const metti=d=>{for(const k in INI)if(Number.isFinite(d?.[k]))p[k]=Math.min(100,Math.max(0,d[k]))};
+try{metti(JSON.parse(localStorage.getItem(CHIAVE)))}catch{}
+
+// valori veri, dalle stesse costanti del motore
+const V0=L.VDD/2-L.VOFF;
+const mostra={
+ alt:v=>Math.round(L.K_F0/(L.R_VCO*((L.R_VCO+L.P_VCO)/L.R_VCO)**(1-v/100)*L.C_VCO))+" Hz",
+ vel:v=>(1/((L.HI-L.LO)*(L.R_LFO+(1-v/100)*L.P_LFO)*L.C_LFO/(L.VDD/2)+L.T_SU)).toFixed(1).replace(".",",")+" al s",
+ prof:v=>{const a=v/100*L.A_MAX;return Math.log2((V0+a)/(V0-a)).toFixed(1).replace(".",",")+" ott."},
+ vol:v=>Math.round(v)+" %",rip:v=>Math.round(v)+" %",eco:v=>Math.round(v)+" %",
+ tempo:v=>Math.round(tempoEco(v)*1000)+" ms"};
+
+// pannello in millimetri, dalle misure di docs/pannelli/lickshot-1u.json
+const T=(x,y,t,s=2.9,c="#1d1d1b",a="middle",w=400)=>`<text x="${x}" y="${y}" font-size="${s}" fill="${c}" text-anchor="${a}" font-weight="${w}">${t}</text>`;
+const asola=x=>[6.35,38.1].map(y=>`<rect x="${x-3.25}" y="${y-1.6}" width="6.5" height="3.2" rx="1.6" fill="#4f120e"/>`).join("");
+const gruppo=(n,a,b)=>`<line x1="${a}" y1="5.6" x2="${b}" y2="5.6" stroke="#7a7a74" stroke-width=".3"/><rect x="${(a+b)/2-8}" y="3" width="16" height="5" fill="#e9e4dc"/>`+T((a+b)/2,6.6,n,2.6,"#55554f");
+const mano=([n,k,x])=>`<g role="slider" tabindex="0" data-k="${k}" aria-label="${n}" aria-valuemin="0" aria-valuemax="100"><rect x="${x-16}" y="9" width="32" height="33" fill="transparent"/><circle class="fuoco" cx="${x}" cy="27" r="9.1" fill="none" stroke="#6a6a65" stroke-width=".25" stroke-dasharray=".6 1.2"/><circle cx="${x}" cy="27.7" r="7.6" fill="#b5afa5"/><circle cx="${x}" cy="27" r="7.5" fill="${x<250?"#2f2b27":"#272b2f"}"/><line class="ind" x1="${x}" y1="25" x2="${x}" y2="20.5" stroke="#f4f4f0" stroke-width=".9" stroke-linecap="round"/>${T(x,14,n,3)}</g>`;
+const fondo=(x,w)=>`<rect x="${x}" width="${w}" height="44.45" rx=".8" fill="#e9e4dc"/>`;
+const SIN=asola(8.1)+T(24,28,"FLETCHER",7.5,"#1c1c1a","start",700)+T(24.4,34.5,"maelcum",3,"#55554f","start")
+ +`<g id="leva" role="switch" tabindex="0" aria-label="Accensione"><rect x="75" y="9" width="14" height="33" fill="transparent"/><circle class="fuoco" cx="82" cy="27" r="4.2" fill="none" stroke="#191917" stroke-width=".5"/><circle cx="82" cy="27" r="3" fill="#191917"/><line id="asta" x1="82" y1="27" x2="82" y2="20" stroke="#8d8d88" stroke-width="2.6" stroke-linecap="round"/>${T(82,14,"ON",2.6,"#55554f")}${T(82,38.5,"OFF",2.6,"#55554f")}</g>`
+ +gruppo("SUONO",96,240)+COM.slice(0,4).map(mano).join("")+T(166,14,"LFO",2.6,"#55554f")+`<circle id="led" cx="166" cy="27" r="1.7" fill="#5a1a10" stroke="#191917" stroke-width=".3"/>`;
+const DES=asola(474.5)+gruppo("ECO",256,356)+COM.slice(4).map(mano).join("")+`<line x1="372" y1="9" x2="372" y2="38.45" stroke="#7a7a74" stroke-width=".3"/>`+T(387,26.9,"FIRE",3.8,"#1d1d1b","end",700)
+ +`<g id="tasto" role="button" tabindex="0" aria-label="FIRE"><circle class="fuoco" cx="404" cy="25.5" r="13.2" fill="none" stroke="#121210" stroke-width=".5"/><circle cx="404" cy="26.3" r="11.6" fill="#7f1d15"/><circle id="cap" cx="404" cy="25.5" r="11.5" fill="#c8352a"/></g>`;
+const svg=$("pan");
+svg.innerHTML=`<g id="gs"></g><g id="gd"></g>`;
+$("gs").innerHTML=`<g class="fs"></g>`+SIN;$("gd").innerHTML=`<g class="fd"></g>`+DES;
+function disponi(){
+ const largo=innerWidth>=960;
+ svg.setAttribute("viewBox",largo?"0 0 482.6 44.45":"0 0 248 93");
+ $("gd").setAttribute("transform",largo?"":"translate(-234.6 48.5)");
+ svg.querySelector(".fs").innerHTML=largo?fondo(0,482.6):fondo(0,248);
+ svg.querySelector(".fd").innerHTML=largo?"":fondo(234.6,248);
+}
+disponi();addEventListener("resize",disponi);
+
+$("tasti").innerHTML=COM.map(([n,k,,s,g])=>`<div class="col"><b>${n}</b><button type="button" id="su-${k}" aria-label="${n}, alza">${s}<small>+</small></button><output id="v-${k}"></output><button type="button" id="giu-${k}" aria-label="${n}, abbassa">${g}<small>−</small></button></div>`).join("");
+
+const manda=m=>{if(pronto)motore(m)};
+function disegna(){
+ for(const [,k,x] of COM){
+  const g=svg.querySelector(`[data-k=${k}]`);
+  g.querySelector(".ind").setAttribute("transform",`rotate(${-150+3*p[k]} ${x} 27)`);
+  g.setAttribute("aria-valuenow",Math.round(p[k]));g.setAttribute("aria-valuetext",mostra[k](p[k]));
+  $("v-"+k).textContent=mostra[k](p[k]);
+ }
+ $("asta").setAttribute("y2",acceso?20:34);$("leva").setAttribute("aria-checked",acceso);
+}
+let salva=0;
+function gira(k,v){p[k]=Math.min(100,Math.max(0,v));manda({k,v:p[k]});disegna();clearTimeout(salva);salva=setTimeout(()=>{try{localStorage.setItem(CHIAVE,JSON.stringify(p))}catch{}},300)}
+
+// suono: AudioWorklet; se il browser lo rifiuta, ScriptProcessor con la stessa classe
+async function avvia(){
+ if(ctx){if(ctx.state!=="running")ctx.resume();return}
+ const AC=window.AudioContext||window.webkitAudioContext;
+ ctx=new AC({latencyHint:"interactive"});ctx.resume();
+ const coda=`class P extends AudioWorkletProcessor{constructor(){super();this.m=new Banco(sampleRate);this.port.onmessage=e=>this.m.msg(e.data);this.c=0}process(_,o){const c=o[0];this.m.rendi(c[0]);for(let i=1;i<c.length;i++)c[i].set(c[0]);if(++this.c>5){this.c=0;this.port.postMessage(this.m.led())}return true}}registerProcessor("fletcher",P);`;
+ try{
+  const u=URL.createObjectURL(new Blob([$("motore").textContent+coda],{type:"text/javascript"}));
+  await ctx.audioWorklet.addModule(u);
+  const n=new AudioWorkletNode(ctx,"fletcher",{numberOfInputs:0,outputChannelCount:[2]});
+  n.port.onmessage=e=>{led=e.data};n.connect(ctx.destination);motore=m=>n.port.postMessage(m);window.nodo=n;
+ }catch(err){
+  const b=new Banco(ctx.sampleRate),n=ctx.createScriptProcessor(512,0,2);
+  n.onaudioprocess=e=>{const a=e.outputBuffer.getChannelData(0);b.rendi(a);e.outputBuffer.getChannelData(1).set(a);led=b.led()};
+  n.connect(ctx.destination);motore=m=>b.msg(m);window.nodo=n;
+ }
+ pronto=true;for(const k in p)manda({k,v:p[k]});manda({k:"acceso",v:acceso});manda({k:"trig",v:fuoco.size?1:0});
+}
+function spara(chi,su){
+ if(su)avvia();
+ su?fuoco.add(chi):fuoco.delete(chi);
+ const on=fuoco.size>0;manda({k:"trig",v:on?1:0});
+ $("fire").classList.toggle("giu",on);$("cap").setAttribute("cy",on?26.1:25.5);
+ if(su&&!acceso)dici("La macchina è spenta: premi Invio per accenderla.");
+}
+function accendi(){acceso=!acceso;avvia();manda({k:"acceso",v:acceso});disegna();dici(acceso?"":"Macchina spenta.")}
+function azzera(){for(const k in INI)gira(k,INI[k])}
+const dici=t=>{$("stato").textContent=t};
+
+// tasti
+const MAPPA={},attivi=new Map();
+for(const [,k,,s,g] of COM){MAPPA["Key"+s]=[k,1,"su-"+k];MAPPA["Key"+g]=[k,-1,"giu-"+k]}
+let piano=false,prima=0,giro=0;
+function passo(t){
+ const dt=Math.min(.05,(t-prima)/1000);prima=t;
+ for(const [k,d] of attivi.values())gira(k,p[k]+d*dt*(piano?8:45));
+ giro=attivi.size?requestAnimationFrame(passo):0;
+}
+function premi(id,m){if(attivi.has(id))return;attivi.set(id,m);$(m[2]).classList.add("giu");gira(m[0],p[m[0]]+m[1]*(piano?.2:1));if(!giro){prima=performance.now();giro=requestAnimationFrame(passo)}}
+function lascia(id){const m=attivi.get(id);if(m){attivi.delete(id);$(m[2]).classList.remove("giu")}}
+addEventListener("keydown",e=>{
+ piano=e.shiftKey;
+ if(e.ctrlKey||e.metaKey||e.altKey)return;
+ const m=MAPPA[e.code];
+ if(e.code==="Space"){e.preventDefault();if(!e.repeat)spara("tasto",true)}
+ else if(e.code==="Enter"||e.code==="NumpadEnter"){e.preventDefault();if(!e.repeat)accendi()}
+ else if(e.code==="Digit0"||e.code==="Numpad0"){if(!e.repeat)azzera()}
+ else if(m){e.preventDefault();avvia();premi(e.code,m)}
+ else if(e.target.dataset?.k&&/^Arrow/.test(e.code)){e.preventDefault();const k=e.target.dataset.k;gira(k,p[k]+(/Up|Right/.test(e.code)?1:-1)*(piano?.2:2))}
+});
+addEventListener("keyup",e=>{piano=e.shiftKey;if(e.code==="Space"){e.preventDefault();spara("tasto",false)}lascia(e.code)});
+function molla(){for(const id of [...attivi.keys()])lascia(id);for(const f of [...fuoco])spara(f,false);dici("Clicca sulla pagina per riprendere a suonare.")}
+addEventListener("blur",molla);
+addEventListener("focus",()=>dici(""));
+if(!document.hasFocus())dici("Clicca sulla pagina una volta, poi suona con la tastiera.");
+addEventListener("pointerdown",()=>{window.focus();dici("")});
+
+// mouse e dita
+function tieni(el,su,giu){el.addEventListener("pointerdown",e=>{e.preventDefault();try{el.setPointerCapture(e.pointerId)}catch{}su(e)});for(const n of["pointerup","pointercancel","lostpointercapture"])el.addEventListener(n,giu);el.addEventListener("contextmenu",e=>e.preventDefault())}
+for(const b of[$("fire"),$("tasto")])tieni(b,()=>spara(b.id,true),()=>spara(b.id,false));
+for(const c in MAPPA){const m=MAPPA[c];tieni($(m[2]),()=>{avvia();premi("dito"+c,m)},()=>lascia("dito"+c))}
+$("acc").addEventListener("click",accendi);$("leva").addEventListener("click",accendi);$("reset").addEventListener("click",azzera);
+for(const g of svg.querySelectorAll("[data-k]")){
+ const k=g.dataset.k;let y=null;
+ tieni(g,e=>{avvia();y=e.clientY;g.focus({preventScroll:true})},()=>{y=null});
+ g.addEventListener("pointermove",e=>{if(y===null)return;gira(k,p[k]+(y-e.clientY)*(e.shiftKey?.08:.5));y=e.clientY});
+ g.addEventListener("dblclick",()=>gira(k,INI[k]));
+}
+const lampada=$("led");let visto=0;
+(function luce(){visto=Math.max(led,visto*.7);lampada.setAttribute("fill",`color-mix(in srgb,#ff5a34 ${Math.round(visto*100)}%,#5a1a10)`);requestAnimationFrame(luce)})();
+disegna();
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({...p}));hot?.ready?.(d=>{metti(d);for(const k in p)manda({k,v:p[k]});disegna()});
+}
+</script>
+</body>
+</html>
