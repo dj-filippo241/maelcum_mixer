@@ -117,6 +117,15 @@ contenitore; un venditore europeo dei CoolAudio.
   V3205SD 10,00 $ da 6 pezzi, 257 a magazzino il 2026-11-20. V3102D 4,00 $ da 2 pezzi, 1552 a magazzino
   il 2026-11-21. StompBoxParts non spedisce in Italia (Filippo): consegna a un indirizzo negli USA. Nessun pezzo nuovo dalla Cina: solo
   MN3205 usati o rimarcati su eBay.
+- **Aggiornamento 2026-12-18: si compra in Europa, da Musikding (Germania). Scelta di Filippo («1»).**
+  V3205SD 12,50 € (https://www.musikding.de/V3205SD) e MN3102 / V3102D 4,75 €
+  (https://www.musikding.de/MN3102-V3102D), IVA inclusa, spedizione esclusa; tutte e due le pagine dicono
+  «verfügbar», 3-7 giorni [V]. Per 6 + 6 pezzi: ~104 €. Al posto del V3102D può arrivare un BL3102 (lo scrive
+  il negozio), stessi piedini. La pagina separata «V3102» è invece esaurita. La scheda non cambia.
+  StompBoxParts via Los Angeles resta la riserva. Riserva se il V3205 finisce: due V3208 in fila (2048
+  stadi l'uno, Electric Druid, Portogallo, 2,20 € + IVA da 10 pezzi, 93 a magazzino [V]) con un solo
+  V3102: 1400 pF di clock per chip, in tutto 2800 come il V3205 (datasheet MN3208 p. 86). Scheda da
+  rifare, taratura del giro da ricontrollare (inserzione fino a ±8 dB).
 - **Alps RK09L orizzontale: a catalogo solo 10k lineare.** Catalogo Alps RK09L (Update 2510,
   tech.alpsalpine.com): singoli orizzontali RK09L1120A5F (albero 15 mm), RK09L1120A0Z (20 mm), più le
   versioni a scatto centrale 036 e 03S, tutti 10k curva 1B. Gli altri valori «su richiesta», a vassoi
