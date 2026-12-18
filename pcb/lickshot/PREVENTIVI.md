@@ -126,6 +126,11 @@ contenitore; un venditore europeo dei CoolAudio.
   stadi l'uno, Electric Druid, Portogallo, 2,20 € + IVA da 10 pezzi, 93 a magazzino [V]) con un solo
   V3102: 1400 pF di clock per chip, in tutto 2800 come il V3205 (datasheet MN3208 p. 86). Scheda da
   rifare, taratura del giro da ricontrollare (inserzione fino a ±8 dB).
+- **Pot, 2026-12-18: Alpha RD901F-20-15R1 per tutti e sette** (albero parallelo alla scheda; disegno Alpha
+  TW-700147). Musikding, pagine «Alpha Potentiometer 9mm», piedini diritti: 500k B e 250k B disponibili,
+  1,30 € [V]; 10k B, 10k A (1,30 €) e 100k C (2,20 €) «momentan nicht verfügbar» [V]. NON prendere la
+  serie «Print vertikal» dello stesso negozio: ha tutti i valori a magazzino ma l'albero è
+  perpendicolare alla scheda. Servono a scheda: 1 x 100k C, 1 x 500k B, 1 x 250k B, 2 x 10k B, 2 x 10k A.
 - **Alps RK09L orizzontale: a catalogo solo 10k lineare.** Catalogo Alps RK09L (Update 2510,
   tech.alpsalpine.com): singoli orizzontali RK09L1120A5F (albero 15 mm), RK09L1120A0Z (20 mm), più le
   versioni a scatto centrale 036 e 03S, tutti 10k curva 1B. Gli altri valori «su richiesta», a vassoi

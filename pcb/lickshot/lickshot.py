@@ -7,9 +7,10 @@ Catena (docs/fase4/lickshot.md v0.3 §2-§3):
  POST -> passa-alto 150 Hz -> buffer -> RIPETIZIONI -> diodi -> x2,5 = FB
  DRY + LIVELLO ECO x POST -> mix invertente -> 100 ohm + 10 uF -> jack (sul pannello dietro).
 
-Scheda orizzontale nel rack, bordo davanti (y = 0) contro il pannello: pot Alps RK09L
-orizzontali e LED a 90 gradi alle x di docs/pannelli/lickshot-1u.json (dec. 196). FIRE, jack
-d'uscita e ingresso DC stanno sui pannelli e arrivano coi fili (J1-J3).
+Scheda orizzontale nel rack, lato componenti in alto, bordo davanti (y = 95, in basso nel disegno)
+contro il pannello: pot Alpha RD901F-20 e LED a 90 gradi alle x di docs/pannelli/lickshot-1u.json
+(dec. 196 e 201). Fino al 2026-12-18 il bordo davanti era y = 0: coi componenti in alto le manopole
+uscivano specchiate. FIRE (levetta, nell'incavo del bordo davanti), jack d'uscita e ingresso DC stanno sui pannelli e arrivano coi fili (J1-J3).
 Valori dai netlist di sim/lickshot/ (profondita.cir, giro-att14.cir, mix-uscita.cir) e dal
 RISULTATI-lickshot-v02.md. Valori [PROVVISORIO]. Le scelte non scritte nei documenti sono
 segnate NOTA (pcb/lickshot/NOTE.md).
@@ -32,10 +33,10 @@ DIP14 = "Package_DIP:DIP-14_W7.62mm"
 V3205_PAD = {"1": "1", "2": "2", "3": "6", "4": "7", "5": "8", "6": "9", "7": "13", "8": "14"}
 C12 = "Capacitor_SMD:C_1206_3216Metric"
 TRIM = "Potentiometer_THT:Potentiometer_Bourns_3266W_Vertical"
-POT_FP = "Potentiometer_THT:Potentiometer_Alps_RK09L_Single_Horizontal"
-POT_ANCORA = (-5.12, 2.5)      # albero sul fronte del corpo (impronta KiCad, riga F.Fab x = -5,12)
-LED_FP = "LED_THT:LED_D3.0mm_Horizontal_O1.27mm_Z6.0mm"
-LED_ANCORA = (1.27, 5.5)       # punta del LED (corpo da y 1,27 a 5,07 + cupola)
+POT_FP = "maelcum_fp:Potentiometer_Alpha_RD901F-20_Single_Horizontal"
+POT_ANCORA = (0.0, 5.0)        # asse dell'albero sul bordo della scheda (disegno Alpha: 5 mm dai fori)
+LED_FP = "LED_THT:LED_D3.0mm_Horizontal_O3.81mm_Z6.0mm"
+LED_ANCORA = (1.27, 8.04)      # punta del LED (corpo da y 3,81 a 7,61 + cupola)
 HDR2 = "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
 
 # ---------------------------------------------------------------- simboli (pinout: lickshot.md §4)
@@ -70,9 +71,11 @@ V3102 = boxsym("V3102", [
     ("2", "CP1", "output"), ("4", "CP2", "output"), ("8", "VGG_OUT", "output"), ("1", "VDD", "power_in")],
     fp=DIP8, desc="Clock dei BBD. Pinout dal gemello Panasonic MN3102 p. 107, Terminal Assignments "
                   "(scansione 1998, experimentalistsanonymous.com); da confermare sul foglio CoolAudio (lickshot.md §4)")
-POT = boxsym("POT_RK09L_H", [("1", "CCW", "passive"), ("2", "W", "passive"), ("3", "CW", "passive")],
-             [("MP", "MP", "passive")], ref="RV", fp=POT_FP,
-             desc="Pot singolo Alps RK09L orizzontale (albero parallelo alla scheda); MP = staffe")
+POT = boxsym("POT_RD901F_20", [("1", "CCW", "passive"), ("2", "W", "passive")],
+             [("3", "CW", "passive")], ref="RV", fp=POT_FP,
+             desc="Pot singolo Alpha RD901F-20-15R1, albero parallelo alla scheda. Disegno Alpha TW-700147 (07/10/07); "
+                  "1 = capo a sinistra visto dall'albero coi piedini in basso (antiorario): deduzione dalla convenzione, "
+                  "da provare col tester sul primo pezzo")
 
 
 class LickDesign(pcbgen.DesignRiprova):
@@ -101,22 +104,27 @@ class LickDesign(pcbgen.DesignRiprova):
                     cf.SetPosition(pcbnew.VECTOR2I(p.x + (1 if dx >= 0 else -1) * pcbnew.FromMM(0.25), p.y))
 
 
-d = LickDesign("lickshot", HERE, "FLETCHER - lickshot rack 1U (dec. 179-198) - bozza v0.1", board=(280, 95), rev="0.1-bozza")
+d = LickDesign("lickshot", HERE, "FLETCHER - lickshot rack 1U (dec. 179-198) - bozza v0.2", board=(280, 95), rev="0.2-bozza")
 d.gnd = "AGND"
 d.route_tries = 6
 d.link_pairs = True   # cursore e capo dei trimmer a reostato sulla stessa rete (TMPB, POST)
 d.power_nets("+9V", "+5V", "VIN", "VIN5", "RAW12", "AGND")
 
-# pannello: x della scheda = x del pannello - X0 (la scheda va da 100 a 380 mm del pannello)
-X0 = 100.0
+# pannello: x della scheda = x del pannello - X0 (la scheda va da 85 a 365 mm del pannello)
+X0 = 85.0
+L, H = 280.0, 95.0             # bordo davanti a y = H
 PAN = json.load(open(os.path.join(ROOT, "docs", "pannelli", "lickshot-1u.json")))
 COM = {c["nome"]: c for c in PAN["comandi"]}
 
 
+# incavo per il corpo e i fili della levetta FIRE, che sta nel piano della scheda (asse a 6,5 mm)
+d.tacche = [(COM["FIRE"]["x"] - X0 - 9, COM["FIRE"]["x"] - X0 + 9, 22)]
+
+
 def pot(nome, reti, val, nota):
     c = COM[nome]
-    return d.part("RV", POT, val, POT_FP, {"1": reti[0], "2": reti[1], "3": reti[2], "MP": "AGND"},
-                  place=(c["x"] - X0, 0.0, 270), anchor=POT_ANCORA,
+    return d.part("RV", POT, val, POT_FP, {"1": reti[0], "2": reti[1], "3": reti[2]},
+                  place=(c["x"] - X0, H, 0), anchor=POT_ANCORA,
                   note="%s; manopola %s, x %.0f mm sul pannello" % (nota, nome, c["x"]))
 
 
@@ -134,10 +142,10 @@ def trim(a, w, b, val, note):
 # ---------------------------------------------------------------- alimentazione (§3.1, RISULTATI §6)
 d.block = "ALIMENTAZIONE 12 V -> +9 V e +5 V"
 d.part("J", "Connector_Generic:Conn_01x02", "ingresso DC (cavo)", HDR2, {1: "RAW12", 2: "AGND"}, ref="J1",
-       place=(265, 89, 0), note="NOTA: filo verso la presa DC con blocco sul pannello dietro (dec. 189); "
+       place=(265, 6, 0), note="NOTA: filo verso la presa DC con blocco sul pannello dietro (dec. 189); "
                                 "negativo flottante, la massa arriva dal MONO (RISULTATI §6)")
 d.part("J", "Connector_Generic:Conn_01x02", "accensione (cavo)", HDR2, {1: "RAW12", 2: "SW12"}, ref="J4",
-       place=(4, 40, 0), note="fili verso la levetta ON/OFF sul pannello davanti, a sinistra dopo il nome (dec. 199)")
+       place=(4, 55, 0), note="fili verso la levetta ON/OFF sul pannello davanti, a sinistra dopo il nome (dec. 199)")
 d.part("D", "Diode:1N5819", "1N5819", "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal", {"A": "SW12", "K": "VIN"},
        note="protezione contro l'inversione (~0,35 V)")
 d.CP("VIN", "AGND", "100u 25V")
@@ -176,8 +184,8 @@ d.part("Q", "Transistor_BJT:2N3904", "2N3904", "Package_TO_SOT_THT:TO-92_Inline_
        {"B": "RAMP", "C": "+9V", "E": "LEDE"}, note="inseguitore del LED sull'uscita dell'integratore")
 d.R("LEDE", "LEDA", "10k")
 c = COM["LFO"]
-d.part("D", "Device:LED", "LED 3 mm rosso", LED_FP, {1: "LEDK", 2: "LEDA"}, place=(c["x"] - X0, 0.3, 180),
-       anchor=LED_ANCORA, note="NOTA: LED a 90 gradi; l'altezza Z va fatta coincidere con quella dell'albero dei pot")
+d.part("D", "Device:LED", "LED 3 mm rosso", LED_FP, {1: "LEDK", 2: "LEDA"}, place=(c["x"] - X0, H + 4.0, 0),
+       anchor=LED_ANCORA, note="NOTA: LED a 90 gradi, sporge 4 mm dal bordo per entrare nel pannello; l'altezza Z va fatta coincidere con quella dell'albero dei pot")
 
 d.block = "LED SOLO A FIRE PREMUTO (dec. 200)"
 d.C("FIREOUT", "LDIN", "100n", note="il colpo dopo il tasto: c'e solo a FIRE premuto")
@@ -217,7 +225,7 @@ d.R("HPA", "GN", "110k", note="x0,173 col 19k1: 0,78 V di plateau. Niente partit
                               "gira sempre e i suoi fronti scuotevano VDD/2 (RISULTATI-scheda §3)")
 d.R("GN", "COLPO", "19k1", note="0,78 V di plateau = 0 dBu (dec. 187)")
 d.part("J", "Connector_Generic:Conn_01x02", "FIRE (cavo)", HDR2, {1: "COLPO", 2: "FIREOUT"}, ref="J2",
-       place=(268, 22, 0), note="NOTA: fili verso il tasto FIRE da 24 mm sul pannello (premi e tieni, normalmente aperto)")
+       place=(COM["FIRE"]["x"] - X0, H - 28, 90), note="fili verso la levetta FIRE ON-OFF-(ON) sul pannello, i due contatti in parallelo (dec. 201)")
 d.R("FIREOUT", "VMID", "100k", note="NOTA: tasto aperto = VOLUME a VDD/2, niente ingresso flottante")
 
 # ---------------------------------------------------------------- VOLUME e somma (§3.5-§3.6, giro-att14.cir)
@@ -251,30 +259,16 @@ d.C("OSC3", "OSC1", "220p C0G", note="C del clock: 50-5 kHz con 22k...282k, cioe
 d.R("OSC2", "TMPA", "22k", note="fisso: 50 kHz a TEMPO zero (41 ms)")
 trim("TMPA", "TMPB", "TMPB", "10k", "fondo scala di TEMPO (reostato)")
 
-# ---------------------------------------------------------------- make-up e giro (giro-att14.cir)
-d.block = "MAKE-UP x5, PASSA-ALTO 150 Hz, SATURAZIONE (TLC2272)"
+# ---------------------------------------------------------------- make-up, mix e uscita (giro-att14.cir, mix-uscita.cir)
+d.block = "MAKE-UP x5, MIX E USCITA 0 dBu (TLC2272)"
 d.C("BBD1OUT", "MKC", "1u", C12, note="accoppiamento dal BBD (3,4 Hz con 47k)")
 d.R("MKC", "MKN", "47k", note="47k: il cursore del trimmer di cancellazione (~3k) sposta il guadagno di 0,4 dB, non di 1,4")
 d.R("MKN", "MKT", "100k")
 d.part("RV", "Device:R_Potentiometer_Trim", "500k", "Potentiometer_SMD:Potentiometer_Bourns_3224W_Vertical",
        {1: "MKT", 2: "POST", 3: "POST"}, note="SMD 4 mm (3224W, 11 giri): col 3266 il blocco cresceva e l'eco perdeva il posto. Taratura del giro: SUM -> POST = 0 dB (~280k in tutto); 100k-600k copre "
      "da -6,6 a +9 dB di guadagno d'inserzione dei due V3205D (datasheet: +-4 dB per chip; RISULTATI-scheda §2)")
-d.C("POST", "HPN", "100n film", "Capacitor_THT:C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2",
-    note="passa-alto del giro, 150 Hz")
-d.R("HPN", "VMID", "10k7")
-opa("U6", ("VMID", "MKN", "POST"), ("HPN", "GY", "GY"),
-    note="A: make-up; B: buffer dopo il passa-alto")
-d.R("RIPW", "SATD", "12k7", note="NOTA: 12,7k/10k = 0,44 (1,1 x 0,4 del netlist) prima dei diodi")
-d.R("SATD", "VMID", "10k")
-d.part("D", "Diode:1N4148W", "1N4148W", "Diode_SMD:D_SOD-123", {"A": "SATD", "K": "VMID"}, note="saturazione")
-d.part("D", "Diode:1N4148W", "1N4148W", "Diode_SMD:D_SOD-123", {"A": "VMID", "K": "SATD"}, note="saturazione")
-d.R("SATN", "VMID", "10k")
-d.R("SATN", "FB", "15k", note="x2,5 dopo i diodi")
-
-# ---------------------------------------------------------------- mix e uscita (mix-uscita.cir)
-d.block = "MIX E USCITA 0 dBu (TLC2272)"
-opa("U7", ("SATD", "SATN", "FB"), ("VMID", "MXN", "MIX"),
-    note="A: guadagno dopo la saturazione; B: mix invertente")
+opa("U6", ("VMID", "MKN", "POST"), ("VMID", "MXN", "MIX"),
+    note="A: make-up; B: mix invertente")
 d.R("DRY", "MXN", "10k")
 d.R("ECOW", "MXN", "10k")
 d.R("MXN", "MIX", "10k")
@@ -283,13 +277,29 @@ d.CP("OUTR", "JOUT", "10u 25V", fp="Capacitor_THT:CP_Radial_D5.0mm_P2.00mm",
      note="NOTA: elettrolitico col + verso il mix (VDD/2), il jack sta a 0 V")
 d.R("JOUT", "AGND", "100k", note="scarica: passa-alto 0,17 Hz sul MONO da 1 MOhm")
 d.part("J", "Connector_Generic:Conn_01x02", "uscita (cavo)", HDR2, {1: "JOUT", 2: "AGND"}, ref="J3",
-       place=(240, 89, 0), note="NOTA: filo verso il jack mono sul pannello dietro (dec. 187)")
+       place=(240, 6, 0), note="NOTA: filo verso il jack mono sul pannello dietro (dec. 187)")
+
+# ---------------------------------------------------------------- giro (giro-att14.cir)
+# un chip per circuito (2026-12-18): col buffer in U6 e la saturazione in U7 insieme al mix i passivi
+# dei diodi finivano a 62 mm dal loro op-amp (controllo audio A3)
+d.block = "GIRO: PASSA-ALTO 150 Hz E SATURAZIONE (TLC2272)"
+d.C("POST", "HPN", "100n film", "Capacitor_THT:C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2",
+    note="passa-alto del giro, 150 Hz")
+d.R("HPN", "VMID", "10k7")
+opa("U7", ("HPN", "GY", "GY"), ("SATD", "SATN", "FB"),
+    note="A: buffer dopo il passa-alto; B: guadagno dopo la saturazione")
+d.R("RIPW", "SATD", "12k7", note="NOTA: 12,7k/10k = 0,44 (1,1 x 0,4 del netlist) prima dei diodi")
+d.R("SATD", "VMID", "10k")
+d.part("D", "Diode:1N4148W", "1N4148W", "Diode_SMD:D_SOD-123", {"A": "SATD", "K": "VMID"}, note="saturazione")
+d.part("D", "Diode:1N4148W", "1N4148W", "Diode_SMD:D_SOD-123", {"A": "VMID", "K": "SATD"}, note="saturazione")
+d.R("SATN", "VMID", "10k")
+d.R("SATN", "FB", "15k", note="x2,5 dopo i diodi")
 
 # ---------------------------------------------------------------- comandi del pannello (dec. 196)
 d.block = "COMANDI DEL PANNELLO (pot orizzontali)"
 pot("ALTEZZA", ("AGND", "AGND", "ALTA"), "100k C",
     "reostato fra pin 3 e cursore: R scende in modo esponenziale, ottave uguali e nota che sale in senso orario "
-    "(dec. 194); NOTA: logaritmico inverso (C), oppure A con i capi scambiati")
+    "(dec. 194); logaritmico inverso (C): un A coi capi scambiati NON fa la stessa curva")
 pot("VELOCITÀ", ("INTIN", "INTIN", "VELA"), "500k B",
     "reostato fra cursore e pin 3: R scende in senso orario, colpi più fitti (modello lineare)")
 pot("PROFONDITÀ", ("VMID", "DEPW", "RAMPB"), "10k B", "fra VDD/2 e la rampa (dec. 190)")
@@ -300,7 +310,7 @@ pot("RIPETIZIONI", ("VMID", "RIPW", "GY"), "10k B", "guadagno del giro fino a 1,
 pot("LIVELLO ECO", ("VMID", "ECOW", "POST"), "10k A", "eco al quadrato del modello")
 
 d.block = "FORI DI FISSAGGIO"
-for k, (x, y) in enumerate(((4, 24), (276, 24), (4, 91), (276, 50)), 1):
+for k, (x, y) in enumerate(((4, 71), (276, 71), (4, 4), (276, 45)), 1):
     d.part("H", "Mechanical:MountingHole", "M3", "MountingHole:MountingHole_3.2mm_M3", {}, ref="H%d" % k,
            place=(x, y, 0), note="NOTA: foro senza pad; massa unica dal MONO (RISULTATI §6)")
 

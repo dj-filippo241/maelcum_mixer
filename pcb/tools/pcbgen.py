@@ -224,9 +224,11 @@ class Design:
         """Il triangolo tagliato via dal trapezio, come scalini di rettangoli: ostacoli per il
         piazzamento (che conosce solo rettangoli). pad = distanza minima dei pezzi dal bordo."""
         W, H = self.board
+        # incavi nel bordo in basso (d.notch): ostacoli anche loro
+        tacche = [(X0 + a - pad, Y0 + H - p - pad, X0 + b + pad, Y0 + H + 1) for a, b, p in self.notch]
         if not any(self.cut):
-            return []
-        out, x = [], 0.0
+            return tacche
+        out, x = tacche, 0.0
         while x < W - 1e-9:
             x2 = min(W, x + step)
             y = max(self.ytop(x), self.ytop(x2))
@@ -234,6 +236,13 @@ class Design:
                 out.append((X0 + x, Y0 - 1, X0 + x2, Y0 + y + pad))
             x = x2
         return out
+
+    @property
+    def notch(self):
+        """d.tacche = [(x1, x2, profondità)]: incavi rettangolari nel bordo in basso (y = H), per un
+        pezzo del pannello che sta nel piano della scheda (levetta FIRE della FLETCHER, dec. 201).
+        Default nessuno: le altre schede non cambiano."""
+        return sorted(getattr(self, "tacche", ()))
 
     @property
     def masse(self):
@@ -460,6 +469,9 @@ class Design:
             f.write(dump(lib) + "\n")
         with open(os.path.join(self.outdir, "sym-lib-table"), "w") as f:
             f.write('(sym_lib_table\n\t(version 7)\n\t(lib (name "maelcum")(type "KiCad")(uri "${KIPRJMOD}/maelcum.kicad_sym")(options "")(descr "simboli di maelcum"))\n)\n')
+        if any(p.fp.startswith("maelcum_fp:") for p in self.parts):
+            with open(os.path.join(self.outdir, "fp-lib-table"), "w") as f:
+                f.write('(fp_lib_table\n\t(version 7)\n\t(lib (name "maelcum_fp")(type "KiCad")(uri "${KIPRJMOD}/../tools/maelcum_fp.pretty")(options "")(descr "impronte di maelcum"))\n)\n')
 
     # --- verifica dello schema con kicad-cli
     def erc_and_compare(self, sch):
@@ -555,7 +567,9 @@ class Design:
         fps = {}
         for p in self.parts:
             lib, name = p.fp.split(":")
-            fp = pcbnew.FootprintLoad(os.path.join(FPDIR, lib + ".pretty"), name)
+            # impronte del progetto in pcb/tools/<lib>.pretty, le altre da KiCad
+            loc = os.path.join(os.path.dirname(os.path.abspath(__file__)), lib + ".pretty")
+            fp = pcbnew.FootprintLoad(loc if os.path.isdir(loc) else os.path.join(FPDIR, lib + ".pretty"), name)
             if fp is None:
                 raise ValueError("impronta mancante: " + p.fp)
             fp.SetReference(p.ref)
@@ -579,11 +593,15 @@ class Design:
         self._place(b, fps, X0, Y0, W, H, mm)
         # contorno
         pts = self._outline(X0, Y0)
-        for i in range(4):
+        base = []
+        for a, c, p in reversed(self.notch):        # il bordo in basso va da destra a sinistra
+            base += [(X0 + c, Y0 + H), (X0 + c, Y0 + H - p), (X0 + a, Y0 + H - p), (X0 + a, Y0 + H)]
+        pts = pts[:3] + base + pts[3:]
+        for i in range(len(pts)):
             s = pcbnew.PCB_SHAPE(b)
             s.SetShape(pcbnew.SHAPE_T_SEGMENT)
             s.SetStart(pcbnew.VECTOR2I(mm(pts[i][0]), mm(pts[i][1])))
-            s.SetEnd(pcbnew.VECTOR2I(mm(pts[(i + 1) % 4][0]), mm(pts[(i + 1) % 4][1])))
+            s.SetEnd(pcbnew.VECTOR2I(mm(pts[(i + 1) % len(pts)][0]), mm(pts[(i + 1) % len(pts)][1])))
             s.SetLayer(pcbnew.Edge_Cuts)
             s.SetWidth(mm(0.1))
             b.Add(s)
@@ -597,13 +615,13 @@ class Design:
         zl = ([pcbnew.In1_Cu] if sig2 else [pcbnew.In1_Cu, pcbnew.In2_Cu]) if layers == 4 else []
         for layer in zl:
             self._zone(b, nets[p2 if (p2 and layer == pcbnew.In2_Cu) else gnd], layer, X0, Y0, W, H, mm, pcbnew)
-        self._edge_keepout(b, X0, Y0, W, H, mm, pcbnew, cut=self.cut)
+        self._edge_keepout(b, X0, Y0, W, H, mm, pcbnew, cut=self.cut, notch=self.notch)
         path = os.path.join(self.outdir, self.name + ".kicad_pcb")
         b.Save(path)
         return path
 
     @staticmethod
-    def _edge_keepout(b, X0, Y0, W, H, mm, pcbnew, m=0.8, cut=(0.0, 0.0)):
+    def _edge_keepout(b, X0, Y0, W, H, mm, pcbnew, m=0.8, cut=(0.0, 0.0), notch=()):
         """Fascia di 0,8 mm lungo il bordo senza piste né via: Freerouting non conosce la
         distanza dal bordo (0,3 mm) e ci passava a 0,28 (master segnale, 2026-10-28).
         Col trapezio la fascia in alto copre il triangolo tagliato a gradini da 4 mm, solo
@@ -616,7 +634,8 @@ class Design:
             tops.append((X0 + x, Y0, X0 + x2, Y0 + max(c0 + (c1 - c0) * x / W, c0 + (c1 - c0) * x2 / W) + k))
             x = x2
         for x1, y1, x2, y2 in tops + [(X0, Y0 + H - m, X0 + W, Y0 + H),
-                                      (X0, Y0, X0 + m, Y0 + H), (X0 + W - m, Y0, X0 + W, Y0 + H)]:
+                                      (X0, Y0, X0 + m, Y0 + H), (X0 + W - m, Y0, X0 + W, Y0 + H)] + [
+                                      (X0 + a - m, Y0 + H - p - m, X0 + c + m, Y0 + H) for a, c, p in notch]:
             z = pcbnew.ZONE(b)
             z.SetIsRuleArea(True)
             z.SetLayerSet(pcbnew.LSET.AllCuMask())
@@ -1254,8 +1273,8 @@ class Design:
         b = pcbnew.LoadBoard(pcb)
         pcbnew.ZONE_FILLER(b).Fill(b.Zones())
         pcbnew.ExportSpecctraDSN(b, dsn)
-        if any(self.cut):
-            # trapezio: per Freerouting il contorno è il rettangolo che lo contiene; il triangolo
+        if any(self.cut) or self.notch:
+            # trapezio (e incavi): per Freerouting il contorno è il rettangolo che lo contiene; il triangolo
             # tagliato lo chiudono le fasce a gradini di _edge_keepout. Col contorno in diagonale
             # Freerouting era 3-13 volte più lento e non finiva (canale, 9/11)
             W, H = self.board

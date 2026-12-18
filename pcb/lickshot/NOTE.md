@@ -13,7 +13,11 @@ Rigenerare (~4 minuti; con `--solo-schema` pochi secondi):
 
 ## Stato
 
-- **PASSA** con levetta e LED a FIRE (2026-11-19, dec. 199-200): Freerouting chiuso al 1o
+- **PASSA** v0.2 (2026-12-18, dec. 201): pannello nuovo, specchiatura corretta, incavo per FIRE, pot
+  Alpha RD901F-20. Freerouting chiuso al 2o tentativo su 6. Controllo audio: A1 1, A2 1, A3 7, A4 0.
+  U6 = make-up + mix, U7 = buffer del giro + saturazione (prima mescolati: i passivi dei diodi
+  finivano a 62 mm dal loro op-amp). Il circuito non cambia.
+- PASSA con levetta e LED a FIRE (2026-11-19, dec. 199-200): Freerouting chiuso al 1o
   tentativo su 6. Controllo audio A2 da 4 a 7.
 - PASSA a un BBD (2026-11-19, dec. 198): Freerouting chiuso al 4o tentativo su 6. Margine
   stretto: se un giro nuovo dà NON PASSA, alzare `d.route_tries`.
@@ -30,14 +34,22 @@ Rigenerare (~4 minuti; con `--solo-schema` pochi secondi):
 
 ## Forma della scheda
 
-- 280 x 95 mm, 4 strati, orizzontale nel rack. Bordo davanti (y = 0) contro il pannello; la
-  scheda copre le x da 100 a 380 mm del pannello (`X0` in `lickshot.py`).
-- Pot Alps RK09L **orizzontali**: l'albero esce dal bordo davanti, il fronte del corpo sta sul
-  bordo. Il LED da 3 mm è a 90 gradi (impronta Z 6 mm).
+- 280 x 95 mm, 4 strati, orizzontale nel rack, componenti in alto. Bordo davanti (y = 95, in basso
+  nel disegno) contro il pannello; la scheda copre le x da 85 a 365 mm del pannello (`X0`).
+- **Difetto corretto il 2026-12-18**: fino alla v0.1 il bordo davanti era y = 0. Coi componenti in
+  alto, ALTEZZA usciva a destra e LIVELLO ECO a sinistra: manopole specchiate rispetto al pannello.
+  DRC e controllo audio non lo vedono: si controlla guardando la scheda dal lato del pannello.
+- **Incavo** di 18 x 22 mm nel bordo davanti (`d.tacche`, nuovo in `pcbgen.py`): ci stanno il corpo
+  e i fili della levetta FIRE, che ha l'asse a 6,5 mm dal piano della scheda.
+- Pot Alpha **RD901F-20-15R1** (albero parallelo alla scheda, a 6,5 mm dal piano; boccola M7 che si
+  avvita al pannello e regge la scheda). Impronta in `pcb/tools/maelcum_fp.pretty`, quote dal disegno
+  Alpha TW-700147. Il fronte del corpo sporge 1,6 mm dal bordo. Al posto dei Bourns PTV09 scelti il
+  21/11: i Bourns non hanno il 250k e il 100k C non si trova a magazzino. Il LED da 3 mm è a 90
+  gradi (impronta Z 6 mm) e sporge 4 mm.
 - Levetta di accensione (dec. 199) davanti a sinistra: fili su J4, in serie sul +12 V prima del
   1N5819. LED dell'LFO solo a FIRE premuto (dec. 200): U1D + rivelatore di picco + 2N3904 sul catodo.
-- FIRE (24 mm), jack d'uscita e presa DC stanno sui pannelli e arrivano coi fili: J2 (FIRE, vicino
-  al tasto a destra), J3 (uscita) e J1 (DC) sul bordo dietro.
+- FIRE (levetta ON-OFF-(ON), dec. 201, i due contatti in parallelo), jack d'uscita e presa DC stanno
+  sui pannelli e arrivano coi fili: J2 (FIRE, dietro l'incavo), J3 (uscita) e J1 (DC) sul bordo dietro.
 - Quattro fori M3 senza pad: la massa arriva solo dal MONO (RISULTATI §6).
 
 ## Le scelte NOTA (da decidere o verificare)
@@ -45,11 +57,11 @@ Rigenerare (~4 minuti; con `--solo-schema` pochi secondi):
 1. Scheda orizzontale coi pot a 90 gradi: lickshot.md §5 lasciava aperta anche la scheda verticale.
    Coi comandi tutti in una riga (dec. 196) basta una scheda sola. [C] da confermare.
 2. Altezza dei pot sulla scheda: l'albero sta a 17,45 mm dal fondo del pannello (y 27 su 44,45).
-   Distanziali della scheda = 17,45 mm meno l'altezza dell'albero dal catalogo Alps. Il LED va
-   alla stessa altezza (Z dell'impronta).
+   Albero Alpha a 6,5 mm dal piano, scheda da 1,6 mm: distanziali da ~9,35 mm sul fondo del telaio,
+   più lo spessore del fondo da togliere. Il LED va alla stessa altezza (Z dell'impronta).
 3. ALTEZZA: reostato fra cursore e capo orario di un pot **logaritmico inverso (C)**: R scende in
    modo esponenziale, ottave uguali, nota che sale in senso orario (deduzione mia dal modello:
-   `r_alt`). Con un pot A la legge si rovescia. VELOCITÀ e TEMPO lineari; VOLUME e LIVELLO ECO A.
+   `r_alt`). Un pot A coi capi scambiati NON fa la curva C. VELOCITÀ e TEMPO lineari; VOLUME e LIVELLO ECO A.
 4. Saturazione del giro: i netlist hanno RIPETIZIONI x 1,1, partitore 15k/10k e x2,5. Qui il 1,1 è
    dentro il partitore (12,7k/10k = 0,44) e l'x2,5 resta dopo i diodi: un op-amp in meno.
    **Confermata** (RISULTATI-scheda §2): fondo corsa esatto (+0,83 dB), -0,7 dB a 1/4 e 3/4,
@@ -67,8 +79,8 @@ Rigenerare (~4 minuti; con `--solo-schema` pochi secondi):
    p. 107, letto dall'immagine): 50-5 kHz, 41-405 ms. TEMPO = 250k + 22k + trimmer 10k.
 8. Condensatori grandi in ceramica X7R 1206 (1 uF dei BBD e della make-up): film se all'ascolto
    si sente. Il 10 uF del colpo non c'è più: il colpo entra con 100 nF film e 110k (sotto).
-9. FIRE: tasto normalmente aperto in serie fra il guadagno del colpo e VOLUME, 100k verso VDD/2 a
-   tasto aperto.
+9. FIRE: contatto in serie fra il guadagno del colpo e VOLUME (dec. 201: levetta, centro = aperto),
+   100k verso VDD/2 a contatto aperto.
 10. Pinout di V3102 e V3205D dai datasheet citati nella `desc` dei simboli. Il V3102 viene dal
     gemello MN3102: da confermare sul foglio CoolAudio o sul pezzo (lickshot.md §4).
 11. **Corretta** il 2026-11-18: il colpo entrava con 10 uF -> partitore 1k/100 verso VMID. Il VCO
