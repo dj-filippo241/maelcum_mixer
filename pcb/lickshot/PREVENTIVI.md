@@ -131,6 +131,12 @@ contenitore; un venditore europeo dei CoolAudio.
   1,30 € [V]; 10k B, 10k A (1,30 €) e 100k C (2,20 €) «momentan nicht verfügbar» [V]. NON prendere la
   serie «Print vertikal» dello stesso negozio: ha tutti i valori a magazzino ma l'albero è
   perpendicolare alla scheda. Servono a scheda: 1 x 100k C, 1 x 500k B, 1 x 250k B, 2 x 10k B, 2 x 10k A.
+- **Pot, fornitore trovato (2026-12-18): Retroamplis (Spagna), articolo POT-A9F15P**, «Alpha 9mm pots, full
+  shaft PCB mount 6,35 x 15 mm». Tutti i valori «In stock» [V], IVA compresa, spedizione esclusa: 100k C
+  2,95 €, 500k B 2,95 €, 250k B 2,95 €, 10k B 3,50 €, 10k A 3,50 €. Una scheda: 22,85 €.
+  Nella foto i piedini escono di lato, a 90 gradi dall'albero: forma del RD901F-20 [V]. La pagina non ha il
+  disegno: sigla esatta e quote da confermare sul pezzo prima di ordinare le PCB.
+  NON prendere POT-A9F159 dello stesso negozio: il suo disegno è il RD901F-40, albero perpendicolare [V].
 - **Alps RK09L orizzontale: a catalogo solo 10k lineare.** Catalogo Alps RK09L (Update 2510,
   tech.alpsalpine.com): singoli orizzontali RK09L1120A5F (albero 15 mm), RK09L1120A0Z (20 mm), più le
   versioni a scatto centrale 036 e 03S, tutti 10k curva 1B. Gli altri valori «su richiesta», a vassoi
