@@ -13,7 +13,7 @@ quelli della dec. 190, nell'ordine della decisione: ALTEZZA, VELOCITA,
 PROFONDITA, VOLUME, TEMPO, RIPETIZIONI, LIVELLO ECO; LED; FIRE.
 Scelte di questa bozza (da approvare, la disposizione e di Filippo):
 LED accanto a VELOCITA (lampeggia con l'LFO), due gruppi SUONO ed ECO,
-FIRE grande a destra. Colori standard come genera_pannelli.py: un colore
+FIRE fra i due gruppi (dec. 201: levetta, prima tasto da 24 mm a destra). Colori standard come genera_pannelli.py: un colore
 per tipo di oggetto. Unita: millimetri.
 """
 
@@ -30,7 +30,6 @@ ORECCHIA = 16.3
 FORO_X, FORO_Y = 8.1, 6.35   # asola del rack: dal bordo laterale, da sopra/sotto
 Y_POT = 27.0                 # centro delle manopole
 Y_ETI = 13.4                 # etichette sopra
-D_FIRE = 24.0                # tasto da 24 mm (bozza)
 
 C = dict(C_MIXER)
 C.update({
@@ -45,8 +44,8 @@ INK, SOFT = C["t_comando"], C["t_piccolo"]
 
 SUONO = [("ALTEZZA", 112.0), ("VELOCITÀ", 146.0), ("PROFONDITÀ", 190.0), ("VOLUME", 224.0)]
 LED = ("LFO", 166.0)
-ECO = [("TEMPO", 272.0), ("RIPETIZIONI", 306.0), ("LIVELLO ECO", 340.0)]
-FIRE = ("FIRE", 404.0)
+ECO = [("TEMPO", 300.0), ("RIPETIZIONI", 334.0), ("LIVELLO ECO", 368.0)]
+FIRE = ("FIRE", 262.0)       # dec. 201: levetta ON-OFF-(ON) fra SUONO ed ECO
 ACCENSIONE = ("ACCENSIONE", 82.0)   # dec. 199: levetta a sinistra, dopo il nome
 
 el, comandi = [], []
@@ -101,7 +100,7 @@ testo(x, Y_ETI, "ON", 2.4, colore=SOFT)
 testo(x, Y_POT + 9.5, "OFF", 2.4, colore=SOFT)
 
 gruppo("SUONO", 96, 240)
-gruppo("ECO", 256, 356)
+gruppo("ECO", 284, 384)
 for nome, x in SUONO:
     manopola(nome, x, "k_lick_suono")
 for nome, x in ECO:
@@ -113,14 +112,13 @@ comandi.append(dict(tipo="led", nome=nome, x=x, y=Y_POT, diametro=3))
 el.append(f"<circle cx='{x}' cy='{Y_POT}' r='1.5' fill='{C['led_lfo']}' stroke='{C['s_bottone']}' stroke-width='0.3'/>")
 testo(x, Y_ETI, nome, 2.4, colore=SOFT)
 
-# separatore e FIRE
-el.append(f"<line x1='372' y1='9' x2='372' y2='{H - 6}' stroke='{C['s_gruppo']}' stroke-width='0.3'/>")
+# FIRE (dec. 201): levetta a tre posizioni, su = fisso, centro = spento, giu = a molla
 nome, x = FIRE
-yf = Y_POT - 1.5
-comandi.append(dict(tipo="tasto", nome=nome, x=x, y=yf, diametro=D_FIRE, funzione="premi e tieni"))
-el.append(f"<circle cx='{x}' cy='{yf}' r='{D_FIRE / 2 + 1.2}' fill='none' stroke='{C['s_fire']}' stroke-width='0.5'/>")
-el.append(f"<circle cx='{x}' cy='{yf}' r='{D_FIRE / 2 - 0.5}' fill='{C['b_fire']}'/>")
-testo(x - D_FIRE / 2 - 5, yf + 1.4, "FIRE", 3.6, "bold", anchor="end", spazio=0.4)
+comandi.append(dict(tipo="levetta", nome=nome, x=x, y=Y_POT, foro=6.35,
+                    posizioni=["ON fisso", "OFF", "(ON) a molla"]))
+el.append(f"<circle cx='{x}' cy='{Y_POT}' r='6' fill='{C['s_fire']}'/>")
+el.append(f"<circle cx='{x}' cy='{Y_POT}' r='3.4' fill='{C['b_fire']}'/>")
+testo(x, Y_ETI, "FIRE", 3.6, "bold", spazio=0.4)
 
 # foglio: pannello piu didascalia e quote
 M = 10.0
@@ -134,11 +132,11 @@ def qt(x, y, t, size=2.6, colore=None, anchor="start", peso="normal"):
                  f"fill='{colore or C['t_quote']}' text-anchor='{anchor}' {FONT}>{t}</text>")
 
 
-qt(M, M - 3, "FLETCHER · lickshot rack 1U · disposizione (dec. 196), nome (dec. 197), accensione (dec. 199)", 3.2, C["t_bozza"], peso="bold")
+qt(M, M - 3, "FLETCHER · lickshot rack 1U · disposizione (dec. 196), nome (dec. 197), accensione (dec. 199), FIRE (dec. 201)", 3.2, C["t_bozza"], peso="bold")
 y0 = M + H + 7
 qt(M, y0, f"Pannello {W} × {H} mm (19\" × 1U). Orecchie da {ORECCHIA} mm con le asole del rack (linee tratteggiate).")
 qt(M, y0 + 4.5, "Comandi della dec. 190, su una riga come il Klementz Lickshot Rack (dec. 188): "
-   "4 manopole SUONO, LED dell'LFO accanto a VELOCITÀ, 3 manopole ECO, FIRE da 24 mm a destra.")
+   "4 manopole SUONO, LED dell'LFO accanto a VELOCITÀ, levetta FIRE al centro (dec. 201), 3 manopole ECO.")
 qt(M, y0 + 9, "Manopole: cappuccio da 15 mm, passo 34 mm. Dietro: jack d'uscita e DC, niente sul pannello. "
    "Colori: un colore per tipo di oggetto, da ridisegnare in Illustrator.")
 qt(M, y0 + 13.5, "Fonte: docs/fase4/lickshot.md §1 e §5; generato da docs/pannelli/lickshot_1u.py.")

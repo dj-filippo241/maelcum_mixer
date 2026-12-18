@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FLETCHER da suonare</title>
-<meta name="claude:search" content="Una lickshot dub in rack 1U da suonare nel browser con la tastiera del computer. La barra spaziatrice spara, sette coppie di tasti girano le manopole di suono ed eco. Pannello color crema su fondo rosso scuro. Altri nomi: dub siren, sirena dub, sintetizzatore web.">
+<meta name="claude:search" content="Una lickshot dub in rack 1U da suonare nel browser con la tastiera del computer. La barra spaziatrice spara, la L blocca il FIRE acceso, sette coppie di tasti girano le manopole di suono ed eco. Pannello color crema su fondo rosso scuro. Altri nomi: dub siren, sirena dub, sintetizzatore web.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#7d1f18;--scuro:#4f120e;--ink:#f6eee3;--crema:#e9e4dc;--nero:#1d1d1b;--fuoco:#e2492b}
@@ -25,29 +25,31 @@ button{font:800 clamp(16px,2vw,24px)/1 Archivo,Arial,sans-serif;color:var(--nero
 button small{font-weight:600;font-size:13px;margin-left:4px}
 button.giu{transform:translateY(4px);box-shadow:0 1px 0 var(--scuro);background:#fff}
 button:focus-visible{outline:3px solid #fff;outline-offset:2px}
-#sotto{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,4fr) minmax(0,1fr);gap:8px;margin-top:18px}
+#sotto{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr) minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:18px}
 #fire{background:var(--fuoco);color:#1a0906;min-height:76px}
-#fire.giu{background:#ff6a48}
+#fire.giu,#lock.giu{background:#ff6a48}
 #sotto button small{display:block;margin:5px 0 0}
 #stato{min-height:24px;margin-top:20px;font-weight:600}
 ul{margin:20px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:10px 28px}
-@media(max-width:620px){.col b{font-size:13px;writing-mode:vertical-rl;transform:rotate(180deg);height:96px;justify-self:center;text-align:left}#tasti{gap:5px}button small{display:none}output{font-size:13px;white-space:normal;line-height:1.15;min-height:30px}#sotto{grid-template-columns:1fr 1fr}#fire{grid-column:1/-1;grid-row:1}}
+@media(max-width:620px){.col b{font-size:13px;writing-mode:vertical-rl;transform:rotate(180deg);height:96px;justify-self:center;text-align:left}#tasti{gap:5px}button small{display:none}output{font-size:13px;white-space:normal;line-height:1.15;min-height:30px}#sotto{grid-template-columns:repeat(3,minmax(0,1fr))}#fire{grid-column:1/-1;grid-row:1}}
 </style>
 </head>
 <body>
 <main>
 <h1>Suona la FLETCHER</h1>
-<p>Tieni premuta la barra spaziatrice per sparare. Le due file di lettere girano le manopole: sopra alza, sotto abbassa.</p>
+<p>Tieni premuta la barra spaziatrice per sparare, oppure premi L per lasciare il FIRE acceso. Le due file di lettere girano le manopole: sopra alza, sotto abbassa.</p>
 <svg id="pan" role="group" aria-label="Pannello della FLETCHER"></svg>
 <div id="tasti"></div>
 <div id="sotto">
 <button id="acc" type="button">Invio<small>accensione</small></button>
-<button id="fire" type="button">Spazio<small>FIRE, premi e tieni</small></button>
+<button id="fire" type="button">Spazio<small>FIRE giù, a molla</small></button>
+<button id="lock" type="button" aria-pressed="false">L<small>FIRE su, fisso</small></button>
 <button id="reset" type="button">0<small>come all'inizio</small></button>
 </div>
 <p id="stato" role="status"></p>
 <ul>
 <li>Con Maiusc la manopola gira piano, per i ritocchi.</li>
+<li>La levetta FIRE ha tre posizioni: su resta accesa, al centro è spenta, giù spara finché la tieni. Col mouse, clicca la metà alta o tieni premuta la metà bassa.</li>
 <li>Le manopole si girano anche col mouse: trascina in su o in giù, doppio clic per tornare al valore iniziale.</li>
 <li>Con RIPETIZIONI oltre il 91 % l'eco non si spegne più e si regge da sola.</li>
 <li>È un modello della macchina: il fruscio e il fischio del chip dell'eco qui non ci sono.</li>
@@ -178,10 +180,10 @@ class Banco {
 </script>
 <script>
 {
-const COM=[["ALTEZZA","alt",112,"Q","A"],["VELOCITÀ","vel",146,"W","S"],["PROFONDITÀ","prof",190,"E","D"],["VOLUME","vol",224,"R","F"],["TEMPO","tempo",272,"T","G"],["RIPETIZIONI","rip",306,"Y","H"],["LIVELLO ECO","eco",340,"U","J"]];
+const COM=[["ALTEZZA","alt",112,"Q","A"],["VELOCITÀ","vel",146,"W","S"],["PROFONDITÀ","prof",190,"E","D"],["VOLUME","vol",224,"R","F"],["TEMPO","tempo",300,"T","G"],["RIPETIZIONI","rip",334,"Y","H"],["LIVELLO ECO","eco",368,"U","J"]];
 const INI={alt:71,vel:50,prof:67,vol:100,tempo:33,rip:40,eco:40};
 const $=i=>document.getElementById(i),p={...INI};
-let acceso=true,fuoco=new Set(),led=0,ctx=null,motore=null,pronto=false;
+let acceso=true,fuoco=new Set(),fisso=false,led=0,ctx=null,motore=null,pronto=false;
 const CHIAVE="fletcher-manopole";
 const metti=d=>{for(const k in INI)if(Number.isFinite(d?.[k]))p[k]=Math.min(100,Math.max(0,d[k]))};
 try{metti(JSON.parse(localStorage.getItem(CHIAVE)))}catch{}
@@ -199,22 +201,24 @@ const mostra={
 const T=(x,y,t,s=2.9,c="#1d1d1b",a="middle",w=400)=>`<text x="${x}" y="${y}" font-size="${s}" fill="${c}" text-anchor="${a}" font-weight="${w}">${t}</text>`;
 const asola=x=>[6.35,38.1].map(y=>`<rect x="${x-3.25}" y="${y-1.6}" width="6.5" height="3.2" rx="1.6" fill="#4f120e"/>`).join("");
 const gruppo=(n,a,b)=>`<line x1="${a}" y1="5.6" x2="${b}" y2="5.6" stroke="#7a7a74" stroke-width=".3"/><rect x="${(a+b)/2-8}" y="3" width="16" height="5" fill="#e9e4dc"/>`+T((a+b)/2,6.6,n,2.6,"#55554f");
-const mano=([n,k,x])=>`<g role="slider" tabindex="0" data-k="${k}" aria-label="${n}" aria-valuemin="0" aria-valuemax="100"><rect x="${x-16}" y="9" width="32" height="33" fill="transparent"/><circle class="fuoco" cx="${x}" cy="27" r="9.1" fill="none" stroke="#6a6a65" stroke-width=".25" stroke-dasharray=".6 1.2"/><circle cx="${x}" cy="27.7" r="7.6" fill="#b5afa5"/><circle cx="${x}" cy="27" r="7.5" fill="${x<250?"#2f2b27":"#272b2f"}"/><line class="ind" x1="${x}" y1="25" x2="${x}" y2="20.5" stroke="#f4f4f0" stroke-width=".9" stroke-linecap="round"/>${T(x,14,n,3)}</g>`;
+const mano=([n,k,x])=>`<g role="slider" tabindex="0" data-k="${k}" aria-label="${n}" aria-valuemin="0" aria-valuemax="100"><rect x="${x-16}" y="9" width="32" height="33" fill="transparent"/><circle class="fuoco" cx="${x}" cy="27" r="9.1" fill="none" stroke="#6a6a65" stroke-width=".25" stroke-dasharray=".6 1.2"/><circle cx="${x}" cy="27.7" r="7.6" fill="#b5afa5"/><circle cx="${x}" cy="27" r="7.5" fill="${x<262?"#2f2b27":"#272b2f"}"/><line class="ind" x1="${x}" y1="25" x2="${x}" y2="20.5" stroke="#f4f4f0" stroke-width=".9" stroke-linecap="round"/>${T(x,14,n,3)}</g>`;
 const fondo=(x,w)=>`<rect x="${x}" width="${w}" height="44.45" rx=".8" fill="#e9e4dc"/>`;
 const SIN=asola(8.1)+T(24,28,"FLETCHER",7.5,"#1c1c1a","start",700)+T(24.4,34.5,"maelcum",3,"#55554f","start")
  +`<g id="leva" role="switch" tabindex="0" aria-label="Accensione"><rect x="75" y="9" width="14" height="33" fill="transparent"/><circle class="fuoco" cx="82" cy="27" r="4.2" fill="none" stroke="#191917" stroke-width=".5"/><circle cx="82" cy="27" r="3" fill="#191917"/><line id="asta" x1="82" y1="27" x2="82" y2="20" stroke="#8d8d88" stroke-width="2.6" stroke-linecap="round"/>${T(82,14,"ON",2.6,"#55554f")}${T(82,38.5,"OFF",2.6,"#55554f")}</g>`
- +gruppo("SUONO",96,240)+COM.slice(0,4).map(mano).join("")+T(166,14,"LFO",2.6,"#55554f")+`<circle id="led" cx="166" cy="27" r="1.7" fill="#5a1a10" stroke="#191917" stroke-width=".3"/>`;
-const DES=asola(474.5)+gruppo("ECO",256,356)+COM.slice(4).map(mano).join("")+`<line x1="372" y1="9" x2="372" y2="38.45" stroke="#7a7a74" stroke-width=".3"/>`+T(387,26.9,"FIRE",3.8,"#1d1d1b","end",700)
- +`<g id="tasto" role="button" tabindex="0" aria-label="FIRE"><circle class="fuoco" cx="404" cy="25.5" r="13.2" fill="none" stroke="#121210" stroke-width=".5"/><circle cx="404" cy="26.3" r="11.6" fill="#7f1d15"/><circle id="cap" cx="404" cy="25.5" r="11.5" fill="#c8352a"/></g>`;
+ +gruppo("SUONO",96,240)+COM.slice(0,4).map(mano).join("")+T(166,14,"LFO",2.6,"#55554f")+`<circle id="led" cx="166" cy="27" r="1.7" fill="#5a1a10" stroke="#191917" stroke-width=".3"/>`
+ +T(262,14,"FIRE",3.8,"#1d1d1b","middle",700)
+ +`<circle cx="262" cy="27" r="6.2" fill="#121210"/><circle cx="262" cy="27" r="4.6" fill="#8d8d88"/><circle cx="262" cy="27" r="3" fill="#191917"/><line id="gambo" x1="262" y1="27" x2="262" y2="27" stroke="#c9c6bf" stroke-width="3.4" stroke-linecap="round"/><circle id="pomo" cx="262" cy="27" r="3.3" fill="#c8352a"/>`
+ +`<g id="su" role="switch" tabindex="0" aria-label="FIRE fisso"><rect class="fuoco" x="250" y="10" width="24" height="15.5" fill="transparent"/></g><g id="tasto" role="button" tabindex="0" aria-label="FIRE a molla"><rect class="fuoco" x="250" y="25.5" width="24" height="17.5" fill="transparent"/></g>`;
+const DES=asola(474.5)+gruppo("ECO",284,384)+COM.slice(4).map(mano).join("");
 const svg=$("pan");
 svg.innerHTML=`<g id="gs"></g><g id="gd"></g>`;
 $("gs").innerHTML=`<g class="fs"></g>`+SIN;$("gd").innerHTML=`<g class="fd"></g>`+DES;
 function disponi(){
  const largo=innerWidth>=960;
- svg.setAttribute("viewBox",largo?"0 0 482.6 44.45":"0 0 248 93");
- $("gd").setAttribute("transform",largo?"":"translate(-234.6 48.5)");
- svg.querySelector(".fs").innerHTML=largo?fondo(0,482.6):fondo(0,248);
- svg.querySelector(".fd").innerHTML=largo?"":fondo(234.6,248);
+ svg.setAttribute("viewBox",largo?"0 0 482.6 44.45":"0 0 281 93");
+ $("gd").setAttribute("transform",largo?"":"translate(-201.6 48.5)");
+ svg.querySelector(".fs").innerHTML=largo?fondo(0,482.6):fondo(0,281);
+ svg.querySelector(".fd").innerHTML=largo?"":fondo(201.6,281);
 }
 disponi();addEventListener("resize",disponi);
 
@@ -249,14 +253,21 @@ async function avvia(){
   n.onaudioprocess=e=>{const a=e.outputBuffer.getChannelData(0);b.rendi(a);e.outputBuffer.getChannelData(1).set(a);led=b.led()};
   n.connect(ctx.destination);motore=m=>b.msg(m);window.nodo=n;
  }
- pronto=true;for(const k in p)manda({k,v:p[k]});manda({k:"acceso",v:acceso});manda({k:"trig",v:fuoco.size?1:0});
+ pronto=true;for(const k in p)manda({k,v:p[k]});manda({k:"acceso",v:acceso});manda({k:"trig",v:fuoco.size||fisso?1:0});
 }
 function spara(chi,su){
  if(su)avvia();
  su?fuoco.add(chi):fuoco.delete(chi);
- const on=fuoco.size>0;manda({k:"trig",v:on?1:0});
- $("fire").classList.toggle("giu",on);$("cap").setAttribute("cy",on?26.1:25.5);
+ if(su)fisso=false; // la levetta è una: scende e poi torna al centro
+ levetta();
  if(su&&!acceso)dici("La macchina è spenta: premi Invio per accenderla.");
+}
+function blocca(){avvia();if(!fuoco.size)fisso=!fisso;levetta();if(fisso&&!acceso)dici("La macchina è spenta: premi Invio per accenderla.")}
+function levetta(){
+ const giu=fuoco.size>0,on=giu||fisso;manda({k:"trig",v:on?1:0});
+ $("fire").classList.toggle("giu",giu);$("lock").classList.toggle("giu",fisso);$("lock").setAttribute("aria-pressed",fisso);
+ const y=giu?34.5:fisso?19.5:27;$("gambo").setAttribute("y2",y);$("pomo").setAttribute("cy",y);
+ $("su").setAttribute("aria-checked",fisso);
 }
 function accendi(){acceso=!acceso;avvia();manda({k:"acceso",v:acceso});disegna();dici(acceso?"":"Macchina spenta.")}
 function azzera(){for(const k in INI)gira(k,INI[k])}
@@ -278,6 +289,7 @@ addEventListener("keydown",e=>{
  if(e.ctrlKey||e.metaKey||e.altKey)return;
  const m=MAPPA[e.code];
  if(e.code==="Space"){e.preventDefault();if(!e.repeat)spara("tasto",true)}
+ else if(e.code==="KeyL"){e.preventDefault();if(!e.repeat)blocca()}
  else if(e.code==="Enter"||e.code==="NumpadEnter"){e.preventDefault();if(!e.repeat)accendi()}
  else if(e.code==="Digit0"||e.code==="Numpad0"){if(!e.repeat)azzera()}
  else if(m){e.preventDefault();avvia();premi(e.code,m)}
@@ -292,6 +304,7 @@ addEventListener("pointerdown",()=>{window.focus();dici("")});
 
 // mouse e dita
 function tieni(el,su,giu){el.addEventListener("pointerdown",e=>{e.preventDefault();try{el.setPointerCapture(e.pointerId)}catch{}su(e)});for(const n of["pointerup","pointercancel","lostpointercapture"])el.addEventListener(n,giu);el.addEventListener("contextmenu",e=>e.preventDefault())}
+$("lock").addEventListener("click",blocca);$("su").addEventListener("click",blocca);
 for(const b of[$("fire"),$("tasto")])tieni(b,()=>spara(b.id,true),()=>spara(b.id,false));
 for(const c in MAPPA){const m=MAPPA[c];tieni($(m[2]),()=>{avvia();premi("dito"+c,m)},()=>lascia("dito"+c))}
 $("acc").addEventListener("click",accendi);$("leva").addEventListener("click",accendi);$("reset").addEventListener("click",azzera);

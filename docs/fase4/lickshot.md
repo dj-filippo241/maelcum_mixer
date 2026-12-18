@@ -20,7 +20,7 @@
 | Famiglia | analogica dedicata: LFO che piega un oscillatore | dec. 179 [F] |
 | Voci | una | dec. 180 [F] |
 | Eco | dentro la macchina, BBD, due chip in fila (~400 ms) | dec. 181-182 [F] |
-| Trigger | solo il tasto FIRE sul pannello: suona finché è premuto | dec. 183 [F] |
+| Trigger | solo FIRE sul pannello, levetta ON-OFF-(ON) fra SUONO ed ECO: su fisso, centro spento, giù a molla | dec. 201 [F] (prima tasto, dec. 183) |
 | Comandi | ALTEZZA (64-700 Hz), VELOCITÀ, PROFONDITÀ, VOLUME, TEMPO, RIPETIZIONI, LIVELLO ECO; LED dell'LFO; FIRE | dec. 184, 185, 190, 194 [F] |
 | Giro dell'eco | passa-alto e saturazione fissi, senza comandi | dec. 186 [F] |
 | Filtri dei BBD | nessuno: niente anti-alias né ricostruzione | dec. 191 [F] |
@@ -115,8 +115,8 @@ copre la differenza.
 Onda quadra dal pin 4 → 100 nF film → 110k nell'ingresso invertente,
 19,1k di reazione (passa-alto a 14,5 Hz, dec. 194; Nold: 1 µF, 145 Hz;
 0,78 V di plateau) → FIRE → VOLUME
-(pot log) → buffer. FIRE è un pulsante normalmente aperto a pannello:
-taglia il segnale, l'LFO gira sempre (ascoltato e accettato, dec. 190).
+(pot log) → buffer. FIRE è una levetta ON-OFF-(ON) a pannello, coi due
+contatti in parallelo (dec. 201; prima un pulsante): da aperta taglia il segnale, l'LFO gira sempre (ascoltato e accettato, dec. 190).
 
 ### 3.6 Eco a due BBD [PROVVISORIO]
 
@@ -192,7 +192,8 @@ foglio CoolAudio o sul pezzo comprato (lezione del LSK389, todo 339).
 ## 5. Pannello e scheda [PROVVISORIO]
 
 Rack 1U (44,45 mm), largo 19". Sul pannello: 7 pot, LED, FIRE.
-Disposizione approvata (dec. 196, «simile a quella Klementz»):
+Disposizione della dec. 196 («simile a quella Klementz»), con FIRE a
+levetta fra SUONO ed ECO e il gruppo ECO 28 mm più a destra (dec. 201):
 `docs/pannelli/lickshot-1u.svg` e coordinate `lickshot-1u.json`, da
 `docs/pannelli/lickshot_1u.py`.
 Dietro: jack d'uscita e ingresso DC. Una scheda orizzontale dietro il
