@@ -309,8 +309,9 @@ STRUMENTI.forEach((st, i) => {
     gc.addEventListener("click", () => imposta(ctl, ctl.val > 0 ? 0 : 1));
     comandi.push(ctl);
   }
-  st.tasti.forEach(([eti, k, tasto], j) => {
+  st.tasti.forEach(([eti, k, tasto, forma], j) => {
     const n = st.tasti.length;
+    if (forma === "levetta") { levettaFire(st, i, g, eti, k, tasto, x + WP / 2, y + 94); return; }
     const c = { tipo: "bottone", nome: eti, x: x + WP / 2 + (j - (n - 1) / 2) * 24, y: y + 94 };
     const gc = el("g", { class: "bottone click" }, g);
     const ctl = { c, b: { tipo: "strum", i, k, def: 0 }, val: 0, g: gc, dove: st.nome };
@@ -330,6 +331,41 @@ STRUMENTI.forEach((st, i) => {
     comandi.push(ctl);
   });
 });
+
+// levetta ON-OFF-(ON) (dec. 201): su resta accesa, al centro è spenta, giù suona finché la tieni e poi
+// torna al centro. Col mouse: clic a sinistra (SU, FISSO), tenuto a destra (GIÙ, A MOLLA). Dalla tastiera:
+// il tasto è la molla, Maiuscole + tasto è la posizione fissa.
+function levettaFire(st, i, g, eti, k, tasto, x, y) {
+  const c = { tipo: "bottone", nome: eti, x, y };
+  const gl = el("g", {}, g);
+  const ctl = { c, b: { tipo: "strum", i, k, def: 0 }, val: 0, g: gl, dove: st.nome, fisso: false };
+  const meta = (cx, scritta) => {
+    const gm = el("g", { class: "bottone click" }, gl);
+    el("rect", { x: cx - 15, y: y - 6, width: 30, height: 12, rx: 2 }, gm);
+    testo(cx, y + 0.8, scritta, "eti", gm);
+    gm.addEventListener("pointerenter", () => mostra(ctl));
+    return gm;
+  };
+  const su = meta(x - 16, `${eti} FISSO (⇧${tasto})`), giu = meta(x + 16, `${eti} MOLLA (${tasto})`);
+  ctl.aggiorna = () => {
+    if (!ctl.val) ctl.fisso = false; // azzerata da fuori: la levetta torna al centro
+    su.classList.toggle("on", ctl.val > 0 && ctl.fisso);
+    giu.classList.toggle("on", ctl.val > 0 && !ctl.fisso);
+  };
+  ctl.blocca = () => { const v = ctl.fisso ? 0 : 1; ctl.fisso = v > 0; imposta(ctl, v); };
+  ctl.molla = (v) => { ctl.fisso = false; imposta(ctl, v); }; // la levetta è una: scende, poi torna al centro
+  su.addEventListener("click", () => ctl.blocca());
+  giu.addEventListener("touchstart", (e) => e.preventDefault(), { passive: false });
+  giu.addEventListener("pointerdown", (e) => {
+    if (e.button !== 0) return;
+    e.preventDefault();
+    giu.setPointerCapture(e.pointerId);
+    ctl.molla(1);
+    giu.addEventListener("lostpointercapture", () => ctl.molla(0), { once: true });
+  });
+  tastiStrum[tasto] = ctl;
+  comandi.push(ctl);
+}
 
 // prove d'ascolto, sotto gli strumenti: selettori che non stanno sul pannello
 // GROWL MEDI (2026-11-20, todo 340): spinta dei medi del GROWL col pot (OGGI) o fissa
@@ -691,13 +727,19 @@ bAccendi.addEventListener("click", () => accendi().catch(() => {}));
 // tasti 1, 2, 3: i pulsanti degli strumenti, tenuti finché il tasto è giù
 for (const [tipo, v] of [["keydown", 1], ["keyup", 0]]) {
   addEventListener(tipo, (e) => {
-    const ctl = tastiStrum[e.key];
+    const ctl = tastiStrum[/^Digit\d$/.test(e.code) ? e.code[5] : e.key]; // con Maiuscole e.key non è la cifra
     if (!ctl || e.repeat || e.target.tagName === "INPUT") return;
     e.preventDefault();
+    if (ctl.molla) { // levetta: Maiuscole + tasto la ferma su, il tasto da solo la tiene giù
+      if (v && e.shiftKey) ctl.blocca();
+      else if (v) ctl.molla(1);
+      else if (ctl.val && !ctl.fisso) ctl.molla(0);
+      return;
+    }
     if (ctl.val !== v) imposta(ctl, v);
   });
 }
-addEventListener("blur", () => { for (const k in tastiStrum) if (tastiStrum[k].val) imposta(tastiStrum[k], 0); });
+addEventListener("blur", () => { for (const k in tastiStrum) if (tastiStrum[k].val && !tastiStrum[k].fisso) imposta(tastiStrum[k], 0); });
 addEventListener("keydown", (e) => {
   if (e.code !== "Space" || e.target.tagName === "BUTTON" || bPlay.disabled) return;
   e.preventDefault();

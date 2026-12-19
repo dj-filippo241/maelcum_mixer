@@ -64,6 +64,11 @@ Cosa è cambiato, senza togliere funzioni:
   32 bit su tutti i 9 dispositivi (confronto con manopole in movimento);
 - meter e LED toccano la grafica solo quando cambiano.
 
+## FIRE della FLETCHER (dec. 201, 2026-12-19)
+
+Nel riquadro LICKSHOT il FIRE è una levetta a tre posizioni: FISSO (clic, o Maiuscole + 3) resta acceso,
+il centro è spento, MOLLA (tenuto, o tasto 3) suona finché lo tieni e poi torna al centro.
+
 ## Limiti
 
 - Muti, perché il prototipo non ha il loro dispositivo: CUE e cuffie, BOOTH, LINE/PHONO.

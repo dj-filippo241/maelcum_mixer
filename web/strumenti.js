@@ -233,5 +233,5 @@ export const STRUMENTI = [
   { nome: "LICKSHOT", mono: 2, comandi: [
     ["ALTEZZA", "alt", 71], ["VELOCITÀ", "vel", 50], ["PROFOND.", "prof", 67],
     ["VOLUME", "vol", 100], ["TEMPO", "tempo", 33], ["RIPETIZ.", "rip", 40], ["ECO", "eco", 40],
-  ], tasti: [["FIRE", "trig", "3"]] },
+  ], tasti: [["FIRE", "trig", "3", "levetta"]] }, // dec. 201: su fisso, centro spento, giù a molla
 ];
