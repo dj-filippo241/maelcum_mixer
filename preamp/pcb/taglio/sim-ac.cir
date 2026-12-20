@@ -1,0 +1,95 @@
+* GENERATO da simula.py dalla scheda taglio.py: non toccare a mano
+.include ../../../sim/lib/opamp-audio.inc
+VP vp 0 18
+VM vm 0 -18
+VL vl 0 4.48
+VN vn 0 -4.48
+R_R5 IN SV 10k
+R_R6 SV V 10k
+R_R7 SV B2 2.49k
+R_R8 SV B4 10k
+R_R9 PV B1 4.99k
+R_R10 PV B3 4.99k
+R_R11 PV 0 10.5k
+R_R12 V X1 5.49k
+C_C7 M1 B1 2.7n
+R_R13 B1 X2 5.49k
+C_C8 M2 B2 2.7n
+R_R14 B2 X3 5.49k
+C_C9 M3 B3 2.7n
+R_R15 IN 0 1meg
+R_R16 B3 X4 5.49k
+C_C12 M4 B4 2.7n
+R_R17 V SH 10k
+R_R18 SH HPO 10k
+R_R19 HPO HP_OUT 22
+R_R20 B4 XK 10k
+R_R21 W SS 10k
+R_R22 C1 SS 7.15k
+R_R23 C2 SS 10k
+R_R24 SS SUMO 10k
+R_R25 SUMO SUM_OUT 22
+R_R26 SUM_IN SW 10k
+R_R27 SW W 10k
+R_R28 SW C2 10k
+R_R29 PW C1 4.22k
+R_R30 PW 0 3.74k
+R_R31 B4 BAND 1k
+R_R32 W X5 5.49k
+C_C15 M5 C1 2.7n
+R_R33 C1 X6 5.49k
+C_C16 M6 C2 2.7n
+.step param kk 1 5 1
+.param D=0.5
+Vg g 0 AC 1
+Ein IN 0 g 0 {if(kk==3,0,1)}
+Esu SUM_IN 0 g 0 {if(kk==3,1,0)}
+Eu fin 0 value={if(kk==1,V(HP_OUT),if(kk==2,V(BAND),if(kk==4,V(SUM_OUT)+V(HP_OUT),V(SUM_OUT))))}
+XU1A PV SV V vp vm OP1654
+XU1B 0 M1 B1 vp vm OP1654
+XU1C 0 M2 B2 vp vm OP1654
+XU1D 0 M3 B3 vp vm OP1654
+XU2A 0 M4 B4 vp vm OP1654
+XU2B 0 SH HPO vp vm OP1654
+XU2C 0 SS SUMO vp vm OP1654
+XU2D PW SW W vp vm OP1654
+XU3A 0 M5 C1 vp vm OP1654
+XU3B 0 M6 C2 vp vm OP1654
+VsU4_14 X1 yU4_14 0
+RoU4_14 yU4_14 0 60
+FU4_14 0 M1 VsU4_14 {D}
+RgU4_14 M1 0 1g
+VsU4_15 X2 yU4_15 0
+RoU4_15 yU4_15 0 60
+FU4_15 0 M2 VsU4_15 {D}
+RgU4_15 M2 0 1g
+VsU4_4 X3 yU4_4 0
+RoU4_4 yU4_4 0 60
+FU4_4 0 M3 VsU4_4 {D}
+RgU4_4 M3 0 1g
+VsU5_14 X4 yU5_14 0
+RoU5_14 yU5_14 0 60
+FU5_14 0 M4 VsU5_14 {D}
+RgU5_14 M4 0 1g
+VsU5_15 X5 yU5_15 0
+RoU5_15 yU5_15 0 60
+FU5_15 0 M5 VsU5_15 {D}
+RgU5_15 M5 0 1g
+VsU5_4 X6 yU5_4 0
+RoU5_4 yU5_4 0 60
+FU5_4 0 M6 VsU5_4 {D}
+RgU5_4 M6 0 1g
+VsU6_14 XK yU6_14 0
+RoU6_14 yU6_14 0 60
+FU6_14 0 SS VsU6_14 {if(kk==5,0,1)}
+RgU6_14 SS 0 1g
+.ac dec 40 20 40k
+.meas ac g100 FIND mag(V(fin)) AT 100
+.meas ac g1000 FIND mag(V(fin)) AT 1000
+.meas ac g2700 FIND mag(V(fin)) AT 2700
+.meas ac g5260 FIND mag(V(fin)) AT 5260
+.meas ac g10000 FIND mag(V(fin)) AT 10000
+.meas ac g20000 FIND mag(V(fin)) AT 20000
+.meas ac mx MAX mag(V(fin)) FROM 20 TO 20k
+.meas ac mn MIN mag(V(fin)) FROM 20 TO 20k
+.end

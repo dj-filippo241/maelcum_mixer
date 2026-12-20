@@ -1090,6 +1090,16 @@ class Design:
                         groups.setdefault(ic, []).append((p.ref, pin))
         return groups
 
+    def _lato(self, pad, dx, dy):
+        """True se il pin guarda a destra o a sinistra. Di default dalla posizione rispetto al centro;
+        con d.lato_dal_pad = True dal lato lungo del pad: nei SOIC-16 i pin d'angolo stanno piu' in alto
+        che di fianco e il C finiva sopra il chip (TAGLIO, 2026-12-20). Spento: le altre schede non cambiano."""
+        if getattr(self, "lato_dal_pad", False):
+            b = pad.GetBoundingBox()
+            if abs(b.GetWidth() - b.GetHeight()) > 1000:
+                return b.GetWidth() > b.GetHeight()
+        return abs(dx) >= abs(dy)
+
     def _attach(self, fps, ic, caps):
         """Mette ogni C accanto al suo pin, verso l'esterno del chip, col pad
         dell'alimentazione rivolto al pin. Due C sullo stesso lato si scalano in fuori."""
@@ -1103,7 +1113,7 @@ class Design:
             pad = [pd for pd in u.Pads() if pd.GetNumber() == pin][0]
             pp = pad.GetPosition()
             dx, dy = pp.x - c0.x, pp.y - c0.y
-            horiz = abs(dx) >= abs(dy)
+            horiz = self._lato(pad, dx, dy)
             sgn = 1 if (dx if horiz else dy) >= 0 else -1
             k = side_n[(horiz, sgn)] = side_n.get((horiz, sgn), -1) + 1
             cf = fps[cref]
@@ -1195,7 +1205,7 @@ class Design:
                 pad = [pd for pd in u.Pads() if pd.GetNumber() == pin][0]
                 pp = pad.GetPosition()
                 dx, dy = pp.x - c0.x, pp.y - c0.y
-                horiz = abs(dx) >= abs(dy)
+                horiz = self._lato(pad, dx, dy)
                 sgn = 1 if (dx if horiz else dy) >= 0 else -1
                 start = (pp.x / 1e6, pp.y / 1e6)
                 lead = ((pad.GetSize().x if horiz else pad.GetSize().y) / 2e6) + 0.5
