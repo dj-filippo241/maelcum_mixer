@@ -28,9 +28,17 @@ export function motore() {
   return s + readFileSync(new URL("lettore.js", import.meta.url), "utf8");
 }
 
+// il riddim di prova e' quello del banco (web/app.js)
+function riddim() {
+  const s = readFileSync(new URL("../../web/app.js", import.meta.url), "utf8");
+  const r = /\n(function riddim\(fs\) \{[\s\S]*?\n\})\n/.exec(s);
+  if (!r) throw new Error("riddim non trovato in web/app.js");
+  return r[1];
+}
+
 if (process.argv[1] === new URL(import.meta.url).pathname) {
   const m = readFileSync(new URL("modello.html", import.meta.url), "utf8");
   writeFileSync(new URL("index.html", import.meta.url),
-    m.replace("/*MOTORE*/", () => motore()).replace("/*TAGLI*/", () => JSON.stringify(TAGLI)));
+    m.replace("/*MOTORE*/", () => motore()).replace("/*RIDDIM*/", () => riddim()).replace("/*TAGLI*/", () => JSON.stringify(TAGLI)));
   console.log("preamp/prova/index.html scritto");
 }
