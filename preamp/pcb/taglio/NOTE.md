@@ -65,3 +65,8 @@ Il comparatore è un modello semplice col ritardo del datasheet. I numeri dell'i
 - Protezione dall'alimentazione rovesciata: non c'è, J1 ha il verso obbligato.
 
 Rifare: `<python di KiCad> preamp/pcb/taglio/taglio.py`, poi `simula.py` e `sim/run_ltspice.sh`.
+
+## Correzione del 2026-12-20, dopo il confronto con progetti pubblicati
+
+C90, elettrolitico da 10 uF 25 V, fra massa e -4V5 accanto a U9: il LM337L lo chiede per non oscillare (TI SNVS780E). Prima c'erano solo
+ceramici. C5 e C6 spostati di 0,6 mm per fargli posto; le sigle degli altri pezzi non cambiano. Rifatta: PASSA. Prove: `../../confronto-schede.md`.

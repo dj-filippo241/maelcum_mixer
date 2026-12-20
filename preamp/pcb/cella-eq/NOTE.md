@@ -55,3 +55,8 @@ La curva è [PROVVISORIA] fino all'ascolto di Filippo.
 Non rifatti su questa scheda: rumore, distorsione, cinque celle che commutano insieme (`../../sim/RISULTATI-eq-kill.md` li ha sulla cella di partenza).
 
 Rifare: `<python di KiCad> preamp/pcb/cella-eq/cella-eq.py`, poi `simula.py` e `sim/run_ltspice.sh`.
+
+## Correzione del 2026-12-20, dopo il confronto con progetti pubblicati
+
+C90, elettrolitico da 10 uF 25 V, fra massa e -4V5 accanto a U9: il LM337L lo chiede per non oscillare (TI SNVS780E). Prima c'erano solo
+ceramici. C5 e C6 spostati di 0,6 mm per fargli posto; le sigle degli altri pezzi non cambiano. Rifatta: PASSA. Prove: `../../confronto-schede.md`.

@@ -3,7 +3,7 @@
 	(generator "eeschema")
 	(generator_version "10.0")
 	(uuid "54a3a54d-72ea-5e91-aa0b-b2fb5dc0fc3f")
-	(paper "A3")
+	(paper "A2")
 	(title_block
 		(title "CONNECTORS")
 		(rev "0.1-draft")
@@ -1118,6 +1118,150 @@
 					)
 					(number
 						"2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol
+			"Mechanical:MountingHole_Pad"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom no)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property
+				"Reference"
+				"H"
+				(at 0 6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property
+				"Value"
+				"MountingHole_Pad"
+				(at 0 4.445 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property
+				"Footprint"
+				""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property
+				"Datasheet"
+				""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property
+				"Description"
+				"Mounting Hole with connection"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property
+				"ki_keywords"
+				"mounting hole"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property
+				"ki_fp_filters"
+				"MountingHole*Pad*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol
+				"MountingHole_Pad_0_1"
+				(circle
+					(center 0 1.27)
+					(radius 1.27)
+					(stroke
+						(width 1.27)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol
+				"MountingHole_Pad_1_1"
+				(pin
+					input
+					line
+					(at 0 -2.54 90)
+					(length 2.54)
+					(name
+						"1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number
+						"1"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2798,53 +2942,42 @@
 			)
 		)
 	)
-	(text
-		"PWR_FLAG (for the ERC check only)"
-		(exclude_from_sim no)
-		(at 15.24 232.41 0)
-		(effects
-			(font
-				(size 2 2)
-				(bold yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "c28edeba-7699-5ad4-8ee1-4c0832681ccd")
-	)
 	(symbol
-		(lib_id "power:PWR_FLAG")
-		(at 20.32 238.76 0)
+		(lib_id "Mechanical:MountingHole_Pad")
+		(at 20.32 236.22 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom no)
-		(on_board no)
+		(on_board yes)
 		(dnp no)
-		(uuid "bc817026-3ea1-5abe-940d-5c97d450aeba")
+		(uuid "a824727b-352a-50cd-9c17-0409b2dc63ab")
 		(property
 			"Reference"
-			"#FLG01"
-			(at 20.32 233.68 0)
+			"H1"
+			(at 22.86 234.95 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property
 			"Value"
-			"PWR_FLAG"
-			(at 20.32 232.41 0)
+			"CHASSIS"
+			(at 22.86 237.49 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property
 			"Footprint"
-			""
-			(at 20.32 238.76 0)
+			"MountingHole:MountingHole_3.2mm_M3_Pad"
+			(at 20.32 236.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2856,7 +2989,19 @@
 		(property
 			"Datasheet"
 			""
-			(at 20.32 238.76 0)
+			(at 20.32 236.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property
+			"Nota"
+			"foro di fissaggio, a CHASSIS"
+			(at 20.32 236.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2867,29 +3012,29 @@
 		)
 		(pin
 			"1"
-			(uuid "99a48d9d-45af-5604-a2e0-42fa833d4ae1")
+			(uuid "024f03a8-134e-5ae1-b67d-5b2fd41e0d83")
 		)
 		(instances
 			(project
 				"io"
 				(path
 					"/561d93eb-f983-5f51-bcd9-8650d1b6d206/2dba817b-19a0-57c1-8fa0-c66f9f9ecee6"
-					(reference "#FLG01")
+					(reference "H1")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "power:+15V")
-		(at 20.32 238.76 180)
+		(lib_id "power:GND")
+		(at 20.32 238.76 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "d5d2c773-f067-594a-bb0c-0b6d7fdc5b65")
+		(uuid "32280da9-8fa8-5423-aa5e-a0b2f899d5aa")
 		(property
 			"Reference"
 			"#PWR011"
@@ -2904,7 +3049,7 @@
 		)
 		(property
 			"Value"
-			"+18V"
+			"CHASSIS"
 			(at 20.32 243.84 0)
 			(effects
 				(font
@@ -2938,7 +3083,7 @@
 		)
 		(pin
 			"1"
-			(uuid "598bd726-7615-589f-ba40-c9de207de114")
+			(uuid "51b743e4-8e4e-5171-a548-2d76caf604ea")
 		)
 		(instances
 			(project
@@ -2952,39 +3097,41 @@
 		)
 	)
 	(symbol
-		(lib_id "power:PWR_FLAG")
-		(at 49.53 238.76 0)
+		(lib_id "Mechanical:MountingHole_Pad")
+		(at 35.56 236.22 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom no)
-		(on_board no)
+		(on_board yes)
 		(dnp no)
-		(uuid "c3c30e28-3a0e-5097-b6bf-7b0de77b7a58")
+		(uuid "6e683b27-2729-5389-90d1-f85a8b2e747b")
 		(property
 			"Reference"
-			"#FLG02"
-			(at 49.53 233.68 0)
+			"H3"
+			(at 38.1 234.95 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property
 			"Value"
-			"PWR_FLAG"
-			(at 49.53 232.41 0)
+			"CHASSIS"
+			(at 38.1 237.49 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property
 			"Footprint"
-			""
-			(at 49.53 238.76 0)
+			"MountingHole:MountingHole_3.2mm_M3_Pad"
+			(at 35.56 236.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2996,7 +3143,19 @@
 		(property
 			"Datasheet"
 			""
-			(at 49.53 238.76 0)
+			(at 35.56 236.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property
+			"Nota"
+			"foro di fissaggio, a CHASSIS"
+			(at 35.56 236.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3007,33 +3166,33 @@
 		)
 		(pin
 			"1"
-			(uuid "95038e0e-397e-5cfb-8f63-72c3d756e75f")
+			(uuid "651a5ab2-7829-5534-b240-9b0612867bd4")
 		)
 		(instances
 			(project
 				"io"
 				(path
 					"/561d93eb-f983-5f51-bcd9-8650d1b6d206/2dba817b-19a0-57c1-8fa0-c66f9f9ecee6"
-					(reference "#FLG02")
+					(reference "H3")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "power:-15V")
-		(at 49.53 238.76 180)
+		(lib_id "power:GND")
+		(at 35.56 238.76 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "68f7c016-6109-5991-afe8-a60a886645a9")
+		(uuid "3c267644-b69d-58ab-aebe-62843b15dd87")
 		(property
 			"Reference"
 			"#PWR012"
-			(at 49.53 238.76 0)
+			(at 35.56 238.76 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3044,8 +3203,8 @@
 		)
 		(property
 			"Value"
-			"-18V"
-			(at 49.53 243.84 0)
+			"CHASSIS"
+			(at 35.56 243.84 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3055,7 +3214,7 @@
 		(property
 			"Footprint"
 			""
-			(at 49.53 238.76 0)
+			(at 35.56 238.76 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3067,7 +3226,7 @@
 		(property
 			"Datasheet"
 			""
-			(at 49.53 238.76 0)
+			(at 35.56 238.76 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3078,7 +3237,7 @@
 		)
 		(pin
 			"1"
-			(uuid "2d729ac6-e644-51a7-9403-75ead2d865c3")
+			(uuid "dbf8ec33-6fe2-54a0-bd4c-cf2c248cf099")
 		)
 		(instances
 			(project
@@ -3091,9 +3250,22 @@
 			)
 		)
 	)
+	(text
+		"PWR_FLAG (for the ERC check only)"
+		(exclude_from_sim no)
+		(at 15.24 254 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "2d729ac6-e644-51a7-9403-75ead2d865c3")
+	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 80.01 238.76 0)
+		(at 20.32 260.35 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3103,8 +3275,8 @@
 		(uuid "423f3a8c-66d8-5f15-a917-59954ed97c4c")
 		(property
 			"Reference"
-			"#FLG03"
-			(at 80.01 233.68 0)
+			"#FLG01"
+			(at 20.32 255.27 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3114,7 +3286,7 @@
 		(property
 			"Value"
 			"PWR_FLAG"
-			(at 80.01 232.41 0)
+			(at 20.32 254 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3124,7 +3296,7 @@
 		(property
 			"Footprint"
 			""
-			(at 80.01 238.76 0)
+			(at 20.32 260.35 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3136,7 +3308,7 @@
 		(property
 			"Datasheet"
 			""
-			(at 80.01 238.76 0)
+			(at 20.32 260.35 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3154,15 +3326,15 @@
 				"io"
 				(path
 					"/561d93eb-f983-5f51-bcd9-8650d1b6d206/2dba817b-19a0-57c1-8fa0-c66f9f9ecee6"
-					(reference "#FLG03")
+					(reference "#FLG01")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 80.01 238.76 0)
+		(lib_id "power:+15V")
+		(at 20.32 260.35 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3173,7 +3345,7 @@
 		(property
 			"Reference"
 			"#PWR013"
-			(at 80.01 238.76 0)
+			(at 20.32 260.35 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3184,8 +3356,8 @@
 		)
 		(property
 			"Value"
-			"AGND"
-			(at 80.01 243.84 0)
+			"+18V"
+			(at 20.32 265.43 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3195,7 +3367,7 @@
 		(property
 			"Footprint"
 			""
-			(at 80.01 238.76 0)
+			(at 20.32 260.35 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3207,7 +3379,7 @@
 		(property
 			"Datasheet"
 			""
-			(at 80.01 238.76 0)
+			(at 20.32 260.35 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3233,7 +3405,7 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 110.49 238.76 0)
+		(at 49.53 260.35 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3243,8 +3415,8 @@
 		(uuid "6fb53ce8-bfff-5abb-990c-4846465c48c6")
 		(property
 			"Reference"
-			"#FLG04"
-			(at 110.49 233.68 0)
+			"#FLG02"
+			(at 49.53 255.27 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3254,7 +3426,7 @@
 		(property
 			"Value"
 			"PWR_FLAG"
-			(at 110.49 232.41 0)
+			(at 49.53 254 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3264,7 +3436,7 @@
 		(property
 			"Footprint"
 			""
-			(at 110.49 238.76 0)
+			(at 49.53 260.35 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3276,7 +3448,7 @@
 		(property
 			"Datasheet"
 			""
-			(at 110.49 238.76 0)
+			(at 49.53 260.35 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3294,15 +3466,15 @@
 				"io"
 				(path
 					"/561d93eb-f983-5f51-bcd9-8650d1b6d206/2dba817b-19a0-57c1-8fa0-c66f9f9ecee6"
-					(reference "#FLG04")
+					(reference "#FLG02")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 110.49 238.76 0)
+		(lib_id "power:-15V")
+		(at 49.53 260.35 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3313,7 +3485,7 @@
 		(property
 			"Reference"
 			"#PWR014"
-			(at 110.49 238.76 0)
+			(at 49.53 260.35 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3324,8 +3496,8 @@
 		)
 		(property
 			"Value"
-			"CHASSIS"
-			(at 110.49 243.84 0)
+			"-18V"
+			(at 49.53 265.43 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3335,7 +3507,7 @@
 		(property
 			"Footprint"
 			""
-			(at 110.49 238.76 0)
+			(at 49.53 260.35 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3347,7 +3519,7 @@
 		(property
 			"Datasheet"
 			""
-			(at 110.49 238.76 0)
+			(at 49.53 260.35 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3371,6 +3543,286 @@
 			)
 		)
 	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 80.01 260.35 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "dede67be-393d-5816-bcd9-5323b412b59f")
+		(property
+			"Reference"
+			"#FLG03"
+			(at 80.01 255.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Value"
+			"PWR_FLAG"
+			(at 80.01 254 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			""
+			(at 80.01 260.35 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 80.01 260.35 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(pin
+			"1"
+			(uuid "b60ad520-9e5b-594b-a8ce-da75a5b4bc0f")
+		)
+		(instances
+			(project
+				"io"
+				(path
+					"/561d93eb-f983-5f51-bcd9-8650d1b6d206/2dba817b-19a0-57c1-8fa0-c66f9f9ecee6"
+					(reference "#FLG03")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 80.01 260.35 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "28513ae3-1bcf-5289-9a7d-27f5156ffc7f")
+		(property
+			"Reference"
+			"#PWR015"
+			(at 80.01 260.35 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property
+			"Value"
+			"AGND"
+			(at 80.01 265.43 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			""
+			(at 80.01 260.35 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 80.01 260.35 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(pin
+			"1"
+			(uuid "ca0e9a57-79a7-550c-937d-e475332584d2")
+		)
+		(instances
+			(project
+				"io"
+				(path
+					"/561d93eb-f983-5f51-bcd9-8650d1b6d206/2dba817b-19a0-57c1-8fa0-c66f9f9ecee6"
+					(reference "#PWR015")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 110.49 260.35 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "ef9ea68e-8930-5eca-983f-4864d560fce0")
+		(property
+			"Reference"
+			"#FLG04"
+			(at 110.49 255.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Value"
+			"PWR_FLAG"
+			(at 110.49 254 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			""
+			(at 110.49 260.35 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 110.49 260.35 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(pin
+			"1"
+			(uuid "62f44db5-5806-5eb6-bdc2-82b9b56f9e6b")
+		)
+		(instances
+			(project
+				"io"
+				(path
+					"/561d93eb-f983-5f51-bcd9-8650d1b6d206/2dba817b-19a0-57c1-8fa0-c66f9f9ecee6"
+					(reference "#FLG04")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 110.49 260.35 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "bc668453-5e0d-57af-8d48-42dec188dc09")
+		(property
+			"Reference"
+			"#PWR016"
+			(at 110.49 260.35 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property
+			"Value"
+			"CHASSIS"
+			(at 110.49 265.43 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property
+			"Footprint"
+			""
+			(at 110.49 260.35 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property
+			"Datasheet"
+			""
+			(at 110.49 260.35 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(pin
+			"1"
+			(uuid "22e4bb1e-895a-5cd8-8a83-53e10b89b993")
+		)
+		(instances
+			(project
+				"io"
+				(path
+					"/561d93eb-f983-5f51-bcd9-8650d1b6d206/2dba817b-19a0-57c1-8fa0-c66f9f9ecee6"
+					(reference "#PWR016")
+					(unit 1)
+				)
+			)
+		)
+	)
 	(global_label
 		"XH"
 		(shape passive)
@@ -3382,7 +3834,7 @@
 			)
 			(justify right)
 		)
-		(uuid "dede67be-393d-5816-bcd9-5323b412b59f")
+		(uuid "31f3640a-43ca-5b46-b4d2-2c97b1546972")
 	)
 	(global_label
 		"XC"
@@ -3395,7 +3847,7 @@
 			)
 			(justify right)
 		)
-		(uuid "b60ad520-9e5b-594b-a8ce-da75a5b4bc0f")
+		(uuid "a8d01791-4e0b-5f97-9857-b71515bb5231")
 	)
 	(global_label
 		"YH"
@@ -3408,7 +3860,7 @@
 			)
 			(justify right)
 		)
-		(uuid "28513ae3-1bcf-5289-9a7d-27f5156ffc7f")
+		(uuid "01214f48-0e94-583c-9c14-ac01f4471bc4")
 	)
 	(global_label
 		"YC"
@@ -3421,7 +3873,7 @@
 			)
 			(justify right)
 		)
-		(uuid "ca0e9a57-79a7-550c-937d-e475332584d2")
+		(uuid "53533537-0715-50e0-844a-a0e754535a55")
 	)
 	(global_label
 		"VD"
@@ -3434,7 +3886,7 @@
 			)
 			(justify right)
 		)
-		(uuid "ef9ea68e-8930-5eca-983f-4864d560fce0")
+		(uuid "4be2f9a3-7fc6-5271-900c-48a52d769e29")
 	)
 	(global_label
 		"VW"
@@ -3447,7 +3899,7 @@
 			)
 			(justify right)
 		)
-		(uuid "62f44db5-5806-5eb6-bdc2-82b9b56f9e6b")
+		(uuid "5be22f28-be59-5d3b-93fb-cdba9573bd2c")
 	)
 	(global_label
 		"VB"
@@ -3460,7 +3912,7 @@
 			)
 			(justify right)
 		)
-		(uuid "bc668453-5e0d-57af-8d48-42dec188dc09")
+		(uuid "c5f54552-aa3f-5bf4-bfa0-313f23fca4f5")
 	)
 	(global_label
 		"SEND"
@@ -3473,7 +3925,7 @@
 			)
 			(justify right)
 		)
-		(uuid "22e4bb1e-895a-5cd8-8a83-53e10b89b993")
+		(uuid "ca14b6cc-7670-5ba3-9586-6067abd93b41")
 	)
 	(global_label
 		"RET"
@@ -3486,7 +3938,7 @@
 			)
 			(justify right)
 		)
-		(uuid "31f3640a-43ca-5b46-b4d2-2c97b1546972")
+		(uuid "65ae63cf-f4c6-51e3-8410-4cef0e776f68")
 	)
 	(global_label
 		"ACS"
@@ -3499,6 +3951,6 @@
 			)
 			(justify right)
 		)
-		(uuid "a8d01791-4e0b-5f97-9857-b71515bb5231")
+		(uuid "447b298f-f7d1-5389-9f23-8efc51af77c6")
 	)
 )

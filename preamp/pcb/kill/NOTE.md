@@ -59,3 +59,8 @@ J2 dal TAGLIO 4 · J3 BAND dei quattro TAGLI · J4 alla CELLA EQ 1 · J5 KILL ai
 - LED delle vie e meter: scheda a parte dietro il frontale, coi circuiti del 5-way (`docs/fase2/five-way-led-livello.md`).
 
 Rifare: `<python di KiCad> preamp/pcb/kill/kill.py`, poi `simula.py` e `sim/run_ltspice.sh`.
+
+## Correzione del 2026-12-20, dopo il confronto con progetti pubblicati
+
+C90, elettrolitico da 10 uF 25 V, fra massa e -4V5 accanto a U9: il LM337L lo chiede per non oscillare (TI SNVS780E). Prima c'erano solo
+ceramici. C5 e C6 spostati di 0,6 mm per fargli posto; le sigle degli altri pezzi non cambiano. Rifatta: PASSA. Prove: `../../confronto-schede.md`.

@@ -1,12 +1,13 @@
 # Confronto con progetti pubblicati (2026-12-20, todo 641)
 
 Chiesto da Filippo prima di ordinare. Guardate TAGLIO, ALIM, IO, e in breve CELLA EQ e KILL. GROWL, NASTRO e LED no.
-Confronto, non copia. **Le schede non sono cambiate**: le correzioni qui sotto le decide Filippo. Niente è provato al banco.
+Confronto, non copia. Niente è provato al banco. **I tre errori qui sotto sono corretti** col sì di Filippo (2026-12-20): ALIM, IO, TAGLIO,
+CELLA EQ e KILL rifatte, tutte PASSA. Le colonne «Noi» descrivono le schede di prima. I dubbi 4-8 restano aperti.
 
 **Limite.** Non ho trovato un progetto pubblicato con tagli a resistenze commutate come i nostri, né una PCB aperta di un preamp dub a 5 bande.
 La ricerca è stata breve: «non trovato» non vuol dire che non esista. La TAGLIO è quindi confrontata a pezzi (orologio, interruttori, layout).
 
-## Da correggere prima dell'ordine
+## Corretti prima dell'ordine
 
 | # | Scheda | Loro | Noi (misurato sui file) | Giudizio |
 |---|---|---|---|---|
@@ -14,10 +15,10 @@ La ricerca è stata breve: «non trovato» non vuol dire che non esista. La TAGL
 | 2 | TAGLIO, EQ, KILL (10 schede) | LM337L: 1 uF tantalio o 10 uF elettrolitico in uscita, «required for stability» [2] | Sul -4,5 V solo ceramici: C6 da 10 uF X7R e i 100 nF | **Errore probabile**: il regolatore può oscillare. Si corregge a mano |
 | 3 | IO | Schermo del cavo legato al telaio dove entra [3]; condensatori anti-radio vicini al connettore, verso il telaio con un percorso a bassa induttanza [4] | CHASSIS è una pista da 0,19-0,25 mm, 77 mm in tutto, e nessun documento dice dove tocca il metallo | **Errore probabile**: ronzio e radio. Si corregge in parte a mano |
 
-Correzioni proposte:
+Correzioni fatte:
 1. ALIM: massa dei picchi separata (J1 e i quattro 3300 uF), unita alla massa pulita in un punto solo, dopo i condensatori.
-2. Un elettrolitico da 10-47 uF fra -4V5 e massa vicino a U9, su tre disegni. Anche sul +4V5: onsemi dice che certi valori di
-   capacità fanno «ringing», smorzato da 1 uF tantalio o 25 uF elettrolitico [5].
+2. Un elettrolitico da 10-47 uF fra -4V5 e massa vicino a U9, su tre disegni.
+   Non fatto, fuori dal sì di Filippo: lo stesso sul +4V5, dove onsemi dice che certi valori di capacità fanno «ringing» [5].
 3. IO: un'area larga per CHASSIS fra i due connettori, e un filo corto dal piedino 1 di ogni XLR al metallo del telaio.
 
 ## Dubbi da provare al banco
@@ -53,4 +54,4 @@ Correzioni proposte:
 9. Microchip, MCP6562, DS20002139E (ritardo letto a 1,8 V di alimentazione; noi 4,5 V)
 10. ESP, Project 87: https://sound-au.com/project87.htm (schema)
 
-Verificato in: lettura delle fonti e misura sui file delle schede sì / simulazione no / banco no.
+Verificato in: lettura delle fonti e misura sui file sì / controlli delle schede rifatte sì / simulazione del difetto no / banco no.

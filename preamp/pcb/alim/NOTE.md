@@ -24,3 +24,10 @@ Simulazione (`sim-alim.cir`) con 0,55 A per ramo, spina da 18 V con 13 % di cadu
 - Sette uscite, due schede per uscita: 14 schede da alimentare.
 - I 47 uF vicino ai regolatori sono aggiunti dopo il primo giro: LM337 col condensatore a 75 mm può oscillare.
 - Parti sotto tensione di rete: nessuna. L'alimentatore a spina resta fuori.
+
+## Correzione del 2026-12-20: massa dei picchi separata
+
+- `PGND` = ritorno dell'alternata (J1) e dei quattro 3300 uF: piste da 2 mm e colata propria sui due strati esterni.
+- Si unisce ad AGND in un punto solo, dopo i condensatori: R90 e R91, 0 ohm in parallelo. **Vanno montati tutti e due**: senza, le schede
+  restano senza massa di riferimento. Prima i picchi passavano nello stesso piano che va alle sette uscite.
+- Nessuno dei due poli della presa 18 V~ tocca il telaio. Rifatta: PASSA. Il ronzio si misura solo al banco.

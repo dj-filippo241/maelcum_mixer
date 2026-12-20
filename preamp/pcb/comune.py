@@ -39,9 +39,24 @@ class Scheda(DesignRiprova):
     def xh(self, ref, nets, nome, place):
         n = len(nets)
         self.part("J", "Connector_Generic:Conn_01x%02d" % n, nome, "Connector_JST:JST_XH_B%dB-XH-A_1x%02d_P2.50mm_Vertical" % (n, n), {i + 1: x for i, x in enumerate(nets)}, ref=ref, place=place)
-    def fori(self):
+    zone = ()       # colate extra dopo il routing: (rete, x0, y0, x1, y1) in mm, sui due strati esterni, sopra quella di AGND
+    def pours(self, pcb):
+        if self.zone:
+            import pcbnew
+            mm = pcbnew.FromMM; b = pcbnew.LoadBoard(pcb)
+            for rete, x0, y0, x1, y1 in self.zone:
+                for layer in (pcbnew.F_Cu, pcbnew.B_Cu):
+                    z = self._zone(b, b.FindNet(rete), layer, 50.0, 50.0, *self.board, mm, pcbnew, prio=1)
+                    o = z.Outline(); o.RemoveAllContours(); o.NewOutline()
+                    for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1)): o.Append(mm(50 + x), mm(50 + y))
+            b.Save(pcb)
+        super().pours(pcb)
+    def fori(self, telaio=()):
+        """telaio = numeri dei fori con la corona a CHASSIS: il distanziale di metallo li unisce al telaio"""
         W, H = self.board
         for i, (x, y) in enumerate(((4, 4), (W - 4, 4), (4, H - 4), (W - 4, H - 4))):
+            if i + 1 in telaio:
+                self.part("H", "Mechanical:MountingHole_Pad", "CHASSIS", "MountingHole:MountingHole_3.2mm_M3_Pad", {1: "CHASSIS"}, ref="H%d" % (i + 1), place=(x, y, 0), note="foro di fissaggio, a CHASSIS"); continue
             self.part("H", "Mechanical:MountingHole", "M3", "MountingHole:MountingHole_3.2mm_M3", {}, ref="H%d" % (i + 1), place=(x, y, 0))
     def misure(self, reti, x0=26, passo=12):
         for n, net in enumerate(reti):
@@ -55,7 +70,8 @@ class Scheda(DesignRiprova):
         self.part("U", "Regulator_Linear:LM337L_SO8", "LM337LDR2G", SOIC8, {1: "-4V5", 2: "-18V", 3: "-18V", 6: "-18V", 7: "-18V", 4: "ADJN"}, ref=um, place=(62, 7, 0))
         self.Rf("-4V5", "ADJN", "240 1%", 59.5, 12); self.Rf("ADJN", "AGND", "620 1%", 64, 12)
         f("C", C, "1u 50V X7R", C12, "+18V", "AGND", 34.5, 7, 90); f("C", C, "1u 50V X7R", C12, "AGND", "-18V", 68.5, 7, 90)
-        f("C", C, "10u 16V X7R", C12, "+4V5", "AGND", 47.5, 7, 90); f("C", C, "10u 16V X7R", C12, "AGND", "-4V5", 55.5, 7, 90)
+        f("C", C, "10u 16V X7R", C12, "+4V5", "AGND", 46.9, 7, 90); f("C", C, "10u 16V X7R", C12, "AGND", "-4V5", 56.1, 7, 90)
+        self.part("C", "Device:C_Polarized", "10u 25V", "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm", {1: "AGND", 2: "-4V5"}, ref="C90", place=(51.5, 7, 0), note="elettrolitico: il LM337L lo chiede per non oscillare (TI SNVS780E); coi soli ceramici no")
     def hc(self, ref, a, b, c, gates, note=""):
         """a, b, c = (comune, contatto attivo, contatto a riposo)"""
         self.part("U", HC4053, "CD74HC4053M96", "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm", {

@@ -18,7 +18,8 @@ d.xh("J1", ["+18V", "AGND", "AGND", "AGND", "-18V"], "alimentazione +-18", (93, 
 d.xh("J2", ["XH", "XC", "CHASSIS"], "XLR IN: 2 3 1", (8, 24, 90)); d.xh("J3", ["YH", "YC", "CHASSIS"], "XLR OUT: 2 3 1", (8, 58, 90))
 d.xh("J4", ["VD", "VW", "VB"], "INGRESSO 10k lin", (93, 41, 270)); d.xh("J5", ["SEND", "AGND"], "al TAGLIO 1", (93, 55, 270))
 d.xh("J6", ["RET", "AGND"], "dalla NASTRO", (93, 68, 270)); d.xh("J7", ["ACS", "AGND"], "dalla ALIM", (93, 82, 270))
-d.fori(); f("C", CP, "47u 35V", CP6, "+18V", "AGND", 76, 8); f("C", CP, "47u 35V", CP6, "AGND", "-18V", 85, 8)
+d.fori(telaio=(1, 3)); d.power_nets("CHASSIS", width=0.8); d.zone = [("CHASSIS", 0.5, 0.5, 20, 69)]
+f("C", CP, "47u 35V", CP6, "+18V", "AGND", 76, 8); f("C", CP, "47u 35V", CP6, "AGND", "-18V", 85, 8)
 d.block = "INGRESSO BILANCIATO"
 for t, y in (("H", 18), ("C", 28)):
     f("FB", "Device:FerriteBead_Small", "600R 1206", "Inductor_SMD:L_1206_3216Metric", "X" + t, "A" + t, 17, y)

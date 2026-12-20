@@ -19,3 +19,10 @@ La corsa è una proposta: si cambia con due resistenze (R10, R11).
 - VW (cursore del volume) 102 mm: pista lunga, pilotata da al massimo 2,5k.
 
 Prove: `../simula_io_led.py`.
+
+## Correzione del 2026-12-20: CHASSIS
+
+- Area larga a CHASSIS sotto i due connettori XLR e i filtri anti-radio, sui due strati esterni. Prima era una pista da 0,25 mm.
+- I fori H1 e H3 (lato XLR) hanno la corona a CHASSIS: distanziale **di metallo** sul fondo del telaio, senza vernice sotto. H2 e H4 liberi.
+- Cablaggio: dal piedino 1 di ogni XLR un filo corto al metallo del telaio, accanto al connettore, oltre al filo verso J2 e J3.
+- Rifatta: PASSA. Guadagni di INGRESSO uguali a prima.

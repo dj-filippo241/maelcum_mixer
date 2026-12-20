@@ -98,7 +98,8 @@ fisso("R", "Device:R", "240 1%", R08, "+4V5", "ADJP", 38.5, 12); fisso("R", "Dev
 d.part("U", "Regulator_Linear:LM337L_SO8", "LM337LDR2G", SOIC8, {1: "-4V5", 2: "-18V", 3: "-18V", 6: "-18V", 7: "-18V", 4: "ADJN"}, ref="U9", place=(62, 7, 0))
 fisso("R", "Device:R", "240 1%", R08, "-4V5", "ADJN", 59.5, 12); fisso("R", "Device:R", "620 1%", R08, "ADJN", "AGND", 64, 12)
 fisso("C", "Device:C", "1u 50V X7R", C12, "+18V", "AGND", 34.5, 7, 90); fisso("C", "Device:C", "1u 50V X7R", C12, "AGND", "-18V", 68.5, 7, 90)
-fisso("C", "Device:C", "10u 16V X7R", C12, "+4V5", "AGND", 47.5, 7, 90); fisso("C", "Device:C", "10u 16V X7R", C12, "AGND", "-4V5", 55.5, 7, 90)
+fisso("C", "Device:C", "10u 16V X7R", C12, "+4V5", "AGND", 46.9, 7, 90); fisso("C", "Device:C", "10u 16V X7R", C12, "AGND", "-4V5", 56.1, 7, 90)
+d.part("C", "Device:C_Polarized", "10u 25V", "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm", {1: "AGND", 2: "-4V5"}, ref="C90", place=(51.5, 7, 0), note="elettrolitico: il LM337L lo chiede per non oscillare (TI SNVS780E); coi soli ceramici no")
 
 d.block = "FILTRO: somma e primi tre integratori"
 d.R("IN", "SV", "10k" + P01); d.R("SV", "V", "10k" + P01)

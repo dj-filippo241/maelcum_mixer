@@ -8,15 +8,18 @@ import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, os.path.join(HERE, "..")]
 from comune import *
 d = Scheda("alim", HERE, "PREAMP ALIM: 18 VAC in, regulated +-18 V", board=(100, 100), rev="0.1-bozza")
-d.power_nets("AC", "ACF", "RAW+", "RAW-", width=1.5); d.power_nets("+18V", "-18V", width=1.0)
+d.power_nets("AC", "ACF", "RAW+", "RAW-", width=1.5); d.power_nets("PGND", width=2.0); d.power_nets("+18V", "-18V", width=1.0)
 f = d.fisso; CP = "Device:C_Polarized"; D18 = "Capacitor_THT:CP_Radial_D18.0mm_P7.50mm"; D8 = "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm"
 def dio(a, k, x, y, rot=0, v="SS310", fp="Diode_SMD:D_SMC", sym="Device:D_Schottky", note=""): d.part("D", sym, v, fp, {1: k, 2: a}, place=(x, y, rot), note=note)
 
 d.block = "INGRESSO 18 V alternata, fusibile, raddrizzatori"
-d.xh("J1", ["AC", "AC", "AGND", "AGND"], "18 V~ dalla presa", (8, 27, 90))
+d.xh("J1", ["AC", "AC", "PGND", "PGND"], "18 V~ dalla presa", (8, 27, 90))
 f("F", "Device:Fuse", "T2,5A 5x20", "Fuse:Fuseholder_Clip-5x20mm_Littelfuse_111_Inline_P20.00x5.00mm_D1.05mm_Horizontal", "AC", "ACF", 29, 27)
 dio("ACF", "RAW+", 53, 23.5); dio("RAW-", "ACF", 53, 31)
-for x, a, b in ((17, "RAW+", "AGND"), (37, "RAW+", "AGND"), (58, "AGND", "RAW-"), (78, "AGND", "RAW-")): f("C", CP, "3300u 50V", D18, a, b, x, 47)
+for x, a, b in ((17, "RAW+", "PGND"), (37, "RAW+", "PGND"), (58, "PGND", "RAW-"), (78, "PGND", "RAW-")): f("C", CP, "3300u 50V", D18, a, b, x, 47)
+# PGND porta i picchi dei raddrizzatori (~4 A) e si unisce alla massa pulita in un punto solo, dopo i condensatori (confronto-schede.md)
+for k, y in ((90, 59), (91, 62)): d.part("R", "Device:R", "0 ohm 1206", "Resistor_SMD:R_1206_3216Metric", {1: "PGND", 2: "AGND"}, ref="R%d" % k, place=(47.5, y, 0), note="unico punto fra massa dei picchi e massa pulita; due in parallelo per sicurezza")
+d.zone = [("PGND", 3.5, 20, 88, 60)]
 dio("ACF", "ACD", 68, 27, v="1N4148W", fp="Diode_SMD:D_SOD-123", sym="Diode:1N4148W"); d.Rf("ACD", "ACS", "10k", 74, 27)
 d.xh("J9", ["ACS", "AGND"], "alternata presente", (93, 18, 270))
 
