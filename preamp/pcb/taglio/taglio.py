@@ -21,7 +21,23 @@ V = righe()[T]
 def val(x): return ("%gk" % round(x / 1e3, 3) if x >= 1e3 else "%g" % x)
 def cap(c): return ("%gn" % round(c * 1e9, 3)) + " 1% C0G"
 
-d = DesignRiprova("taglio", HERE, "PREAMP TAGLIO: continuous crossover, one split", board=(100, 100), rev="0.1-bozza")
+# centro di ogni chip in mm: gli interruttori accanto agli op-amp che servono. Col piazzamento automatico i nodi a massa
+# virtuale arrivavano a 78 mm, accanto all'impulso a 250 kHz (2026-12-20)
+POSTI = {"U1": (31, 28), "U4": (59, 27), "U2": (28, 52), "U3": (31, 77), "U5": (59, 65), "U7": (81, 30)}
+
+class Taglio(DesignRiprova):
+    def _place_near(self, fps, free, groups, fixed_boxes, X0, Y0, W, H, mm, gap):
+        """I gruppi (chip coi suoi passivi) vanno interi ai posti di POSTI."""
+        import pcbnew
+        persi = [p.ref for p in free if p.ref not in POSTI]
+        if persi: self.notes.append("pezzi senza posto: " + " ".join(persi))
+        for ref, (x, y) in POSTI.items():
+            c = fps[ref].GetPosition(); v = pcbnew.VECTOR2I(mm(X0 + x) - c.x, mm(Y0 + y) - c.y)
+            for r in [ref] + [q for q, _ in groups.get(ref, [])]: fps[r].Move(v)
+            g = self._gbox(fps, ref, groups); self.notes.append("gruppo %s: x %.0f-%.0f, y %.0f-%.0f" % (ref, g[0] - X0, g[2] - X0, g[1] - Y0, g[3] - Y0))
+        return not persi
+
+d = Taglio("taglio", HERE, "PREAMP TAGLIO: continuous crossover, one split", board=(100, 100), rev="0.1-bozza")
 d.gnd = "AGND"
 d.link_pairs = True
 d.cluster_fuori = True
@@ -91,6 +107,8 @@ d.R("PV", "B1", val(SOMME["RB1"]) + P01); d.R("PV", "B3", val(SOMME["RB1"]) + P0
 for a, m, o, x in (("V", "M1", "B1", "X1"), ("B1", "M2", "B2", "X2"), ("B2", "M3", "B3", "X3")): integ(a, m, o, x)
 opa4(d, "U1", ("PV", "SV", "V"), ("AGND", "M1", "B1"), ("AGND", "M2", "B2"), ("AGND", "M3", "B3"))
 d.R("IN", "AGND", "1M", note="ingresso definito a cavo staccato")
+G = ("GATES",) * 3
+hc("U4", ("X1", "M1", "AGND"), ("X2", "M2", "AGND"), ("X3", "M3", "AGND"), G)
 
 d.block = "FILTRO: quarto integratore, uscita alta, somma con kill"
 integ("B3", "M4", "B4", "X4")
@@ -111,24 +129,21 @@ d.R("SQ", "TM", "4k87 1%", note="solo MASTER; regola la frequenza"); d.C("TM", "
 d.R("TRO", "TRI", "100", note="solo MASTER")
 d.R("+4V5", "VMID", "4k7 1%"); d.R("VMID", "AGND", "4k7 1%"); d.C("VMID", "AGND", "1u 25V X7R")
 
+hc("U5", ("X4", "M4", "AGND"), ("X5", "M5", "AGND"), ("X6", "M6", "AGND"), G)
+
 d.block = "COMPARATORI e manopola"
 d.part("U", "Comparator:MCP6562", "MCP6562-E/SN", SOIC8, {3: "CTL", 2: "TRIC", 1: "GATE", 5: "HYS", 6: "VMID", 7: "SQ", 8: "+4V5", 4: "AGND"}, ref="U7",
        note="A: impulso; B: onda quadra del triangolo (solo MASTER, altrove resta fermo)")
 d.C("+4V5", "AGND", "100n")
 d.R("TRI", "TRIC", "10k", note="limita la corrente se il triangolo esce da 0-4,5 V (massimo 2 mA)")
 d.R("TRO", "HYS", "10k 1%"); d.R("SQ", "HYS", "11k3 1%", note="ampiezza 2,24 x 10/11,3 = +-2 V")
-d.R("+4V5", "POT_A", val(V["RT"]) + " 1%"); d.R("POT_B", "AGND", val(V["RB"]) + " 1%")
+fisso("R", "Device:R", val(V["RT"]) + " 1%", R08, "+4V5", "POT_A", 86, 43); fisso("R", "Device:R", val(V["RB"]) + " 1%", R08, "AGND", "POT_B", 86, 50)
 d.R("POT_W", "POT_B", val(V["RL"]) + " 1%", note="piega la corsa: meta' manopola vicino alla media geometrica")
 d.R("POT_W", "CTL", "1k"); d.C("CTL", "AGND", "100n X7R", C12, note="toglie il fruscio del cursore")
-d.R("GATE", "GATES", "47"); fisso("R", "Device:R", "10k", R08, "KILL_N", "+4V5", 75.8, 61.9, note="senza cavo la banda e' accesa")
+d.R("GATE", "GATES", "47"); fisso("R", "Device:R", "10k", R08, "KILL_N", "+4V5", 64.8, 47.9, note="senza cavo la banda e' accesa")
 
-d.block = "INTERRUTTORI 1-3"
-G = ("GATES",) * 3
-hc("U4", ("X1", "M1", "AGND"), ("X2", "M2", "AGND"), ("X3", "M3", "AGND"), G)
-d.block = "INTERRUTTORI 4-6"
-hc("U5", ("X4", "M4", "AGND"), ("X5", "M5", "AGND"), ("X6", "M6", "AGND"), G)
 d.block = "KILL"
-hc("U6", ("XK", "SS", "AGND"), ("AGND",) * 3, ("AGND",) * 3, ("KILL_N", "AGND", "AGND"), note="due sezioni libere a massa", at=(70, 60))
+hc("U6", ("XK", "SS", "AGND"), ("AGND",) * 3, ("AGND",) * 3, ("KILL_N", "AGND", "AGND"), note="due sezioni libere a massa", at=(59, 46))
 d.block = "PUNTI DI MISURA"
 for n, net in enumerate(("GATES", "TRI", "B4", "SUMO", "AGND")):
     d.part("TP", "Connector_Generic:Conn_01x01", net, "Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical", {1: net}, ref="TP%d" % (n + 1), place=(26 + 12 * n, 96.5, 0))

@@ -6,19 +6,27 @@ La prima è il **taglio 4** (2,7-10 kHz) e fa da MASTER, cioè porta il triangol
 Il kill della banda sta qui e non sulla scheda KILL: il chip deve stare sul nodo di somma, che non può viaggiare su un cavo.
 Sulla scheda KILL restano la logica dei cinque kill, il kill della SUPER, la somma finale e il filtro a 60 kHz.
 
+## Esito del circuito stampato
+
+**PASSA** al primo tentativo di Freerouting: 0 collegamenti aperti, 0 errori di distanza.
+I posti dei chip sono scelti a mano (`POSTI` in `taglio.py`): col piazzamento automatico l'impulso a 250 kHz correva accanto ai nodi
+a massa virtuale (fino a 0,25 pF stimati, soglia 0,05). Ora nessun nodo supera la soglia.
+Restano sopra la lunghezza consigliata di 25 mm i nodi M1-M6, SS, PW e SW: da 25 a 67 mm, il peggiore è M4. Accettato per la
+prima prova; se il banco mostra disturbo, si accorciano per primi.
+
 ## Varianti
 
 | | Taglio 1 | Taglio 2 | Taglio 3 | Taglio 4 |
 |---|---|---|---|---|
 | Corsa | 40-120 Hz | 120-500 Hz | 500-2.700 Hz | 2,7-10 kHz |
-| C degli integratori (C7 C8 C9 C12 C15 C16) | 100 nF | 47 nF | 10 nF | 2,7 nF |
+| C degli integratori (C7 C8 C9 C14 C17 C18) | 100 nF | 47 nF | 10 nF | 2,7 nF |
 | R degli integratori (R12 R13 R14 R16 R32 R33) | 12,4k | 6,34k | 5,49k | 5,49k |
 | R41 sopra la manopola | 750 | 549 | 442 | 604 |
 | R42 sotto la manopola | 5,49k | 3,65k | 2,8k | 4,22k |
 | R43 piega della corsa | 1,96k | 1,74k | 1,5k | 1,78k |
-| Non montare | U3, R21 R22 R23 R28 R29 R32 R33, C15 C16 e i tre dell'orologio | R34 R35; C19 = 0 ohm | R34 R35; C19 = 0 ohm | niente (MASTER) |
+| Non montare | U3, R21 R22 R23 R28 R29 R32 R33, C17 C18 e i tre dell'orologio | R34 R35; C21 = 0 ohm | R34 R35; C21 = 0 ohm | niente (MASTER) |
 
-R34, R35 e C19 fanno il triangolo: montati su una scheda sola, altrimenti due orologi battono fra loro.
+R34, R35 e C21 fanno il triangolo: montati su una scheda sola, altrimenti due orologi battono fra loro.
 
 ## Cavi
 

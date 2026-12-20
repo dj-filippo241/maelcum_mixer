@@ -23,13 +23,13 @@ Il produttore fa almeno 5 copie di ogni disegno, e sotto 100 x 100 mm il prezzo 
 
 | Scheda | Copie montate | Contenuto |
 |---|---|---|
-| TAGLIO | 4 | un taglio: filtro, compensazione, interruttori, comparatore. Cambiano solo R e C |
+| TAGLIO | 4 | un taglio: filtro, compensazione, interruttori, comparatore, kill della banda. Cambiano solo R e C. Disegnata, PASSA (`pcb/taglio/`) |
 | CELLA EQ | 5 | una banda: GAIN, POSITION, WIDTH |
-| BASE | 1 | ingresso, uscita, orologio, alimentazione |
-| KILL | 1 | 5 kill, somma, filtro a 60 kHz, LED delle vie e meter |
+| BASE | 1 | ingresso, uscita, alimentazione |
+| KILL | 1 | logica dei 5 kill, kill della SUPER, somma finale, filtro a 60 kHz, LED delle vie e meter |
 | COLORE | 1 | GROWL e NASTRO |
 
-La prima TAGLIO montata fa da schedina di prova. Da verificare che ogni circuito stia in 100 x 100 mm.
+La prima TAGLIO montata fa da schedina di prova. La TAGLIO sta in 100 x 100 mm; le altre quattro sono da verificare.
 Fra le schede viaggia il triangolo a 250 kHz, non gli impulsi: il comparatore sta su ogni TAGLIO.
 
 ## Scelte di Filippo (2026-12-20)
