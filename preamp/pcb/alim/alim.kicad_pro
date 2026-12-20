@@ -1,0 +1,96 @@
+{
+  "meta": {
+    "filename": "alim.kicad_pro",
+    "version": 3
+  },
+  "board": {
+    "design_settings": {
+      "defaults": {},
+      "rules": {
+        "min_clearance": 0.2,
+        "min_track_width": 0.12,
+        "min_copper_edge_clearance": 0.3
+      }
+    }
+  },
+  "net_settings": {
+    "classes": [
+      {
+        "name": "Default",
+        "clearance": 0.2,
+        "track_width": 0.25,
+        "via_diameter": 0.8,
+        "via_drill": 0.4
+      },
+      {
+        "name": "P040",
+        "track_width": 0.4,
+        "clearance": 0.2,
+        "via_diameter": 0.8,
+        "via_drill": 0.4
+      },
+      {
+        "name": "P060",
+        "track_width": 0.6,
+        "clearance": 0.25,
+        "via_diameter": 1.0,
+        "via_drill": 0.5
+      },
+      {
+        "name": "P100",
+        "track_width": 1.0,
+        "clearance": 0.25,
+        "via_diameter": 1.0,
+        "via_drill": 0.5
+      },
+      {
+        "name": "P150",
+        "track_width": 1.5,
+        "clearance": 0.25,
+        "via_diameter": 1.0,
+        "via_drill": 0.5
+      }
+    ],
+    "netclass_patterns": [
+      {
+        "netclass": "P100",
+        "pattern": "+18V"
+      },
+      {
+        "netclass": "P040",
+        "pattern": "+4V5"
+      },
+      {
+        "netclass": "P100",
+        "pattern": "-18V"
+      },
+      {
+        "netclass": "P040",
+        "pattern": "-4V5"
+      },
+      {
+        "netclass": "P150",
+        "pattern": "AC"
+      },
+      {
+        "netclass": "P150",
+        "pattern": "ACF"
+      },
+      {
+        "netclass": "P060",
+        "pattern": "AGND"
+      },
+      {
+        "netclass": "P150",
+        "pattern": "RAW+"
+      },
+      {
+        "netclass": "P150",
+        "pattern": "RAW-"
+      }
+    ],
+    "meta": {
+      "version": 4
+    }
+  }
+}

@@ -1,0 +1,188 @@
+{
+ "modulo": "io",
+ "componenti": 79,
+ "reti": 43,
+ "controllo_netlist": [],
+ "erc": {
+  "warning/isolated_pin_label": 2
+ },
+ "reti_diverse_schema": [],
+ "routing": {
+  "ok": true,
+  "aperti": {
+   "AGND": 1
+  },
+  "tentativi": 1
+ },
+ "drc": {
+  "violations/warning/silk_edge_clearance": 2,
+  "violations/warning/silk_overlap": 5,
+  "violations/warning/silk_over_copper": 1
+ },
+ "controllo_audio": {
+  "regole": {
+   "A1": [
+    {
+     "regola": "A1",
+     "oggetto": "U3.2 (V3)",
+     "misura": null,
+     "soglia": 3.0,
+     "nota": "nessun condensatore sulla rete"
+    },
+    {
+     "regola": "A1",
+     "oggetto": "U3.6 (V9)",
+     "misura": null,
+     "soglia": 3.0,
+     "nota": "nessun condensatore sulla rete"
+    }
+   ],
+   "A2": [
+    {
+     "regola": "A2",
+     "oggetto": "HM",
+     "misura": 25.79,
+     "soglia": 25.0,
+     "nota": "lunghezza di pista (mm)"
+    },
+    {
+     "regola": "A2",
+     "oggetto": "VW",
+     "misura": 102.11,
+     "soglia": 40.0,
+     "nota": "lunghezza di pista (mm)"
+    },
+    {
+     "regola": "A2",
+     "oggetto": "VW",
+     "misura": 2,
+     "soglia": 1,
+     "nota": "numero di via"
+    },
+    {
+     "regola": "A2",
+     "oggetto": "VX",
+     "misura": 33.23,
+     "soglia": 25.0,
+     "nota": "lunghezza di pista (mm)"
+    },
+    {
+     "regola": "A2",
+     "oggetto": "VX",
+     "misura": 2,
+     "soglia": 1,
+     "nota": "numero di via"
+    }
+   ],
+   "A3": [
+    {
+     "regola": "A3",
+     "oggetto": "R6.2 (DM)",
+     "misura": 9.53,
+     "soglia": 6.0,
+     "nota": "dal pin U1.9, pista 12.1 mm"
+    },
+    {
+     "regola": "A3",
+     "oggetto": "R8.2 (DP)",
+     "misura": 11.92,
+     "soglia": 6.0,
+     "nota": "dal pin U1.10, pista 13.6 mm"
+    },
+    {
+     "regola": "A3",
+     "oggetto": "R16.2 (HM)",
+     "misura": 16.64,
+     "soglia": 6.0,
+     "nota": "dal pin U2.9, pista 20.4 mm"
+    },
+    {
+     "regola": "A3",
+     "oggetto": "C11.1 (VM)",
+     "misura": 10.03,
+     "soglia": 6.0,
+     "nota": "dal pin U2.2, pista 11.9 mm"
+    },
+    {
+     "regola": "A3",
+     "oggetto": "R13.1 (VW)",
+     "misura": 25.75,
+     "soglia": 6.0,
+     "nota": "dal pin U1.12, pista 39.7 mm"
+    },
+    {
+     "regola": "A3",
+     "oggetto": "R10.1 (VX)",
+     "misura": 24.85,
+     "soglia": 6.0,
+     "nota": "dal pin U1.13, pista 33.2 mm"
+    }
+   ],
+   "A4": [],
+   "A5": []
+  },
+  "misure": {
+   "alimentazioni": [
+    "+18V",
+    "-18V",
+    "V3",
+    "V9"
+   ],
+   "regolatori": [],
+   "reti_sensibili": 7,
+   "A1_padpad_max_mm": [
+    2.08,
+    "U2.4 (+18V) -> C12"
+   ],
+   "A1_pista_max_mm": [
+    2.08,
+    "U2.4 (+18V) -> C12"
+   ],
+   "A2_lunghezza_max_mm": [
+    102.11,
+    "VW"
+   ],
+   "A2_via_max": [
+    2,
+    "VW"
+   ],
+   "A3_distanza_max_mm": [
+    25.75,
+    "R13.1 -> U1.12 (VW)"
+   ],
+   "A4_cm_max_pf": [
+    0.0,
+    ""
+   ],
+   "A5_distanza_min_mm": [
+    99.0,
+    ""
+   ]
+  },
+  "conteggio": {
+   "A1": 2,
+   "A2": 5,
+   "A3": 6,
+   "A4": 0,
+   "A5": 0
+  }
+ },
+ "bom": "bom.csv",
+ "note": [
+  "disaccoppiamento: U1 con C9, C10",
+  "disaccoppiamento: U2 con C12, C13",
+  "disaccoppiamento: U3 con C18",
+  "grappolo: U1 con 4 passivi",
+  "grappolo: U2 con 10 passivi",
+  "grappolo: U3 con 6 passivi",
+  "gruppo U1: x 42-60, y 19-34",
+  "gruppo U2: x 34-56, y 45-64",
+  "gruppo U3: x 56-75, y 72-84",
+  "fanout di massa: 25 via, 0 senza posto libero",
+  "piste fra pad gemelli: 0",
+  "Freerouting (io, 4 tentativi al più): giro 1 (-mp 40): Freerouting chiuso, DRC 0 aperti, errori 0"
+ ],
+ "esito": "PASSA",
+ "errori": [],
+ "peggiorato": []
+}

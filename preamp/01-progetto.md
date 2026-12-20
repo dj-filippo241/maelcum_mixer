@@ -8,14 +8,14 @@
 
 | Blocco | Da dove viene | Stato |
 |---|---|---|
-| Ingresso bilanciato, filtro anti-radio, volume | nuovo, stadi di tipo master | da progettare |
+| Ingresso bilanciato, filtro anti-radio, volume | nuovo, scheda IO | simulato |
 | Tagli continui, orologio, filtro a 60 kHz | nuovo, `sim/RISULTATI-tagli-continui.md` | simulato |
-| Kill con CD74HC4053, taglio sullo zero | logica della scheda LA (dec. 164), interruttore nuovo | interruttore simulato, logica da adattare |
+| Kill con CD74HC4053, taglio sullo zero | logica della scheda LA (dec. 164), interruttore nuovo | simulati |
 | EQ a interruttori, secondo filtro a 60 kHz | nuovo, `sim/RISULTATI-eq-kill.md` | simulato |
 | GROWL, NASTRO | scheda LB del 5-way | scheda a PASSA, mai costruita |
 | LED delle vie e meter | scheda comandi del 5-way | scheda a PASSA, mai costruita |
-| Uscita bilanciata | master out, un canale | simulato |
-| Alimentazione ±18 V | nuova, da un alimentatore a spina 18 V alternata | da progettare |
+| Uscita bilanciata | nuova, più semplice del master: +-18 V bastano | simulata |
+| Alimentazione ±18 V | nuova, da un alimentatore a spina 18 V alternata | simulata |
 
 Le schede si rifanno: senza il connettore del mixer (C96), in mono e coi tagli nuovi.
 
@@ -27,12 +27,15 @@ Il produttore fa almeno 5 copie di ogni disegno, e sotto 100 x 100 mm il prezzo 
 |---|---|---|
 | TAGLIO | 4 | un taglio: filtro, compensazione, interruttori, comparatore, kill della banda. Cambiano solo R e C. Disegnata, PASSA (`pcb/taglio/`) |
 | CELLA EQ | 5 | una banda: GAIN, POSITION, WIDTH. 100 x 80 mm. Disegnata, PASSA (`pcb/cella-eq/`) |
-| BASE | 1 | ingresso, uscita, alimentazione |
+| IO | 1 | ingresso e uscita bilanciati, volume, silenzio all'accensione. Disegnata, PASSA (`pcb/io/`) |
+| ALIM | 1 | da 18 V alternata a ±18 V. Disegnata, PASSA (`pcb/alim/`) |
 | KILL | 1 | logica dei 5 kill, kill della SUPER, somma finale, filtro a 60 kHz. 100 x 100 mm. Disegnata, PASSA (`pcb/kill/`) |
-| LED | 1 | LED delle vie e meter, dietro il frontale: forma da decidere col pannello |
-| COLORE | 1 | secondo filtro a 60 kHz, accoppiamento in alternata, GROWL e NASTRO. IN CORSO: divisa in due schede, `pcb/growl/` e `pcb/nastro/` (piazzate, piste da fare). Inverte: si raddrizza nella BASE |
+| LED | 1 | LED delle bande e meter, coi fili al frontale. Disegnata, PASSA (`pcb/led/`) |
+| GROWL | 1 | alternata, secondo filtro a 60 kHz, GROWL. Disegnata, PASSA (`pcb/growl/`) |
+| NASTRO | 1 | NASTRO, +6 dB, servo. Disegnata, PASSA (`pcb/nastro/`) |
 
-La prima TAGLIO montata fa da schedina di prova. La TAGLIO sta in 100 x 100 mm; anche la CELLA EQ ci sta; COLORE e BASE sono da verificare.
+La prima TAGLIO montata fa da schedina di prova. La TAGLIO sta in 100 x 100 mm; ci stanno tutte. In tutto 8 disegni e
+15 schede montate. **Telaio da ricontrollare**: 15 schede affiancate occupano ~52 x 32 cm, quindi nel 3U da 350 mm vanno su due piani.
 Fra le schede viaggia il triangolo a 250 kHz, non gli impulsi: il comparatore sta su ogni TAGLIO.
 
 ## Scelte di Filippo (2026-12-20)
@@ -50,23 +53,24 @@ ponte J5 sulla GROWL, differenza in simulazione. Così bastano due doppi lineari
 **Pannello**: 22 manopole e 5 levette. Il 5-way ne ha 17 e 5 su 448 x 98 mm: 3U (132 mm di altezza) dà una riga in più
 per i tagli. Disposizione, nomi e se serve un volume d'uscita: decide Filippo.
 
-**Corrente** [stima]: ~0,4 A su ±18 V, cioè ~20 W: 18 V alternata da 2 A, a una semionda per ramo. Da simulare.
+**Corrente** [stima]: ~0,45 A per ramo: 18 V alternata da 2 A, a una semionda per ramo. Simulata (`pcb/alim/NOTE.md`).
 
 ## Costo
 
 <!-- COSTO -->
 | Voce | Qtà | Totale, IVA esclusa | Fonte | Note |
 |---|---|---|---|---|
-| **Elettronica** | | **287 € – 519 €** | | |
-| OPA1654, 4 amplificatori per chip | 38 | 61 € – 106 € | B | tagli 12, kill e somma 2, EQ e colore 18, LED e meter 6 |
-| OPA1612 e OPA1642, doppi | 12 | 66 € – 90 € | B | scheda LB 8, ricevitore 1, ingresso e uscita bilanciati 3 |
+| **Elettronica** | | **233 € – 444 €** | | |
+| OPA1654, 4 amplificatori per chip | 30 | 48 € – 84 € | B | sulle schede disegnate: 27; l'EQ a JFET ne voleva 3 in piu' |
+| OPA1612, doppi | 5 | 28 € – 38 € | B | uno per cella EQ |
+| TL072H, doppi | 6 | 2 € – 5 € | S | LED e meter |
 | JFET doppio abbinato LSK389 | 10 | 40 € – 80 € | B | celle dell'EQ |
 | CD74HC4053, interruttori dei tagli | 8 | 2 € – 5 € | V | Mouser da 0,35 a 0,63 $ |
 | orologio a 250 kHz, triangolo, 4 comparatori veloci | 1 | 5 € – 12 € | S |  |
 | condensatori 1 % dei tagli | 22 | 13 € – 44 € | S | C0G o film |
 | ADG1434, interruttori dei kill | 2 | 12 € – 20 € | B | come la scheda LA |
 | comparatori e logica dei kill, LED, LM3915 | 1 | 8 € – 18 € | S |  |
-| regolatori locali, LT3045 / LT3094 | 1 | 14 € – 22 € | B | piu' 78L/79L, LM317/337, BD139/140 |
+| regolatori locali, LM317L / LM337L | 10 | 9 € – 16 € | S | una coppia per TAGLIO, EQ e KILL |
 | trimmer multigiro | 12 | 10 € – 24 € | S |  |
 | altri passivi, diodi, ferriti (~520 pezzi) | 1 | 50 € – 85 € | S |  |
 | XLR Neutrik | 2 | 4 € – 9 € | B | ingresso, uscita |
@@ -78,9 +82,9 @@ per i tagli. Disposizione, nomi e se serve un volume d'uscita: decide Filippo.
 | manopole | 22 | 24 € – 66 € | S |  |
 | **Alimentazione** | | **33 € – 60 €** | | |
 | alimentatore a spina 18 V alternata, 2 A | 1 | 18 € – 32 € | S | letti ~14 € da 1 A e 24,90 $ il ricambio 18 V del dbx 266 |
-| raddrizzatori, condensatori, regolatori, presa, interruttore | 1 | 15 € – 28 € | S | nella scheda base |
-| **Circuiti stampati** | | **45 € – 85 €** | | |
-| 5 disegni da 100 x 100 mm, 5 copie l'uno | 5 | 20 € – 40 € | V | confronto prezzi pcbtools.eu: 4 $ a 2 strati, 8 $ a 4 strati |
+| raddrizzatori, condensatori, regolatori, presa, interruttore | 1 | 15 € – 28 € | S | scheda ALIM |
+| **Circuiti stampati** | | **57 € – 109 €** | | |
+| 8 disegni da 100 x 100 mm, 5 copie l'uno | 8 | 32 € – 64 € | V | confronto prezzi pcbtools.eu: 4 $ a 2 strati, 8 $ a 4 strati |
 | spedizione e dazio delle schede | 1 | 25 € – 45 € | S |  |
 | **Telaio** | | **147 € – 207 €** | | |
 | Modushop Slim Line 03/350, 3U, frontale 4 mm | 1 | 82 € – 82 € | V | lo spazio non e' un limite: si puo' salire a 4U |
@@ -94,9 +98,9 @@ per i tagli. Disposizione, nomi e se serve un volume d'uscita: decide Filippo.
 
 | Totale per un esemplare | IVA esclusa | IVA inclusa |
 |---|---|---|
-| se funziona al primo giro | 646 € – 1.152 € | **788 € – 1.406 €** |
-| con correzioni e ricambi | 723 € – 1.301 € | **882 € – 1.587 €** |
-| **versione scelta**: idem, con EQ a interruttori e kill comuni | 669 € – 1.193 € | **816 € – 1.456 €** |
+| se funziona al primo giro | 604 € – 1.101 € | **737 € – 1.343 €** |
+| con correzioni e ricambi | 681 € – 1.250 € | **831 € – 1.525 €** |
+| **versione scelta**: idem, con EQ a interruttori e kill comuni | 627 € – 1.142 € | **765 € – 1.393 €** |
 
 Risparmi delle due scelte, IVA inclusa: EQ con gli interruttori dei tagli 53 € – 108 €; kill con chip comuni 13 € – 24 €.
 <!-- /COSTO -->
@@ -124,7 +128,7 @@ I tre insieme: ~2.611 €, 4U.
 
 1. Una scheda TAGLIO montata, come schedina di prova: disturbo a 250 kHz, colpo della manopola, rumore vero.
 2. Pannello deciso da Filippo.
-3. Schede, ordine, montaggio, taratura.
+3. Ordine delle altre schede (già disegnate), montaggio, taratura.
 
 Generati da: `python3 preamp/costo.py`, `python3 preamp/blocchi.py`, `python3 preamp/totale.py`.
 Verificato in: conti sì / preventivi solo telaio e CD74HC4053 / banco no.

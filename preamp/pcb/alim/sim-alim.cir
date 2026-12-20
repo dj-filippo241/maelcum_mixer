@@ -1,0 +1,25 @@
+* ALIM del PREAMP: alimentatore a spina 18 V alternata 2 A, una semionda per ramo, 2 x 3300 uF, prima dei regolatori
+* Spina: EMF a vuoto 20,7 V efficaci e 1,35 ohm (18 V a 2 A, caduta 13 % [stima]); ku = rete 0,9 / 1 / 1,1
+* Carico: corrente costante, 0,45 A per ramo (conteggio in NOTE.md); 0,02 A = quasi a vuoto
+.model SS310 D(Is=20u N=1.1 Rs=0.06 Cjo=200p Bv=100)
+.step param k LIST 1 2 3 4
+.param ku={if(k==1,.9,if(k==2,1,1.1))}
+.param il={if(k==4,.02,.45)}
+Ve e 0 SINE(0 {20.7*1.4142*ku} 50)
+Rs e ac 1.35
+D1 ac rp SS310
+D2 rm ac SS310
+Cp rp cp 6600u
+Rcp cp 0 25m
+Cm rm cm 6600u
+Rcm cm 0 25m
+Bp rp 0 I={il}*limit(V(rp)/5,0,1)
+Bm 0 rm I={il}*limit(-V(rm)/5,0,1)
+.tran 0 1 .8 20u
+.meas tran pmin MIN V(rp)
+.meas tran pmax MAX V(rp)
+.meas tran mmin MAX V(rm)
+.meas tran irms RMS I(Rs)
+.meas tran ipk MAX I(D1)
+.meas tran iav AVG I(D1)
+.end

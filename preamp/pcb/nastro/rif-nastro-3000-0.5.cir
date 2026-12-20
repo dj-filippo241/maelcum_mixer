@@ -1,0 +1,117 @@
+* GENERATO da simula.py: non toccare a mano
+.model NJ310 NJF(Beta=5m Vto=-3 Lambda=6m Cgs=25p Cgd=4p Is=10f)
+.subckt OPAMP0 inp inn out
+* A0 1e5 con polo a 100 Hz (GBW 10 MHz) e clip ai rail anche sul nodo interno (niente windup): senza polo il passo collassa a 3 kHz (todo 245)
+G1 0 n1 value={1e-5*(V(inp)-V(inn))-1e-3*(V(n1)-limit(V(n1),-16,16))}
+R1 n1 0 1e10
+C1 n1 0 0.1592p
+E1 out 0 value={limit(V(n1),-16,16)}
+.ends OPAMP0
+.param amp=1.096
+.param th=0.5
+.param f=3000
+.param dur=0
+.param kt=0.206
+.param kl=0.1977
+.param gnmax=12
+* --- B9 ---
+.param fz=30
+.param fp=140
+.param fa=9000
+.param fb=10800
+.param rl=12
+.param rh=5
+.param nl=3
+.param fm=1000
+.param rt=3
+.param kvdb=-3.5
+* --- derivati ---
+.param gl={(fp/fz)*pow(10,-rl/nl/20)}
+.param gh={(fb/fa)*pow(10,-rh/20)}
+.param kv={pow(10,kvdb/20)}
+.param rel={10k*(fp/fz-1)}
+.param reh={10k*(fb/fa-1)}
+.param ret={10k*(rt-1)}
+.param rdh={10k*(1/gh-1)}
+.param rdl={10k*(gl-1)}
+.param rkb={10k*kv/(2-kv)}
+.param rot={1-pow(1-th,2.5)}
+.param gn={pow(10,gnmax*rot/20)}
+.param mt={0.85*rot}
+.param tstop={if(dur>0,dur,if(f<1000,1.5,0.5))}
+.param ts={if(f>5000,1/(f*200),1/(f*400))}
+.param t0={tstop-max(10/f,0.02)}
+Vcc vcc 0 DC 18
+V1 y1 0 SINE(0 {amp} {f})
+* --- enfasi: taglio dei bassi, 3 celle ---
+Re1 y1 e1 {rel}
+Ce1 y1 e1 {1/(6.2832*fz*rel)}
+Re1g e1 0 10k
+Xe1 e1 u1 u1 OPAMP0
+Re2 u1 e2 {rel}
+Ce2 u1 e2 {1/(6.2832*fz*rel)}
+Re2g e2 0 10k
+Xe2 e2 u2 u2 OPAMP0
+Re3 u2 e3 {rel}
+Ce3 u2 e3 {1/(6.2832*fz*rel)}
+Re3g e3 0 10k
+Xe3 e3 u3 u3 OPAMP0
+* --- enfasi: taglio dei super, 1 cella ---
+Re4 u3 e4 {reh}
+Re4g e4 e4c 10k
+Ce4 e4c 0 {1/(6.2832*fb*10k)}
+Xe4 e4 u4 u4 OPAMP0
+* --- enfasi: inclinazione dei medi (polo fm, zero fm*rt), diretta nella spinta ---
+Re5 u4 u {ret}
+Re5g u e5c 10k
+Ce5 e5c 0 {1/(6.2832*fm*rt*10k)}
+* --- spinta ideale con clip ai rail (come B8, nastro-bande.cir): l op-amp con limit() collassa il passo (t9a) ---
+Bsp pre 0 V=limit({gn}*V(u),-16,16)
+Rtg pre gate 10k
+J1 drain gate s1 NJ310
+Rd vcc drain 1.5k
+Rsu s1 s2 150
+Rsb s2 0 900
+Cb s2 0 2200u
+Cta drain tac 10u
+Rts tac tn {10k/kt}
+Rtf tn wn {10k*kl/kt}
+Xtn 0 tn wn OPAMP0
+* --- de-enfasi dei super, 1 cella passiva (nel + dello stadio dopo) ---
+Rd1 wn d1 {rdh}
+Rd1g d1 d1c 10k
+Cd1 d1c 0 {1/(6.2832*fa*10k)}
+* --- inclinazione inversa (non invertente: zero fm, polo fm*rt, HF rt) ---
+Rd2f w2 d2n {ret}
+Rd2g d2n d2c 10k
+Cd2 d2c 0 {1/(6.2832*fm*rt*10k)}
+Xd2 d1 d2n w2 OPAMP0
+* --- de-enfasi dei bassi, 3 celle (non invertenti) ---
+Rd3g d3n 0 10k
+Rd3f w3 d3n {rdl}
+Cd3f w3 d3n {gl/(6.2832*fp*rdl)}
+Xd3 w2 d3n w3 OPAMP0
+Rd4g d4n 0 10k
+Rd4f w4 d4n {rdl}
+Cd4f w4 d4n {gl/(6.2832*fp*rdl)}
+Xd4 w3 d4n w4 OPAMP0
+Rd5g d5n 0 10k
+Rd5f w d5n {rdl}
+Cd5f w d5n {gl/(6.2832*fp*rdl)}
+Xd5 w4 d5n w OPAMP0
+* --- d = kv*w - y1 (differenziale 4 R; partitore 10k / rkb sul +) ---
+Rx1 w xp 10k
+Rx2 xp 0 {rkb}
+Rx3 y1 xn 10k
+Rx4 xn d 10k
+Xx xp xn d OPAMP0
+* --- miscela ---
+Bm m 0 V=V(y1)+{mt}*V(d)
+
+Ey y 0 m 0 1
+.options noopiter cshunt=1e-15
+.tran 0 0.6 0.58 8.33333e-07
+.step param amp LIST 0.549 1.735
+.meas tran rm RMS V(y)
+.four 3000 8 V(y)
+.end

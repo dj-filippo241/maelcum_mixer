@@ -1,0 +1,30 @@
+* GENERATO da simula_io_led.py: non toccare a mano
+.include ../../../sim/lib/opamp-audio.inc
+.model D4148 D(Is=2.52n Rs=0.568 N=1.752 Cjo=4p M=0.4 tt=20n)
+.include ../../../sim/five-way/led-livello.inc
+VP vp 0 18
+VM vm 0 -18
+V5 v5 0 5
+R_R3 vp VR 158k
+R_R4 VR VY 12.7k
+R_R5 VY VG 12.4k
+R_R6 VG 0 402
+C_C4 VR 0 100n
+C_C5 VY 0 100n
+C_C6 VG 0 100n
+R_R9 L1 I1 24k
+R_R10 I1 0 10k
+R_R11 O1 A1 1k
+D_D1 A1 H1 D4148
+C_C10 O1 H1 47p
+R_R12 H1 0 3meg
+C_C11 H1 0 100n
+Rkill BAND L1 1k
+Bb BAND 0 V=sin(6283.2*time)*1.0954*pow(10,(-24+48*time/.8)/20)
+X1A I1 H1 O1 vp vm OPDETC
+X1B H1 E1 E1 vp vm OPDETC
+.tran 0 .8 0 20u
+.meas tran tVG FIND time WHEN V(E1)=V(VG) RISE=1
+.meas tran tVY FIND time WHEN V(E1)=V(VY) RISE=1
+.meas tran tVR FIND time WHEN V(E1)=V(VR) RISE=1
+.end

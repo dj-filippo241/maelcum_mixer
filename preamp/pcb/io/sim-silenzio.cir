@@ -1,0 +1,35 @@
+* GENERATO da simula_io_led.py: non toccare a mano
+.include ../../../sim/lib/opamp-audio.inc
+.model D4148 D(Is=2.52n Rs=0.568 N=1.752 Cjo=4p M=0.4 tt=20n)
+R_R21 ACS ACI 91k
+R_R22 ACI 0 100k
+C_C16 ACI 0 470n
+R_R23 vp V9 20k
+R_R24 V9 V3 13.3k
+R_R25 V3 0 6.65k
+R_R26 vp TI 1meg
+C_C17 TI 0 2.2u
+R_R27 TI TD 100
+R_R28 vp G 22k
+R_R29 G 0 22k
+C_C19 G 0 10n
+R_R30 vp KP 680
+VP vp 0 PWL(0 0 60m 18 4.09 18 4.3 0)
+Ve ac 0 SINE(0 26 50 0 0 0 200)
+Da ac acd D4148
+Ra acd ACS 10k
+Dk KD KP D4148
+Rcoil KP cc 1315
+Lcoil cc KD .5
+.model CMP SW(Ron=60 Roff=1g Vt=0 Vh=-1m)
+.model MOS SW(Ron=3 Roff=1g Vt=2.2 Vh=-.2)
+Sq KD 0 G 0 MOS
+Sc1 TD 0 V3 ACI CMP
+Sc7 G 0 V9 TI CMP
+.tran 0 4.6 0 50u uic
+.meas tran on FIND time WHEN I(Lcoil)=7m RISE=1
+.meas tran ion AVG I(Lcoil) FROM 3 TO 3.9
+.meas tran volte MIN I(Lcoil) FROM 2.2 TO 4
+.meas tran off FIND time WHEN I(Lcoil)=1m FALL=LAST
+.meas tran vpoff FIND V(vp) WHEN I(Lcoil)=1m FALL=LAST
+.end

@@ -1,0 +1,148 @@
+{
+ "modulo": "alim",
+ "componenti": 46,
+ "reti": 13,
+ "controllo_netlist": [],
+ "erc": {
+  "warning/isolated_pin_label": 2
+ },
+ "reti_diverse_schema": [],
+ "routing": {
+  "ok": true,
+  "aperti": {
+   "AGND": 2
+  },
+  "tentativi": 1
+ },
+ "drc": {
+  "violations/warning/silk_edge_clearance": 2,
+  "violations/warning/silk_overlap": 3
+ },
+ "controllo_audio": {
+  "regole": {
+   "A1": [
+    {
+     "regola": "A1",
+     "oggetto": "U2.3 (-18V)",
+     "misura": 16.98,
+     "soglia": 3.0,
+     "nota": "pad-pad verso C10, pista 18.5 mm"
+    },
+    {
+     "regola": "A1",
+     "oggetto": "U1.2 (+18V)",
+     "misura": 17.71,
+     "soglia": 3.0,
+     "nota": "pad-pad verso C9, pista 28.2 mm"
+    }
+   ],
+   "A2": [
+    {
+     "regola": "A2",
+     "oggetto": "ADJ+",
+     "misura": 41.58,
+     "soglia": 25.0,
+     "nota": "lunghezza di pista (mm)"
+    }
+   ],
+   "A3": [
+    {
+     "regola": "A3",
+     "oggetto": "R2.2 (ADJ+)",
+     "misura": 8.88,
+     "soglia": 6.0,
+     "nota": "dal pin U1.1, pista 41.3 mm"
+    },
+    {
+     "regola": "A3",
+     "oggetto": "C5.1 (ADJ+)",
+     "misura": 9.7,
+     "soglia": 6.0,
+     "nota": "dal pin U1.1, pista 11.2 mm"
+    },
+    {
+     "regola": "A3",
+     "oggetto": "R3.1 (ADJ+)",
+     "misura": 12.66,
+     "soglia": 6.0,
+     "nota": "dal pin U1.1, pista 18.3 mm"
+    },
+    {
+     "regola": "A3",
+     "oggetto": "C6.2 (ADJ-)",
+     "misura": 11.81,
+     "soglia": 6.0,
+     "nota": "dal pin U2.1, pista 12.0 mm"
+    },
+    {
+     "regola": "A3",
+     "oggetto": "R5.1 (ADJ-)",
+     "misura": 15.01,
+     "soglia": 6.0,
+     "nota": "dal pin U2.1, pista 16.6 mm"
+    },
+    {
+     "regola": "A3",
+     "oggetto": "R4.2 (ADJ-)",
+     "misura": 14.73,
+     "soglia": 6.0,
+     "nota": "dal pin U2.1, pista 20.9 mm"
+    }
+   ],
+   "A4": [],
+   "A5": []
+  },
+  "misure": {
+   "alimentazioni": [
+    "+18V",
+    "-18V"
+   ],
+   "regolatori": [],
+   "reti_sensibili": 2,
+   "A1_padpad_max_mm": [
+    17.71,
+    "U1.2 (+18V) -> C9"
+   ],
+   "A1_pista_max_mm": [
+    28.25,
+    "U1.2 (+18V) -> C9"
+   ],
+   "A2_lunghezza_max_mm": [
+    41.58,
+    "ADJ+"
+   ],
+   "A2_via_max": [
+    0,
+    ""
+   ],
+   "A3_distanza_max_mm": [
+    15.01,
+    "R5.1 -> U2.1 (ADJ-)"
+   ],
+   "A4_cm_max_pf": [
+    0.0,
+    ""
+   ],
+   "A5_distanza_min_mm": [
+    99.0,
+    ""
+   ]
+  },
+  "conteggio": {
+   "A1": 2,
+   "A2": 1,
+   "A3": 6,
+   "A4": 0,
+   "A5": 0
+  }
+ },
+ "bom": "bom.csv",
+ "note": [
+  "fanout di massa: 10 via, 0 senza posto libero",
+  "piste fra pad gemelli: 1",
+  "Freerouting (alim, 4 tentativi al più): giro 1 (-mp 40): Freerouting chiuso, DRC 0 aperti, errori 0"
+ ],
+ "esito": "PASSA",
+ "errori": [],
+ "peggiorato": []
+}

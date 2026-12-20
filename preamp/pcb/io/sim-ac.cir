@@ -1,0 +1,76 @@
+* GENERATO da simula_io_led.py: non toccare a mano
+.include ../../../sim/lib/opamp-audio.inc
+.model D4148 D(Is=2.52n Rs=0.568 N=1.752 Cjo=4p M=0.4 tt=20n)
+.subckt OPL p n o
+E1 a 0 p n 1e6
+R1 a b 5005
+C1 b 0 1.59u
+E2 o 0 b 0 1
+.ends
+VP vp 0 18
+VM vm 0 -18
+R_FB1 XH AH .2
+C_C3 AH CHASSIS 100p
+C_C4 AH BH 22u
+R_R1 BH PH 470
+R_R2 BH 0 100k
+D_D1 PH vp D4148
+D_D2 vm PH D4148
+R_FB2 XC AFREDDO .2
+C_C5 AFREDDO CHASSIS 100p
+C_C6 AFREDDO BC 22u
+R_R3 BC PC 470
+R_R4 BC 0 100k
+D_D3 PC vp D4148
+D_D4 vm PC D4148
+C_C7 PH PC 220p
+R_R5 CHASSIS 0 10
+C_C8 CHASSIS 0 100n
+R_R6 QC DM 10k
+R_R7 DM VD 10k
+R_R8 QH DP 10k
+R_R9 DP 0 10k
+R_R10 VX VOLM 5.1k
+R_R11 VOLM VB 10.2k
+C_C11 VOLM VB 100p
+R_R12 VB SEND 22
+R_R13 VW VB 1meg
+R_R14 RET CM 20k
+R_R15 CM OC 10k
+R_R16 OC HM 10k
+R_R17 HM OH 10k
+R_R18 RET 0 1meg
+R_R19 OC ZC 47
+R_R20 OH ZH 47
+R_FB3 WH YH .2
+C_C14 YH CHASSIS 100p
+R_FB4 WC YC .2
+C_C15 YC CHASSIS 100p
+XU1A PH QH QH OPL
+XU1B PC QC QC OPL
+XU1C DP DM VD OPL
+XU1D VW VX VX OPL
+XU2A 0 VOLM VB OPL
+XU2B 0 CM OC OPL
+XU2C 0 HM OH OPL
+XU2D 0 SPARE SPARE OPL
+Rk1 WH ZH .1
+Rk2 WC ZC .1
+.step param kk 1 5 1
+.param x={if(kk==1,1,if(kk==3,.5,if(kk==4,0,.75)))}
+Rp1 VD VW {10k*(1-x)+1}
+Rp2 VW VB {10k*x+1}
+Vg g 0 AC 1
+Eh XH 0 g 0 {if(kk==5,1,.5)}
+Ec XC 0 g 0 {if(kk==5,1.0,-.5)}
+Ex RET 0 SEND 0 -1
+Eo o 0 YH YC 1
+Rl YH YC 10k
+.ac dec 20 5 1meg
+.meas ac g20 FIND V(o) AT 20
+.meas ac g50 FIND V(o) AT 50
+.meas ac g1k FIND V(o) AT 1000
+.meas ac g20k FIND V(o) AT 20000.0
+.meas ac g200k FIND V(o) AT 200000.0
+.meas ac mx MAX mag(V(o)) FROM 10 TO 1meg
+.end

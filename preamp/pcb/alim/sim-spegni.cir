@@ -1,0 +1,20 @@
+* ALIM: quanto durano i +-18 V dopo che si stacca la spina (a rete 90 %), contro il tempo del rivelatore di silenzio
+.model SS310 D(Is=20u N=1.1 Rs=0.06 Cjo=200p Bv=100)
+.model D4148 D(Is=2.52n Rs=0.568 N=1.752 Cjo=4p M=0.4 tt=20n)
+Ve e 0 SINE(0 {20.7*1.4142*.9} 50 0 0 0 25)
+Rs e ac 1.35
+Rperdita ac 0 1k
+D1 ac rp SS310
+Cp rp 0 6600u
+Bp rp 0 I=.45*limit(V(rp)/5,0,1)
+* rivelatore: D, 100k/100k, 1u (IO)
+D3 ac aa D4148
+R1 aa acd 100k
+R2 acd 0 100k
+C1 acd 0 470n
+.tran 0 .8 0 20u
+.meas tran tsil FIND time WHEN V(acd)=4.5 FALL=LAST
+.meas tran trail FIND time WHEN V(rp)=19.9 FALL=LAST
+.meas tran acmin MIN V(acd) FROM .4 TO .5
+.meas tran rpmin MIN V(rp) FROM .4 TO .5
+.end

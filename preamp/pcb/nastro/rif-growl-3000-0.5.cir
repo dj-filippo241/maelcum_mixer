@@ -1,0 +1,90 @@
+* GENERATO da simula.py: non toccare a mano
+.model D4148 D(Is=2.52n Rs=0.568 N=1.752 Cjo=4p M=0.4 tt=20n)
+.subckt OPAMP0 inp inn out
+* A0 1e5 con polo a 100 Hz (GBW 10 MHz) e clip ai rail anche sul nodo interno (niente windup): senza polo il passo collassa a 3 kHz (todo 245)
+G1 0 n1 value={1e-5*(V(inp)-V(inn))-1e-3*(V(n1)-limit(V(n1),-16,16))}
+R1 n1 0 1e10
+C1 n1 0 0.1592p
+E1 out 0 value={limit(V(n1),-16,16)}
+.ends OPAMP0
+.param amp=0.549
+.param th=0.5
+.param f=3000
+.param fl=250
+.param fm=2500
+.param gLmax=20
+.param rfl=47k
+.param rsl=470
+.param kL=0.9
+.param gMmax=6
+.param rfm=10k
+.param rsm=4.7k
+.param kM={1/(rfm/10k*pow(10,gMmax/20))}
+.param gL={pow(10,gLmax*th/20)}
+.param gM={pow(10,gMmax*th/20)}
+.param tstop={if(f<200,3,0.5)}
+.param ts={if(f<200,1/(f*2000),if(f>5000,1/(f*200),1/(f*400)))}
+.param t0={tstop-max(10/f,0.02)}
+V1 x 0 SINE(0 {amp} {f})
+
+* --- LP4: due Sallen-Key a fl ---
+Ra1 x a1 10k
+Ra2 a1 a2 10k
+Ca1 a1 lp1 {1.4142/(6.2832*fl*10k)}
+Ca2 a2 0 {0.7071/(6.2832*fl*10k)}
+Xa a2 lp1 lp1 OPAMP0
+Rb1 lp1 b1 10k
+Rb2 b1 b2 10k
+Cb1 b1 low {1.4142/(6.2832*fl*10k)}
+Cb2 b2 0 {0.7071/(6.2832*fl*10k)}
+Xb b2 low low OPAMP0
+* --- rest = x - low ---
+Rr1 x rp 10k
+Rr2 rp 0 10k
+Rr3 low rn 10k
+Rr4 rn rest 10k
+Xr rp rn rest OPAMP0
+* --- mid = LP1 a fm ---
+Rm1 rest mc 10k
+Cm1 mc 0 {1/(6.2832*fm*10k)}
+Xm mc mid mid OPAMP0
+* --- clipper del basso (invertente) ---
+Rli low lgn {10k/gL}
+Rlf lgn lout {rfl}
+Dla lgn la1 D4148
+Rla la1 lout {rsl}
+Dlb1 lout lb1 D4148
+Dlb2 lb1 lb2 D4148
+Dlb3 lb2 lb3 D4148
+Rlb lb3 lgn {rsl}
+Xl 0 lgn lout OPAMP0
+* --- clipper dei medi (invertente, 3+3) ---
+Rmi mid mgn {10k/gM}
+Rmf mgn mout {rfm}
+Dma1 mgn ma1 D4148
+Dma2 ma1 ma2 D4148
+Dma3 ma2 ma3 D4148
+Rma ma3 mout {rsm}
+Dmb1 mout mb1 D4148
+Dmb2 mb1 mb2 D4148
+Dmb3 mb2 mb3 D4148
+Rmb mb3 mgn {rsm}
+Xmc 0 mgn mout OPAMP0
+* --- d = kL*HP(clipL) - low + kM*HP(clipM) - mid ---
+Clc lout lac {kL/(6.2832*10k)}
+Rls lac dn {10k/kL}
+Cmc mout mac {kM/(6.2832*10k)}
+Rms mac dn {10k/kM}
+Rll low dn 10k
+Rmm mid dn 10k
+Rdo dn dg 10k
+Xd 0 dn dg OPAMP0
+By y 0 V=V(x)+{pow(th,1.74)}*V(dg)
+
+
+.options noopiter cshunt=1e-15
+.tran 0 0.6 0.58 8.33333e-07
+.step param amp LIST 0.549 1.735
+.meas tran rm RMS V(y)
+.four 3000 8 V(y)
+.end

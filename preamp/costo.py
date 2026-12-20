@@ -6,15 +6,16 @@ import os
 IVA = 1.22
 G = {
  "Elettronica": [
-  ("OPA1654, 4 amplificatori per chip", 38, 1.60, 2.80, "B", "tagli 12, kill e somma 2, EQ e colore 18, LED e meter 6"),
-  ("OPA1612 e OPA1642, doppi", 12, 5.50, 7.50, "B", "scheda LB 8, ricevitore 1, ingresso e uscita bilanciati 3"),
+  ("OPA1654, 4 amplificatori per chip", 30, 1.60, 2.80, "B", "sulle schede disegnate: 27; l'EQ a JFET ne voleva 3 in piu'"),
+  ("OPA1612, doppi", 5, 5.50, 7.50, "B", "uno per cella EQ"),
+  ("TL072H, doppi", 6, .40, .90, "S", "LED e meter"),
   ("JFET doppio abbinato LSK389", 10, 4, 8, "B", "celle dell'EQ"),
   ("CD74HC4053, interruttori dei tagli", 8, .30, .60, "V", "Mouser da 0,35 a 0,63 $"),
   ("orologio a 250 kHz, triangolo, 4 comparatori veloci", 1, 5, 12, "S", ""),
   ("condensatori 1 % dei tagli", 22, .60, 2.00, "S", "C0G o film"),
   ("ADG1434, interruttori dei kill", 2, 6, 10, "B", "come la scheda LA"),
   ("comparatori e logica dei kill, LED, LM3915", 1, 8, 18, "S", ""),
-  ("regolatori locali, LT3045 / LT3094", 1, 14, 22, "B", "piu' 78L/79L, LM317/337, BD139/140"),
+  ("regolatori locali, LM317L / LM337L", 10, .90, 1.60, "S", "una coppia per TAGLIO, EQ e KILL"),
   ("trimmer multigiro", 12, .80, 2.00, "S", ""),
   ("altri passivi, diodi, ferriti (~520 pezzi)", 1, 50, 85, "S", ""),
   ("XLR Neutrik", 2, 1.80, 4.50, "B", "ingresso, uscita"),
@@ -26,9 +27,9 @@ G = {
   ("manopole", 22, 1.10, 3.00, "S", "")],
  "Alimentazione": [
   ("alimentatore a spina 18 V alternata, 2 A", 1, 18, 32, "S", "letti ~14 € da 1 A e 24,90 $ il ricambio 18 V del dbx 266"),
-  ("raddrizzatori, condensatori, regolatori, presa, interruttore", 1, 15, 28, "S", "nella scheda base")],
+  ("raddrizzatori, condensatori, regolatori, presa, interruttore", 1, 15, 28, "S", "scheda ALIM")],
  "Circuiti stampati": [
-  ("5 disegni da 100 x 100 mm, 5 copie l'uno", 5, 4, 8, "V", "confronto prezzi pcbtools.eu: 4 $ a 2 strati, 8 $ a 4 strati"),
+  ("8 disegni da 100 x 100 mm, 5 copie l'uno", 8, 4, 8, "V", "confronto prezzi pcbtools.eu: 4 $ a 2 strati, 8 $ a 4 strati"),
   ("spedizione e dazio delle schede", 1, 25, 45, "S", "")],
  "Telaio": [
   ("Modushop Slim Line 03/350, 3U, frontale 4 mm", 1, 82, 82, "V", "lo spazio non e' un limite: si puo' salire a 4U"),
