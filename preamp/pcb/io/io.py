@@ -39,6 +39,9 @@ opa4(d, "U2", ("AGND", "VM", "VB"), ("AGND", "CM", "OC"), ("AGND", "HM", "OH"), 
 d.part("K", "Relay:G6K-2", "G6K-2F DC12", "Relay_SMD:Relay_DPDT_Omron_G6K-2F", {1: "KP", 8: "KD", 3: "WH", 4: "ZH", 2: "AGND", 6: "WC", 5: "ZC", 7: "AGND"}, ref="K1", place=(24, 72, 0), note="a riposo l'uscita e' a massa; bobina da verificare sul datasheet: ~1,3 k")
 for t, y in (("H", 54), ("C", 61)):
     f("FB", "Device:FerriteBead_Small", "600R 1206", "Inductor_SMD:L_1206_3216Metric", "W" + t, "Y" + t, 18, y); f("C", "Device:C", "100p C0G", C08, "Y" + t, "CHASSIS", 18, y + 3.3)
+d.block = "PROTEZIONE USCITA: 48 V di un ingresso microfonico (THAT 1646, fig. 8)"
+for k, (a, b) in enumerate((("WH", "+18V"), ("-18V", "WH"), ("WC", "+18V"), ("-18V", "WC"))):
+    d.part("D", "Device:D", "S1M", "Diode_SMD:D_SMA", {1: b, 2: a}, ref="D%d" % (90 + k), place=(27, 50 + 3.8 * k, 0), note="uscita verso le alimentazioni")
 d.block = "SILENZIO"
 d.Rf("ACS", "ACI", "91k", 82, 88); d.Rf("ACI", "AGND", "100k", 76, 88); f("C", "Device:C", "470n 25V X7R", C12, "ACI", "AGND", 70, 88)
 d.Rf("+18V", "V9", "20k 1%", 45, 88); d.Rf("V9", "V3", "13.3k 1%", 39, 88); d.Rf("V3", "AGND", "6.65k 1%", 33, 88)

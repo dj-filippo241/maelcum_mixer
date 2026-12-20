@@ -72,6 +72,7 @@ class Scheda(DesignRiprova):
         f("C", C, "1u 50V X7R", C12, "+18V", "AGND", 34.5, 7, 90); f("C", C, "1u 50V X7R", C12, "AGND", "-18V", 68.5, 7, 90)
         f("C", C, "10u 16V X7R", C12, "+4V5", "AGND", 46.9, 7, 90); f("C", C, "10u 16V X7R", C12, "AGND", "-4V5", 56.1, 7, 90)
         self.part("C", "Device:C_Polarized", "10u 25V", "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm", {1: "AGND", 2: "-4V5"}, ref="C90", place=(51.5, 7, 0), note="elettrolitico: il LM337L lo chiede per non oscillare (TI SNVS780E); coi soli ceramici no")
+        self.part("C", "Device:C_Polarized", "10u 25V", "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm", {1: "+4V5", 2: "AGND"}, ref="C91", place=(51.5, 13.5, 0), note="smorza il LM317L coi ceramici (onsemi LM317L, External Capacitors)")
     def hc(self, ref, a, b, c, gates, note=""):
         """a, b, c = (comune, contatto attivo, contatto a riposo)"""
         self.part("U", HC4053, "CD74HC4053M96", "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm", {

@@ -2,7 +2,8 @@
 
 Chiesto da Filippo prima di ordinare. Guardate TAGLIO, ALIM, IO, e in breve CELLA EQ e KILL. GROWL, NASTRO e LED no.
 Confronto, non copia. Niente è provato al banco. **I tre errori qui sotto sono corretti** col sì di Filippo (2026-12-20): ALIM, IO, TAGLIO,
-CELLA EQ e KILL rifatte, tutte PASSA. Le colonne «Noi» descrivono le schede di prima. I dubbi 4-8 restano aperti.
+CELLA EQ e KILL rifatte, tutte PASSA. Le colonne «Noi» descrivono le schede di prima. Dei dubbi, il 7 è chiuso coi quattro
+diodi (D90-D93); 4, 5, 6 e 8 restano aperti.
 
 **Limite.** Non ho trovato un progetto pubblicato con tagli a resistenze commutate come i nostri, né una PCB aperta di un preamp dub a 5 bande.
 La ricerca è stata breve: «non trovato» non vuol dire che non esista. La TAGLIO è quindi confrontata a pezzi (orologio, interruttori, layout).
@@ -18,7 +19,7 @@ La ricerca è stata breve: «non trovato» non vuol dire che non esista. La TAGL
 Correzioni fatte:
 1. ALIM: massa dei picchi separata (J1 e i quattro 3300 uF), unita alla massa pulita in un punto solo, dopo i condensatori.
 2. Un elettrolitico da 10-47 uF fra -4V5 e massa vicino a U9, su tre disegni.
-   Non fatto, fuori dal sì di Filippo: lo stesso sul +4V5, dove onsemi dice che certi valori di capacità fanno «ringing» [5].
+   Fatto anche sul +4V5 (C91, secondo sì di Filippo), dove onsemi dice che certi valori di capacità fanno «ringing» [5].
 3. IO: un'area larga per CHASSIS fra i due connettori, e un filo corto dal piedino 1 di ogni XLR al metallo del telaio.
 
 ## Dubbi da provare al banco

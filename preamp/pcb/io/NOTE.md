@@ -26,3 +26,9 @@ Prove: `../simula_io_led.py`.
 - I fori H1 e H3 (lato XLR) hanno la corona a CHASSIS: distanziale **di metallo** sul fondo del telaio, senza vernice sotto. H2 e H4 liberi.
 - Cablaggio: dal piedino 1 di ogni XLR un filo corto al metallo del telaio, accanto al connettore, oltre al filo verso J2 e J3.
 - Rifatta: PASSA. Guadagni di INGRESSO uguali a prima.
+
+## Protezione dell'uscita (sì di Filippo, 2026-12-20)
+
+D90-D93, quattro S1M dai due fili d'uscita alle alimentazioni, come nella fig. 8 del THAT 1606/1646: se l'uscita finisce in un ingresso
+microfonico coi 48 V, la scarica va ai condensatori di alimentazione e non all'op-amp. Simulata in uso normale: guadagni uguali e nessuna
+distorsione aggiunta a +20 dBu. La scarica dei 48 V non è simulata. Rifatta: PASSA.

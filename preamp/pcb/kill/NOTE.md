@@ -64,3 +64,6 @@ Rifare: `<python di KiCad> preamp/pcb/kill/kill.py`, poi `simula.py` e `sim/run_
 
 C90, elettrolitico da 10 uF 25 V, fra massa e -4V5 accanto a U9: il LM337L lo chiede per non oscillare (TI SNVS780E). Prima c'erano solo
 ceramici. C5 e C6 spostati di 0,6 mm per fargli posto; le sigle degli altri pezzi non cambiano. Rifatta: PASSA. Prove: `../../confronto-schede.md`.
+
+C91, lo stesso elettrolitico fra +4V5 e massa (sì di Filippo, 2026-12-20): smorza il LM317L coi ceramici. In uscita ci sono ora 20 uF:
+sopra 10 uF onsemi consiglia un diodo da uscita a ingresso, per un ingresso messo in corto. Non c'è: a 4,5 V l'energia è poca [valutazione mia].

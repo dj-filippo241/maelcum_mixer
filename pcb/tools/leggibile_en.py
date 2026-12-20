@@ -305,6 +305,7 @@ BLOCKS = {
     "REGOLATORI +-18 V": "MAIN RAIL REGULATORS",
     "USCITE: due schede per uscita": "OUTPUTS: two boards per connector",
     "INGRESSO BILANCIATO": "BALANCED INPUT",
+    "PROTEZIONE USCITA: 48 V di un ingresso microfonico (THAT 1646, fig. 8)": "OUTPUT PROTECTION: 48 V phantom from a microphone input (THAT 1646, fig. 8)",
     "VOLUME e USCITA BILANCIATA": "LEVEL and BALANCED OUTPUT",
     "SILENZIO": "MUTE",
     "METER": "METER",
