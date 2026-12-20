@@ -18,7 +18,7 @@ button:hover{border-color:var(--sec)}
 button:disabled{opacity:.45;cursor:default}
 #barra{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0 10px}
 #scegli,#play{background:var(--oro);color:var(--nero);border-color:var(--oro)}
-#nome{flex:1 1 200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#nome{cursor:pointer;flex:1 1 200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #tempo{font-variant-numeric:tabular-nums;color:var(--sec)}
 #pos{width:100%;accent-color:var(--oro);margin:0 0 18px}
 #stato{min-height:24px;margin-bottom:8px;color:var(--oro)}
@@ -46,11 +46,11 @@ body.sopra main{outline:3px dashed var(--oro);outline-offset:-8px}
 <body>
 <main>
 <h1>Prova del preamp</h1>
-<p>Carica un brano e suona il preamp mono. I quattro tagli si muovono anche trascinando le linee sul grafico.</p>
+<p>Trascina un brano sulla pagina, oppure premi Play per il riddim di prova. I quattro tagli si muovono anche trascinando le linee sul grafico.</p>
 <div id="barra">
 <button id="scegli" type="button">Scegli un brano</button><input id="file" type="file" accept="audio/*,.aif,.aiff,.flac,.wav,.mp3,.m4a" hidden>
-<button id="play" type="button" disabled>Play</button>
-<span id="nome">Nessun brano. Puoi anche trascinarlo qui.</span><span id="tempo"></span>
+<button id="play" type="button">Play</button><button id="capo" type="button" disabled>Da capo</button>
+<span id="nome" title="Clic per caricare un brano">riddim di prova</span><span id="tempo"></span>
 </div>
 <input id="pos" type="range" min="0" max="1000" value="0" disabled aria-label="Posizione nel brano">
 <div id="stato" role="status"></div>
@@ -1253,6 +1253,74 @@ const testo=k=>{const v=p[k],i=+k[2]-1;
  if(k[0]==="t")return hz(tA(i,v));if(k[0]==="g")return v<.5?"chiuso":segno(20*Math.log10(guad(i,v)))+" dB";
  if(k[0]==="p")return hz(fpos(i,v));return"Q "+virg(1/kappa(v),1)};
 
+function riddim(fs) {
+  const bpm = 75, battito = 60 / bpm, n = Math.round(fs * battito * 16);
+  const st = () => [new Float32Array(n), new Float32Array(n)];
+  const tr = [st(), st(), st(), st()];
+  const nota = (m) => 440 * Math.pow(2, (m - 69) / 12);
+  const metti = (t, i, durata, f) => {
+    const a = Math.round(t * fs), b = Math.min(n, a + Math.round(durata * fs));
+    for (let k = a; k < b; k++) {
+      const v = f((k - a) / fs);
+      tr[i][0][k] += v;
+      tr[i][1][k] += v;
+    }
+  };
+  let seme = 1;
+  const rnd = () => ((seme = (seme * 16807) % 2147483647) / 2147483647) * 2 - 1;
+  const accordi = [[57, 60, 64], [62, 65, 69], [64, 67, 71], [57, 60, 64]];
+  const bassi = [[45, 45, 48, 45, 43], [50, 50, 53, 50, 48], [52, 52, 55, 52, 50], [45, 45, 48, 50, 52]];
+  const tempiB = [0, 0.75, 1.5, 2, 3];
+  const melodia = [[69, 0], [72, 1.5], [71, 2.5], [67, 3], [69, 8], [64, 10], [67, 11.5], [69, 12]];
+  for (let bar = 0; bar < 4; bar++) {
+    const t0 = bar * 4 * battito;
+    // one drop: cassa e rullante sul terzo battito, charleston in ottavi
+    metti(t0 + 2 * battito, 0, 0.5, (t) => Math.sin(2 * Math.PI * (45 * t + 40 * (1 - Math.exp(-t * 30)) / 30)) * Math.exp(-t * 7));
+    metti(t0 + 2 * battito, 0, 0.18, (t) => rnd() * 0.5 * Math.exp(-t * 25) + Math.sin(2 * Math.PI * 190 * t) * 0.3 * Math.exp(-t * 30));
+    for (let h = 0; h < 8; h++) {
+      let prec = 0;
+      metti(t0 + h * battito * 0.5, 0, 0.05, () => {
+        const x = rnd();
+        const y = x - prec;
+        prec = x;
+        return y * 0.12;
+      });
+    }
+    bassi[bar].forEach((m, j) => {
+      const f = nota(m);
+      metti(t0 + tempiB[j] * battito, 1, battito * 0.7, (t) =>
+        (Math.sin(2 * Math.PI * f * t) + 0.25 * Math.sin(4 * Math.PI * f * t)) * Math.min(1, t * 200) * Math.exp(-t * 2));
+    });
+    for (let s = 0; s < 4; s++) {
+      metti(t0 + (s + 0.5) * battito, 2, 0.16, (t) => {
+        let v = 0;
+        for (const m of accordi[bar]) {
+          const f = nota(m);
+          v += Math.sin(2 * Math.PI * f * t) + 0.4 * Math.sin(4 * Math.PI * f * t) + 0.2 * Math.sin(6 * Math.PI * f * t);
+        }
+        return v * Math.exp(-t * 22);
+      });
+    }
+  }
+  for (const [m, b] of melodia) {
+    const f = nota(m + 12);
+    metti(b * battito, 3, battito * 1.2, (t) => {
+      const ph = 2 * Math.PI * f * t + 0.03 * Math.sin(2 * Math.PI * 5.5 * t) * f / 5.5 * 0.05;
+      return (Math.sin(ph) + 0.33 * Math.sin(3 * ph) + 0.2 * Math.sin(5 * ph)) * Math.min(1, t * 30) * Math.exp(-t * 1.5);
+    });
+  }
+  for (const [L, R] of tr) {
+    let p = 0;
+    for (const v of L) p = Math.max(p, Math.abs(v));
+    const g = 0.355 / (p || 1);
+    for (let k = 0; k < n; k++) {
+      L[k] *= g;
+      R[k] *= g;
+    }
+  }
+  return tr;
+}
+
 // suono
 let ctx=null,nodo=null,suona=false,durata=0,trascino=false;
 const manda=m=>nodo?.port.postMessage(m);
@@ -1292,10 +1360,16 @@ async function carica(f){
   if(a.sampleRate!==48000){const o=new OfflineAudioContext(a.numberOfChannels,Math.ceil(a.duration*48000),48000),s=o.createBufferSource();s.buffer=a;s.connect(o.destination);s.start();a=await o.startRendering()}
   const n=Math.min(2,a.numberOfChannels),x=new Float32Array(a.length);
   for(let c=0;c<n;c++){const y=a.getChannelData(c);for(let k=0;k<x.length;k++)x[k]+=y[k]/n}
-  durata=a.duration;nodo.port.postMessage({t:"brano",x},[x.buffer]);
-  $("nome").textContent=f.name;$("play").disabled=$("pos").disabled=false;dici("");metti(true);
+  pronto(x,f.name);dici("");metti(true);
  }catch(e){dici("Non riesco ad aprire "+f.name+". Prova con WAV, AIFF, FLAC o MP3. ("+e.message+")")}
 }
+function pronto(x,nome){durata=x.length/48000;manda({t:"brano",x});$("nome").textContent=nome;$("capo").disabled=$("pos").disabled=false}
+// senza brano suona il riddim del banco: i quattro elementi sommati in mono, picco a -6 dBFS
+async function suonaO(){
+ if(!durata)try{await accendi();if(!durata){const t=riddim(48000),x=new Float32Array(t[0][0].length);let m=0;
+  for(let k=0;k<x.length;k++){for(const c of t)x[k]+=c[0][k];m=Math.max(m,Math.abs(x[k]))}
+  for(let k=0;k<x.length;k++)x[k]*=.5/m;pronto(x,"riddim di prova")}}catch(e){dici("L'audio non parte in questo browser. Prova Chrome. ("+e.message+")");return}
+ metti(!suona)}
 function metti(v){if(!durata)return;suona=v;ctx.resume();manda({t:"play",v});$("play").textContent=v?"Pausa":"Play"}
 const mmss=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
 const dbu=x=>20*Math.log10(x*4.3609/1.0957+1e-9); // 1,0 = 4,36 V di picco, come nel banco
@@ -1362,14 +1436,14 @@ function mappa(){if(!chiesto)chiesto=requestAnimationFrame(()=>{chiesto=0;
 
 // comandi della pagina
 $("scegli").onclick=()=>$("file").click();$("file").onchange=e=>{carica(e.target.files[0]);e.target.value=""};
-$("play").onclick=()=>metti(!suona);$("dentro").onclick=inserisci;
+$("play").onclick=suonaO;$("nome").onclick=()=>$("file").click();$("capo").onclick=()=>manda({t:"vai",v:0});$("dentro").onclick=inserisci;
 $("pos").oninput=e=>{trascino=true;$("tempo").textContent=mmss(e.target.value/1000*durata)+" / "+mmss(durata)};
 $("pos").onchange=e=>{manda({t:"vai",v:e.target.value/1000});trascino=false;e.target.blur()};
 for(const b of document.querySelectorAll("[data-t]"))b.onclick=()=>b.dataset.t.split(",").forEach((f,i)=>gira("t_"+(i+1),tDa(i,+f)));
 $("piatto").onclick=()=>{for(let i=1;i<6;i++)for(const c of"gpw")gira(c+"_"+i,50)};
 document.addEventListener("click",e=>e.target.closest("button")?.blur());
 addEventListener("keydown",e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const n=/^(?:Digit|Numpad)([1-5])$/.exec(e.code);
- if(e.code==="Space"){e.preventDefault();if(!e.repeat)metti(!suona)}
+ if(e.code==="Space"){e.preventDefault();if(!e.repeat)suonaO()}
  else if(n&&!e.repeat){tenuti[n[1]-1]=1;uccidi(n[1]-1)}
  else if(e.code==="KeyB"&&!e.repeat)inserisci()});
 addEventListener("keyup",e=>{if(e.code==="Space")e.preventDefault();const n=/^(?:Digit|Numpad)([1-5])$/.exec(e.code);if(n){tenuti[n[1]-1]=0;uccidi(n[1]-1)}});
