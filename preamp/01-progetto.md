@@ -12,25 +12,47 @@
 | EQ, GROWL, NASTRO | scheda LB del 5-way | scheda a PASSA, mai costruita |
 | LED delle vie e meter | scheda comandi del 5-way | scheda a PASSA, mai costruita |
 | Uscita bilanciata | master out, un canale | simulato |
-| Alimentatore ±18 V | nuovo, piccolo e interno | da progettare |
+| Alimentazione ±18 V | nuova, da un alimentatore a spina 18 V alternata | da progettare |
 
 Le schede si rifanno: senza il connettore del mixer (C96), in mono e coi tagli nuovi.
+
+## Schede: tante piccole e uguali
+
+Il produttore fa almeno 5 copie di ogni disegno, e sotto 100 x 100 mm il prezzo crolla. Quindi:
+
+| Scheda | Copie montate | Contenuto |
+|---|---|---|
+| TAGLIO | 4 | un taglio: filtro, compensazione, interruttori, comparatore. Cambiano solo R e C |
+| CELLA EQ | 5 | una banda: GAIN, POSITION, WIDTH |
+| BASE | 1 | ingresso, uscita, orologio, alimentazione |
+| KILL | 1 | 5 kill, somma, filtro a 60 kHz, LED delle vie e meter |
+| COLORE | 1 | GROWL e NASTRO |
+
+La prima TAGLIO montata fa da schedina di prova. Da verificare che ogni circuito stia in 100 x 100 mm.
+Fra le schede viaggia il triangolo a 250 kHz, non gli impulsi: il comparatore sta su ogni TAGLIO.
+
+## Scelte di Filippo (2026-12-20)
+
+- Schede da rivedere, numero di unità rack libero: lo spazio non è un limite.
+- Il frontale lo fora e lo stampa Filippo.
+- Alimentatore esterno a spina.
+- Restano le levette buone dei kill, i LED delle bande e il meter.
+- Da confermare dopo la spiegazione: EQ con gli interruttori dei tagli, kill con chip comuni.
 
 In mono i potenziometri difficili spariscono: GROWL passa da 4 sezioni a 2 e NASTRO da 4 a 2. Sono doppi normali.
 
 **Pannello**: 22 manopole e 5 levette. Il 5-way ne ha 17 e 5 su 448 x 98 mm: 3U (132 mm di altezza) dà una riga in più
 per i tagli. Disposizione, nomi e se serve un volume d'uscita: decide Filippo.
 
-**Corrente** [stima]: ~0,4 A su ±18 V, cioè ~20 W. Il toroidale sta in un angolo, lontano da ingresso ed EQ.
-Se al banco ronza, l'alimentatore esce in una scatola a parte.
+**Corrente** [stima]: ~0,4 A su ±18 V, cioè ~20 W: 18 V alternata da 2 A, a una semionda per ramo. Da simulare.
 
 ## Costo
 
 <!-- COSTO -->
 | Voce | Qtà | Totale, IVA esclusa | Fonte | Note |
 |---|---|---|---|---|
-| **Elettronica** | | **283 € – 514 €** | | |
-| OPA1654, 4 amplificatori per chip | 36 | 58 € – 101 € | B | tagli 10, kill e somma 2, EQ e colore 18, LED e meter 6 |
+| **Elettronica** | | **287 € – 519 €** | | |
+| OPA1654, 4 amplificatori per chip | 38 | 61 € – 106 € | B | tagli 12, kill e somma 2, EQ e colore 18, LED e meter 6 |
 | OPA1612 e OPA1642, doppi | 12 | 66 € – 90 € | B | scheda LB 8, ricevitore 1, ingresso e uscita bilanciati 3 |
 | JFET doppio abbinato LSK389 | 10 | 40 € – 80 € | B | celle dell'EQ |
 | CD74HC4053, interruttori dei tagli | 8 | 2 € – 5 € | V | Mouser da 0,35 a 0,63 $ |
@@ -48,30 +70,32 @@ Se al banco ronza, l'alimentatore esce in una scatola a parte.
 | potenziometri doppi, GROWL e NASTRO | 2 | 2 € – 5 € | B |  |
 | levette dei kill ON-OFF-(ON) | 5 | 30 € – 60 € | B |  |
 | manopole | 22 | 24 € – 66 € | S |  |
-| **Alimentatore interno** | | **70 € – 130 €** | | |
-| toroidale ~80 VA con schermo | 1 | 30 € – 55 € | S |  |
-| ponte, condensatori, pre-regolatori, aletta | 1 | 25 € – 45 € | S |  |
-| presa IEC con filtro, interruttore, fusibile | 1 | 15 € – 30 € | B |  |
-| **Circuiti stampati** | | **165 € – 330 €** | | |
-| quattro schede nuove, 5 copie l'una (minimo) | 1 | 165 € – 330 € | S | tagli+kill, EQ+colore, comandi, ingresso+uscita+alimentatore |
-| **Telaio** | | **207 € – 372 €** | | |
-| Modushop Slim Line 03/350, 3U, frontale 4 mm | 1 | 82 € – 82 € | V |  |
-| forature e stampa del frontale | 1 | 90 € – 220 € | S | ~40 fori |
-| cablaggio, distanziali, viti | 1 | 35 € – 70 € | S |  |
+| **Alimentazione** | | **33 € – 60 €** | | |
+| alimentatore a spina 18 V alternata, 2 A | 1 | 18 € – 32 € | S | letti ~14 € da 1 A e 24,90 $ il ricambio 18 V del dbx 266 |
+| raddrizzatori, condensatori, regolatori, presa, interruttore | 1 | 15 € – 28 € | S | nella scheda base |
+| **Circuiti stampati** | | **45 € – 85 €** | | |
+| 5 disegni da 100 x 100 mm, 5 copie l'uno | 5 | 20 € – 40 € | V | confronto prezzi pcbtools.eu: 4 $ a 2 strati, 8 $ a 4 strati |
+| spedizione e dazio delle schede | 1 | 25 € – 45 € | S |  |
+| **Telaio** | | **147 € – 207 €** | | |
+| Modushop Slim Line 03/350, 3U, frontale 4 mm | 1 | 82 € – 82 € | V | lo spazio non e' un limite: si puo' salire a 4U |
+| materiali per forare e stampare il frontale | 1 | 15 € – 35 € | S | lavoro di Filippo |
+| cavetti fra le schede, distanziali, viti | 1 | 50 € – 90 € | S | di piu' che con due schede grandi |
 | **Spedizioni** | | **60 € – 110 €** | | |
 | 5-6 ordini | 1 | 60 € – 110 € | S |  |
-| **Prova e correzioni** | | **179 € – 358 €** | | |
-| schedina di prova di un taglio | 1 | 40 € – 80 € | S | chiarisce disturbo a 250 kHz e colpo della manopola |
-| secondo giro di schede, 60 % | 1 | 99 € – 198 € | S | come nel budget del mixer |
+| **Prova e correzioni** | | **77 € – 149 €** | | |
+| secondo giro di schede: 3 disegni con spedizione | 1 | 37 € – 69 € | S | la schedina di prova e' la scheda TAGLIO stessa |
 | pezzi di ricambio | 1 | 40 € – 80 € | S |  |
 
 | Totale per un esemplare | IVA esclusa | IVA inclusa |
 |---|---|---|
-| se funziona al primo giro | 860 € – 1.627 € | **1.049 € – 1.984 €** |
-| con prova, correzioni e ricambi | 1.039 € – 1.985 € | **1.267 € – 2.421 €** |
+| se funziona al primo giro | 646 € – 1.152 € | **788 € – 1.406 €** |
+| con correzioni e ricambi | 723 € – 1.301 € | **882 € – 1.587 €** |
+| idem, con EQ a interruttori e kill comuni | 667 € – 1.189 € | **813 € – 1.451 €** |
+
+Risparmi delle due scelte, IVA inclusa: EQ con gli interruttori dei tagli 56 € – 113 €; kill con chip comuni 13 € – 24 €.
 <!-- /COSTO -->
 
-Esclusi: lavoro, strumenti di misura, flight case. Più di metà della cifra è stima senza preventivo (fonte S).
+Esclusi: lavoro, strumenti di misura, flight case. Gran parte della cifra è stima senza preventivo (fonte S).
 
 ## Confronto con Sage e S&P
 
@@ -92,7 +116,7 @@ I tre insieme: ~2.611 €, 4U.
 
 ## Ordine dei lavori
 
-1. Schedina di prova di un taglio solo (40-80 €): disturbo a 250 kHz, colpo della manopola, rumore vero.
+1. Una scheda TAGLIO montata, come schedina di prova: disturbo a 250 kHz, colpo della manopola, rumore vero.
 2. Pannello deciso da Filippo.
 3. Schede, ordine, montaggio, taratura.
 

@@ -6,7 +6,7 @@ import os
 IVA = 1.22
 G = {
  "Elettronica": [
-  ("OPA1654, 4 amplificatori per chip", 36, 1.60, 2.80, "B", "tagli 10, kill e somma 2, EQ e colore 18, LED e meter 6"),
+  ("OPA1654, 4 amplificatori per chip", 38, 1.60, 2.80, "B", "tagli 12, kill e somma 2, EQ e colore 18, LED e meter 6"),
   ("OPA1612 e OPA1642, doppi", 12, 5.50, 7.50, "B", "scheda LB 8, ricevitore 1, ingresso e uscita bilanciati 3"),
   ("JFET doppio abbinato LSK389", 10, 4, 8, "B", "celle dell'EQ"),
   ("CD74HC4053, interruttori dei tagli", 8, .30, .60, "V", "Mouser da 0,35 a 0,63 $"),
@@ -24,21 +24,23 @@ G = {
   ("potenziometri doppi, GROWL e NASTRO", 2, 1.10, 2.50, "B", ""),
   ("levette dei kill ON-OFF-(ON)", 5, 6, 12, "B", ""),
   ("manopole", 22, 1.10, 3.00, "S", "")],
- "Alimentatore interno": [
-  ("toroidale ~80 VA con schermo", 1, 30, 55, "S", ""),
-  ("ponte, condensatori, pre-regolatori, aletta", 1, 25, 45, "S", ""),
-  ("presa IEC con filtro, interruttore, fusibile", 1, 15, 30, "B", "")],
+ "Alimentazione": [
+  ("alimentatore a spina 18 V alternata, 2 A", 1, 18, 32, "S", "letti ~14 € da 1 A e 24,90 $ il ricambio 18 V del dbx 266"),
+  ("raddrizzatori, condensatori, regolatori, presa, interruttore", 1, 15, 28, "S", "nella scheda base")],
  "Circuiti stampati": [
-  ("quattro schede nuove, 5 copie l'una (minimo)", 1, 165, 330, "S", "tagli+kill, EQ+colore, comandi, ingresso+uscita+alimentatore")],
+  ("5 disegni da 100 x 100 mm, 5 copie l'uno", 5, 4, 8, "V", "confronto prezzi pcbtools.eu: 4 $ a 2 strati, 8 $ a 4 strati"),
+  ("spedizione e dazio delle schede", 1, 25, 45, "S", "")],
  "Telaio": [
-  ("Modushop Slim Line 03/350, 3U, frontale 4 mm", 1, 82, 82, "V", ""),
-  ("forature e stampa del frontale", 1, 90, 220, "S", "~40 fori"),
-  ("cablaggio, distanziali, viti", 1, 35, 70, "S", "")],
+  ("Modushop Slim Line 03/350, 3U, frontale 4 mm", 1, 82, 82, "V", "lo spazio non e' un limite: si puo' salire a 4U"),
+  ("materiali per forare e stampare il frontale", 1, 15, 35, "S", "lavoro di Filippo"),
+  ("cavetti fra le schede, distanziali, viti", 1, 50, 90, "S", "di piu' che con due schede grandi")],
  "Spedizioni": [("5-6 ordini", 1, 60, 110, "S", "")],
  "Prova e correzioni": [
-  ("schedina di prova di un taglio", 1, 40, 80, "S", "chiarisce disturbo a 250 kHz e colpo della manopola"),
-  ("secondo giro di schede, 60 %", 1, 99, 198, "S", "come nel budget del mixer"),
+  ("secondo giro di schede: 3 disegni con spedizione", 1, 37, 69, "S", "la schedina di prova e' la scheda TAGLIO stessa"),
   ("pezzi di ricambio", 1, 40, 80, "S", "")]}
+# scelte da confermare: differenza sul totale, IVA esclusa
+OPZ = [("EQ con gli interruttori dei tagli", -(10*4 + 3*1.6 + 6*.8) + 4, -(10*8 + 3*2.8 + 6*2) + 8),
+       ("kill con chip comuni", -2*6 + 1.2, -2*10 + .6)]
 eu = lambda x: f"{x:,.0f} €".replace(",", ".")
 r = ["| Voce | Qtà | Totale, IVA esclusa | Fonte | Note |", "|---|---|---|---|---|"]; tot = {}
 for g, v in G.items():
@@ -46,8 +48,10 @@ for g, v in G.items():
     r.append(f"| **{g}** | | **{eu(a)} – {eu(b)}** | | |")
     r += [f"| {n} | {q} | {eu(q*lo)} – {eu(q*hi)} | {f} | {t} |" for n, q, lo, hi, f, t in v]
 P = "Prova e correzioni"; base = [sum(t[i] for g, t in tot.items() if g != P) for i in (0, 1)]; pieno = [base[i] + tot[P][i] for i in (0, 1)]
+con = [pieno[i] + sum(o[1 + i] for o in OPZ) for i in (0, 1)]
 r += ["", "| Totale per un esemplare | IVA esclusa | IVA inclusa |", "|---|---|---|"]
-r += [f"| {n} | {eu(x[0])} – {eu(x[1])} | **{eu(x[0]*IVA)} – {eu(x[1]*IVA)}** |" for n, x in (("se funziona al primo giro", base), ("con prova, correzioni e ricambi", pieno))]
+r += [f"| {n} | {eu(x[0])} – {eu(x[1])} | **{eu(x[0]*IVA)} – {eu(x[1]*IVA)}** |" for n, x in (("se funziona al primo giro", base), ("con correzioni e ricambi", pieno), ("idem, con EQ a interruttori e kill comuni", con))]
+r += ["", "Risparmi delle due scelte, IVA inclusa: " + "; ".join(f"{n} {eu(-x*IVA)} – {eu(-y*IVA)}" for n, x, y in OPZ) + "."]
 f = os.path.join(os.path.dirname(os.path.abspath(__file__)), "01-progetto.md"); s = open(f).read()
 i, j = s.index("<!-- COSTO -->"), s.index("<!-- /COSTO -->"); open(f, "w").write(s[:i] + "<!-- COSTO -->\n" + "\n".join(r) + "\n" + s[j:])
-print("\n".join(r[-4:])); print({g: tuple(round(x) for x in t) for g, t in tot.items()})
+print("\n".join(r[-7:])); print({g: tuple(round(x) for x in t) for g, t in tot.items()})

@@ -19,7 +19,7 @@ box(600, 290, 250, 130, "GROWL e NASTRO", ["colore e saturazione", "medi del GRO
 box(290, 290, 250, 130, "Livello e LED", ["LED delle 5 vie", "meter d'uscita"])
 box(30, 290, 200, 130, "Uscita", ["XLR bilanciato", "silenzio all'avvio", "verso il VENU360"])
 fr("M230 145H288"); fr("M540 145H598"); fr("M850 145H908"); fr("M1035 210V288"); fr("M910 355H852"); fr("M600 355H542"); fr("M290 355H232")
-box(290, 490, 250, 90, "Orologio", ["un triangolo, 4 comparatori"], G); box(600, 490, 560, 90, "Alimentatore interno", ["toroidale schermato, pre-regolatori, ±18 V, ±15 V e +5 V puliti, ±4,5 V"], B)
+box(290, 490, 250, 90, "Orologio", ["un triangolo, 4 comparatori"], G); box(600, 490, 560, 90, "Alimentazione", ["alimentatore a spina 18 V alternata, poi ±18 V, ±15 V, +5 V e ±4,5 V"], B)
 fr("M290 535H260V230H330V212", T)
 o.append('<text x="30" y="540" font-size="13" fill="#333">In giallo: parti nuove, già simulate.</text><text x="30" y="562" font-size="13" fill="#333">In blu: da progettare, con ingresso e uscita.</text></svg>')
 open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "blocchi.svg"), "w").write("\n".join(o)); print("blocchi.svg")
