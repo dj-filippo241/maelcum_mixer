@@ -1,7 +1,7 @@
 # PREAMP: il 5-way come apparecchio separato
 
 Progetto parallelo, nato il 2026-12-20 da una domanda di Filippo. Non tocca `docs/`, `sim/` e `pcb/`.
-Stato: studio di fattibilità. Niente è simulato in LTspice, niente è costruito.
+Stato: tagli continui simulati, reggono (`sim/RISULTATI-tagli-continui.md`). Niente è costruito.
 
 ## Cosa è deciso
 
@@ -11,7 +11,7 @@ Stato: studio di fattibilità. Niente è simulato in LTspice, niente è costruit
 
 - Mono, uscita unica: l'impianto entra nel VENU360 da un solo canale, e le casse le divide il VENU360.
 - «Taglio» = confine fra due vie vicine. Cinque vie, quattro manopole.
-- Corse che si toccano senza sovrapporsi [F, 2026-12-20, «si»; prima 120-400 / 600-2.400 / 3-10 kHz, coi buchi]. Da confermare all'ascolto:
+- Corse che si toccano senza sovrapporsi [F, 2026-12-20, «si vai con questi valori»]:
 
 | Manopola | Confine | Corsa | Oggi nel mixer (H) |
 |---|---|---|---|
@@ -69,7 +69,7 @@ Giudizi di Claude (deduzione), salvo dove c'è la fonte. Prezzi non cercati.
 
 ## Da verificare
 
-1. Resistenze commutate in LTspice: residuo della commutazione, rumore, distorsione, corsa, manopola mossa in fretta. Se non regge si passa all'OTA.
+1. Fatto il 2026-12-20: resistenze commutate, `sim/RISULTATI-tagli-continui.md`. Restano al banco il disturbo a 250 kHz e l'offset.
 2. Tolleranza dei condensatori: ±1 % su ogni integratore vale già 0,24 dB.
 3. Ingresso e uscita bilanciati, alimentatore, telaio, pannello (decide Filippo).
 4. Costo completo e confronto con Sage e S&P (`dubthumb/ricette/sostituto-ligwa.md`).

@@ -1,0 +1,57 @@
+* GENERATO da genera_netlist.py: non toccare a mano
+* taglio 4 a 2700 Hz, ciclo 0.2565, commutazione 250 kHz, +10 dBu interni (3,46 V di picco)
+.include ../../sim/lib/opamp-audio.inc
+VP vp 0 18
+VM vm 0 -18
+Vin in 0 SINE(0 3.46 {fs})
+.step param fs list 1k 5k
+VA ga 0 PULSE(-5 5 1.492e-06 10n 10n 1.006e-06 4e-06)
+VB gb 0 PULSE(5 -5 1.482e-06 10n 10n 1.026e-06 4e-06)
+.model SA SW(Ron=60 Roff=1G Vt=0 Vh=-1)
+.model DC D(Is=1e-12 N=1 Cjo=0)
+Vcp cp 0 4.5
+Vcm cm 0 -4.5
+.subckt INTC a o ga gb cp cm vp vm
+R1 a x 5539.90
+S1 x m ga 0 SA
+S2 x 0 gb 0 SA
+Cp x 0 10p
+Cq1 ga m 0.5p
+Cq2 gb x 0.5p
+D1 x cp DC
+D2 cm x DC
+C1 m o 2.7e-09
+X1 0 m o vp vm OP1654
+.ends INTC
+Rf s v 10k
+Ri s in 10k
+R2 s b2 2.5k
+R4 s b4 10k
+Ra b1 p 4949.75
+Rb b3 p 4949.75
+Rc p 0 10423.29
+X1 p s v vp vm OP1654
+XI1 v b1 ga gb cp cm vp vm INTC
+XI2 b1 b2 ga gb cp cm vp vm INTC
+XI3 b2 b3 ga gb cp cm vp vm INTC
+XI4 b3 b4 ga gb cp cm vp vm INTC
+Rs1 v t 10k
+Rs2 b4 t 10k
+Rs3 t y 10k
+Cs3 t y 2.2p
+X2 0 t y vp vm OP1654
+Ro1 y o1 1k
+Co1 o1 0 2.65n
+Eo o1b 0 o1 0 1
+Lo o1b fin 2.653m
+Ro2 fin 0 1k
+Co2 fin 0 2.653n
+.options cshunt=1e-15
+.tran 0 5m 3m 20n
+.four {fs} 4 1 V(fin)
+.four 250k 2 V(y)
+.meas tran residuo_pp PP V(y) FROM 1m TO 1.004m
+.meas tran fuori_avg AVG V(fin) FROM 1m TO 2m
+.meas tran b1_avg AVG V(b1) FROM 1m TO 2m
+.meas tran fuori_rms RMS V(fin) FROM 1m TO 2m
+.end

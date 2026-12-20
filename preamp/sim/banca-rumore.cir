@@ -1,0 +1,226 @@
+* GENERATO da genera_netlist.py: non toccare a mano
+* step 1..4 = oggi / bassi / alti / kick largo
+.include ../../sim/lib/opamp-audio.inc
+VP vp 0 18
+VM vm 0 -18
+Vin in 0 AC 1
+.param D1=table(kk,1,0.475000,2,0.316667,3,0.950000,4,0.316667)
+.param D2=table(kk,1,0.475000,2,0.228000,3,0.950000,4,0.760000)
+.param D3=table(kk,1,0.422222,2,0.175926,3,0.950000,4,0.422222)
+.param D4=table(kk,1,0.760000,2,0.256500,3,0.950000,4,0.760000)
+R2 sg1 v1 10k
+R3 in sg1 10000.00
+R4 b12 sg1 2500.00
+R5 b14 sg1 10000.00
+R6 b11 pg1 4949.75
+R7 b13 pg1 4949.75
+R8 pg1 0 10423.29
+X9 pg1 sg1 v1 vp vm OP1654
+Rf10 nf10 0 {1.289e+05*(1-D1)/D1+1m}
+Ef10 a10 v1 nf10 0 1
+Rs10 a10 m10 {12599.77/D1}
+Cs10 m10 b11 1e-07
+X11 0 m10 b11 vp vm OP1654
+Rf12 nf12 0 {2443*(1-D1)/D1+1m}
+Ef12 a12 b11 nf12 0 1
+Rs12 a12 m12 {12599.77/D1}
+Cs12 m12 b12 1e-07
+X13 0 m12 b12 vp vm OP1654
+Rf14 nf14 0 {2443*(1-D1)/D1+1m}
+Ef14 a14 b12 nf14 0 1
+Rs14 a14 m14 {12599.77/D1}
+Cs14 m14 b13 1e-07
+X15 0 m14 b13 vp vm OP1654
+Rf16 nf16 0 {2443*(1-D1)/D1+1m}
+Ef16 a16 b13 nf16 0 1
+Rs16 a16 m16 {12599.77/D1}
+Cs16 m16 b14 1e-07
+X17 0 m16 b14 vp vm OP1654
+R19 sg18 h1 10k
+R20 v1 sg18 10000.00
+X21 0 sg18 h1 vp vm OP1654
+R23 sg22 s1 10k
+R24 b14 sg22 10000.00
+X25 0 sg22 s1 vp vm OP1654
+R27 sg26 v2 10k
+R28 h1 sg26 10000.00
+R29 b22 sg26 2500.00
+R30 b24 sg26 10000.00
+R31 b21 pg26 4949.75
+R32 b23 pg26 4949.75
+R33 pg26 0 10423.29
+X34 pg26 sg26 v2 vp vm OP1654
+Rf35 nf35 0 {1.289e+05*(1-D2)/D2+1m}
+Ef35 a35 v2 nf35 0 1
+Rs35 a35 m35 {6433.92/D2}
+Cs35 m35 b21 4.7e-08
+X36 0 m35 b21 vp vm OP1654
+Rf37 nf37 0 {2443*(1-D2)/D2+1m}
+Ef37 a37 b21 nf37 0 1
+Rs37 a37 m37 {6433.92/D2}
+Cs37 m37 b22 4.7e-08
+X38 0 m37 b22 vp vm OP1654
+Rf39 nf39 0 {2443*(1-D2)/D2+1m}
+Ef39 a39 b22 nf39 0 1
+Rs39 a39 m39 {6433.92/D2}
+Cs39 m39 b23 4.7e-08
+X40 0 m39 b23 vp vm OP1654
+Rf41 nf41 0 {2443*(1-D2)/D2+1m}
+Ef41 a41 b23 nf41 0 1
+Rs41 a41 m41 {6433.92/D2}
+Cs41 m41 b24 4.7e-08
+X42 0 m41 b24 vp vm OP1654
+R44 sg43 h2 10k
+R45 v2 sg43 10000.00
+X46 0 sg43 h2 vp vm OP1654
+R48 sg47 w2 10k
+R49 s1 sg47 10000.00
+R50 c22 sg47 10000.00
+R51 c21 pg47 4242.64
+R52 pg47 0 3783.61
+X53 pg47 sg47 w2 vp vm OP1654
+Rf54 nf54 0 {3.893e+04*(1-D2)/D2+1m}
+Ef54 a54 w2 nf54 0 1
+Rs54 a54 m54 {6433.92/D2}
+Cs54 m54 c21 4.7e-08
+X55 0 m54 c21 vp vm OP1654
+Rf56 nf56 0 {2443*(1-D2)/D2+1m}
+Ef56 a56 c21 nf56 0 1
+Rs56 a56 m56 {6433.92/D2}
+Cs56 m56 c22 4.7e-08
+X57 0 m56 c22 vp vm OP1654
+R59 sg58 s2 10k
+R60 w2 sg58 10000.00
+R61 c21 sg58 7071.07
+R62 c22 sg58 10000.00
+R63 b24 sg58 10000.00
+X64 0 sg58 s2 vp vm OP1654
+R66 sg65 v3 10k
+R67 h2 sg65 10000.00
+R68 b32 sg65 2500.00
+R69 b34 sg65 10000.00
+R70 b31 pg65 4949.75
+R71 b33 pg65 4949.75
+R72 pg65 0 10423.29
+X73 pg65 sg65 v3 vp vm OP1654
+Rf74 nf74 0 {1.289e+05*(1-D3)/D3+1m}
+Ef74 a74 v3 nf74 0 1
+Rs74 a74 m74 {5599.90/D3}
+Cs74 m74 b31 1e-08
+X75 0 m74 b31 vp vm OP1654
+Rf76 nf76 0 {2443*(1-D3)/D3+1m}
+Ef76 a76 b31 nf76 0 1
+Rs76 a76 m76 {5599.90/D3}
+Cs76 m76 b32 1e-08
+X77 0 m76 b32 vp vm OP1654
+Rf78 nf78 0 {2443*(1-D3)/D3+1m}
+Ef78 a78 b32 nf78 0 1
+Rs78 a78 m78 {5599.90/D3}
+Cs78 m78 b33 1e-08
+X79 0 m78 b33 vp vm OP1654
+Rf80 nf80 0 {2443*(1-D3)/D3+1m}
+Ef80 a80 b33 nf80 0 1
+Rs80 a80 m80 {5599.90/D3}
+Cs80 m80 b34 1e-08
+X81 0 m80 b34 vp vm OP1654
+R83 sg82 h3 10k
+R84 v3 sg82 10000.00
+X85 0 sg82 h3 vp vm OP1654
+R87 sg86 w3 10k
+R88 s2 sg86 10000.00
+R89 c32 sg86 10000.00
+R90 c31 pg86 4242.64
+R91 pg86 0 3783.61
+X92 pg86 sg86 w3 vp vm OP1654
+Rf93 nf93 0 {3.893e+04*(1-D3)/D3+1m}
+Ef93 a93 w3 nf93 0 1
+Rs93 a93 m93 {5599.90/D3}
+Cs93 m93 c31 1e-08
+X94 0 m93 c31 vp vm OP1654
+Rf95 nf95 0 {2443*(1-D3)/D3+1m}
+Ef95 a95 c31 nf95 0 1
+Rs95 a95 m95 {5599.90/D3}
+Cs95 m95 c32 1e-08
+X96 0 m95 c32 vp vm OP1654
+R98 sg97 s3 10k
+R99 w3 sg97 10000.00
+R100 c31 sg97 7071.07
+R101 c32 sg97 10000.00
+R102 b34 sg97 10000.00
+X103 0 sg97 s3 vp vm OP1654
+R105 sg104 v4 10k
+R106 h3 sg104 10000.00
+R107 b42 sg104 2500.00
+R108 b44 sg104 10000.00
+R109 b41 pg104 4949.75
+R110 b43 pg104 4949.75
+R111 pg104 0 10423.29
+X112 pg104 sg104 v4 vp vm OP1654
+Rf113 nf113 0 {1.289e+05*(1-D4)/D4+1m}
+Ef113 a113 v4 nf113 0 1
+Rs113 a113 m113 {5599.90/D4}
+Cs113 m113 b41 2.7e-09
+X114 0 m113 b41 vp vm OP1654
+Rf115 nf115 0 {2443*(1-D4)/D4+1m}
+Ef115 a115 b41 nf115 0 1
+Rs115 a115 m115 {5599.90/D4}
+Cs115 m115 b42 2.7e-09
+X116 0 m115 b42 vp vm OP1654
+Rf117 nf117 0 {2443*(1-D4)/D4+1m}
+Ef117 a117 b42 nf117 0 1
+Rs117 a117 m117 {5599.90/D4}
+Cs117 m117 b43 2.7e-09
+X118 0 m117 b43 vp vm OP1654
+Rf119 nf119 0 {2443*(1-D4)/D4+1m}
+Ef119 a119 b43 nf119 0 1
+Rs119 a119 m119 {5599.90/D4}
+Cs119 m119 b44 2.7e-09
+X120 0 m119 b44 vp vm OP1654
+R122 sg121 h4 10k
+R123 v4 sg121 10000.00
+X124 0 sg121 h4 vp vm OP1654
+R126 sg125 w4 10k
+R127 s3 sg125 10000.00
+R128 c42 sg125 10000.00
+R129 c41 pg125 4242.64
+R130 pg125 0 3783.61
+X131 pg125 sg125 w4 vp vm OP1654
+Rf132 nf132 0 {3.893e+04*(1-D4)/D4+1m}
+Ef132 a132 w4 nf132 0 1
+Rs132 a132 m132 {5599.90/D4}
+Cs132 m132 c41 2.7e-09
+X133 0 m132 c41 vp vm OP1654
+Rf134 nf134 0 {2443*(1-D4)/D4+1m}
+Ef134 a134 c41 nf134 0 1
+Rs134 a134 m134 {5599.90/D4}
+Cs134 m134 c42 2.7e-09
+X135 0 m134 c42 vp vm OP1654
+R137 sg136 s4 10k
+R138 w4 sg136 10000.00
+R139 c41 sg136 7071.07
+R140 c42 sg136 10000.00
+R141 b44 sg136 10000.00
+X142 0 sg136 s4 vp vm OP1654
+R143 s4 out 1m
+R144 out out2 1m
+Efa fa 0 s4 0 1
+Efin fin fa h4 0 1
+.step param kk list 1 2 3 4
+.noise V(fin) Vin dec 40 20 20k
+.meas noise on1 FIND V(onoise) AT 20
+.meas noise on2 FIND V(onoise) AT 31.5
+.meas noise on3 FIND V(onoise) AT 50
+.meas noise on4 FIND V(onoise) AT 80
+.meas noise on5 FIND V(onoise) AT 125
+.meas noise on6 FIND V(onoise) AT 200
+.meas noise on7 FIND V(onoise) AT 315
+.meas noise on8 FIND V(onoise) AT 500
+.meas noise on9 FIND V(onoise) AT 800
+.meas noise on10 FIND V(onoise) AT 1250
+.meas noise on11 FIND V(onoise) AT 2000
+.meas noise on12 FIND V(onoise) AT 3150
+.meas noise on13 FIND V(onoise) AT 5000
+.meas noise on14 FIND V(onoise) AT 8000
+.meas noise on15 FIND V(onoise) AT 12500
+.meas noise on16 FIND V(onoise) AT 20000
+.end
