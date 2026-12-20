@@ -1,0 +1,50 @@
+* GENERATO da genera_eq_kill.py: non toccare a mano
+.include ../../sim/lib/opamp-audio.inc
+VP vp 0 18
+VM vm 0 -18
+Vin in 0 SINE(0 1.1 {fs})
+.step param fs list 1k 5k
+VA ga 0 PULSE(-5 5 1.2691e-06 10n 10n 1.4517e-06 4e-06)
+VB gb 0 PULSE(5 -5 1.2591e-06 10n 10n 1.4717e-06 4e-06)
+.model SA SW(Ron=60 Roff=1G Vt=0 Vh=-1)
+.model DC D(Is=1e-12 N=1 Cjo=0)
+Vcp cp 0 4.5
+Vcm cm 0 -4.5
+.subckt INTC a o ga gb cp cm vp vm
+R1 a x 7499.86
+S1 x m ga 0 SA
+S2 x 0 gb 0 SA
+Cp x 0 10p
+Cq1 ga m 0.5p
+Cq2 gb x 0.5p
+D1 x cp DC
+D2 cm x DC
+C1 m o 1e-09
+X1 0 m o vp vm OP1654
+.ends INTC
+Rf s v 10k
+Ri s in 10k
+R2 s b2 10k
+Ra b1 p {2000*3/0.9}
+Rb p 0 {2000/(1-0.9/3)}
+X1 p s v vp vm OP1654
+XI1 v b1 ga gb cp cm vp vm INTC
+XI2 b1 b2 ga gb cp cm vp vm INTC
+Rs1 in t 10k
+Rs2 b1 t 6110.4
+Rs3 t y 10k
+Cs3 t y 2.2p
+X2 0 t y vp vm OP1654
+Ro1 y o1 1k
+Co1 o1 0 2.65n
+Eo o1b 0 o1 0 1
+Lo o1b fin 2.653m
+Ro2 fin 0 1k
+Co2 fin 0 2.653n
+.options cshunt=1e-15
+.nodeset V(v)=0 V(b1)=0 V(b2)=0 V(y)=0
+.tran 0 5m 3m 20n
+.four {fs} 4 1 V(fin)
+.meas tran residuo_pp PP V(y) FROM 1m TO 1.004m
+.meas tran offset AVG V(fin) FROM 1m TO 2m
+.end

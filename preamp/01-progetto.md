@@ -8,8 +8,9 @@
 |---|---|---|
 | Ingresso bilanciato, filtro anti-radio, volume | nuovo, stadi di tipo master | da progettare |
 | Tagli continui, orologio, filtro a 60 kHz | nuovo, `sim/RISULTATI-tagli-continui.md` | simulato |
-| Kill col taglio sullo zero | scheda LA del 5-way (dec. 164) | scheda a PASSA, mai costruita |
-| EQ, GROWL, NASTRO | scheda LB del 5-way | scheda a PASSA, mai costruita |
+| Kill con CD74HC4053, taglio sullo zero | logica della scheda LA (dec. 164), interruttore nuovo | interruttore simulato, logica da adattare |
+| EQ a interruttori, secondo filtro a 60 kHz | nuovo, `sim/RISULTATI-eq-kill.md` | simulato |
+| GROWL, NASTRO | scheda LB del 5-way | scheda a PASSA, mai costruita |
 | LED delle vie e meter | scheda comandi del 5-way | scheda a PASSA, mai costruita |
 | Uscita bilanciata | master out, un canale | simulato |
 | Alimentazione ±18 V | nuova, da un alimentatore a spina 18 V alternata | da progettare |
@@ -37,7 +38,8 @@ Fra le schede viaggia il triangolo a 250 kHz, non gli impulsi: il comparatore st
 - Il frontale lo fora e lo stampa Filippo.
 - Alimentatore esterno a spina.
 - Restano le levette buone dei kill, i LED delle bande e il meter.
-- Da confermare dopo la spiegazione: EQ con gli interruttori dei tagli, kill con chip comuni.
+- EQ con gli interruttori dei tagli e kill con chip comuni: passano in simulazione (`sim/RISULTATI-eq-kill.md`).
+  Se la scheda TAGLIO delude al banco, l'EQ torna ai JFET.
 
 In mono i potenziometri difficili spariscono: GROWL passa da 4 sezioni a 2 e NASTRO da 4 a 2. Sono doppi normali.
 
@@ -90,9 +92,9 @@ per i tagli. Disposizione, nomi e se serve un volume d'uscita: decide Filippo.
 |---|---|---|
 | se funziona al primo giro | 646 € – 1.152 € | **788 € – 1.406 €** |
 | con correzioni e ricambi | 723 € – 1.301 € | **882 € – 1.587 €** |
-| idem, con EQ a interruttori e kill comuni | 667 € – 1.189 € | **813 € – 1.451 €** |
+| **versione scelta**: idem, con EQ a interruttori e kill comuni | 669 € – 1.193 € | **816 € – 1.456 €** |
 
-Risparmi delle due scelte, IVA inclusa: EQ con gli interruttori dei tagli 56 € – 113 €; kill con chip comuni 13 € – 24 €.
+Risparmi delle due scelte, IVA inclusa: EQ con gli interruttori dei tagli 53 € – 108 €; kill con chip comuni 13 € – 24 €.
 <!-- /COSTO -->
 
 Esclusi: lavoro, strumenti di misura, flight case. Gran parte della cifra è stima senza preventivo (fonte S).

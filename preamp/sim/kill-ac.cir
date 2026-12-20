@@ -1,0 +1,22 @@
+* GENERATO da genera_eq_kill.py: non toccare a mano
+.include ../../sim/lib/opamp-audio.inc
+VP vp 0 18
+VM vm 0 -18
+Vin in 0 AC 1
+.step param kk list 1 2 3
+.param RR=table(kk,1,40,2,120,3,120)
+.param CO=table(kk,1,1.6p,2,1.6p,3,5p)
+R1 in x 10k
+Rb x 0 {RR}
+Ca x s {CO}
+Cx x 0 10p
+Rv s z 10k
+Rz z 0 10m
+Rf s y 10k
+X1 0 s y vp vm OP1654
+.ac dec 20 20 20k
+.meas ac off100 FIND V(y) AT 100
+.meas ac off1000 FIND V(y) AT 1000
+.meas ac off10000 FIND V(y) AT 10000
+.meas ac off20000 FIND V(y) AT 20000
+.end

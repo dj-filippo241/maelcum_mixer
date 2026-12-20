@@ -38,8 +38,8 @@ G = {
  "Prova e correzioni": [
   ("secondo giro di schede: 3 disegni con spedizione", 1, 37, 69, "S", "la schedina di prova e' la scheda TAGLIO stessa"),
   ("pezzi di ricambio", 1, 40, 80, "S", "")]}
-# scelte da confermare: differenza sul totale, IVA esclusa
-OPZ = [("EQ con gli interruttori dei tagli", -(10*4 + 3*1.6 + 6*.8) + 4, -(10*8 + 3*2.8 + 6*2) + 8),
+# scelte confermate il 20/12 e passate in simulazione: differenza sul totale, IVA esclusa (EQ: compreso il secondo filtro a 60 kHz)
+OPZ = [("EQ con gli interruttori dei tagli", -(10*4 + 3*1.6 + 6*.8) + 6, -(10*8 + 3*2.8 + 6*2) + 12),
        ("kill con chip comuni", -2*6 + 1.2, -2*10 + .6)]
 eu = lambda x: f"{x:,.0f} €".replace(",", ".")
 r = ["| Voce | Qtà | Totale, IVA esclusa | Fonte | Note |", "|---|---|---|---|---|"]; tot = {}
@@ -50,7 +50,7 @@ for g, v in G.items():
 P = "Prova e correzioni"; base = [sum(t[i] for g, t in tot.items() if g != P) for i in (0, 1)]; pieno = [base[i] + tot[P][i] for i in (0, 1)]
 con = [pieno[i] + sum(o[1 + i] for o in OPZ) for i in (0, 1)]
 r += ["", "| Totale per un esemplare | IVA esclusa | IVA inclusa |", "|---|---|---|"]
-r += [f"| {n} | {eu(x[0])} – {eu(x[1])} | **{eu(x[0]*IVA)} – {eu(x[1]*IVA)}** |" for n, x in (("se funziona al primo giro", base), ("con correzioni e ricambi", pieno), ("idem, con EQ a interruttori e kill comuni", con))]
+r += [f"| {n} | {eu(x[0])} – {eu(x[1])} | **{eu(x[0]*IVA)} – {eu(x[1]*IVA)}** |" for n, x in (("se funziona al primo giro", base), ("con correzioni e ricambi", pieno), ("**versione scelta**: idem, con EQ a interruttori e kill comuni", con))]
 r += ["", "Risparmi delle due scelte, IVA inclusa: " + "; ".join(f"{n} {eu(-x*IVA)} – {eu(-y*IVA)}" for n, x, y in OPZ) + "."]
 f = os.path.join(os.path.dirname(os.path.abspath(__file__)), "01-progetto.md"); s = open(f).read()
 i, j = s.index("<!-- COSTO -->"), s.index("<!-- /COSTO -->"); open(f, "w").write(s[:i] + "<!-- COSTO -->\n" + "\n".join(r) + "\n" + s[j:])

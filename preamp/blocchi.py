@@ -14,7 +14,7 @@ box(30, 80, 200, 130, "Ingresso", ["XLR bilanciato", "filtro anti-radio", "INGRE
 box(290, 80, 250, 130, "Tagli", ["5 bande, 24 dB/ottava", "4 manopole continue", "22 interruttori a 250 kHz"], G)
 box(600, 80, 250, 130, "Kill e somma", ["5 levette ON-OFF-(ON)", "taglio sullo zero", "la somma torna piatta"])
 box(910, 80, 250, 130, "Filtro a 60 kHz", ["toglie i residui", "della commutazione"], G)
-box(910, 290, 250, 130, "EQ creativo", ["5 celle: GAIN,", "POSITION, WIDTH"])
+box(910, 290, 250, 130, "EQ creativo", ["5 celle: GAIN, POSITION, WIDTH", "stessi interruttori dei tagli", "secondo filtro a 60 kHz"], G)
 box(600, 290, 250, 130, "GROWL e NASTRO", ["colore e saturazione", "medi del GROWL fissi +3"])
 box(290, 290, 250, 130, "Livello e LED", ["LED delle 5 vie", "meter d'uscita"])
 box(30, 290, 200, 130, "Uscita", ["XLR bilanciato", "silenzio all'avvio", "verso il VENU360"])

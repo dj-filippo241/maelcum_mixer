@@ -1,0 +1,17 @@
+* GENERATO da genera_eq_kill.py: non toccare a mano
+.include ../../sim/lib/opamp-audio.inc
+VP vp 0 18
+VM vm 0 -18
+Vin in 0 SINE(0 {va} {fs})
+.param fs=1k
+.step param va list 3.46 8.7
+R1 in x 10k
+Ba x s I=V(x,s)/(60*(1+0.11*V(x)))
+Cx x 0 10p
+Rf s y 10k
+X1 0 s y vp vm OP1654
+.nodeset V(y)=0 V(s)=0
+.options numdgt=15 plotwinsize=0
+.tran 0 5m 2m 0.2u
+.four {fs} 6 2 V(y)
+.end
