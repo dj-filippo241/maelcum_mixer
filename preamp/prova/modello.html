@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prova del preamp</title>
+<style>
+:root{color-scheme:dark;--bg:#17211d;--sup:#202d27;--riga:#3a4b42;--ink:#f0ece0;--sec:#adb9ae;--oro:#e8b23a;--rosso:#e0553c;--nero:#131815}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Helvetica Neue",Helvetica,Arial,sans-serif}
+main{max-width:1120px;margin:auto;padding:24px 20px 48px}
+h1{font-size:28px;line-height:1.1;margin:0 0 4px;font-weight:700}
+h2{font-size:16px;margin:0;font-weight:700}
+p{margin:0;color:var(--sec);max-width:70ch}
+button{font:600 15px/1.2 inherit;font-family:inherit;color:var(--ink);background:var(--sup);border:1px solid var(--riga);border-radius:6px;min-height:40px;padding:8px 14px;cursor:pointer}
+button:hover{border-color:var(--sec)}
+:focus-visible{outline:2px solid var(--oro);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+#barra{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0 10px}
+#scegli,#play{background:var(--oro);color:var(--nero);border-color:var(--oro)}
+#nome{flex:1 1 200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tempo{font-variant-numeric:tabular-nums;color:var(--sec)}
+#pos{width:100%;accent-color:var(--oro);margin:0 0 18px}
+#stato{min-height:24px;margin-bottom:8px;color:var(--oro)}
+#mappa{display:block;width:100%;height:auto;background:var(--sup);border-radius:8px;touch-action:none;user-select:none;-webkit-user-select:none}
+#mappa .man{cursor:ew-resize}
+.testa{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:26px 0 12px}
+.testa h2{margin-right:auto}
+.griglia{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.quattro{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.via{display:grid;gap:10px;justify-items:center;border-top:2px solid var(--riga);padding-top:12px}
+.via.giu{border-color:var(--rosso)}
+.kill{width:100%}.kill[aria-pressed=true],#dentro[aria-pressed=false]{background:var(--rosso);border-color:var(--rosso);color:var(--nero)}
+.man0{display:grid;justify-items:center;gap:2px;font-size:14px;text-align:center}
+.man0 svg{width:64px;height:64px;cursor:ns-resize;touch-action:none;border-radius:50%}
+.man0.g svg{width:84px;height:84px}
+.man0 output{font-variant-numeric:tabular-nums;color:var(--sec);white-space:nowrap}
+.meter{display:grid;grid-template-columns:72px 1fr 92px;gap:10px;align-items:center;font-size:14px;margin-top:8px}
+.meter div{height:8px;background:var(--sup);border-radius:4px;overflow:hidden}.meter i{display:block;height:100%;width:100%;background:var(--oro);transform-origin:left;transform:scaleX(0)}
+.meter span:last-child{font-variant-numeric:tabular-nums;color:var(--sec)}
+ul{margin:26px 0 0;padding:0;list-style:none;color:var(--sec);display:grid;gap:6px}
+body.sopra main{outline:3px dashed var(--oro);outline-offset:-8px}
+@media(max-width:640px){main{padding:18px 12px 40px}.griglia{gap:6px}.quattro{grid-template-columns:repeat(2,1fr)}.man0 svg{width:54px;height:54px}.kill{padding:8px 2px;font-size:13px}.man0{font-size:12px}}
+</style>
+</head>
+<body>
+<main>
+<h1>Prova del preamp</h1>
+<p>Carica un brano e suona il preamp mono. I quattro tagli si muovono anche trascinando le linee sul grafico.</p>
+<div id="barra">
+<button id="scegli" type="button">Scegli un brano</button><input id="file" type="file" accept="audio/*,.aif,.aiff,.flac,.wav,.mp3,.m4a" hidden>
+<button id="play" type="button" disabled>Play</button>
+<span id="nome">Nessun brano. Puoi anche trascinarlo qui.</span><span id="tempo"></span>
+</div>
+<input id="pos" type="range" min="0" max="1000" value="0" disabled aria-label="Posizione nel brano">
+<div id="stato" role="status"></div>
+<svg id="mappa" viewBox="0 0 1080 300" role="group" aria-label="Risposta del preamp e tagli"></svg>
+<div class="testa"><h2>Tagli</h2>
+<button type="button" data-t="60,250,1200,8000">Come nel mixer</button>
+<button type="button" data-t="80,170,1100,8000">Come il VENU360</button>
+<button type="button" data-t="40,400,1200,8000">KICK largo</button></div>
+<div class="quattro" id="tagli"></div>
+<div class="testa"><h2>Bande</h2><button type="button" id="piatto">EQ piatto</button></div>
+<div class="griglia" id="vie"></div>
+<div class="testa"><h2>Colore e livelli</h2><button type="button" id="dentro" aria-pressed="true">Preamp inserito</button></div>
+<div class="quattro" id="altri"></div>
+<div class="meter"><span>Ingresso</span><div><i id="mi"></i></div><span id="ti"></span></div>
+<div class="meter"><span>Uscita</span><div><i id="mo"></i></div><span id="to"></span></div>
+<ul>
+<li>Tasti 1-5: kill finché li tieni. Il pulsante invece lo lascia inserito.</li>
+<li>Spazio: play e pausa. B: senti il brano senza preamp.</li>
+<li>Manopole: trascina in su o in giù, con Maiusc girano piano. Doppio clic: valore iniziale.</li>
+<li>Il brano resta sul computer e suona in mono, come nel preamp. La disposizione dei comandi è provvisoria.</li>
+</ul>
+</main>
+<script type="text/plain" id="motore">
+/*MOTORE*/
+</script>
+<script>
+"use strict";
+{
+const TAGLI=/*TAGLI*/,VIE=["SUB","KICK","MID","HIGH","SUPER"],KK=["k_sub","k_kick","k_mid","k_high","k_super"];
+const NT=["SUB / KICK","KICK / MID","MID / HIGH","HIGH / SUPER"];
+const POS=[[20,6],[80,5],[250,6],[800,6.25],[3000,20/3]],SU=[15,15,15,12,9];
+const $=i=>document.getElementById(i),NS="http://www.w3.org/2000/svg";
+const tDa=(i,f)=>100*Math.log(f/TAGLI[i][0])/Math.log(TAGLI[i][1]/TAGLI[i][0]),tA=(i,v)=>TAGLI[i][0]*(TAGLI[i][1]/TAGLI[i][0])**(v/100);
+const INI={ingresso:50,volume:50,growl:0,nastro:0};
+TAGLI.forEach((t,i)=>INI["t_"+(i+1)]=tDa(i,t[2]));
+for(let i=1;i<6;i++)for(const c of"gpw")INI[c+"_"+i]=50;
+const p={...INI},fissi=[0,0,0,0,0],tenuti=[0,0,0,0,0];let dentro=true;
+const CH="preamp-prova";
+try{const d=JSON.parse(localStorage.getItem(CH));for(const k in INI)if(Number.isFinite(d?.[k]))p[k]=Math.min(100,Math.max(0,d[k]))}catch{}
+const virg=(x,n)=>x.toFixed(n).replace(".",","),segno=(x,n=1)=>(x>0.04?"+":x<-0.04?"−":"")+virg(Math.abs(x),n);
+const hz=f=>f<1000?Math.round(f)+" Hz":virg(f/1000,f<3000?2:1)+" kHz";
+// leggi delle manopole: le stesse del motore
+const guad=(i,v)=>{const t=v/100;return t>=.5?10**(SU[i]/20*(t-.5)/.5):t>=.05?10**(-1.35*(.5-t)/.45):.0446683592150963*t/.05};
+const kappa=v=>{const t=v/100,a=t<=.5?.4*t:.2+1.6*(t-.5);return(.1+.9*a)/.3};
+const fpos=(i,v)=>POS[i][0]*POS[i][1]**(v/100);
+const ingDb=v=>(v-50)*.24,vol=v=>(v/100)**2*2;
+const testo=k=>{const v=p[k],i=+k[2]-1;
+ if(k==="ingresso")return segno(ingDb(v))+" dB";if(k==="volume"||k==="growl"||k==="nastro")return Math.round(v)+" %";
+ if(k[0]==="t")return hz(tA(i,v));if(k[0]==="g")return v<.5?"chiuso":segno(20*Math.log10(guad(i,v)))+" dB";
+ if(k[0]==="p")return hz(fpos(i,v));return"Q "+virg(1/kappa(v),1)};
+
+// suono
+let ctx=null,nodo=null,suona=false,durata=0,trascino=false;
+const manda=m=>nodo?.port.postMessage(m);
+const mandaP=k=>manda({k,v:k==="ingresso"?10**(ingDb(p[k])/20):k==="volume"?vol(p[k]):p[k]});
+const mandaK=i=>manda({k:KK[i],v:fissi[i]||tenuti[i]?1:0});
+const dici=t=>{$("stato").textContent=t};
+let avvio=null;
+const accendi=()=>avvio??=(async()=>{
+ ctx=new AudioContext({sampleRate:48000,latencyHint:"interactive"});
+ // indirizzo data: e non blob:, che Chrome rifiuta quando la pagina si apre col doppio clic (file://)
+ await ctx.audioWorklet.addModule("data:text/javascript;charset=utf-8,"+encodeURIComponent($("motore").textContent));
+ nodo=new AudioWorkletNode(ctx,"preamp",{numberOfInputs:0,outputChannelCount:[2]});
+ nodo.onprocessorerror=()=>dici("Il motore audio si è fermato. Ricarica la pagina.");
+ nodo.port.onmessage=e=>misura(e.data);nodo.connect(ctx.destination);
+ for(const k in p)mandaP(k);KK.forEach((_,i)=>mandaK(i));manda({k:"dentro",v:dentro?1:0});
+})().catch(e=>{avvio=null;throw e});
+// AIFF: Chrome non lo apre da solo
+function aiff(buf){
+ const d=new DataView(buf),s=(o,n=4)=>String.fromCharCode(...new Uint8Array(buf,o,n));
+ if(buf.byteLength<12||s(0)!=="FORM"||!/AIF[FC]/.test(s(8)))return null;
+ let c=null,x=0,lun=0,tipo="NONE";
+ for(let o=12;o+8<=buf.byteLength;){const n=d.getUint32(o+4);
+  if(s(o)==="COMM"){c={ch:d.getInt16(o+8),n:d.getUint32(o+10),bit:d.getInt16(o+14),fs:d.getUint32(o+18)*2**((d.getUint16(o+16)&32767)-16383-31)};if(s(8)==="AIFC")tipo=s(o+26)}
+  if(s(o)==="SSND"){x=o+16+d.getUint32(o+8);lun=o+8+n-x}
+  o+=8+n+(n&1)}
+ const le=tipo==="sowt",by=c?Math.ceil(c.bit/8):0;
+ if(!c||!x||!["NONE","twos","sowt"].includes(tipo)||![2,3,4].includes(by))throw Error("AIFF compresso o non riconosciuto");
+ const n=Math.min(c.n,Math.floor(Math.min(lun,buf.byteLength-x)/(by*c.ch))),a=new AudioBuffer({length:n,numberOfChannels:c.ch,sampleRate:c.fs});
+ for(let q=0;q<c.ch;q++){const y=a.getChannelData(q);for(let k=0,o=x+q*by;k<n;k++,o+=by*c.ch)
+  y[k]=by===2?d.getInt16(o,le)/32768:by===4?d.getInt32(o,le)/2147483648:(le?d.getInt8(o+2)*65536+d.getUint16(o,true):d.getInt8(o)*65536+d.getUint16(o+1))/8388608}
+ return a}
+async function carica(f){
+ if(!f)return;dici("Carico "+f.name+"…");
+ try{
+  await accendi();ctx.resume();
+  const b=await f.arrayBuffer();let a=aiff(b)||await ctx.decodeAudioData(b);
+  if(a.sampleRate!==48000){const o=new OfflineAudioContext(a.numberOfChannels,Math.ceil(a.duration*48000),48000),s=o.createBufferSource();s.buffer=a;s.connect(o.destination);s.start();a=await o.startRendering()}
+  const n=Math.min(2,a.numberOfChannels),x=new Float32Array(a.length);
+  for(let c=0;c<n;c++){const y=a.getChannelData(c);for(let k=0;k<x.length;k++)x[k]+=y[k]/n}
+  durata=a.duration;nodo.port.postMessage({t:"brano",x},[x.buffer]);
+  $("nome").textContent=f.name;$("play").disabled=$("pos").disabled=false;dici("");metti(true);
+ }catch(e){dici("Non riesco ad aprire "+f.name+". Prova con WAV, AIFF, FLAC o MP3. ("+e.message+")")}
+}
+function metti(v){if(!durata)return;suona=v;ctx.resume();manda({t:"play",v});$("play").textContent=v?"Pausa":"Play"}
+const mmss=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
+const dbu=x=>20*Math.log10(x*4.3609/1.0957+1e-9); // 1,0 = 4,36 V di picco, come nel banco
+let hi=-60,ho=-60,protVisto=0;
+function misura(m){window.misure=m;
+ hi=Math.max(dbu(m.in),hi-.8);ho=Math.max(dbu(m.out),ho-.8);
+ for(const[v,b,t]of[[hi,"mi","ti"],[ho,"mo","to"]]){$(b).style.transform=`scaleX(${Math.min(1,Math.max(0,(v+36)/60))})`;$(t).textContent=v<-36?"—":segno(v,0)+" dBu"}
+ if(m.prot<.98){protVisto=performance.now();$("stato").textContent="Volume troppo alto: la protezione per le orecchie sta abbassando."}
+ else if(protVisto&&performance.now()-protVisto>1500){protVisto=0;dici("")}
+ if(!trascino&&durata){$("pos").value=m.pos*1000;$("tempo").textContent=mmss(m.pos*durata)+" / "+mmss(durata)}
+}
+
+// manopole
+const disegni={};
+function manopola(k,nome,dove,grande){
+ const d=document.createElement("div");d.className="man0"+(grande?" g":"");
+ d.innerHTML=`<span>${nome}</span><svg viewBox="-32 -32 64 64" role="slider" tabindex="0" aria-label="${nome}" aria-valuemin="0" aria-valuemax="100"><path d="M-14 24.2A28 28 0 1 1 14 24.2" fill="none" stroke="#3a4b42" stroke-width="3"/><path class="arco" fill="none" stroke="#e8b23a" stroke-width="3"/><circle r="21" fill="#f0ece0"/><line y1="-8" y2="-19" stroke="#131815" stroke-width="4" stroke-linecap="round"/></svg><output></output>`;
+ dove.append(d);const s=d.querySelector("svg"),l=d.querySelector("line"),o=d.querySelector("output"),a=d.querySelector(".arco");let y=null;
+ disegni[k]=()=>{const g=-150+3*p[k],r=x=>[28*Math.sin(x*Math.PI/180),-28*Math.cos(x*Math.PI/180)].map(n=>n.toFixed(2)).join(" "),da=k[0]==="g"&&k!=="growl"||k==="ingresso"?0:-150;
+  l.setAttribute("transform",`rotate(${g})`);a.setAttribute("d",`M${r(Math.min(da,g))}A28 28 0 ${Math.abs(g-da)>180?1:0} 1 ${r(Math.max(da,g))}`);
+  o.textContent=testo(k);s.setAttribute("aria-valuenow",Math.round(p[k]));s.setAttribute("aria-valuetext",testo(k))};
+ s.addEventListener("pointerdown",e=>{e.preventDefault();s.focus({preventScroll:true});s.setPointerCapture(e.pointerId);y=e.clientY});
+ s.addEventListener("pointermove",e=>{if(y!==null){gira(k,p[k]+(y-e.clientY)*(e.shiftKey?.08:.5));y=e.clientY}});
+ for(const n of["pointerup","pointercancel"])s.addEventListener(n,()=>{y=null});
+ s.addEventListener("dblclick",()=>gira(k,INI[k]));
+ s.addEventListener("keydown",e=>{const v={ArrowUp:1,ArrowRight:1,ArrowDown:-1,ArrowLeft:-1}[e.code];if(v){e.preventDefault();gira(k,p[k]+v*(e.shiftKey?.2:2))}});
+}
+let salva=0;
+function gira(k,v){p[k]=Math.min(100,Math.max(0,v));mandaP(k);disegni[k]();mappa();clearTimeout(salva);salva=setTimeout(()=>{try{localStorage.setItem(CH,JSON.stringify(p))}catch{}},300)}
+NT.forEach((n,i)=>manopola("t_"+(i+1),n,$("tagli"),true));
+VIE.forEach((n,i)=>{const d=document.createElement("div");d.className="via";d.innerHTML=`<button type="button" class="kill" aria-pressed="false" title="Kill ${n}, tasto ${i+1}">${n}</button>`;$("vie").append(d);
+ d.firstChild.addEventListener("click",()=>{fissi[i]=1-fissi[i];uccidi(i)});
+ manopola("g_"+(i+1),"GAIN",d);manopola("p_"+(i+1),"POSITION",d);manopola("w_"+(i+1),"WIDTH",d)});
+for(const[k,n]of[["growl","GROWL"],["nastro","NASTRO"],["ingresso","INGRESSO"],["volume","VOLUME D'ASCOLTO"]])manopola(k,n,$("altri"),true);
+function uccidi(i){mandaK(i);const g=!!(fissi[i]||tenuti[i]),d=$("vie").children[i];d.classList.toggle("giu",g);d.firstChild.setAttribute("aria-pressed",g);mappa()}
+function inserisci(){dentro=!dentro;manda({k:"dentro",v:dentro?1:0});$("dentro").setAttribute("aria-pressed",dentro);$("dentro").textContent=dentro?"Preamp inserito":"Preamp escluso";mappa()}
+
+// grafico: risposta calcolata (tagli, kill, EQ), senza GROWL e NASTRO
+const W=1080,H=300,xf=f=>W*Math.log(f/20)/Math.log(1000),fx=x=>20*1000**(x/W),yd=d=>120-d*5;
+const mul=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],div=(a,b)=>{const n=b[0]*b[0]+b[1]*b[1];return[(a[0]*b[0]+a[1]*b[1])/n,(a[1]*b[0]-a[0]*b[1])/n]},som=(a,b)=>[a[0]+b[0],a[1]+b[1]];
+function risposta(f){
+ if(!dentro)return 0;
+ let s=[0,0],sp=[1,0];
+ for(let i=0;i<4;i++){const w=f/tA(i,p["t_"+(i+1)]),D=[1-w*w,Math.SQRT2*w],D2=mul(D,D),on=fissi[i]||tenuti[i]?0:1;
+  if(i)s=mul(s,div([1-w*w,-Math.SQRT2*w],D));
+  s=som(s,div([sp[0]*on,sp[1]*on],D2));sp=div([sp[0]*w**4,sp[1]*w**4],D2)}
+ if(!(fissi[4]||tenuti[4]))s=som(s,sp);
+ for(let i=0;i<5;i++){const w=f/fpos(i,p["p_"+(i+1)]),k=kappa(p["w_"+(i+1)]),g=guad(i,p["g_"+(i+1)]);s=mul(s,div([1-w*w,g*k*w],[1-w*w,k*w]))}
+ return 20*Math.log10(Math.hypot(...s)+1e-6)}
+const m=$("mappa");
+m.innerHTML=`<g id="zone"></g>`+[12,0,-12,-24].map(d=>`<line x1="0" x2="${W}" y1="${yd(d)}" y2="${yd(d)}" stroke="#3a4b42"/><text x="6" y="${yd(d)-5}" font-size="13" fill="#adb9ae">${d>0?"+":d<0?"−":""}${Math.abs(d)} dB</text>`).join("")+`<path id="curva" fill="none" stroke="#f0ece0" stroke-width="2.5"/><g id="linee"></g>`;
+$("linee").innerHTML=TAGLI.map((_,i)=>`<g class="man"><rect x="-18" width="36" height="${H}" fill="transparent"/><line y1="0" y2="${H}" stroke="#e8b23a" stroke-width="2"/><rect x="-36" y="${H-30}" width="72" height="24" rx="4" fill="#e8b23a"/><text y="${H-13}" font-size="14" font-weight="600" text-anchor="middle" fill="#131815"></text></g>`).join("");
+$("zone").innerHTML=VIE.map(v=>`<rect y="0" height="${H}" fill="#e0553c" fill-opacity="0"/><text y="26" font-size="16" font-weight="700" text-anchor="middle" fill="#f0ece0">${v}</text>`).join("");
+[...$("linee").children].forEach((g,i)=>{let su=false;
+ g.addEventListener("pointerdown",e=>{e.preventDefault();g.setPointerCapture(e.pointerId);su=true});
+ g.addEventListener("pointermove",e=>{if(!su)return;const r=m.getBoundingClientRect();gira("t_"+(i+1),tDa(i,fx((e.clientX-r.left)/r.width*W)))});
+ for(const n of["pointerup","pointercancel"])g.addEventListener(n,()=>{su=false})});
+let chiesto=0;
+function mappa(){if(!chiesto)chiesto=requestAnimationFrame(()=>{chiesto=0;
+ const t=TAGLI.map((_,i)=>tA(i,p["t_"+(i+1)])),b=[0,...t.map(xf),W],z=$("zone").children;
+ for(let i=0;i<5;i++){const r=z[2*i],l=b[i+1]-b[i];r.setAttribute("x",b[i]);r.setAttribute("width",Math.max(0,l));r.setAttribute("fill-opacity",dentro&&(fissi[i]||tenuti[i])?.28:0);z[2*i+1].setAttribute("x",(b[i]+b[i+1])/2);z[2*i+1].setAttribute("visibility",l>56?"visible":"hidden")}
+ [...$("linee").children].forEach((g,i)=>{g.setAttribute("transform",`translate(${b[i+1].toFixed(1)} 0)`);g.querySelector("text").textContent=hz(t[i])});
+ let c="";for(let x=0;x<=W;x+=4)c+=(x?"L":"M")+x+" "+Math.min(H+20,Math.max(-5,yd(risposta(fx(x))))).toFixed(1);$("curva").setAttribute("d",c)})}
+
+// comandi della pagina
+$("scegli").onclick=()=>$("file").click();$("file").onchange=e=>{carica(e.target.files[0]);e.target.value=""};
+$("play").onclick=()=>metti(!suona);$("dentro").onclick=inserisci;
+$("pos").oninput=e=>{trascino=true;$("tempo").textContent=mmss(e.target.value/1000*durata)+" / "+mmss(durata)};
+$("pos").onchange=e=>{manda({t:"vai",v:e.target.value/1000});trascino=false;e.target.blur()};
+for(const b of document.querySelectorAll("[data-t]"))b.onclick=()=>b.dataset.t.split(",").forEach((f,i)=>gira("t_"+(i+1),tDa(i,+f)));
+$("piatto").onclick=()=>{for(let i=1;i<6;i++)for(const c of"gpw")gira(c+"_"+i,50)};
+document.addEventListener("click",e=>e.target.closest("button")?.blur());
+addEventListener("keydown",e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const n=/^(?:Digit|Numpad)([1-5])$/.exec(e.code);
+ if(e.code==="Space"){e.preventDefault();if(!e.repeat)metti(!suona)}
+ else if(n&&!e.repeat){tenuti[n[1]-1]=1;uccidi(n[1]-1)}
+ else if(e.code==="KeyB"&&!e.repeat)inserisci()});
+addEventListener("keyup",e=>{if(e.code==="Space")e.preventDefault();const n=/^(?:Digit|Numpad)([1-5])$/.exec(e.code);if(n){tenuti[n[1]-1]=0;uccidi(n[1]-1)}});
+addEventListener("blur",()=>tenuti.forEach((v,i)=>{if(v){tenuti[i]=0;uccidi(i)}}));
+addEventListener("dragover",e=>{e.preventDefault();document.body.classList.add("sopra")});
+addEventListener("dragleave",e=>{if(!e.relatedTarget)document.body.classList.remove("sopra")});
+addEventListener("drop",e=>{e.preventDefault();document.body.classList.remove("sopra");carica(e.dataTransfer.files[0])});
+for(const k in p)disegni[k]();mappa();
+}
+</script>
+</body>
+</html>

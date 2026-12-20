@@ -1,0 +1,54 @@
+// Prova in node del motore della pagina: uguale al banco coi tagli di oggi, somma piatta, kill, manopole in corsa, peso.
+import { writeFileSync, mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { pathToFileURL } from "node:url";
+import { motore, TAGLI } from "./genera.mjs";
+globalThis.sampleRate = 48000;
+const f = join(mkdtempSync(join(tmpdir(), "preamp-")), "motore.mjs");
+writeFileSync(f, motore());
+const { Dispositivo: Nuovo, Banco } = await import(pathToFileURL(f));
+const { Dispositivo: Oggi } = await import("../../web/dsp/mc-5way-s-l.js");
+const FS = 48000, B = 128;
+let errori = 0;
+const esito = (ok, t) => { if (!ok) errori++; console.log((ok ? "OK     " : "ERRORE ") + t); };
+const corri = (d, x, ogni) => {
+  const y = new Float32Array(x.length), o = [[new Float32Array(B), new Float32Array(B)]];
+  for (let k = 0; k + B <= x.length; k += B) { ogni?.(d, k / FS); const i = x.subarray(k, k + B); d.process(i, i, o, B); y.set(o[0][0], k); }
+  return y;
+};
+const rumore = (n, a) => { let s = 1; return Float32Array.from({ length: n }, () => { s = (s * 16807) % 2147483647; return a * (2 * s / 2147483647 - 1); }); };
+const x = rumore(FS * 2 - (FS * 2) % B, 0.3);
+
+{ const a = new Oggi(), b = new Nuovo(); a.set("gmed", 2);
+  for (const d of [a, b]) { d.set("growl", 40); d.set("nastro", 40); d.set("g_2", 70); }
+  const p = corri(a, x), q = corri(b, x); let m = 0; for (let k = 0; k < p.length; k++) m = Math.max(m, Math.abs(p[k] - q[k]));
+  esito(m < 1e-5, `coi tagli di oggi suona come il banco: scarto massimo ${m.toExponential(1)}`); }
+
+const t = (i, hz) => 100 * Math.log(hz / TAGLI[i][0]) / Math.log(TAGLI[i][1] / TAGLI[i][0]);
+const livello = (hz, tagli, kill) => {
+  const d = new Nuovo(); tagli.forEach((v, i) => d.set("t_" + (i + 1), t(i, v))); if (kill) d.set(kill, 1);
+  const n = Math.ceil(FS * 1.2 / B) * B, y = corri(d, Float32Array.from({ length: n }, (_, k) => 0.2 * Math.sin(2 * Math.PI * hz * k / FS)));
+  let c = 0, s = 0, da = n >> 1; for (let k = da; k < n; k++) { c += y[k] * Math.cos(2 * Math.PI * hz * k / FS); s += y[k] * Math.sin(2 * Math.PI * hz * k / FS); }
+  return 20 * Math.log10(2 * Math.hypot(c, s) / (n - da) / 0.2);
+};
+const CASI = { "oggi": [60, 250, 1200, 8000], "tutti in basso": [40, 120, 600, 3000], "tutti in alto": [120, 400, 2400, 10000], "1 e 2 uniti": [120, 120, 1200, 8000] };
+for (const [n, c] of Object.entries(CASI)) {
+  const v = [30, 60, 120, 250, 600, 1200, 3000, 8000, 14000].map((h) => livello(h, c));
+  esito(Math.max(...v.map(Math.abs)) < 0.1, `somma piatta, ${n}: ${Math.min(...v).toFixed(3)} / ${Math.max(...v).toFixed(3)} dB`);
+}
+const k1 = livello(122, [60, 250, 1200, 8000], "k_kick"), k2 = livello(126, [40, 400, 1200, 8000], "k_kick");
+esito(Math.abs(k1 + 19.5) < 0.5 && Math.abs(k2 + 34.1) < 0.8, `kill KICK al centro: ${k1.toFixed(1)} dB con 60/250, ${k2.toFixed(1)} dB con 40/400 (calcolo: -19,5 e -34,1)`);
+
+{ const d = new Nuovo(); d.set("growl", 50); d.set("nastro", 50);
+  const y = corri(d, x, (e, s) => { for (let i = 1; i < 5; i++) e.set("t_" + i, 50 + 50 * Math.sin(s * (9 + 4 * i))); });
+  const p = y.reduce((a, b) => Math.max(a, Math.abs(b)), 0);
+  esito(y.every(Number.isFinite) && p > 0.1 && p < 4, `tagli mossi in fretta con GROWL e NASTRO a meta': picco ${p.toFixed(2)}, nessun valore rotto`); }
+
+{ const b = new Banco(FS), o = new Float32Array(B), sec = 10;
+  b.msg({ t: "brano", x }); b.msg({ t: "play", v: true }); b.msg({ k: "growl", v: 50 }); b.msg({ k: "nastro", v: 50 }); b.msg({ k: "volume", v: 4 });
+  let p = 0; const t0 = performance.now();
+  for (let k = 0; k < sec * FS / B; k++) { b.rendi(o); for (const s of o) p = Math.max(p, Math.abs(s)); }
+  const c = (performance.now() - t0) / sec / 10;
+  esito(p <= 0.9, `protezione: picco in uscita ${p.toFixed(2)}`); esito(c < 60, `peso: ${c.toFixed(0)} % di un core con GROWL e NASTRO a meta'`); }
+console.log(errori ? `NON PASSA (${errori})` : "PASSA"); process.exit(errori ? 1 : 0);
