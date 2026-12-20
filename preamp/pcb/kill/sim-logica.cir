@@ -1,0 +1,128 @@
+* GENERATO da simula.py dalla scheda kill.py: non toccare a mano
+.include ../../../sim/lib/opamp-audio.inc
+VP vp 0 18
+VM vm 0 -18
+VL vl 0 4.48
+R_R12 BAND1 CI1 22k
+R_R13 ZC1 CI1 22meg
+R_R14 vl ZC1 4.7k
+R_R15 BAND2 CI2 22k
+R_R16 ZC2 CI2 22meg
+R_R17 vl ZC2 4.7k
+R_R18 BAND3 CI3 22k
+R_R19 ZC3 CI3 22meg
+R_R20 vl ZC3 4.7k
+R_R21 BAND4 CI4 22k
+R_R22 ZC4 CI4 22meg
+R_R23 vl ZC4 4.7k
+R_R24 HP_IN CI5 22k
+R_R25 ZC5 CI5 22meg
+R_R26 vl ZC5 4.7k
+R_R27 vl OV 100k
+R_R28 OV 0 100k
+R_R29 OQ OV 100k
+R_R30 vl OQ 4.7k
+R_R31 OQ OC 10k
+C_C15 OC 0 680n
+C_C16 OC OD 1u
+R_R32 OD DITH 47k
+R_R33 DITH 0 1k
+R_R34 ZC1 ZR1 1k
+C_C18 ZR1 0 220p
+R_R35 ZC2 ZR2 1k
+C_C19 ZR2 0 220p
+R_R36 ZC3 ZR3 1k
+C_C20 ZR3 0 220p
+R_R37 ZC4 ZR4 1k
+C_C21 ZR4 0 220p
+R_R38 ZC5 ZR5 1k
+C_C22 ZR5 0 220p
+R_R39 vl KSW1 10k
+R_R40 KSW1 KD1 10k
+C_C26 KD1 0 100n
+R_R41 vl KSW2 10k
+R_R42 KSW2 KD2 10k
+C_C27 KD2 0 100n
+R_R43 vl KSW3 10k
+R_R44 KSW3 KD3 10k
+C_C29 KD3 0 100n
+R_R45 vl KSW4 10k
+R_R46 KSW4 KD4 10k
+C_C30 KD4 0 100n
+R_R47 vl KSW5 10k
+R_R48 KSW5 KD5 10k
+C_C32 KD5 0 100n
+Vb1 BAND1 0 SINE(0 2.19 40)
+Vb2 BAND2 0 0
+Vb3 BAND3 0 SINE(0 2.19 500)
+Vb4 BAND4 0 SINE(0 1m 2k)
+Vb5 HP_IN 0 SINE(0 2.19 10k)
+.model DS D(Is=1u N=1.05 Rs=5 Cjo=10p)
+.model LEV SW(Ron=1 Roff=100meg Vt=.5 Vh=0)
+Vlev lev 0 PULSE(0 1 61m 1u 1u 70m 1)
+Da1 0 CI1 DS
+Sl1 KSW1 0 lev 0 LEV
+Da2 0 CI2 DS
+Sl2 KSW2 0 lev 0 LEV
+Da3 0 CI3 DS
+Sl3 KSW3 0 lev 0 LEV
+Da4 0 CI4 DS
+Sl4 KSW4 0 lev 0 LEV
+Da5 0 CI5 DS
+Sl5 KSW5 0 lev 0 LEV
+Bc1 k1 0 V=limit(2e5*(V(CI1)-V(DITH)+0),-1,1)
+Rk1 k1 h1 1k
+Ck1 h1 0 1n
+Sc1 ZC1 0 0 h1 COLL
+Bc2 k2 0 V=limit(2e5*(V(CI2)-V(DITH)+6.6m),-1,1)
+Rk2 k2 h2 1k
+Ck2 h2 0 1n
+Sc2 ZC2 0 0 h2 COLL
+Bc3 k3 0 V=limit(2e5*(V(CI3)-V(DITH)+0),-1,1)
+Rk3 k3 h3 1k
+Ck3 h3 0 1n
+Sc3 ZC3 0 0 h3 COLL
+Bc4 k4 0 V=limit(2e5*(V(CI4)-V(DITH)+-6.6m),-1,1)
+Rk4 k4 h4 1k
+Ck4 h4 0 1n
+Sc4 ZC4 0 0 h4 COLL
+Bc5 k5 0 V=limit(2e5*(V(CI5)-V(DITH)+0),-1,1)
+Rk5 k5 h5 1k
+Ck5 h5 0 1n
+Sc5 ZC5 0 0 h5 COLL
+Bc6 k6 0 V=limit(2e5*(V(OV)-V(OC)+0),-1,1)
+Rk6 k6 h6 1k
+Ck6 h6 0 1n
+Sc6 OQ 0 0 h6 COLL
+.model COLL SW(Ron=60 Roff=100meg Vt=0 Vh=-.1)
+A9 ZR1 0 0 0 0 ZN1 0 0 SCHMITT Vt=2.2 Vh=.4 Vhigh=4.48 Vlow=0 Td=15n Trise=15n Tfall=15n
+A10 ZR2 0 0 0 0 ZN2 0 0 SCHMITT Vt=2.2 Vh=.4 Vhigh=4.48 Vlow=0 Td=15n Trise=15n Tfall=15n
+A11 ZR3 0 0 0 0 ZN3 0 0 SCHMITT Vt=2.2 Vh=.4 Vhigh=4.48 Vlow=0 Td=15n Trise=15n Tfall=15n
+A12 ZR4 0 0 0 0 ZN4 0 0 SCHMITT Vt=2.2 Vh=.4 Vhigh=4.48 Vlow=0 Td=15n Trise=15n Tfall=15n
+A13 ZR5 0 0 0 0 ZN5 0 0 SCHMITT Vt=2.2 Vh=.4 Vhigh=4.48 Vlow=0 Td=15n Trise=15n Tfall=15n
+A15 ZC1 ZN1 0 0 0 0 CK1 0 XOR Ref=2.24 Vhigh=4.48 Vlow=0 Td=15n Trise=15n Tfall=15n
+A16 ZC2 ZN2 0 0 0 0 CK2 0 XOR Ref=2.24 Vhigh=4.48 Vlow=0 Td=15n Trise=15n Tfall=15n
+A17 ZC3 ZN3 0 0 0 0 CK3 0 XOR Ref=2.24 Vhigh=4.48 Vlow=0 Td=15n Trise=15n Tfall=15n
+A18 ZC4 ZN4 0 0 0 0 CK4 0 XOR Ref=2.24 Vhigh=4.48 Vlow=0 Td=15n Trise=15n Tfall=15n
+A19 ZC5 ZN5 0 0 0 0 CK5 0 XOR Ref=2.24 Vhigh=4.48 Vlow=0 Td=15n Trise=15n Tfall=15n
+A23 KD1 0 CK1 0 0 0 KILL1 0 DFLOP Ref=2.24 Vhigh=4.48 Vlow=0 Td=15n Trise=15n Tfall=15n
+A24 KD2 0 CK2 0 0 0 KILL2 0 DFLOP Ref=2.24 Vhigh=4.48 Vlow=0 Td=15n Trise=15n Tfall=15n
+A25 KD3 0 CK3 0 0 0 KILL3 0 DFLOP Ref=2.24 Vhigh=4.48 Vlow=0 Td=15n Trise=15n Tfall=15n
+A26 KD4 0 CK4 0 0 0 KILL4 0 DFLOP Ref=2.24 Vhigh=4.48 Vlow=0 Td=15n Trise=15n Tfall=15n
+A27 KD5 0 CK5 0 0 0 KILL5 0 DFLOP Ref=2.24 Vhigh=4.48 Vlow=0 Td=15n Trise=15n Tfall=15n
+.options cshunt=1e-15
+.tran 0 160m 20m 2u
+.meas tran dmax MAX V(DITH) FROM 40m TO 160m
+.meas tran dmin MIN V(DITH) FROM 40m TO 160m
+.meas tran tdit TRIG V(OQ) VAL=2.24 RISE=2 TARG V(OQ) VAL=2.24 RISE=6
+.meas tran off1 FIND V(BAND1) WHEN V(KILL1)=2.24 FALL=LAST
+.meas tran on1 FIND V(BAND1) WHEN V(KILL1)=2.24 RISE=LAST
+.meas tran off2 FIND V(BAND2) WHEN V(KILL2)=2.24 FALL=LAST
+.meas tran on2 FIND V(BAND2) WHEN V(KILL2)=2.24 RISE=LAST
+.meas tran off3 FIND V(BAND3) WHEN V(KILL3)=2.24 FALL=LAST
+.meas tran on3 FIND V(BAND3) WHEN V(KILL3)=2.24 RISE=LAST
+.meas tran off4 FIND V(BAND4) WHEN V(KILL4)=2.24 FALL=LAST
+.meas tran on4 FIND V(BAND4) WHEN V(KILL4)=2.24 RISE=LAST
+.meas tran off5 FIND V(HP_IN) WHEN V(KILL5)=2.24 FALL=LAST
+.meas tran on5 FIND V(HP_IN) WHEN V(KILL5)=2.24 RISE=LAST
+.end

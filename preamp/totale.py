@@ -18,7 +18,7 @@ t(1160, 100, "RETRO", 15, 700, a="end")
 sch(0, 0, "BASE", ["ingresso e uscita XLR", "filtro anti-radio", "alimentazione ±18 V"], D)
 for i, (c, r, f, n) in enumerate(((1, 0, "40 - 120 Hz", "SUB"), (2, 0, "120 - 500 Hz", "KICK"), (3, 0, "500 - 2.700 Hz", "MID"), (3, 1, "2,7 - 10 kHz", "HIGH"))):
     sch(c, r, f"TAGLIO {i+1}", [f, f"kill {n}"] + (["porta l'orologio"] if i == 3 else []), V)
-sch(2, 1, "KILL", ["comanda i 5 kill", "kill SUPER e somma finale", "filtro a 60 kHz", "LED delle vie e meter"], G)
+sch(2, 1, "KILL", ["comanda i 5 kill", "kill SUPER e somma finale", "filtro a 60 kHz"], V)
 for i, (c, r) in enumerate(((1, 1), (0, 1), (0, 2), (1, 2), (2, 2))): sch(c, r, f"CELLA EQ {i+1}", [("SUB", "KICK", "MID", "HIGH", "SUPER")[i], "GAIN, POSITION, WIDTH"] , V)
 sch(3, 2, "COLORE", ["filtro a 60 kHz", "GROWL", "NASTRO"], G)
 # retro
@@ -44,7 +44,7 @@ ln("M1110 392V418", "p", "2 4")
 o.append('<rect x="28" y="905" width="1144" height="88" rx="6" fill="#f4f4f4" stroke="#222" stroke-width="2"/>')
 t(45, 930, "FRONTALE: 22 manopole e 5 levette. La disposizione la decide Filippo.", 16, 700)
 t(45, 954, "INGRESSO (1) · TAGLI (4) · GAIN (5) · POSITION (5) · WIDTH (5) · GROWL (1) · NASTRO (1) · KILL (5 levette) · LED delle vie e meter", 15)
-t(45, 978, "Ogni comando arriva con un cavetto alla sua scheda.", 15, c="#444")
+t(45, 978, "Ogni comando arriva con un cavetto alla sua scheda. I LED e il meter stanno su una scheda sottile dietro il frontale (da fare), collegata alla KILL.", 15, c="#444")
 # legenda
 for x, k, d, s in ((45, "n", "", "audio"), (185, "a", "", "somma delle bande già passate"), (490, "o", "7 5", "orologio a 250 kHz"), (720, "p", "2 4", "comando dei kill e livelli per i LED")): ln(f"M{x} 1023H{x+38}", k, d); t(x + 48, 1028, s)
 for x, c, s in ((45, V, "disegnata, passa i controlli"), (330, G, "circuito simulato o già disegnato per il mixer, scheda da fare"), (800, D, "da progettare")): o.append(f'<rect x="{x}" y="1050" width="26" height="18" fill="{c}" stroke="#222"/>'); t(x + 36, 1065, s)

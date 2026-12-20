@@ -35,8 +35,8 @@ La curva è [PROVVISORIA] fino all'ascolto di Filippo.
 
 ## Cavi
 
-- IN e OUT (J2): le celle stanno in fila, OUT di una va a IN della dopo. Ogni cella inverte la polarità: cinque celle la invertono. Va
-  raddrizzata una volta sola, nella scheda COLORE.
+- IN e OUT (J2): le celle stanno in fila, OUT di una va a IN della dopo. Ogni cella inverte la polarità: cinque celle la invertono.
+  La somma finale della KILL inverte anche lei, quindi alla COLORE il segnale arriva diritto.
 - TRI (J6): lo stesso triangolo a 250 kHz dei tagli. La scheda non ne fa uno suo.
 - Il secondo filtro a 60 kHz sta all'ingresso della COLORE, così le cinque celle restano uguali. Lì sta anche l'accoppiamento in alternata.
 
