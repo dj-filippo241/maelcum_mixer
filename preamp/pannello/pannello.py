@@ -29,14 +29,14 @@ def manopola(nome, x, y, dia, col, eti, scatto=False, capi=None):
     pezzi.append(dict(tipo="manopola", nome=nome, x=round(x, 2), y=y, diametro=dia, scatto=scatto, raggio=r + 1.6))
 def levetta(nome, x, y):
     x += OX; com.append(f'<g id="{xid(nome)}"><circle cx="{x:.2f}" cy="{y}" r="3.4" fill="{C["lev"]}" stroke="{C["leva"]}" stroke-width=".35"/><circle cx="{x:.2f}" cy="{y}" r="1.5" fill="{C["leva"]}"/></g>')
-    testo(x, y - 5, "FISSO", 2.1, "soft"); testo(x, y + 7, "MOLLA", 2.1, "soft"); foro(nome, x, y, 6.2)
+    testo(x, y - 5, "FISSO", 2.1, "soft"); testo(x, y + 7, "MOLLA", 2.1, "soft"); foro(nome, x, y, 6.5)
     pezzi.append(dict(tipo="levetta", nome=nome, x=round(x, 2), y=y, raggio=4.5))
 def led(nome, x, y, col):
     x += OX; com.append(f'<circle id="{xid(nome)}" cx="{x:.2f}" cy="{y}" r="1.5" fill="{col}"/>'); foro(nome, x, y, 3.1)
     pezzi.append(dict(tipo="led", nome=nome, x=round(x, 2), y=y, raggio=1.6))
 
 X0, PASSO, YT, YG, YB = 84, 66, 28, 74, 108.5
-manopola("INGRESSO", 30, YG, 24, "ingr", "INGRESSO", capi=("muto", "+6"))
+manopola("INGRESSO", 32, YG, 24, "ingr", "INGRESSO", capi=("muto", "+6"))
 for i, b in enumerate(BANDE):
     x = X0 + PASSO * i
     testo(x + OX, 24, b, 3.6, b=True); led("LED " + b, x, 30, "#41a04c")
@@ -45,14 +45,14 @@ for i, b in enumerate(BANDE):
 for i, (a, z, n) in enumerate(TAGLI): manopola("TAGLIO " + n, X0 + PASSO * (i + .5), YT, 24, "taglio", "TAGLIO", capi=(a, z))
 manopola("GROWL", 408, 38, 24, "sat", "GROWL"); manopola("NASTRO", 408, 92, 24, "sat", "NASTRO")
 ZONE = ["#3f6fd2"] + ["#3f9d4a"] * 4 + ["#e6d23a"] * 2 + ["#e0a526", "#d2452f", "#8e3fd2"]
-for i in range(10): led("METER %d" % (i + 1), 434, 92.5 - 6 * i, ZONE[i])
-testo(434 + OX, 99.5, "USCITA", 2.2, "soft")
+for i in range(10): led("METER %d" % (i + 1), 427.5, 92.5 - 6 * i, ZONE[i])
+testo(427.5 + OX, 99.5, "USCITA", 2.2, "soft")
 
 rack = [f'<rect x="{x - 5:.2f}" y="{y - 3.4:.2f}" width="10" height="6.8" rx="3.4"/>' for x in (8.75, W - 8.75) for y in (37.7, 94.8)]
 quote = [f'<g stroke="#b8322a" stroke-width=".25" fill="none"><path d="M0 {H + 8}H{W}M0 {H + 6}v4M{W} {H + 6}v4"/><path d="M-8 0V{H}M-10 0h4M-10 {H}h4"/><path d="M0 {H + 18}h100M0 {H + 16}v4M100 {H + 16}v4"/></g>',
   f'<g font-size="3" fill="#b8322a" {FN}><text x="{W / 2}" y="{H + 7}" text-anchor="middle">482,6 mm</text><text x="-9" y="{H / 2}" text-anchor="middle" transform="rotate(-90 -9 {H / 2})">132,5 mm (3U)</text>'
   f'<text x="104" y="{H + 19}">barra di controllo: 100 mm. Se misura altro, l\'importazione ha cambiato scala.</text>'
-  f'<text x="0" y="{H + 27}">Fori PROVVISORI: pot 7,2, levetta 6,2, LED 3,1 mm. Da confermare coi pezzi scelti, prima di forare.</text></g>']
+  f'<text x="0" y="{H + 27}">Fori PROVVISORI: pot 7,2 (Alpha 16 mm, M7), levetta 6,5 (C&amp;K 7107, 1/4-40), LED 3,1 mm. Da provare coi pezzi in mano.</text></g>']
 liv = lambda n, r: f'<g id="{n}">\n' + "\n".join(r) + "\n</g>"
 svg = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W + 30}mm" height="{H + 45}mm" viewBox="-15 -10 {W + 30} {H + 45}">',
   liv("FONDO", [f'<rect id="frontale" width="{W}" height="{H}" fill="{C["fondo"]}" stroke="#1b1b19" stroke-width=".35"/>']),
@@ -60,8 +60,11 @@ svg = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W + 30}mm" height="{H +
   liv("FORATURA", ['<g fill="none" stroke="#d2202f" stroke-width=".2">'] + fori + ["</g>"]), liv("QUOTE", quote), "</svg>"]
 open(os.path.join(Q, "pannello.svg"), "w").write("\n".join(svg))
 json.dump(dict(nota="mm dall'angolo in alto a sinistra del frontale", larghezza=W, altezza=H, pezzi=pezzi), open(os.path.join(Q, "coordinate.json"), "w"), indent=1, ensure_ascii=False)
+LIB = (W - 415) / 2                             # telaio Slim Line 3U: 415 mm liberi fra i fianchi
+CORPO = dict(manopola=9, levetta=5, led=3)      # mezza larghezza di cio' che sta dietro il frontale
 err, vic = [], (9e9, "")
 for i, a in enumerate(pezzi):
+    if not LIB + CORPO[a["tipo"]] < a["x"] < W - LIB - CORPO[a["tipo"]]: err.append("dietro batte sul fianco: " + a["nome"])
     if a["y"] - a["raggio"] < 8 or a["y"] + a["raggio"] > H - 8 or a["x"] < OX + 7.5 + a["raggio"] or a["x"] > W - OX - 7.5 - a["raggio"]: err.append("troppo vicino al bordo: " + a["nome"])
     for b in pezzi[i + 1:]:
         l = math.dist((a["x"], a["y"]), (b["x"], b["y"])) - a["raggio"] - b["raggio"]

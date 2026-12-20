@@ -1,0 +1,47 @@
+* GENERATO da rumore-catena.py
+.include ../../sim/lib/opamp-audio.inc
+VP vp 0 17
+VM vm 0 -17
+VL vl 0 4.48
+R_R5 SUM_IN NS 10k
+R_R6 HP_IN XK 10k
+R_R7 NS SO 10k
+R_R8 SO F1 1.2k
+C_C7 F1 0 2.2n
+R_R9 F2 F3 1.33k
+R_R10 F3 F4 1.33k
+C_C8 F3 FO 3.9n
+C_C9 F4 0 1n
+R_R11 FO OUT 22
+R_R54 FO LOUT 1k
+Vg g 0 AC 1
+Ea SUM_IN 0 g 0 {if(kk==1,1,0)}
+Eb HP_IN 0 g 0 {if(kk==1,0,1)}
+XU1A 0 NS SO vp vm OP1654
+XU1B F1 F2 F2 vp vm OP1654
+XU1C F4 FO FO vp vm OP1654
+XU1D 0 SPARE SPARE vp vm OP1654
+Ron XK NS {if(kk==3,1g,60)}
+Coff XK NS 1.6p
+Rsh XK 0 {if(kk==3,120,1g)}
+
+.step param kk 1 2 1
+.noise V(OUT) Vg dec 30 20 20k
+.meas noise on1 FIND V(onoise) AT 20
+.meas noise on2 FIND V(onoise) AT 31.5
+.meas noise on3 FIND V(onoise) AT 50
+.meas noise on4 FIND V(onoise) AT 80
+.meas noise on5 FIND V(onoise) AT 125
+.meas noise on6 FIND V(onoise) AT 200
+.meas noise on7 FIND V(onoise) AT 315
+.meas noise on8 FIND V(onoise) AT 500
+.meas noise on9 FIND V(onoise) AT 800
+.meas noise on10 FIND V(onoise) AT 1250
+.meas noise on11 FIND V(onoise) AT 2000
+.meas noise on12 FIND V(onoise) AT 3150
+.meas noise on13 FIND V(onoise) AT 5000
+.meas noise on14 FIND V(onoise) AT 8000
+.meas noise on15 FIND V(onoise) AT 12500
+.meas noise on16 FIND V(onoise) AT 20000
+.meas noise g1k FIND V(onoise)/V(inoise) AT 1000
+.end

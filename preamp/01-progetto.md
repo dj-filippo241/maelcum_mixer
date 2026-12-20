@@ -13,7 +13,7 @@
 | Kill con CD74HC4053, taglio sullo zero | logica della scheda LA (dec. 164), interruttore nuovo | simulati |
 | EQ a interruttori, secondo filtro a 60 kHz | nuovo, `sim/RISULTATI-eq-kill.md` | simulato |
 | GROWL, NASTRO | circuiti della scheda LB, schede nuove | simulati |
-| LED delle vie e meter | circuiti del 5-way, scheda LED nuova | LED simulati, meter no |
+| LED delle vie e meter | circuiti del 5-way, scheda LED nuova | simulati |
 | Uscita bilanciata | nuova, più semplice del master: ±17 V bastano | simulata |
 | Alimentazione ±17 V | nuova, da un alimentatore a spina 18 V alternata | simulata |
 
@@ -35,7 +35,10 @@ Il produttore fa almeno 5 copie di ogni disegno, e sotto 100 x 100 mm il prezzo 
 | NASTRO | 1 | NASTRO, +6 dB, servo. Disegnata, PASSA (`pcb/nastro/`) |
 
 La prima TAGLIO montata fa da schedina di prova. La TAGLIO sta in 100 x 100 mm; ci stanno tutte. In tutto 8 disegni e
-15 schede montate. **Telaio da ricontrollare**: 15 schede affiancate occupano ~52 x 32 cm, quindi nel 3U da 350 mm vanno su due piani.
+15 schede montate. Entrano nel 3U da 350 mm su due piani (`telaio.py`):
+
+![Schede nel telaio](telaio.svg)
+
 Fra le schede viaggia il triangolo a 250 kHz, non gli impulsi: il comparatore sta su ogni TAGLIO.
 
 ## Scelte di Filippo (2026-12-20)
@@ -63,6 +66,8 @@ I medi del GROWL sono fissi a +3 dB (scelta del 18/12/2026).
 | `montaggio.csv` | i valori che cambiano fra i 4 TAGLI e fra le 5 CELLE EQ |
 | `datasheet.md` | i dati controllati sui datasheet |
 | `pannello/pannello.svg`, `.pdf` | proposta del frontale |
+| `telaio.svg` | posto delle 15 schede nel telaio |
+| `sim/RISULTATI-rumore-catena.md` | rumore dell'intero preamp |
 
 Mancano i Gerber (esclusi da Filippo il 20/12/2026) e la prova al banco.
 

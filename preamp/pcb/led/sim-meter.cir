@@ -1,0 +1,29 @@
+* GENERATO da simula_io_led.py: non toccare a mano
+.include ../../../sim/lib/opamp-audio.inc
+.model D4148 D(Is=2.52n Rs=0.568 N=1.752 Cjo=4p M=0.4 tt=20n)
+.include ../../../sim/five-way/led-livello.inc
+VP vp 0 17
+VM vm 0 -17
+R_R49 MET I6 1.27k
+R_R50 I6 0 10k
+R_R51 O6 A6 1k
+D_D11 A6 H6 D4148
+C_C40 O6 H6 47p
+R_R52 H6 0 3meg
+C_C41 H6 0 100n
+Rmet DY MET 1k
+Bd DY 0 V=sin(6283.2*time)*1.0954*pow(10,(-12+37*time/1.2)/20)/2
+X6A I6 H6 O6 vp vm OPDETC
+X6B H6 E6 E6 vp vm OPDETC
+.tran 0 1.2 0 20u
+.meas tran m1 FIND -12+37*time/1.2 WHEN V(E6)=0.2233 RISE=1
+.meas tran m2 FIND -12+37*time/1.2 WHEN V(E6)=0.3155 RISE=1
+.meas tran m3 FIND -12+37*time/1.2 WHEN V(E6)=0.4456 RISE=1
+.meas tran m4 FIND -12+37*time/1.2 WHEN V(E6)=0.6295 RISE=1
+.meas tran m5 FIND -12+37*time/1.2 WHEN V(E6)=0.8891 RISE=1
+.meas tran m6 FIND -12+37*time/1.2 WHEN V(E6)=1.2559 RISE=1
+.meas tran m7 FIND -12+37*time/1.2 WHEN V(E6)=1.7741 RISE=1
+.meas tran m8 FIND -12+37*time/1.2 WHEN V(E6)=2.5059 RISE=1
+.meas tran m9 FIND -12+37*time/1.2 WHEN V(E6)=3.5397 RISE=1
+.meas tran m10 FIND -12+37*time/1.2 WHEN V(E6)=5.0000 RISE=1
+.end

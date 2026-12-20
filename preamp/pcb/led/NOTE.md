@@ -7,6 +7,7 @@ I LED stanno sul frontale e arrivano coi fili (J4, J5): la posizione la decide F
 - **Differenza dal 5-way**: là i LED leggono dopo EQ e saturazione, con un banco di filtri fissi. Qui i tagli si muovono, quindi leggono le
   bande vere dalla KILL, prima di kill, EQ e saturazione. Una banda spenta col kill continua a mostrare il suo livello. Il livello
   d'uscita lo dice il meter.
-- Meter: LM3915, passi da 3 dB, ultimo LED a ~+24 dBu. Non simulato.
+- Meter: LM3915, passi da 3 dB da -6 a +21 dBu. Simulato (`sim-meter.cir`): ogni LED entro 0,05 dB. Prima finiva a +24, oltre il taglio
+  dell'uscita (+23 dBu coi ±17 V): l'ultimo LED non si sarebbe mai acceso. Ora avvisa 2 dB prima. Il chip LM3915 è preso ideale.
 - LED bicolori ad anodo comune. L'alimentazione dei LED è un LM317 in contenitore SMD a 5 V.
 - Condensatori dei chip a 6-13 mm (consigliati 3): solo luci, accettato.

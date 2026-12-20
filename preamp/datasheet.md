@@ -23,4 +23,10 @@
 
 ## Non controllati
 
-TL072H oltre l'alimentazione; caduta vera dell'alimentatore a spina; pot, levette e LED del frontale: nessun modello scelto.
+TL072H oltre l'alimentazione; caduta vera dell'alimentatore a spina; LED del frontale: nessun modello scelto.
+
+## Frontale
+
+- Pot: famiglia Alpha RV16AF, 16 mm, filetto M7 x 0,75 (disegno Alpha): foro 7,2 mm.
+- Levette: C&K 7107, ON-OFF-(ON) di serie, filetto 1/4-40 (da riassunti di ricerca, PDF non aperto): foro 6,5 mm.
+- Telaio Slim Line 3U 350: interno 415 x 350 x 120 mm (rivenditore Audiophonics, da riassunto di ricerca): da misurare prima di forare.

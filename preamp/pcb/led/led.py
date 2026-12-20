@@ -2,7 +2,7 @@
 
 Circuito e soglie della dec. 177 (five-way-led-livello.md, five-way-comandi.py): verde da -18, giallo +12, rosso +18 dBu, rosso tenuto 0,5 s.
 Differenza: i tagli si muovono, quindi niente banco d'analisi fisso. I LED leggono le bande vere dalla KILL, PRIMA di kill, EQ e
- saturazione; l'uscita la mostra il meter. Meter: 10 LED da 3 dB, l'ultimo a +24 dBu.
+ saturazione; l'uscita la mostra il meter. Meter: 10 LED da 3 dB, l'ultimo a +21 dBu: 2 dB prima che l'uscita tagli (+23 coi ±17 V).
 TL072H (40 V). LM339 TI. LM3915: V+ a 18 V, LED a 5 V. Valori [PROVVISORIO].
 """
 import os, sys
@@ -39,7 +39,7 @@ for n in range(1, 6):
     C("+5V", "AGND", "100n X7R", 45, y - 4.5); d.Rf("+5V", "LT" + t, "750k", 44.5, y - 1.5, note="rosso tenuto 0,5 s"); C("LT" + t, "AGND", "1u 25V X7R", 45, y + 1.5)
     d.Rf("+5V", "LQ" + t, "10k", 64, y - 4.5); D("KR" + t, "LQ" + t, 64, y - 1.5); d.part("Q", "Transistor_FET:2N7002", "2N7002", SOT, {1: "LQ" + t, 2: "KG" + t, 3: "F" + t}, ref="Q" + t, place=(64, y + 2.7, 0), note="spegne il verde mentre il rosso e' tenuto")
     d.Rf("R" + t, "KR" + t, "1k", 71, y - 4.5); d.Rf("G" + t, "F" + t, "1k", 71, y - 1.5)
-d.block = "METER"; rivela("MET", "6", 92, "6.34k 1%")
+d.block = "METER"; rivela("MET", "6", 92, "1.27k 1%")
 d.part("U", libsym("Driver_LED:LM3914N"), "LM3915N-1", "Package_DIP:DIP-18_W7.62mm", dict({"V+": "+18V", "V-": "AGND", "RLO": "AGND", "SIG": "E6", "RHI": "+5V", "MODE": "+18V", "REFOUT": "MR", "REFADJ": "AGND"}, **{"LED%d" % n: "M%d" % n for n in range(1, 11)}), ref="U8", place=(58, 91, 90), note="barra; il primo LED e' il piu' basso")
 d.Rf("MR", "AGND", "6.2k", 76, 88, note="~2 mA per LED"); C("+18V", "AGND", "100n X7R", 76, 92)
 d.audio_rules = {"sensibili": r"^NESSUNA$", "rumorose": r"^([MGR]\d+)$", "regolatori": []}

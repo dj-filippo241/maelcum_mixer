@@ -202,11 +202,11 @@ const leve=VIE.map((n,i)=>{for(const[c,t]of[["g","GAIN"],["p","POSITION"],["w","
 for(const[k,n]of[["growl","GROWL"],["nastro","NASTRO"],["ingresso","INGRESSO"]])manopola(k,n,n);
 disegni.volume=()=>{$("volume").value=p.volume};$("volume").oninput=e=>gira("volume",+e.target.value);$("volume").onchange=e=>e.target.blur();
 function uccidi(i){mandaK(i);const g=!!(fissi[i]||tenuti[i]),l=leve[i];l.s.setAttribute("aria-pressed",g);l.ghiera.setAttribute("fill",g?"#e0553c":"#8a8a84");l.leva.setAttribute("cy",l.y+(fissi[i]?-2.2:tenuti[i]?2.2:0));mappa()}
-// LED come nella scheda: bande lette prima dei kill, verde -18, giallo +12, rosso +18 dBu tenuto mezzo secondo; meter da -3 a +24 a passi di 3
+// LED come nella scheda: bande lette prima dei kill, verde -18, giallo +12, rosso +18 dBu tenuto mezzo secondo; meter da -6 a +21 a passi di 3
 const ledB=VIE.map(n=>pezzo("LED_"+n)),ledM=Array.from({length:10},(_,i)=>{const e=pezzo("METER_"+(i+1));return{e,c:e.getAttribute("fill")}}),lb=[-90,-90,-90,-90,-90],rosso=[0,0,0,0,0];
 function luci(b){const ora=performance.now();
  ledB.forEach((e,i)=>{lb[i]=Math.max(dbu(b[i]),lb[i]-.8);if(lb[i]>=18)rosso[i]=ora+500;e.setAttribute("fill",ora<rosso[i]?"#ff3b2a":lb[i]>=12?"#ffb700":lb[i]>=-18?"#22c43a":"#4a4f49")});
- ledM.forEach((l,i)=>l.e.setAttribute("fill",ho>=-3+3*i?l.c:"#4a4f49"))}
+ ledM.forEach((l,i)=>l.e.setAttribute("fill",ho>=-6+3*i?l.c:"#4a4f49"))}
 luci([0,0,0,0,0]);
 function inserisci(){dentro=!dentro;manda({k:"dentro",v:dentro?1:0});$("dentro").setAttribute("aria-pressed",dentro);$("dentro").textContent=dentro?"Preamp inserito":"Preamp escluso";mappa()}
 

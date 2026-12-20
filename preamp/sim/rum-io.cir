@@ -1,0 +1,82 @@
+* GENERATO da rumore-catena.py
+.include ../../sim/lib/opamp-audio.inc
+.model D4148 D(Is=2.52n Rs=0.568 N=1.752 Cjo=4p M=0.4 tt=20n)
+VP vp 0 17
+VM vm 0 -17
+R_FB1 XH AH .2
+C_C3 AH CHASSIS 100p
+C_C4 AH BH 22u
+R_R1 BH PH 470
+R_R2 BH 0 100k
+D_D1 PH vp D4148
+D_D2 vm PH D4148
+R_FB2 XC AFREDDO .2
+C_C5 AFREDDO CHASSIS 100p
+C_C6 AFREDDO BC 22u
+R_R3 BC PC 470
+R_R4 BC 0 100k
+D_D3 PC vp D4148
+D_D4 vm PC D4148
+C_C7 PH PC 220p
+R_R5 CHASSIS 0 10
+C_C8 CHASSIS 0 100n
+R_R6 QC DM 10k
+R_R7 DM VD 10k
+R_R8 QH DP 10k
+R_R9 DP 0 10k
+R_R10 VX VOLM 5.1k
+R_R11 VOLM VB 10.2k
+C_C11 VOLM VB 100p
+R_R12 VB SEND 22
+R_R13 VW VB 1meg
+R_R14 RET CM 20k
+R_R15 CM OC 10k
+R_R16 OC HM 10k
+R_R17 HM OH 10k
+R_R18 RET 0 1meg
+R_R19 OC ZC 47
+R_R20 OH ZH 47
+R_FB3 WH YH .2
+C_C14 YH CHASSIS 100p
+R_FB4 WC YC .2
+C_C15 YC CHASSIS 100p
+XU1A PH QH QH vp vm OP1654
+XU1B PC QC QC vp vm OP1654
+XU1C DP DM VD vp vm OP1654
+XU1D VW VX VX vp vm OP1654
+XU2A 0 VOLM VB vp vm OP1654
+XU2B 0 CM OC vp vm OP1654
+XU2C 0 HM OH vp vm OP1654
+XU2D 0 SPARE SPARE vp vm OP1654
+Rk1 WH ZH .1
+Rk2 WC ZC .1
+.param x={if(kk==1,1,if(kk==3,.5,if(kk==4,0,.75)))}
+Rp1 VD VW {10k*(1-x)+1}
+Rp2 VW VB {10k*x+1}
+Vg g 0 AC 1
+Eh XH 0 g 0 {if(kk==5,1,.5)}
+Ec XC 0 g 0 {if(kk==5,1.0,-.5)}
+Ex RET 0 SEND 0 -1
+Eo o 0 YH YC 1
+Rl YH YC 10k
+
+.step param kk 1 4 1
+.noise V(o) Vg dec 30 20 20k
+.meas noise on1 FIND V(onoise) AT 20
+.meas noise on2 FIND V(onoise) AT 31.5
+.meas noise on3 FIND V(onoise) AT 50
+.meas noise on4 FIND V(onoise) AT 80
+.meas noise on5 FIND V(onoise) AT 125
+.meas noise on6 FIND V(onoise) AT 200
+.meas noise on7 FIND V(onoise) AT 315
+.meas noise on8 FIND V(onoise) AT 500
+.meas noise on9 FIND V(onoise) AT 800
+.meas noise on10 FIND V(onoise) AT 1250
+.meas noise on11 FIND V(onoise) AT 2000
+.meas noise on12 FIND V(onoise) AT 3150
+.meas noise on13 FIND V(onoise) AT 5000
+.meas noise on14 FIND V(onoise) AT 8000
+.meas noise on15 FIND V(onoise) AT 12500
+.meas noise on16 FIND V(onoise) AT 20000
+.meas noise g1k FIND V(onoise)/V(inoise) AT 1000
+.end

@@ -46,3 +46,9 @@ o = bl["U11"].nets
 for s, k in zip("AB", ((3, 2, 1), (5, 6, 7))): n.append("X1%s %s vp vm OPDETC" % (s, " ".join(f(o[str(i)]) for i in k)))
 E1 = f(bl["U21"].nets["6"]); n += [".tran 0 .8 0 20u"] + [".meas tran t%s FIND time WHEN V(%s)=V(%s) RISE=1" % (s, E1, s) for s in ("VG", "VY", "VR")]
 scrivi("led/sim-led.cir", n)
+# meter: MET parte da 1k sulla NASTRO, 6 dB sotto l'uscita; la rampa e' in dBu d'uscita, da -12 a +25
+o = bl["U16"].nets; n = [".include ../../../sim/five-way/led-livello.inc", "VP vp 0 17", "VM vm 0 -17"] + passivi(L, reti={"I6", "H6", "O6", "A6", "E6"}) + ["Rmet DY MET 1k"]
+n.append("Bd DY 0 V=sin(6283.2*time)*1.0954*pow(10,(-12+37*time/1.2)/20)/2")
+for s, k in zip("AB", ((3, 2, 1), (5, 6, 7))): n.append("X6%s %s vp vm OPDETC" % (s, " ".join(f(o[str(i)]) for i in k)))
+n += [".tran 0 1.2 0 20u"] + [".meas tran m%d FIND -12+37*time/1.2 WHEN V(E6)=%.4f RISE=1" % (i, 5.0 * 10 ** (-3 * (10 - i) / 20)) for i in range(1, 11)]
+scrivi("led/sim-meter.cir", n)
