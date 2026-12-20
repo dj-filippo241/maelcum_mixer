@@ -1,6 +1,6 @@
 """GROWL + NASTRO in fila, dai collegamenti VERI delle due schede, contro i circuiti approvati (growl-bande.cir, nastro-b9.cir).
 Uso: <python di KiCad> preamp/pcb/nastro/simula.py   -> sim-*.cir (scheda) e rif-*.cir (riferimento) in questa cartella.
-tg, tn = corsa delle manopole GROWL e NASTRO; mf 1 = spinta dei medi fissa al massimo (ponte J5), 0 = terza sezione da 5k."""
+tg, tn = corsa delle manopole GROWL e NASTRO; mf 1 = ponte J5 (medi fissi a +3 dB, scelta del 18/12)."""
 import os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); RAD = os.path.join(HERE, "..", "..", ".."); sys.path[:0] = [HERE, os.path.join(HERE, "..", "growl")]
 import growl, nastro
@@ -19,7 +19,7 @@ def scheda(m, pre, ren):
         elif p.ref[0] == "U":
             for s, k in zip("ABCD", ((3, 2, 1), (5, 6, 7), (10, 9, 8), (12, 13, 14))): n.append("X%s_%s%s %s OPAMP0" % (pre, p.ref, s, " ".join(f(p.nets[str(i) if str(i) in p.nets else i]) for i in k)))
     return n
-BASE = [OPA, ".model D4148 D(Is=2.52n Rs=0.568 N=1.752 Cjo=4p M=0.4 tt=20n)", "VP vp 0 18", "VM vm 0 -18"] + scheda(growl, "g", {"OUT": "LINK", "SPARE": "SPG"}) + scheda(nastro, "n", {"DY1": "LINK"}) + [
+BASE = [OPA, ".model D4148 D(Is=2.52n Rs=0.568 N=1.752 Cjo=4p M=0.4 tt=20n)", "VP vp 0 17", "VM vm 0 -17"] + scheda(growl, "g", {"OUT": "LINK", "SPARE": "SPG"}) + scheda(nastro, "n", {"DY1": "LINK"}) + [
  "Rpg1 DDG DWG {10k*(1-tg)+1}", "Rpg2 DWG 0 {10k*tg+1}", "Rpl1 GLOW GLW {10k*(1-tg)+1}", "Rpl2 GLW GLB {10k*tg+1}", "Rpm GMID GMR {if(mf==1,1m,5k*(1-tg)+1)}",
  "Rpn1 DTP DWT {10k*(1-tn)+1}", "Rpn2 DWT 0 {10k*tn+1}", "Rpr LSP LSN {10k*tn+1}", ".options noopiter cshunt=1e-15"]
 def scrivi(f, n): open(os.path.join(HERE, f), "w").write("\n".join(["* GENERATO da simula.py: non toccare a mano"] + n + [".end", ""]))
@@ -28,10 +28,10 @@ def tran(f): T = 2.0 if f < 200 else .6; return T, ".tran 0 %g %g %g" % (T, T - 
 for f in (60, 1000, 3000):      # GROWL: ampiezze interne 0,549 e 1,735 V (0 e +10 dBu fuori)
     T, t = tran(f); fine = [t, ".step param amp LIST 0.549 1.735", ".meas tran rm RMS V(y)"]
     for q in (.5, 1):
-        for mf in ((0, 1) if q < 1 else (1,)): scrivi("sim-growl-%d-%g-%d.cir" % (f, q, mf), BASE + [".param mf=%d tg=%g tn=0 amp=.549" % (mf, q), "Vi IN 0 SINE(0 {2*amp} %d)" % f, "Ey y 0 OUT 0 .5"] + fine + [".four %d 8 V(y)" % f])
+        for mf in (1,): scrivi("sim-growl-%d-%g-%d.cir" % (f, q, mf), BASE + [".param mf=%d tg=%g tn=0 amp=.549" % (mf, q), "Vi IN 0 SINE(0 {2*amp} %d)" % f, "Ey y 0 OUT 0 .5"] + fine + [".four %d 8 V(y)" % f])
         r = open(os.path.join(RAD, "sim/five-way/growl-bande.cir")).read(); r = r[r.index(".model D4148"):r.index(".options noopiter")]
         r = re.sub(r"\.subckt OPAMP0.*?\.ends OPAMP0", OPA[OPA.index(".subckt"):].strip(), r, flags=re.S)
-        r = re.sub(r"\.param f=.*", ".param f=%d" % f, r); r = re.sub(r"\.param th=.*", ".param th=%g" % q, r); r = r.replace("{th}*V(dg)", "{pow(th,1.74)}*V(dg)")
+        r = re.sub(r"\.param f=.*", ".param f=%d" % f, r); r = re.sub(r"\.param th=.*", ".param th=%g" % q, r); r = re.sub(r"\.param gMmax=.*", ".param gMmax=3", r); r = re.sub(r"\.param gM=.*", ".param gM={pow(10,gMmax/20)}", r); r = r.replace("{th}*V(dg)", "{pow(th,1.74)}*V(dg)")
         scrivi("rif-growl-%d-%g.cir" % (f, q), [r, ".options noopiter cshunt=1e-15"] + fine + [".four %d 8 V(y)" % f])
 for f in (120, 3000):
     T, t = tran(f); fine = [t, ".step param amp LIST 0.549 1.735", ".meas tran rm RMS V(y)"]

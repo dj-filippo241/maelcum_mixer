@@ -12,10 +12,10 @@
 | Tagli continui, orologio, filtro a 60 kHz | nuovo, `sim/RISULTATI-tagli-continui.md` | simulato |
 | Kill con CD74HC4053, taglio sullo zero | logica della scheda LA (dec. 164), interruttore nuovo | simulati |
 | EQ a interruttori, secondo filtro a 60 kHz | nuovo, `sim/RISULTATI-eq-kill.md` | simulato |
-| GROWL, NASTRO | scheda LB del 5-way | scheda a PASSA, mai costruita |
-| LED delle vie e meter | scheda comandi del 5-way | scheda a PASSA, mai costruita |
-| Uscita bilanciata | nuova, più semplice del master: +-18 V bastano | simulata |
-| Alimentazione ±18 V | nuova, da un alimentatore a spina 18 V alternata | simulata |
+| GROWL, NASTRO | circuiti della scheda LB, schede nuove | simulati |
+| LED delle vie e meter | circuiti del 5-way, scheda LED nuova | LED simulati, meter no |
+| Uscita bilanciata | nuova, più semplice del master: ±17 V bastano | simulata |
+| Alimentazione ±17 V | nuova, da un alimentatore a spina 18 V alternata | simulata |
 
 Le schede si rifanno: senza il connettore del mixer (C96), in mono e coi tagli nuovi.
 
@@ -28,7 +28,7 @@ Il produttore fa almeno 5 copie di ogni disegno, e sotto 100 x 100 mm il prezzo 
 | TAGLIO | 4 | un taglio: filtro, compensazione, interruttori, comparatore, kill della banda. Cambiano solo R e C. Disegnata, PASSA (`pcb/taglio/`) |
 | CELLA EQ | 5 | una banda: GAIN, POSITION, WIDTH. 100 x 80 mm. Disegnata, PASSA (`pcb/cella-eq/`) |
 | IO | 1 | ingresso e uscita bilanciati, volume, silenzio all'accensione. Disegnata, PASSA (`pcb/io/`) |
-| ALIM | 1 | da 18 V alternata a ±18 V. Disegnata, PASSA (`pcb/alim/`) |
+| ALIM | 1 | da 18 V alternata a ±17 V. Disegnata, PASSA (`pcb/alim/`) |
 | KILL | 1 | logica dei 5 kill, kill della SUPER, somma finale, filtro a 60 kHz. 100 x 100 mm. Disegnata, PASSA (`pcb/kill/`) |
 | LED | 1 | LED delle bande e meter, coi fili al frontale. Disegnata, PASSA (`pcb/led/`) |
 | GROWL | 1 | alternata, secondo filtro a 60 kHz, GROWL. Disegnata, PASSA (`pcb/growl/`) |
@@ -47,13 +47,24 @@ Fra le schede viaggia il triangolo a 250 kHz, non gli impulsi: il comparatore st
 - EQ con gli interruttori dei tagli e kill con chip comuni: passano in simulazione (`sim/RISULTATI-eq-kill.md`).
   Se la scheda TAGLIO delude al banco, l'EQ torna ai JFET.
 
-In mono i potenziometri difficili spariscono: NASTRO passa da 4 sezioni a 2, GROWL da 6 a 3. La terza (spinta dei medi) può restare fissa:
-ponte J5 sulla GROWL, differenza in simulazione. Così bastano due doppi lineari 10k normali.
+In mono i potenziometri difficili spariscono: bastano due doppi lineari 10k normali, uno per GROWL e uno per NASTRO.
+I medi del GROWL sono fissi a +3 dB (scelta del 18/12/2026).
 
-**Pannello**: 22 manopole e 5 levette. Il 5-way ne ha 17 e 5 su 448 x 98 mm: 3U (132 mm di altezza) dà una riga in più
-per i tagli. Disposizione, nomi e se serve un volume d'uscita: decide Filippo.
+**Pannello**: 22 manopole e 5 levette. Proposta da modificare in `pannello/` (parte dal 5-way ridisegnato da Filippo). Decide Filippo.
 
-**Corrente** [stima]: ~0,45 A per ramo: 18 V alternata da 2 A, a una semionda per ramo. Simulata (`pcb/alim/NOTE.md`).
+**Alimentazione**: ±17 V (`pcb/alim/NOTE.md`). ~0,38 A tipici per ramo, 0,55 A nel conto peggiore.
+
+## Documenti per costruirlo
+
+| File | Contenuto |
+|---|---|
+| `schemi-preamp.pdf` | schemi leggibili di tutte le schede, una pagina per blocco, in inglese come quelli del mixer |
+| `lista-spesa.csv` | tutti i pezzi sommati, col posto dove vanno |
+| `montaggio.csv` | i valori che cambiano fra i 4 TAGLI e fra le 5 CELLE EQ |
+| `datasheet.md` | i dati controllati sui datasheet |
+| `pannello/pannello.svg`, `.pdf` | proposta del frontale |
+
+Mancano i Gerber (esclusi da Filippo il 20/12/2026) e la prova al banco.
 
 ## Costo
 

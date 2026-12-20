@@ -3,7 +3,7 @@
 Circuito scelto da Filippo (dec. 165, 175), copiato da pcb/five-way/five-way.py, in mono. Uscita DY1: -6 dB e INVERTITA.
 Differenze dal 5-way, tutte nei pot: un doppio lineare 10k+10k normale.
  Miscela con carico 3,65k sul cursore (t^1,74); spinta dei bassi come partitore + buffer + 1k (era un reostato);
- spinta dei medi: J5, ponticello = fissa al massimo; con un pot a tre sezioni ci va il reostato 5k.
+ spinta dei medi: fissa a +3 dB (scelta di Filippo del 18/12/2026, GROWL MEDI = FISSI +3), J5 col ponticello.
 Livelli: dentro -6 dBu come nel 5-way (dec. 73). Valori [PROVVISORIO].
 """
 import os, sys
@@ -44,10 +44,10 @@ d.block = "GROWL: saturatori e miscela"
 d.Rf("GLB", "AGND", "1.1k 1%", 85, 31, 90); R("GLW", "AGND", "3.65k", note="spinta dei bassi: da circa 0 a +20 dB"); R("GLD", "GLGN", "1k"); R("GLGN", "GLOUT", "47k")
 dd("GLGN", "GLA1", 26, 83); R("GLA1", "GLOUT", "470")
 dd("GLOUT", "GLB1", 38, 83); dd("GLB1", "GLB2", 50, 83); dd("GLB2", "GLB3", 62, 83); R("GLB3", "GLGN", "470")
-R("GMR", "GMGN", "4k99"); R("GMGN", "GMOUT", "10k")
+R("GMR", "GMGN", "7.15k", note="medi fissi a +3 dB: scelta di Filippo del 18/12/2026"); R("GMGN", "GMOUT", "10k")
 dd("GMGN", "GMA1", 74, 83); dd("GMA1", "GMA2", 26, 88); dd("GMA2", "GMA3", 38, 88); R("GMA3", "GMOUT", "4k7")
 dd("GMOUT", "GMB1", 50, 88); dd("GMB1", "GMB2", 62, 88); dd("GMB2", "GMB3", 74, 88); R("GMB3", "GMGN", "4k7")
-np("GLOUT", "GLAC", "22u"); R("GLAC", "GDN", "11k1"); np("GMOUT", "GMAC", "10u"); R("GMAC", "GDN", "20k")
+np("GLOUT", "GLAC", "22u"); R("GLAC", "GDN", "11k1"); np("GMOUT", "GMAC", "10u"); R("GMAC", "GDN", "14k", note="pari livello a piccolo segnale con la spinta a +3 dB")
 R("GLOW", "GDN", "10k"); R("GMID", "GDN", "10k"); R("GDN", "DDG", "10k")
 opa4(d, "U3", ("AGND", "GLGN", "GLOUT"), ("GLW", "GLD", "GLD"), ("AGND", "GMGN", "GMOUT"), ("AGND", "GDN", "DDG"))
 d.block = "USCITA"; d.Rf("DY1", "OUT", "22", 17, 70, 90)

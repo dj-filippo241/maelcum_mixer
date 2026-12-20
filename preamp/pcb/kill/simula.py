@@ -10,7 +10,7 @@ P = m.d.parts; by = {p.ref: p for p in P}; nn = lambda x: {"AGND": "0", "+18V": 
 def num(v):
     v = v.split()[0]; q = re.match(r"^(\d+)([kRnup])(\d+)$", v); return (q[1] + "." + q[3] + q[2] if q else v).replace("M", "meg")
 def base(reti, dentro):
-    n = ["* GENERATO da simula.py dalla scheda kill.py: non toccare a mano", ".include ../../../sim/lib/opamp-audio.inc", "VP vp 0 18", "VM vm 0 -18", "VL vl 0 4.48"]
+    n = ["* GENERATO da simula.py dalla scheda kill.py: non toccare a mano", ".include ../../../sim/lib/opamp-audio.inc", "VP vp 0 17", "VM vm 0 -17", "VL vl 0 4.48"]
     for p in P:
         a = list(p.nets.values())
         if p.ref[0] in "RC" and len(a) == 2 and not set(a) <= {"AGND", "+18V", "-18V", "+4V5", "-4V5"} and not set(a) & {"ADJP", "ADJN"} and bool(set(a) & reti) == dentro:

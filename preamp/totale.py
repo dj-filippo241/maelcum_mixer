@@ -21,7 +21,7 @@ for i, (c, r, f, n) in enumerate(((1, 0, "40 - 120 Hz", "SUB"), (2, 0, "120 - 50
 sch(2, 1, "KILL", ["comanda i 5 kill", "kill SUPER e somma finale", "filtro a 60 kHz"], V)
 for i, (c, r) in enumerate(((1, 1), (0, 1), (0, 2), (1, 2), (2, 2))): sch(c, r, f"CELLA EQ {i+1}", [("SUB", "KICK", "MID", "HIGH", "SUPER")[i], "GAIN, POSITION, WIDTH"] , V)
 sch(3, 2, "GROWL", ["filtro a 60 kHz", "saturazione bassi e medi"], V); sch(3, 3, "NASTRO", ["saturazione a nastro", "guadagno finale"], V)
-sch(0, 3, "ALIM", ["da 18 V~ a ±18 V", "per tutte le schede"], V); sch(1, 3, "LED", ["LED delle 5 bande", "meter d'uscita"], V)
+sch(0, 3, "ALIM", ["da 18 V~ a ±17 V", "per tutte le schede"], V); sch(1, 3, "LED", ["LED delle 5 bande", "meter d'uscita"], V)
 # retro
 for x, s in ((95, "IN"), (155, "OUT"), (215, "18 V~")): t(x, 88, s, 15, 700, a="middle")
 ln("M95 94V168"); ln("M155 168V96"); ln("M215 94V150H44V1005H53")
@@ -49,5 +49,5 @@ t(45, 1228, "Ogni comando arriva con un cavetto alla sua scheda. LED e meter sta
 # legenda
 for x, k, d, s in ((45, "n", "", "audio"), (185, "a", "", "somma delle bande già passate"), (490, "o", "7 5", "orologio a 250 kHz"), (720, "p", "2 4", "comando dei kill e livelli per i LED")): ln(f"M{x} 1273H{x+38}", k, d); t(x + 48, 1278, s)
 for x, c, s in ((45, V, "disegnata, passa i controlli"), (330, G, "circuito pronto, scheda da fare"), (800, D, "da progettare")): o.append(f'<rect x="{x}" y="1300" width="26" height="18" fill="{c}" stroke="#222"/>'); t(x + 36, 1315, s)
-t(45, 1348, "ALIM dà ±18 V e massa a tutte le schede: questi cavi non sono disegnati.", 15, c="#444")
+t(45, 1348, "ALIM dà ±17 V e massa a tutte le schede: questi cavi non sono disegnati.", 15, c="#444")
 o.append("</svg>"); open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "totale.svg"), "w").write("\n".join(o)); print("totale.svg")

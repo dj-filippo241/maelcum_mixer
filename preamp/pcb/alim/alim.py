@@ -21,10 +21,10 @@ dio("ACF", "ACD", 68, 27, v="1N4148W", fp="Diode_SMD:D_SOD-123", sym="Diode:1N41
 d.xh("J9", ["ACS", "AGND"], "alternata presente", (93, 18, 270))
 
 d.block = "REGOLATORI +-18 V"
-d.part("U", "Regulator_Linear:LM317_TO-220", "LM317T", "Package_TO_SOT_THT:TO-220-3_Vertical", {1: "ADJ+", 2: "+18V", 3: "RAW+"}, ref="U1", place=(30, 6, 0), note="aletta al telaio con isolante: fino a 3,9 W")
-d.part("U", "Regulator_Linear:LM337_TO220", "LM337T", "Package_TO_SOT_THT:TO-220-3_Vertical", {1: "ADJ-", 2: "RAW-", 3: "-18V"}, ref="U2", place=(70, 6, 0), note="aletta al telaio con isolante: fino a 3,9 W")
-d.Rf("+18V", "ADJ+", "120 1%", 20, 12, note="18,0 V"); d.Rf("ADJ+", "AGND", "1.62k 1%", 20, 15.5)
-d.Rf("-18V", "ADJ-", "120 1%", 80, 12); d.Rf("ADJ-", "AGND", "1.62k 1%", 80, 15.5)
+d.part("U", "Regulator_Linear:LM317_TO-220", "LM317T", "Package_TO_SOT_THT:TO-220-3_Vertical", {1: "ADJ+", 2: "+18V", 3: "RAW+"}, ref="U1", place=(30, 6, 0), note="aletta al telaio con isolante: fino a ~5 W")
+d.part("U", "Regulator_Linear:LM337_TO220", "LM337T", "Package_TO_SOT_THT:TO-220-3_Vertical", {1: "ADJ-", 2: "RAW-", 3: "-18V"}, ref="U2", place=(70, 6, 0), note="aletta al telaio con isolante: fino a ~5 W")
+d.Rf("+18V", "ADJ+", "120 1%", 20, 12, note="17,0 V: margine con la rete bassa e op-amp sotto i 36 V raccomandati"); d.Rf("ADJ+", "AGND", "1.5k 1%", 20, 15.5)
+d.Rf("-18V", "ADJ-", "120 1%", 80, 12); d.Rf("ADJ-", "AGND", "1.5k 1%", 80, 15.5)
 S = dict(v="1N4148W", fp="Diode_SMD:D_SOD-123", sym="Diode:1N4148W")
 f("C", "Device:C", "10u 25V X7R", C12, "ADJ+", "AGND", 27, 15.5, note="rumore"); dio("ADJ+", "+18V", 27, 12, **S)
 f("C", "Device:C", "10u 25V X7R", C12, "AGND", "ADJ-", 73, 15.5); dio("-18V", "ADJ-", 73, 12, **S)

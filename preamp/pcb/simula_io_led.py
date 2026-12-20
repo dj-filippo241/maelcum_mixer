@@ -22,7 +22,7 @@ def passivi(P, reti=None, senza=()):
 def scrivi(p, n): open(os.path.join(H, p), "w").write("\n".join(["* GENERATO da simula_io_led.py: non toccare a mano", ".include ../../../sim/lib/opamp-audio.inc", ".model D4148 D(Is=2.52n Rs=0.568 N=1.752 Cjo=4p M=0.4 tt=20n)"] + n + [".end", ""]))
 IO = carica("io"); by = {p.ref: p for p in IO}
 SIL = {"ACS", "ACI", "V9", "V3", "TI", "TD", "G", "KD", "KP"}
-n = ["VP vp 0 18", "VM vm 0 -18"] + passivi(IO, senza=SIL)
+n = ["VP vp 0 17", "VM vm 0 -17"] + passivi(IO, senza=SIL)
 for u in ("U1", "U2"):
     for s, k in zip("ABCD", ((3, 2, 1), (5, 6, 7), (10, 9, 8), (12, 13, 14))): n.append("X%s%s %s OPL" % (u, s, " ".join(f(by[u].nets[str(i)]) for i in k)))
 K = by["K1"].nets; n += ["Rk1 %s %s .1" % (K["3"], K["4"]), "Rk2 %s %s .1" % (K["6"], K["5"])]
@@ -34,13 +34,13 @@ t = [x.replace("OPL", "vp vm OP1654") for x in n if not x.startswith((".step", "
 scrivi("io/sim-tempo.cir", [".param x=.75 kk=2", "Vg g 0 SINE(0 10.95 1k)"] + t + [".options cshunt=1e-15", ".tran 0 60m 40m 1u uic", ".meas tran pk MAX V(o)", ".meas tran ingr MAX V(g)", ".four 1k 8 V(o)"])
 U = by["U3"].nets; n = passivi(IO, reti=SIL); n = [x for x in n if not x.startswith("D_")]
 D = by[next(p.ref for p in IO if p.ref[0] == "D" and "KD" in p.nets.values())].nets
-n += ["VP vp 0 PWL(0 0 60m 18 4.09 18 4.3 0)", "Ve ac 0 SINE(0 26 50 0 0 0 200)", "Da ac acd D4148", "Ra acd ACS 10k", "Dk %s %s D4148" % (f(D["2"]), f(D["1"])), "Rcoil KP cc 1315", "Lcoil cc KD .5", ".model CMP SW(Ron=60 Roff=1g Vt=0 Vh=-1m)", ".model MOS SW(Ron=3 Roff=1g Vt=2.2 Vh=-.2)", "Sq KD 0 G 0 MOS"]
+n += ["VP vp 0 PWL(0 0 60m 17 4.09 17 4.3 0)", "Ve ac 0 SINE(0 26 50 0 0 0 200)", "Da ac acd D4148", "Ra acd ACS 10k", "Dk %s %s D4148" % (f(D["2"]), f(D["1"])), "Rcoil KP cc 1315", "Lcoil cc KD .5", ".model CMP SW(Ron=60 Roff=1g Vt=0 Vh=-1m)", ".model MOS SW(Ron=3 Roff=1g Vt=2.2 Vh=-.2)", "Sq KD 0 G 0 MOS"]
 for a, b, o in ((3, 2, 1), (5, 6, 7)): n.append("Sc%d %s 0 %s %s CMP" % (o, f(U[str(o)]), f(U[str(b)]), f(U[str(a)])))
 n += [".tran 0 4.6 0 50u uic", ".meas tran on FIND time WHEN I(Lcoil)=7m RISE=1", ".meas tran ion AVG I(Lcoil) FROM 3 TO 3.9", ".meas tran volte MIN I(Lcoil) FROM 2.2 TO 4", ".meas tran off FIND time WHEN I(Lcoil)=1m FALL=LAST", ".meas tran vpoff FIND V(vp) WHEN I(Lcoil)=1m FALL=LAST"]
 scrivi("io/sim-silenzio.cir", n)
 L = carica("led"); bl = {p.ref: p for p in L}
 B = {"I1", "H1", "O1", "A1", "E1", "VR", "VY", "VG"}
-n = [".include ../../../sim/five-way/led-livello.inc", "VP vp 0 18", "VM vm 0 -18", "V5 v5 0 5"] + passivi(L, reti=B) + ["Rkill BAND L1 1k", "Vb BAND 0 SINE(0 1 1k)"]
+n = [".include ../../../sim/five-way/led-livello.inc", "VP vp 0 17", "VM vm 0 -17", "V5 v5 0 5"] + passivi(L, reti=B) + ["Rkill BAND L1 1k", "Vb BAND 0 SINE(0 1 1k)"]
 n = [x for x in n if not x.startswith("Vb ")] + ["Bb BAND 0 V=sin(6283.2*time)*1.0954*pow(10,(-24+48*time/.8)/20)"]
 o = bl["U11"].nets
 for s, k in zip("AB", ((3, 2, 1), (5, 6, 7))): n.append("X1%s %s vp vm OPDETC" % (s, " ".join(f(o[str(i)]) for i in k)))

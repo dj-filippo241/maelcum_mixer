@@ -45,7 +45,7 @@ d.R("+18V", "TI", "1M"); d.C("TI", "AGND", "2.2u 25V X7R", C12, note="~1,5 s"); 
 d.part("U", "Comparator:LM393", "LM393DR", SOIC8, {3: "ACI", 2: "V3", 1: "TD", 5: "TI", 6: "V9", 7: "G", 8: "+18V", 4: "AGND"}, ref="U3"); d.C("+18V", "AGND", "100n")
 d.R("+18V", "G", "22k"); d.R("G", "AGND", "22k", note="gate a 9 V"); d.C("G", "AGND", "10n C0G")
 d.part("Q", "Transistor_FET:2N7002", "2N7002", "Package_TO_SOT_SMD:SOT-23", {1: "G", 2: "AGND", 3: "KD"}, ref="Q1", place=(38, 78, 0))
-d.part("D", "Diode:1N4148W", "1N4148W", "Diode_SMD:D_SOD-123", {"A": "KD", "K": "KP"}, place=(28, 81, 0)); d.Rf("+18V", "KP", "680", 20, 81)
+d.part("D", "Diode:1N4148W", "1N4148W", "Diode_SMD:D_SOD-123", {"A": "KD", "K": "KP"}, place=(28, 81, 0)); d.Rf("+18V", "KP", "560", 20, 81)
 d.block = "PUNTI DI MISURA"; d.misure(("VD", "SEND", "OH", "G", "AGND"))
 d.audio_rules = {"sensibili": r"^(DM|DP|VM|CM|HM|VX)$", "cavo": r"^VW$", "rumorose": r"^(ACS|ACI|KD|G)$", "regolatori": []}
 if __name__ == "__main__": d.build(route="--no-route" not in sys.argv)

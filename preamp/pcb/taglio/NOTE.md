@@ -52,7 +52,7 @@ Il comparatore è un modello semplice col ritardo del datasheet. I numeri dell'i
 
 ## Prove al banco, nell'ordine
 
-1. Solo alimentazione: +-18 V, +-4,48 V, corrente sotto 60 mA per ramo [stima].
+1. Solo alimentazione: ±17 V, ±4,48 V, corrente sotto 60 mA per ramo [stima].
 2. TP2 triangolo, TP1 impulso: frequenza 250 kHz +-10 %, l'impulso si allarga girando la manopola.
 3. IN con un brano, uscita HP_OUT e TP4: ascolto dei due lati del taglio e della somma.
 4. Manopola girata piano e in fretta, senza musica e con musica: colpi e fruscio.
