@@ -30,7 +30,7 @@ Il produttore fa almeno 5 copie di ogni disegno, e sotto 100 x 100 mm il prezzo 
 | BASE | 1 | ingresso, uscita, alimentazione |
 | KILL | 1 | logica dei 5 kill, kill della SUPER, somma finale, filtro a 60 kHz. 100 x 100 mm. Disegnata, PASSA (`pcb/kill/`) |
 | LED | 1 | LED delle vie e meter, dietro il frontale: forma da decidere col pannello |
-| COLORE | 1 | secondo filtro a 60 kHz, accoppiamento in alternata, GROWL e NASTRO. Non inverte |
+| COLORE | 1 | secondo filtro a 60 kHz, accoppiamento in alternata, GROWL e NASTRO. IN CORSO: divisa in due schede, `pcb/growl/` e `pcb/nastro/` (piazzate, piste da fare). Inverte: si raddrizza nella BASE |
 
 La prima TAGLIO montata fa da schedina di prova. La TAGLIO sta in 100 x 100 mm; anche la CELLA EQ ci sta; COLORE e BASE sono da verificare.
 Fra le schede viaggia il triangolo a 250 kHz, non gli impulsi: il comparatore sta su ogni TAGLIO.
@@ -44,7 +44,8 @@ Fra le schede viaggia il triangolo a 250 kHz, non gli impulsi: il comparatore st
 - EQ con gli interruttori dei tagli e kill con chip comuni: passano in simulazione (`sim/RISULTATI-eq-kill.md`).
   Se la scheda TAGLIO delude al banco, l'EQ torna ai JFET.
 
-In mono i potenziometri difficili spariscono: GROWL passa da 4 sezioni a 2 e NASTRO da 4 a 2. Sono doppi normali.
+In mono i potenziometri difficili spariscono: NASTRO passa da 4 sezioni a 2, GROWL da 6 a 3. La terza (spinta dei medi) può restare fissa:
+ponte J5 sulla GROWL, differenza in simulazione. Così bastano due doppi lineari 10k normali.
 
 **Pannello**: 22 manopole e 5 levette. Il 5-way ne ha 17 e 5 su 448 x 98 mm: 3U (132 mm di altezza) dà una riga in più
 per i tagli. Disposizione, nomi e se serve un volume d'uscita: decide Filippo.
