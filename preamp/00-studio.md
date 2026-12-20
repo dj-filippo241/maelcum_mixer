@@ -75,3 +75,20 @@ Giudizi di Claude (deduzione), salvo dove c'è la fonte. Prezzi non cercati.
 4. Costo completo e confronto con Sage e S&P (`dubthumb/ricette/sostituto-ligwa.md`).
 
 Verificato in: Python sì / LTspice no / Live no.
+
+## Pagina di prova (2026-12-20)
+
+`preamp/prova/index.html`: file unico, si apre col doppio clic in Chrome. Si carica un brano dal computer
+(WAV, AIFF, FLAC, MP3) e si suona il preamp mono coi quattro tagli continui.
+
+- Motore: il lato L del 5-way del banco (`web/dsp/mc-5way-s-l.js`), copiato da `genera.mjs`. Cambiano solo i tagli. GROWL MEDI = FISSI +3.
+- È il modello del suono: rumore, residui della commutazione ed errori di inseguimento del circuito non ci sono.
+- Comandi e disposizione sono di servizio. Il pannello lo decide Filippo.
+- Il motore si carica da un indirizzo `data:`: con `blob:` Chrome lo rifiuta da `file://`.
+- Dopo una modifica: `node preamp/prova/genera.mjs && node preamp/prova/prova.mjs`.
+
+Misure di `prova.mjs`: coi tagli 60/250/1,2k/8k l'uscita è identica al banco; somma piatta entro 0,001 dB in
+quattro posizioni, anche coi tagli 1 e 2 sovrapposti; kill KICK -19,5 dB (60/250) e -34,1 dB (40/400) al centro;
+29 % di un core con GROWL e NASTRO a metà.
+
+Verificato in: node sì / Chrome muto sì (WAV e AIFF, kill, tagli, manopole, nessun errore) / ascolto di Filippo no / LTspice no.
