@@ -19,8 +19,8 @@ sch(0, 0, "BASE", ["ingresso e uscita XLR", "filtro anti-radio", "alimentazione 
 for i, (c, r, f, n) in enumerate(((1, 0, "40 - 120 Hz", "SUB"), (2, 0, "120 - 500 Hz", "KICK"), (3, 0, "500 - 2.700 Hz", "MID"), (3, 1, "2,7 - 10 kHz", "HIGH"))):
     sch(c, r, f"TAGLIO {i+1}", [f, f"kill {n}"] + (["porta l'orologio"] if i == 3 else []), V)
 sch(2, 1, "KILL", ["comanda i 5 kill", "kill SUPER e somma finale", "filtro a 60 kHz", "LED delle vie e meter"], G)
-for i, (c, r) in enumerate(((1, 1), (0, 1), (0, 2), (1, 2), (2, 2))): sch(c, r, f"CELLA EQ {i+1}", [("SUB", "KICK", "MID", "HIGH", "SUPER")[i], "GAIN, POSITION, WIDTH"] + (["poi filtro a 60 kHz"] if i == 4 else []), G)
-sch(3, 2, "COLORE", ["GROWL", "NASTRO"], G)
+for i, (c, r) in enumerate(((1, 1), (0, 1), (0, 2), (1, 2), (2, 2))): sch(c, r, f"CELLA EQ {i+1}", [("SUB", "KICK", "MID", "HIGH", "SUPER")[i], "GAIN, POSITION, WIDTH"] , V)
+sch(3, 2, "COLORE", ["filtro a 60 kHz", "GROWL", "NASTRO"], G)
 # retro
 for x, s in ((95, "IN"), (155, "OUT"), (215, "18 V~")): t(x, 88, s, 15, 700, a="middle")
 ln("M95 94V168"); ln("M155 168V96"); ln("M215 94V168")

@@ -1,0 +1,58 @@
+* GENERATO da simula.py dalla scheda cella-eq.py: non toccare a mano. Banda 5 SUPER
+.include ../../../sim/lib/opamp-audio.inc
+VP vp 0 18
+VM vm 0 -18
+Vin IN 0 AC 1
+.step param kk 1 9 1
+.param tg=table(kk,1,1e-05,2,0.25,3,0.5,4,0.75,5,0.99999,6,0.99999,7,0.99999,8,0.99999,9,0.99999)
+.param al=table(kk,1,0.240253,2,0.240253,3,0.240253,4,0.240253,5,0.240253,6,1e-05,7,0.99999,8,0.240253,9,0.240253)
+.param D=table(kk,1,0.36816,2,0.36816,3,0.36816,4,0.36816,5,0.36816,6,0.36816,7,0.36816,8,0.14234,9,0.950915)
+Rg1 0 GW {10k*tg}
+Rg2 GW DQ {10k*(1-tg)}
+Rw1 WB WW {1k*al}
+Rw2 WW BP {1k*(1-al)}
+Rt1 0 CT {10k*0.8225}
+Rt2 CT DQ {10k*0.1775}
+R_R5 IN NS 40.2k
+R_R6 LP NS 10k
+R_R7 NDQ NS 30.1k
+R_R8 NS HP 10k
+R_R9 HP X1 7500
+C_C7 M1 BP 1e-09
+R_R10 BP X2 7500
+C_C8 M2 LP 1e-09
+R_R11 IN NO 10k
+R_R12 NO OUTA 10k
+R_R13 GW NO 2670
+R_R14 NDQ NO 7.5k
+R_R15 OUTA OUT 22
+R_R16 IN 0 1meg
+R_R17 WB 0 110
+R_R18 DQ NW 1.8k
+R_R19 NW 0 200
+R_R20 DQ NI 2k
+R_R21 NI NDQ 2k
+R_R22 WW 0 100k
+R_R23 CT GW 4.7k
+XU1A 0 NS HP vp vm OP1654
+XU1B 0 M1 BP vp vm OP1654
+XU1C 0 M2 LP vp vm OP1654
+XU1D 0 NO OUTA vp vm OP1654
+XU2A WW NW DQ vp vm OP1612
+XU2B 0 NI NDQ vp vm OP1612
+Vs14 X1 y14 0
+Ro14 y14 0 60
+F14 0 M1 Vs14 {D}
+Rl14 M1 0 1g
+Vs15 X2 y15 0
+Ro15 y15 0 60
+F15 0 M2 Vs15 {D}
+Rl15 M2 0 1g
+.ac dec 100 10 40k
+.meas ac mx MAX mag(V(OUT)) FROM 10 TO 40k
+.meas ac mn MIN mag(V(OUT)) FROM 10 TO 40k
+.meas ac bp MAX mag(V(BP))
+.meas ac f0 WHEN mag(V(BP))=bp*0.99999
+.meas ac f1 WHEN mag(V(BP))=bp*0.70711 CROSS=1
+.meas ac f2 WHEN mag(V(BP))=bp*0.70711 CROSS=2
+.end

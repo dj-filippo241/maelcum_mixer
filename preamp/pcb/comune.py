@@ -1,0 +1,64 @@
+"""Pezzi comuni delle schede del PREAMP: posti scelti a mano, connettori, alimentazione, 4053, comparatore con manopola.
+La TAGLIO (gia' a PASSA) non lo usa: ha le stesse funzioni nel suo file."""
+import os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "pcb", "tools"))
+from pcbgen import DesignRiprova, boxsym
+from celle_vca import opa4, opa2, SOIC8, C12, TRIM, diode
+C08, R08 = "Capacitor_SMD:C_0805_2012Metric", "Resistor_SMD:R_0805_2012Metric"
+CP6 = "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm"
+P01 = " 0.1%"
+def val(x): return "%gk" % round(x / 1e3, 3) if x >= 1e3 else "%g" % x
+def cap(c): return "%gn" % round(c * 1e9, 3) + " 1% C0G"
+
+HC4053 = boxsym("CD74HC4053", [
+    ("14", "ACOM", "passive"), ("15", "BCOM", "passive"), ("4", "CCOM", "passive"),
+    ("11", "S0", "input"), ("10", "S1", "input"), ("9", "S2", "input"), ("6", "E_N", "input")], [
+    ("13", "A1", "passive"), ("12", "A0", "passive"), ("1", "B1", "passive"), ("2", "B0", "passive"),
+    ("3", "C1", "passive"), ("5", "C0", "passive"),
+    ("16", "VCC", "power_in"), ("8", "GND", "power_in"), ("7", "VEE", "power_in")],
+    fp="Package_SO:SOIC-16_3.9x9.9mm_P1.27mm", desc="Triplo SPDT. Pinout TI SCHS122O tabella 4-3 (2026-12-20)")
+
+class Scheda(DesignRiprova):
+    """d.posti = {chip: (x, y)}: il chip coi suoi passivi va intero a quel posto (centro del chip, mm)."""
+    posti = {}
+    def __init__(self, *a, **k):
+        super().__init__(*a, **k)
+        self.gnd = "AGND"; self.link_pairs = self.cluster_fuori = self.fanout_more = self.lato_dal_pad = True
+        self.power_nets("+18V", "-18V", "AGND", width=0.6); self.power_nets("+4V5", "-4V5", width=0.4)
+    def _place_near(self, fps, free, groups, fixed_boxes, X0, Y0, W, H, mm, gap):
+        import pcbnew
+        persi = [p.ref for p in free if p.ref not in self.posti]
+        if persi: self.notes.append("pezzi senza posto: " + " ".join(persi))
+        for ref, (x, y) in self.posti.items():
+            c = fps[ref].GetPosition(); v = pcbnew.VECTOR2I(mm(X0 + x) - c.x, mm(Y0 + y) - c.y)
+            for r in [ref] + [q for q, _ in groups.get(ref, [])]: fps[r].Move(v)
+            g = self._gbox(fps, ref, groups); self.notes.append("gruppo %s: x %.0f-%.0f, y %.0f-%.0f" % (ref, g[0] - X0, g[2] - X0, g[1] - Y0, g[3] - Y0))
+        return not persi
+    def fisso(self, pre, sym, v, fp, a, b, x, y, rot=0, note=""): self.part(pre, sym, v, fp, {1: a, 2: b}, note=note, place=(x, y, rot))
+    def Rf(self, a, b, v, x, y, rot=0, note=""): self.fisso("R", "Device:R", v, R08, a, b, x, y, rot, note)
+    def xh(self, ref, nets, nome, place):
+        n = len(nets)
+        self.part("J", "Connector_Generic:Conn_01x%02d" % n, nome, "Connector_JST:JST_XH_B%dB-XH-A_1x%02d_P2.50mm_Vertical" % (n, n), {i + 1: x for i, x in enumerate(nets)}, ref=ref, place=place)
+    def fori(self):
+        W, H = self.board
+        for i, (x, y) in enumerate(((4, 4), (W - 4, 4), (4, H - 4), (W - 4, H - 4))):
+            self.part("H", "Mechanical:MountingHole", "M3", "MountingHole:MountingHole_3.2mm_M3", {}, ref="H%d" % (i + 1), place=(x, y, 0))
+    def misure(self, reti, x0=26, passo=12):
+        for n, net in enumerate(reti):
+            self.part("TP", "Connector_Generic:Conn_01x01", net, "Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical", {1: net}, ref="TP%d" % (n + 1), place=(x0 + passo * n, self.board[1] - 3.5, 0))
+    def alimentazione(self, up="U8", um="U9"):
+        """striscia in alto: elettrolitici e +-4,48 V dai +-18"""
+        C, f = "Device:C", self.fisso
+        f("C", "Device:C_Polarized", "47u 35V", CP6, "+18V", "AGND", 18, 8); f("C", "Device:C_Polarized", "47u 35V", CP6, "AGND", "-18V", 27, 8)
+        self.part("U", "Regulator_Linear:LM317L_SO8", "LM317LDR2G", SOIC8, {1: "+18V", 2: "+4V5", 3: "+4V5", 6: "+4V5", 7: "+4V5", 4: "ADJP"}, ref=up, place=(41, 7, 0))
+        self.Rf("+4V5", "ADJP", "240 1%", 38.5, 12); self.Rf("ADJP", "AGND", "620 1%", 43, 12, note="1,25 (1 + 620/240) = 4,48 V")
+        self.part("U", "Regulator_Linear:LM337L_SO8", "LM337LDR2G", SOIC8, {1: "-4V5", 2: "-18V", 3: "-18V", 6: "-18V", 7: "-18V", 4: "ADJN"}, ref=um, place=(62, 7, 0))
+        self.Rf("-4V5", "ADJN", "240 1%", 59.5, 12); self.Rf("ADJN", "AGND", "620 1%", 64, 12)
+        f("C", C, "1u 50V X7R", C12, "+18V", "AGND", 34.5, 7, 90); f("C", C, "1u 50V X7R", C12, "AGND", "-18V", 68.5, 7, 90)
+        f("C", C, "10u 16V X7R", C12, "+4V5", "AGND", 47.5, 7, 90); f("C", C, "10u 16V X7R", C12, "AGND", "-4V5", 55.5, 7, 90)
+    def hc(self, ref, a, b, c, gates, note=""):
+        """a, b, c = (comune, contatto attivo, contatto a riposo)"""
+        self.part("U", HC4053, "CD74HC4053M96", "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm", {
+            14: a[0], 13: a[1], 12: a[2], 15: b[0], 1: b[1], 2: b[2], 4: c[0], 3: c[1], 5: c[2],
+            11: gates[0], 10: gates[1], 9: gates[2], 6: "AGND", 16: "+4V5", 8: "AGND", 7: "-4V5"}, ref=ref, note=note)
+        self.C("+4V5", "AGND", "100n"); self.C("AGND", "-4V5", "100n")

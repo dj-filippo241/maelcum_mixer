@@ -1,0 +1,57 @@
+# CELLA EQ: una banda con GAIN, POSITION e WIDTH (2026-12-20, todo 641)
+
+Scheda da 100 x 80 mm, 4 strati. Se ne montano cinque, in fila; cambiano solo i valori. Il disegno porta i valori della banda 3 (MID).
+
+Circuito stampato: **PASSA** al primo tentativo, 0 aperti, 0 errori. Nessun nodo a massa virtuale supera la soglia di disturbo
+dall'impulso. Piste oltre il consigliato: M1 45 mm, NS 38 mm (consigliati 25), e i fili di GAIN e WIDTH (100 e 85 mm, a bassa impedenza).
+
+## GAIN
+
+Il cablaggio del 5-way (pot fra +DQ e -DQ) a sinistra passa oltre il buco: era il todo 132. Qui il pot sta fra massa e DQ, e una
+resistenza fissa da -DQ fa il buco. Pot singolo 10k lineare con scatto al centro.
+
+| Manopola | 0 % | 10 % | 20 % | 30 % | 40 % | 50 % | 60 % | 70 % | 80 % | 90 % | 100 % |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| SUB, KICK, MID | -55,6 | -7,9 | -4,8 | -2,9 | -1,5 | 0,0 | 1,6 | 3,4 | 5,8 | 9,2 | 15,0 |
+| HIGH | -55,6 | -7,9 | -4,5 | -2,7 | -1,3 | 0,0 | 1,4 | 2,9 | 4,9 | 7,6 | 12,1 |
+| SUPER | -55,6 | -7,6 | -4,1 | -2,3 | -1,1 | 0,0 | 1,1 | 2,2 | 3,7 | 5,7 | 9,0 |
+
+**Taratura**: trimmer RV1 (CENTRO), 0 dB con la manopola sullo scatto. Copre pot con tolleranza +-20 %. È l'unica taratura della scheda.
+La curva è [PROVVISORIA] fino all'ascolto di Filippo.
+
+## Varianti
+
+| | 1 SUB | 2 KICK | 3 MID | 4 HIGH | 5 SUPER |
+|---|---|---|---|---|---|
+| Corsa di POSITION, Hz | 20 - 121 | 78 - 396 | 250 - 1502 | 816 - 5034 | 2997 - 20019 |
+| A metà manopola, Hz | 49 | 177 | 613 | 2021 | 7751 |
+| Massimo del GAIN | +15 dB | +15 dB | +15 dB | +12 dB | +9 dB |
+| C7 C8 | 100 nF | 47 nF | 10 nF | 4,7 nF | 1 nF |
+| R9 R10 | 12,4k | 8,06k | 10k | 6,34k | 7,5k |
+| R13 (massimo del GAIN) | 1,33k | 1,33k | 1,33k | 1,87k | 2,67k |
+| R25 sopra POSITION | 402 | 464 | 402 | 383 | 365 |
+| R26 sotto POSITION | 2,55k | 3,01k | 2,55k | 2,49k | 2,32k |
+| R27 piega della corsa | 1,37k | 1,58k | 1,37k | 1,33k | 1,3k |
+
+## Cavi
+
+- IN e OUT (J2): le celle stanno in fila, OUT di una va a IN della dopo. Ogni cella inverte la polarità: cinque celle la invertono. Va
+  raddrizzata una volta sola, nella scheda COLORE.
+- TRI (J6): lo stesso triangolo a 250 kHz dei tagli. La scheda non ne fa uno suo.
+- Il secondo filtro a 60 kHz sta all'ingresso della COLORE, così le cinque celle restano uguali. Lì sta anche l'accoppiamento in alternata.
+
+## Controlli fatti
+
+`simula.py` ricava i netlist dai collegamenti della scheda; interruttori mediati, resistenze commerciali.
+
+| Prova, cinque bande | Esito |
+|---|---|
+| GAIN al massimo | +15,0 / +15,0 / +15,0 / +12,1 / +9,0 dB |
+| GAIN sullo scatto | 0,0 dB su tutta la banda |
+| GAIN a sinistra | buco da -53 a -76 dB (dipende dalle resistenze allo 0,1 %) |
+| WIDTH | Q da 3,0 a 0,3; circa 1 a metà. Il massimo del GAIN non cambia |
+| POSITION | come in tabella: capi entro il 3 % delle corse del 5-way |
+
+Non rifatti su questa scheda: rumore, distorsione, cinque celle che commutano insieme (`../../sim/RISULTATI-eq-kill.md` li ha sulla cella di partenza).
+
+Rifare: `<python di KiCad> preamp/pcb/cella-eq/cella-eq.py`, poi `simula.py` e `sim/run_ltspice.sh`.

@@ -1,0 +1,218 @@
+{
+ "modulo": "cella-eq",
+ "componenti": 67,
+ "reti": 35,
+ "controllo_netlist": [],
+ "erc": {},
+ "reti_diverse_schema": [],
+ "routing": {
+  "ok": true,
+  "aperti": {
+   "AGND": 3
+  },
+  "tentativi": 1
+ },
+ "drc": {
+  "violations/warning/silk_edge_clearance": 2,
+  "atteso/warning/net_conflict": 5
+ },
+ "controllo_audio": {
+  "regole": {
+   "A1": [
+    {
+     "regola": "A1",
+     "oggetto": "U4.6 (+4V5)",
+     "misura": 3.28,
+     "soglia": 3.0,
+     "nota": "pad-pad verso C15, pista 4.3 mm"
+    }
+   ],
+   "A2": [
+    {
+     "regola": "A2",
+     "oggetto": "GW",
+     "misura": 100.28,
+     "soglia": 40.0,
+     "nota": "lunghezza di pista (mm)"
+    },
+    {
+     "regola": "A2",
+     "oggetto": "GW",
+     "misura": 2,
+     "soglia": 1,
+     "nota": "numero di via"
+    },
+    {
+     "regola": "A2",
+     "oggetto": "M1",
+     "misura": 45.41,
+     "soglia": 25.0,
+     "nota": "lunghezza di pista (mm)"
+    },
+    {
+     "regola": "A2",
+     "oggetto": "M2",
+     "misura": 26.32,
+     "soglia": 25.0,
+     "nota": "lunghezza di pista (mm)"
+    },
+    {
+     "regola": "A2",
+     "oggetto": "NI",
+     "misura": 28.6,
+     "soglia": 25.0,
+     "nota": "lunghezza di pista (mm)"
+    },
+    {
+     "regola": "A2",
+     "oggetto": "NO",
+     "misura": 25.83,
+     "soglia": 25.0,
+     "nota": "lunghezza di pista (mm)"
+    },
+    {
+     "regola": "A2",
+     "oggetto": "NS",
+     "misura": 37.78,
+     "soglia": 25.0,
+     "nota": "lunghezza di pista (mm)"
+    },
+    {
+     "regola": "A2",
+     "oggetto": "POT_B",
+     "misura": 50.6,
+     "soglia": 40.0,
+     "nota": "lunghezza di pista (mm)"
+    },
+    {
+     "regola": "A2",
+     "oggetto": "POT_W",
+     "misura": 49.11,
+     "soglia": 40.0,
+     "nota": "lunghezza di pista (mm)"
+    },
+    {
+     "regola": "A2",
+     "oggetto": "WW",
+     "misura": 84.94,
+     "soglia": 40.0,
+     "nota": "lunghezza di pista (mm)"
+    }
+   ],
+   "A3": [
+    {
+     "regola": "A3",
+     "oggetto": "C8.1 (M2)",
+     "misura": 7.05,
+     "soglia": 6.0,
+     "nota": "dal pin U1.9, pista 7.0 mm"
+    },
+    {
+     "regola": "A3",
+     "oggetto": "R20.2 (NI)",
+     "misura": 16.76,
+     "soglia": 6.0,
+     "nota": "dal pin U2.6, pista 21.3 mm"
+    },
+    {
+     "regola": "A3",
+     "oggetto": "R14.2 (NO)",
+     "misura": 13.24,
+     "soglia": 6.0,
+     "nota": "dal pin U1.13, pista 16.9 mm"
+    },
+    {
+     "regola": "A3",
+     "oggetto": "R13.2 (NO)",
+     "misura": 9.95,
+     "soglia": 6.0,
+     "nota": "dal pin U1.13, pista 22.5 mm"
+    },
+    {
+     "regola": "A3",
+     "oggetto": "R6.2 (NS)",
+     "misura": 12.81,
+     "soglia": 6.0,
+     "nota": "dal pin U1.2, pista 17.3 mm"
+    },
+    {
+     "regola": "A3",
+     "oggetto": "R8.1 (NS)",
+     "misura": 9.95,
+     "soglia": 6.0,
+     "nota": "dal pin U1.2, pista 14.2 mm"
+    }
+   ],
+   "A4": [],
+   "A5": []
+  },
+  "misure": {
+   "alimentazioni": [
+    "+18V",
+    "+4V5",
+    "-18V",
+    "-4V5"
+   ],
+   "regolatori": [
+    "U8",
+    "U9"
+   ],
+   "reti_sensibili": 12,
+   "A1_padpad_max_mm": [
+    3.28,
+    "U4.6 (+4V5) -> C15"
+   ],
+   "A1_pista_max_mm": [
+    4.28,
+    "U4.6 (+4V5) -> C15"
+   ],
+   "A2_lunghezza_max_mm": [
+    100.28,
+    "GW"
+   ],
+   "A2_via_max": [
+    2,
+    "GW"
+   ],
+   "A3_distanza_max_mm": [
+    16.76,
+    "R20.2 -> U2.6 (NI)"
+   ],
+   "A4_cm_max_pf": [
+    0.0166,
+    "GW"
+   ],
+   "A5_distanza_min_mm": [
+    14.63,
+    "GW vicino a U9"
+   ]
+  },
+  "conteggio": {
+   "A1": 1,
+   "A2": 10,
+   "A3": 6,
+   "A4": 0,
+   "A5": 0
+  }
+ },
+ "bom": "bom.csv",
+ "note": [
+  "disaccoppiamento: U1 con C9, C10",
+  "disaccoppiamento: U2 con C11, C12",
+  "disaccoppiamento: U3 con C13, C14",
+  "disaccoppiamento: U4 con C15",
+  "grappolo: U1 con 14 passivi",
+  "grappolo: U2 con 5 passivi",
+  "grappolo: U4 con 5 passivi",
+  "gruppo U1: x 20-53, y 22-40",
+  "gruppo U2: x 20-42, y 52-64",
+  "gruppo U3: x 54-68, y 25-35",
+  "gruppo U4: x 55-77, y 51-64",
+  "fanout di massa: 34 via, 0 senza posto libero",
+  "piste fra pad gemelli: 0",
+  "Freerouting (cella-eq, 4 tentativi al più): giro 1 (-mp 40): Freerouting chiuso, DRC 0 aperti, errori 0"
+ ],
+ "esito": "PASSA",
+ "errori": [],
+ "peggiorato": []
+}
