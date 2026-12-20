@@ -8,7 +8,7 @@
 :root{color-scheme:dark;--bg:#17211d;--sup:#202d27;--riga:#3a4b42;--ink:#f0ece0;--sec:#adb9ae;--oro:#e8b23a;--rosso:#e0553c;--nero:#131815}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Helvetica Neue",Helvetica,Arial,sans-serif}
-main{max-width:1120px;margin:auto;padding:24px 20px 48px}
+main{max-width:1560px;margin:auto;padding:24px 20px 48px}
 h1{font-size:28px;line-height:1.1;margin:0 0 4px;font-weight:700}
 h2{font-size:16px;margin:0;font-weight:700}
 p{margin:0;color:var(--sec);max-width:70ch}
@@ -26,21 +26,22 @@ button:disabled{opacity:.45;cursor:default}
 #mappa .man{cursor:ew-resize}
 .testa{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:26px 0 12px}
 .testa h2{margin-right:auto}
-.griglia{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
-.quattro{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.via{display:grid;gap:10px;justify-items:center;border-top:2px solid var(--riga);padding-top:12px}
-.via.giu{border-color:var(--rosso)}
-.kill{width:100%}.kill[aria-pressed=true],#dentro[aria-pressed=false]{background:var(--rosso);border-color:var(--rosso);color:var(--nero)}
-.man0{display:grid;justify-items:center;gap:2px;font-size:14px;text-align:center}
-.man0 svg{width:64px;height:64px;cursor:ns-resize;touch-action:none;border-radius:50%}
-.man0.g svg{width:84px;height:84px}
-.man0 output{font-variant-numeric:tabular-nums;color:var(--sec);white-space:nowrap}
+.scorre{overflow-x:auto;margin:22px 0 0}
+#pannello{display:block;width:100%;min-width:960px;height:auto;user-select:none;-webkit-user-select:none}
+#pannello [role]{cursor:ns-resize;touch-action:none;outline:none}
+#pannello .lev{cursor:pointer}
+#pannello [role]:focus-visible .fuoco{stroke:#b3541e;stroke-width:.8}
+#SCRITTE text{font-size:3.3px;fill:#1d1d1b}#SCRITTE text[font-weight]{font-size:4px}#SCRITTE text[font-size="3.6"]{font-size:4.6px}
+#SCRITTE text[fill="#6b6b66"]{font-size:2.9px;fill:#4c4c48}
+#VALORI text{font:600 3.4px "Helvetica Neue",Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;fill:#4a2f7a;text-anchor:middle;pointer-events:none}
+#dentro[aria-pressed=false]{background:var(--rosso);border-color:var(--rosso);color:var(--nero)}
+#ascolto{display:flex;align-items:center;gap:8px;color:var(--sec);font-size:14px}#ascolto input{accent-color:var(--oro);width:130px}
 .meter{display:grid;grid-template-columns:72px 1fr 92px;gap:10px;align-items:center;font-size:14px;margin-top:8px}
 .meter div{height:8px;background:var(--sup);border-radius:4px;overflow:hidden}.meter i{display:block;height:100%;width:100%;background:var(--oro);transform-origin:left;transform:scaleX(0)}
 .meter span:last-child{font-variant-numeric:tabular-nums;color:var(--sec)}
 ul{margin:26px 0 0;padding:0;list-style:none;color:var(--sec);display:grid;gap:6px}
 body.sopra main{outline:3px dashed var(--oro);outline-offset:-8px}
-@media(max-width:640px){main{padding:18px 12px 40px}.griglia{gap:6px}.quattro{grid-template-columns:repeat(2,1fr)}.man0 svg{width:54px;height:54px}.kill{padding:8px 2px;font-size:13px}.man0{font-size:12px}}
+@media(max-width:640px){main{padding:18px 12px 40px}}
 </style>
 </head>
 <body>
@@ -55,22 +56,196 @@ body.sopra main{outline:3px dashed var(--oro);outline-offset:-8px}
 <input id="pos" type="range" min="0" max="1000" value="0" disabled aria-label="Posizione nel brano">
 <div id="stato" role="status"></div>
 <svg id="mappa" viewBox="0 0 1080 300" role="group" aria-label="Risposta del preamp e tagli"></svg>
-<div class="testa"><h2>Tagli</h2>
-<button type="button" data-t="60,250,1200,8000">Come nel mixer</button>
-<button type="button" data-t="80,170,1100,8000">Come il VENU360</button>
-<button type="button" data-t="40,400,1200,8000">KICK largo</button></div>
-<div class="quattro" id="tagli"></div>
-<div class="testa"><h2>Bande</h2><button type="button" id="piatto">EQ piatto</button></div>
-<div class="griglia" id="vie"></div>
-<div class="testa"><h2>Colore e livelli</h2><button type="button" id="dentro" aria-pressed="true">Preamp inserito</button></div>
-<div class="quattro" id="altri"></div>
+<div class="scorre"><svg id="pannello" viewBox="0 0 482.6 132.5" role="group" aria-label="Pannello del preamp">
+<g id="FONDO">
+<rect id="frontale" width="482.6" height="132.5" fill="#e8def2" stroke="#1b1b19" stroke-width=".35"/>
+</g>
+<g id="FORI_RACK">
+<g fill="#fff" stroke="#1b1b19" stroke-width=".3">
+<rect x="3.75" y="34.30" width="10" height="6.8" rx="3.4"/>
+<rect x="3.75" y="91.40" width="10" height="6.8" rx="3.4"/>
+<rect x="468.85" y="34.30" width="10" height="6.8" rx="3.4"/>
+<rect x="468.85" y="91.40" width="10" height="6.8" rx="3.4"/>
+</g>
+</g>
+<g id="COMANDI">
+<g id="INGRESSO">
+<circle cx="46.30" cy="74" r="13.60" fill="none" stroke="#6a6a65" stroke-width=".25" stroke-dasharray=".6 1.2"/>
+<circle cx="46.30" cy="74" r="12.0" fill="#262626"/>
+<line x1="46.30" y1="71.00" x2="46.30" y2="63.00" stroke="#f4f4f0" stroke-width=".8" stroke-linecap="round"/></g>
+<circle id="LED_SUB" cx="100.30" cy="30" r="1.5" fill="#41a04c"/>
+<g id="GAIN_SUB">
+<circle cx="100.30" cy="74" r="13.60" fill="none" stroke="#6a6a65" stroke-width=".25" stroke-dasharray=".6 1.2"/>
+<line x1="100.30" y1="59.20" x2="100.30" y2="60.80" stroke="#1d1d1b" stroke-width=".5"/>
+<circle cx="100.30" cy="74" r="12.0" fill="#2a2f3a"/>
+<line x1="100.30" y1="71.00" x2="100.30" y2="63.00" stroke="#f4f4f0" stroke-width=".8" stroke-linecap="round"/></g>
+<g id="KILL_SUB"><circle cx="124.30" cy="63" r="3.4" fill="#8a8a84" stroke="#1f1f1e" stroke-width=".35"/><circle cx="124.30" cy="63" r="1.5" fill="#1f1f1e"/></g>
+<g id="POSITION_SUB">
+<circle cx="85.55" cy="108.5" r="9.10" fill="none" stroke="#6a6a65" stroke-width=".25" stroke-dasharray=".6 1.2"/>
+<circle cx="85.55" cy="108.5" r="7.5" fill="#2f2a3a"/>
+<line x1="85.55" y1="106.62" x2="85.55" y2="102.00" stroke="#f4f4f0" stroke-width=".8" stroke-linecap="round"/></g>
+<g id="WIDTH_SUB">
+<circle cx="115.05" cy="108.5" r="9.10" fill="none" stroke="#6a6a65" stroke-width=".25" stroke-dasharray=".6 1.2"/>
+<circle cx="115.05" cy="108.5" r="7.5" fill="#2a3a37"/>
+<line x1="115.05" y1="106.62" x2="115.05" y2="102.00" stroke="#f4f4f0" stroke-width=".8" stroke-linecap="round"/></g>
+<circle id="LED_KICK" cx="166.30" cy="30" r="1.5" fill="#41a04c"/>
+<g id="GAIN_KICK">
+<circle cx="166.30" cy="74" r="13.60" fill="none" stroke="#6a6a65" stroke-width=".25" stroke-dasharray=".6 1.2"/>
+<line x1="166.30" y1="59.20" x2="166.30" y2="60.80" stroke="#1d1d1b" stroke-width=".5"/>
+<circle cx="166.30" cy="74" r="12.0" fill="#2a2f3a"/>
+<line x1="166.30" y1="71.00" x2="166.30" y2="63.00" stroke="#f4f4f0" stroke-width=".8" stroke-linecap="round"/></g>
+<g id="KILL_KICK"><circle cx="190.30" cy="63" r="3.4" fill="#8a8a84" stroke="#1f1f1e" stroke-width=".35"/><circle cx="190.30" cy="63" r="1.5" fill="#1f1f1e"/></g>
+<g id="POSITION_KICK">
+<circle cx="151.55" cy="108.5" r="9.10" fill="none" stroke="#6a6a65" stroke-width=".25" stroke-dasharray=".6 1.2"/>
+<circle cx="151.55" cy="108.5" r="7.5" fill="#2f2a3a"/>
+<line x1="151.55" y1="106.62" x2="151.55" y2="102.00" stroke="#f4f4f0" stroke-width=".8" stroke-linecap="round"/></g>
+<g id="WIDTH_KICK">
+<circle cx="181.05" cy="108.5" r="9.10" fill="none" stroke="#6a6a65" stroke-width=".25" stroke-dasharray=".6 1.2"/>
+<circle cx="181.05" cy="108.5" r="7.5" fill="#2a3a37"/>
+<line x1="181.05" y1="106.62" x2="181.05" y2="102.00" stroke="#f4f4f0" stroke-width=".8" stroke-linecap="round"/></g>
+<circle id="LED_MID" cx="232.30" cy="30" r="1.5" fill="#41a04c"/>
+<g id="GAIN_MID">
+<circle cx="232.30" cy="74" r="13.60" fill="none" stroke="#6a6a65" stroke-width=".25" stroke-dasharray=".6 1.2"/>
+<line x1="232.30" y1="59.20" x2="232.30" y2="60.80" stroke="#1d1d1b" stroke-width=".5"/>
+<circle cx="232.30" cy="74" r="12.0" fill="#2a2f3a"/>
+<line x1="232.30" y1="71.00" x2="232.30" y2="63.00" stroke="#f4f4f0" stroke-width=".8" stroke-linecap="round"/></g>
+<g id="KILL_MID"><circle cx="256.30" cy="63" r="3.4" fill="#8a8a84" stroke="#1f1f1e" stroke-width=".35"/><circle cx="256.30" cy="63" r="1.5" fill="#1f1f1e"/></g>
+<g id="POSITION_MID">
+<circle cx="217.55" cy="108.5" r="9.10" fill="none" stroke="#6a6a65" stroke-width=".25" stroke-dasharray=".6 1.2"/>
+<circle cx="217.55" cy="108.5" r="7.5" fill="#2f2a3a"/>
+<line x1="217.55" y1="106.62" x2="217.55" y2="102.00" stroke="#f4f4f0" stroke-width=".8" stroke-linecap="round"/></g>
+<g id="WIDTH_MID">
+<circle cx="247.05" cy="108.5" r="9.10" fill="none" stroke="#6a6a65" stroke-width=".25" stroke-dasharray=".6 1.2"/>
+<circle cx="247.05" cy="108.5" r="7.5" fill="#2a3a37"/>
+<line x1="247.05" y1="106.62" x2="247.05" y2="102.00" stroke="#f4f4f0" stroke-width=".8" stroke-linecap="round"/></g>
+<circle id="LED_HIGH" cx="298.30" cy="30" r="1.5" fill="#41a04c"/>
+<g id="GAIN_HIGH">
+<circle cx="298.30" cy="74" r="13.60" fill="none" stroke="#6a6a65" stroke-width=".25" stroke-dasharray=".6 1.2"/>
+<line x1="298.30" y1="59.20" x2="298.30" y2="60.80" stroke="#1d1d1b" stroke-width=".5"/>
+<circle cx="298.30" cy="74" r="12.0" fill="#2a2f3a"/>
+<line x1="298.30" y1="71.00" x2="298.30" y2="63.00" stroke="#f4f4f0" stroke-width=".8" stroke-linecap="round"/></g>
+<g id="KILL_HIGH"><circle cx="322.30" cy="63" r="3.4" fill="#8a8a84" stroke="#1f1f1e" stroke-width=".35"/><circle cx="322.30" cy="63" r="1.5" fill="#1f1f1e"/></g>
+<g id="POSITION_HIGH">
+<circle cx="283.55" cy="108.5" r="9.10" fill="none" stroke="#6a6a65" stroke-width=".25" stroke-dasharray=".6 1.2"/>
+<circle cx="283.55" cy="108.5" r="7.5" fill="#2f2a3a"/>
+<line x1="283.55" y1="106.62" x2="283.55" y2="102.00" stroke="#f4f4f0" stroke-width=".8" stroke-linecap="round"/></g>
+<g id="WIDTH_HIGH">
+<circle cx="313.05" cy="108.5" r="9.10" fill="none" stroke="#6a6a65" stroke-width=".25" stroke-dasharray=".6 1.2"/>
+<circle cx="313.05" cy="108.5" r="7.5" fill="#2a3a37"/>
+<line x1="313.05" y1="106.62" x2="313.05" y2="102.00" stroke="#f4f4f0" stroke-width=".8" stroke-linecap="round"/></g>
+<circle id="LED_SUPER" cx="364.30" cy="30" r="1.5" fill="#41a04c"/>
+<g id="GAIN_SUPER">
+<circle cx="364.30" cy="74" r="13.60" fill="none" stroke="#6a6a65" stroke-width=".25" stroke-dasharray=".6 1.2"/>
+<line x1="364.30" y1="59.20" x2="364.30" y2="60.80" stroke="#1d1d1b" stroke-width=".5"/>
+<circle cx="364.30" cy="74" r="12.0" fill="#2a2f3a"/>
+<line x1="364.30" y1="71.00" x2="364.30" y2="63.00" stroke="#f4f4f0" stroke-width=".8" stroke-linecap="round"/></g>
+<g id="KILL_SUPER"><circle cx="388.30" cy="63" r="3.4" fill="#8a8a84" stroke="#1f1f1e" stroke-width=".35"/><circle cx="388.30" cy="63" r="1.5" fill="#1f1f1e"/></g>
+<g id="POSITION_SUPER">
+<circle cx="349.55" cy="108.5" r="9.10" fill="none" stroke="#6a6a65" stroke-width=".25" stroke-dasharray=".6 1.2"/>
+<circle cx="349.55" cy="108.5" r="7.5" fill="#2f2a3a"/>
+<line x1="349.55" y1="106.62" x2="349.55" y2="102.00" stroke="#f4f4f0" stroke-width=".8" stroke-linecap="round"/></g>
+<g id="WIDTH_SUPER">
+<circle cx="379.05" cy="108.5" r="9.10" fill="none" stroke="#6a6a65" stroke-width=".25" stroke-dasharray=".6 1.2"/>
+<circle cx="379.05" cy="108.5" r="7.5" fill="#2a3a37"/>
+<line x1="379.05" y1="106.62" x2="379.05" y2="102.00" stroke="#f4f4f0" stroke-width=".8" stroke-linecap="round"/></g>
+<g id="TAGLIO_SUB_KICK">
+<circle cx="133.30" cy="28" r="13.60" fill="none" stroke="#6a6a65" stroke-width=".25" stroke-dasharray=".6 1.2"/>
+<circle cx="133.30" cy="28" r="12.0" fill="#2b2a33"/>
+<line x1="133.30" y1="25.00" x2="133.30" y2="17.00" stroke="#f4f4f0" stroke-width=".8" stroke-linecap="round"/></g>
+<g id="TAGLIO_KICK_MID">
+<circle cx="199.30" cy="28" r="13.60" fill="none" stroke="#6a6a65" stroke-width=".25" stroke-dasharray=".6 1.2"/>
+<circle cx="199.30" cy="28" r="12.0" fill="#2b2a33"/>
+<line x1="199.30" y1="25.00" x2="199.30" y2="17.00" stroke="#f4f4f0" stroke-width=".8" stroke-linecap="round"/></g>
+<g id="TAGLIO_MID_HIGH">
+<circle cx="265.30" cy="28" r="13.60" fill="none" stroke="#6a6a65" stroke-width=".25" stroke-dasharray=".6 1.2"/>
+<circle cx="265.30" cy="28" r="12.0" fill="#2b2a33"/>
+<line x1="265.30" y1="25.00" x2="265.30" y2="17.00" stroke="#f4f4f0" stroke-width=".8" stroke-linecap="round"/></g>
+<g id="TAGLIO_HIGH_SUPER">
+<circle cx="331.30" cy="28" r="13.60" fill="none" stroke="#6a6a65" stroke-width=".25" stroke-dasharray=".6 1.2"/>
+<circle cx="331.30" cy="28" r="12.0" fill="#2b2a33"/>
+<line x1="331.30" y1="25.00" x2="331.30" y2="17.00" stroke="#f4f4f0" stroke-width=".8" stroke-linecap="round"/></g>
+<g id="GROWL">
+<circle cx="424.30" cy="38" r="13.60" fill="none" stroke="#6a6a65" stroke-width=".25" stroke-dasharray=".6 1.2"/>
+<circle cx="424.30" cy="38" r="12.0" fill="#3a332a"/>
+<line x1="424.30" y1="35.00" x2="424.30" y2="27.00" stroke="#f4f4f0" stroke-width=".8" stroke-linecap="round"/></g>
+<g id="NASTRO">
+<circle cx="424.30" cy="92" r="13.60" fill="none" stroke="#6a6a65" stroke-width=".25" stroke-dasharray=".6 1.2"/>
+<circle cx="424.30" cy="92" r="12.0" fill="#3a332a"/>
+<line x1="424.30" y1="89.00" x2="424.30" y2="81.00" stroke="#f4f4f0" stroke-width=".8" stroke-linecap="round"/></g>
+<circle id="METER_1" cx="450.30" cy="92.5" r="1.5" fill="#3f6fd2"/>
+<circle id="METER_2" cx="450.30" cy="86.5" r="1.5" fill="#3f9d4a"/>
+<circle id="METER_3" cx="450.30" cy="80.5" r="1.5" fill="#3f9d4a"/>
+<circle id="METER_4" cx="450.30" cy="74.5" r="1.5" fill="#3f9d4a"/>
+<circle id="METER_5" cx="450.30" cy="68.5" r="1.5" fill="#3f9d4a"/>
+<circle id="METER_6" cx="450.30" cy="62.5" r="1.5" fill="#e6d23a"/>
+<circle id="METER_7" cx="450.30" cy="56.5" r="1.5" fill="#e6d23a"/>
+<circle id="METER_8" cx="450.30" cy="50.5" r="1.5" fill="#e0a526"/>
+<circle id="METER_9" cx="450.30" cy="44.5" r="1.5" fill="#d2452f"/>
+<circle id="METER_10" cx="450.30" cy="38.5" r="1.5" fill="#8e3fd2"/>
+</g>
+<g id="SCRITTE">
+<text x="46.30" y="91.00" font-size="2.9" text-anchor="middle" fill="#1d1d1b" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="bold">INGRESSO</text>
+<text x="34.84" y="86.46" font-size="2.2" text-anchor="end" fill="#6b6b66" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">muto</text>
+<text x="57.76" y="86.46" font-size="2.2" text-anchor="start" fill="#6b6b66" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">+6</text>
+<text x="100.30" y="24.00" font-size="3.6" text-anchor="middle" fill="#1d1d1b" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="bold">SUB</text>
+<text x="100.30" y="91.00" font-size="2.9" text-anchor="middle" fill="#1d1d1b" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="bold">GAIN</text>
+<text x="124.30" y="58.00" font-size="2.1" text-anchor="middle" fill="#6b6b66" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">FISSO</text>
+<text x="124.30" y="70.00" font-size="2.1" text-anchor="middle" fill="#6b6b66" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">MOLLA</text>
+<text x="85.55" y="121.00" font-size="2.5" text-anchor="middle" fill="#1d1d1b" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">POSITION</text>
+<text x="115.05" y="121.00" font-size="2.5" text-anchor="middle" fill="#1d1d1b" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">WIDTH</text>
+<text x="166.30" y="24.00" font-size="3.6" text-anchor="middle" fill="#1d1d1b" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="bold">KICK</text>
+<text x="166.30" y="91.00" font-size="2.9" text-anchor="middle" fill="#1d1d1b" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="bold">GAIN</text>
+<text x="190.30" y="58.00" font-size="2.1" text-anchor="middle" fill="#6b6b66" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">FISSO</text>
+<text x="190.30" y="70.00" font-size="2.1" text-anchor="middle" fill="#6b6b66" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">MOLLA</text>
+<text x="151.55" y="121.00" font-size="2.5" text-anchor="middle" fill="#1d1d1b" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">POSITION</text>
+<text x="181.05" y="121.00" font-size="2.5" text-anchor="middle" fill="#1d1d1b" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">WIDTH</text>
+<text x="232.30" y="24.00" font-size="3.6" text-anchor="middle" fill="#1d1d1b" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="bold">MID</text>
+<text x="232.30" y="91.00" font-size="2.9" text-anchor="middle" fill="#1d1d1b" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="bold">GAIN</text>
+<text x="256.30" y="58.00" font-size="2.1" text-anchor="middle" fill="#6b6b66" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">FISSO</text>
+<text x="256.30" y="70.00" font-size="2.1" text-anchor="middle" fill="#6b6b66" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">MOLLA</text>
+<text x="217.55" y="121.00" font-size="2.5" text-anchor="middle" fill="#1d1d1b" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">POSITION</text>
+<text x="247.05" y="121.00" font-size="2.5" text-anchor="middle" fill="#1d1d1b" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">WIDTH</text>
+<text x="298.30" y="24.00" font-size="3.6" text-anchor="middle" fill="#1d1d1b" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="bold">HIGH</text>
+<text x="298.30" y="91.00" font-size="2.9" text-anchor="middle" fill="#1d1d1b" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="bold">GAIN</text>
+<text x="322.30" y="58.00" font-size="2.1" text-anchor="middle" fill="#6b6b66" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">FISSO</text>
+<text x="322.30" y="70.00" font-size="2.1" text-anchor="middle" fill="#6b6b66" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">MOLLA</text>
+<text x="283.55" y="121.00" font-size="2.5" text-anchor="middle" fill="#1d1d1b" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">POSITION</text>
+<text x="313.05" y="121.00" font-size="2.5" text-anchor="middle" fill="#1d1d1b" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">WIDTH</text>
+<text x="364.30" y="24.00" font-size="3.6" text-anchor="middle" fill="#1d1d1b" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="bold">SUPER</text>
+<text x="364.30" y="91.00" font-size="2.9" text-anchor="middle" fill="#1d1d1b" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="bold">GAIN</text>
+<text x="388.30" y="58.00" font-size="2.1" text-anchor="middle" fill="#6b6b66" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">FISSO</text>
+<text x="388.30" y="70.00" font-size="2.1" text-anchor="middle" fill="#6b6b66" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">MOLLA</text>
+<text x="349.55" y="121.00" font-size="2.5" text-anchor="middle" fill="#1d1d1b" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">POSITION</text>
+<text x="379.05" y="121.00" font-size="2.5" text-anchor="middle" fill="#1d1d1b" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">WIDTH</text>
+<text x="133.30" y="45.00" font-size="2.9" text-anchor="middle" fill="#1d1d1b" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="bold">TAGLIO</text>
+<text x="121.84" y="40.46" font-size="2.2" text-anchor="end" fill="#6b6b66" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">40</text>
+<text x="144.76" y="40.46" font-size="2.2" text-anchor="start" fill="#6b6b66" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">120</text>
+<text x="199.30" y="45.00" font-size="2.9" text-anchor="middle" fill="#1d1d1b" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="bold">TAGLIO</text>
+<text x="187.84" y="40.46" font-size="2.2" text-anchor="end" fill="#6b6b66" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">120</text>
+<text x="210.76" y="40.46" font-size="2.2" text-anchor="start" fill="#6b6b66" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">500</text>
+<text x="265.30" y="45.00" font-size="2.9" text-anchor="middle" fill="#1d1d1b" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="bold">TAGLIO</text>
+<text x="253.84" y="40.46" font-size="2.2" text-anchor="end" fill="#6b6b66" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">500</text>
+<text x="276.76" y="40.46" font-size="2.2" text-anchor="start" fill="#6b6b66" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">2,7k</text>
+<text x="331.30" y="45.00" font-size="2.9" text-anchor="middle" fill="#1d1d1b" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="bold">TAGLIO</text>
+<text x="319.84" y="40.46" font-size="2.2" text-anchor="end" fill="#6b6b66" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">2,7k</text>
+<text x="342.76" y="40.46" font-size="2.2" text-anchor="start" fill="#6b6b66" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">10k</text>
+<text x="424.30" y="55.00" font-size="2.9" text-anchor="middle" fill="#1d1d1b" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="bold">GROWL</text>
+<text x="424.30" y="109.00" font-size="2.9" text-anchor="middle" fill="#1d1d1b" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="bold">NASTRO</text>
+<text x="450.30" y="99.50" font-size="2.2" text-anchor="middle" fill="#6b6b66" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">USCITA</text>
+</g>
+<g id="VALORI"></g></svg></div>
+<div class="testa"><button type="button" id="dentro" aria-pressed="true">Preamp inserito</button><button type="button" id="piatto">EQ piatto</button>
+<button type="button" data-t="60,250,1200,8000">Tagli come nel mixer</button>
+<button type="button" data-t="80,170,1100,8000">Tagli come il VENU360</button>
+<button type="button" data-t="40,400,1200,8000">KICK largo</button>
+<label id="ascolto">Volume d'ascolto <input id="volume" type="range" min="0" max="100" step="1"></label></div>
 <div class="meter"><span>Ingresso</span><div><i id="mi"></i></div><span id="ti"></span></div>
 <div class="meter"><span>Uscita</span><div><i id="mo"></i></div><span id="to"></span></div>
 <ul>
-<li>Tasti 1-5: kill finché li tieni. Il pulsante invece lo lascia inserito.</li>
+<li>Levette dei kill: clic in alto (FISSO) la banda resta spenta, clic in basso (MOLLA) resta spenta finché tieni premuto. Tasti 1-5: come MOLLA.</li>
 <li>Spazio: play e pausa. B: senti il brano senza preamp.</li>
 <li>Manopole: trascina in su o in giù, con Maiusc girano piano. Doppio clic: valore iniziale.</li>
-<li>Il brano resta sul computer e suona in mono, come nel preamp. La disposizione dei comandi è provvisoria.</li>
+<li>Il brano resta sul computer e suona in mono, come nel preamp. Il pannello è una proposta, in scala. Il volume d'ascolto sta fuori: serve solo a questa pagina.</li>
 </ul>
 </main>
 <script type="text/plain" id="motore">
@@ -329,6 +504,7 @@ export class Dispositivo {
 	}
 	set(n, v) { const q = PARAMS[n]; v = +v; if (q && v === v) this.P[n] = Math.min(q.max, Math.max(q.min, v)); }
 	// ingresso: [L, R]; uscite: un [L, R] per coppia stereo. Il meter tiene il picco del blocco.
+	bande = [0, 0, 0, 0, 0];
 	process(iL, iR, uscite, n) {
 		const o1 = uscite[0][0], o2 = uscite[0][1];
 		const { k_sub, k_kick, k_mid, k_high, k_super, g_1, g_2, g_3, g_4, g_5, p_1, p_2, p_3, p_4, p_5, w_1, w_2, w_3, w_4, w_5, growl, nastro, gmed, t_1, t_2, t_3, t_4 } = this.P;
@@ -502,7 +678,7 @@ export class Dispositivo {
 			ya = svlp(sv, 40, ya, gx3, 1.4142135623730951);
 			ya = svlp(sv, 42, ya, gx3, 1.4142135623730951);
 			v3 = ya;
-			zv = v0;
+			zv = v0; if (abs(zv) > this.bande[0]) this.bande[0] = abs(zv);
 			zs = peek(zk, 0);
 			zn = peek(zk, 2);
 			zt = 1 - a0;
@@ -514,7 +690,7 @@ export class Dispositivo {
 			poke(zk, zv, 1);
 			poke(zk, zn, 2);
 			z0 = 1 - zs;
-			zv = v1;
+			zv = v1; if (abs(zv) > this.bande[1]) this.bande[1] = abs(zv);
 			zs = peek(zk, 3);
 			zn = peek(zk, 5);
 			zt = 1 - a1;
@@ -526,7 +702,7 @@ export class Dispositivo {
 			poke(zk, zv, 4);
 			poke(zk, zn, 5);
 			z1 = 1 - zs;
-			zv = v2;
+			zv = v2; if (abs(zv) > this.bande[2]) this.bande[2] = abs(zv);
 			zs = peek(zk, 6);
 			zn = peek(zk, 8);
 			zt = 1 - a2;
@@ -538,7 +714,7 @@ export class Dispositivo {
 			poke(zk, zv, 7);
 			poke(zk, zn, 8);
 			z2 = 1 - zs;
-			zv = v3;
+			zv = v3; if (abs(zv) > this.bande[3]) this.bande[3] = abs(zv);
 			zs = peek(zk, 9);
 			zn = peek(zk, 11);
 			zt = 1 - a3;
@@ -550,7 +726,7 @@ export class Dispositivo {
 			poke(zk, zv, 10);
 			poke(zk, zn, 11);
 			z3 = 1 - zs;
-			zv = p4;
+			zv = p4; if (abs(zv) > this.bande[4]) this.bande[4] = abs(zv);
 			zs = peek(zk, 12);
 			zn = peek(zk, 14);
 			zt = 1 - a4;
@@ -1213,8 +1389,8 @@ export class Banco {
     }
   }
   meter() {
-    const m = { in: this.pkIn, out: this.pkOut, prot: this.protMin, pos: this.x ? this.pos / this.x.length : 0 };
-    this.pkIn = this.pkOut = 0; this.protMin = 1; return m;
+    const m = { in: this.pkIn, out: this.pkOut, prot: this.protMin, bande: [...this.d.bande], pos: this.x ? this.pos / this.x.length : 0 };
+    this.pkIn = this.pkOut = 0; this.protMin = 1; this.d.bande.fill(0); return m;
   }
 }
 if (typeof AudioWorkletProcessor !== "undefined") registerProcessor("preamp", class extends AudioWorkletProcessor {
@@ -1235,7 +1411,9 @@ const NT=["SUB / KICK","KICK / MID","MID / HIGH","HIGH / SUPER"];
 const POS=[[20,6],[80,5],[250,6],[800,6.25],[3000,20/3]],SU=[15,15,15,12,9];
 const $=i=>document.getElementById(i),NS="http://www.w3.org/2000/svg";
 const tDa=(i,f)=>100*Math.log(f/TAGLI[i][0])/Math.log(TAGLI[i][1]/TAGLI[i][0]),tA=(i,v)=>TAGLI[i][0]*(TAGLI[i][1]/TAGLI[i][0])**(v/100);
-const INI={ingresso:50,volume:50,growl:0,nastro:0};
+// INGRESSO come nella scheda IO: muto a sinistra, 0 dB a tre quarti, +5,9 dB a destra (simulato)
+const ing=v=>{const t=v/100;return .987*t/(1.5-t)},INGR0=150/1.987;
+const INI={ingresso:INGR0,volume:50,growl:0,nastro:0};
 TAGLI.forEach((t,i)=>INI["t_"+(i+1)]=tDa(i,t[2]));
 for(let i=1;i<6;i++)for(const c of"gpw")INI[c+"_"+i]=50;
 const p={...INI},fissi=[0,0,0,0,0],tenuti=[0,0,0,0,0];let dentro=true;
@@ -1243,6 +1421,7 @@ const CH="preamp-prova";
 try{const d=JSON.parse(localStorage.getItem(CH));
  // manopole salvate prima del cambio di corse del 20/12: stessi Hz sulla corsa nuova
  if(d&&!d.corse)[[40,120],[120,400],[600,2400],[3000,10000]].forEach(([a,b],i)=>{d["t_"+(i+1)]=tDa(i,a*(b/a)**(d["t_"+(i+1)]/100))});
+ if(d&&d.corse!==3){const g=10**(((d.ingresso??50)-50)*.012);d.ingresso=150*g/(.987+g)}
  for(const k in INI)if(Number.isFinite(d?.[k]))p[k]=Math.min(100,Math.max(0,d[k]))}catch{}
 const virg=(x,n)=>x.toFixed(n).replace(".",","),segno=(x,n=1)=>(x>0.04?"+":x<-0.04?"−":"")+virg(Math.abs(x),n);
 const hz=f=>f<1000?Math.round(f)+" Hz":virg(f/1000,f<3000?2:1)+" kHz";
@@ -1250,9 +1429,9 @@ const hz=f=>f<1000?Math.round(f)+" Hz":virg(f/1000,f<3000?2:1)+" kHz";
 const guad=(i,v)=>{const t=v/100;return t>=.5?10**(SU[i]/20*(t-.5)/.5):t>=.05?10**(-1.35*(.5-t)/.45):.0446683592150963*t/.05};
 const kappa=v=>{const t=v/100,a=t<=.5?.4*t:.2+1.6*(t-.5);return(.1+.9*a)/.3};
 const fpos=(i,v)=>POS[i][0]*POS[i][1]**(v/100);
-const ingDb=v=>(v-50)*.24,vol=v=>(v/100)**2*2;
+const vol=v=>(v/100)**2*2;
 const testo=k=>{const v=p[k],i=+k[2]-1;
- if(k==="ingresso")return segno(ingDb(v))+" dB";if(k==="volume"||k==="growl"||k==="nastro")return Math.round(v)+" %";
+ if(k==="ingresso")return v<.1?"muto":segno(20*Math.log10(ing(v)))+" dB";if(k==="volume"||k==="growl"||k==="nastro")return Math.round(v)+" %";
  if(k[0]==="t")return hz(tA(i,v));if(k[0]==="g")return v<.5?"chiuso":segno(20*Math.log10(guad(i,v)))+" dB";
  if(k[0]==="p")return hz(fpos(i,v));return"Q "+virg(1/kappa(v),1)};
 
@@ -1327,7 +1506,7 @@ function riddim(fs) {
 // suono
 let ctx=null,nodo=null,suona=false,durata=0,trascino=false;
 const manda=m=>nodo?.port.postMessage(m);
-const mandaP=k=>manda({k,v:k==="ingresso"?10**(ingDb(p[k])/20):k==="volume"?vol(p[k]):p[k]});
+const mandaP=k=>manda({k,v:k==="ingresso"?ing(p[k]):k==="volume"?vol(p[k]):p[k]});
 const mandaK=i=>manda({k:KK[i],v:fissi[i]||tenuti[i]?1:0});
 const dici=t=>{$("stato").textContent=t};
 let avvio=null;
@@ -1380,19 +1559,21 @@ let hi=-60,ho=-60,protVisto=0;
 function misura(m){window.misure=m;
  hi=Math.max(dbu(m.in),hi-.8);ho=Math.max(dbu(m.out),ho-.8);
  for(const[v,b,t]of[[hi,"mi","ti"],[ho,"mo","to"]]){$(b).style.transform=`scaleX(${Math.min(1,Math.max(0,(v+36)/60))})`;$(t).textContent=v<-36?"—":segno(v,0)+" dBu"}
+ luci(m.bande);
  if(m.prot<.98){protVisto=performance.now();$("stato").textContent="Volume troppo alto: la protezione per le orecchie sta abbassando."}
  else if(protVisto&&performance.now()-protVisto>1500){protVisto=0;dici("")}
  if(!trascino&&durata){$("pos").value=m.pos*1000;$("tempo").textContent=mmss(m.pos*durata)+" / "+mmss(durata)}
 }
 
-// manopole
-const disegni={};
-function manopola(k,nome,dove,grande){
- const d=document.createElement("div");d.className="man0"+(grande?" g":"");
- d.innerHTML=`<span>${nome}</span><svg viewBox="-32 -32 64 64" role="slider" tabindex="0" aria-label="${nome}" aria-valuemin="0" aria-valuemax="100"><path d="M-14 24.2A28 28 0 1 1 14 24.2" fill="none" stroke="#3a4b42" stroke-width="3"/><path class="arco" fill="none" stroke="#e8b23a" stroke-width="3"/><circle r="21" fill="#f0ece0"/><line y1="-8" y2="-19" stroke="#131815" stroke-width="4" stroke-linecap="round"/></svg><output></output>`;
- dove.append(d);const s=d.querySelector("svg"),l=d.querySelector("line"),o=d.querySelector("output"),a=d.querySelector(".arco");let y=null;
- disegni[k]=()=>{const g=-150+3*p[k],r=x=>[28*Math.sin(x*Math.PI/180),-28*Math.cos(x*Math.PI/180)].map(n=>n.toFixed(2)).join(" "),da=k[0]==="g"&&k!=="growl"||k==="ingresso"?0:-150;
-  l.setAttribute("transform",`rotate(${g})`);a.setAttribute("d",`M${r(Math.min(da,g))}A28 28 0 ${Math.abs(g-da)>180?1:0} 1 ${r(Math.max(da,g))}`);
+// manopole: i disegni vengono dal pannello, qui prendono vita
+const disegni={},pan=$("pannello"),crea=(t,a,d)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);d.append(e);return e};
+const pezzo=id=>pan.querySelector("#"+CSS.escape(id));
+function manopola(k,id,nome){
+ const s=pezzo(id),cc=[...s.querySelectorAll("circle")],c=cc[cc.length-1],l=[...s.querySelectorAll("line")].pop(),x=+c.getAttribute("cx"),q=+c.getAttribute("cy"),R=+c.getAttribute("r")+1.6;
+ cc[0].classList.add("fuoco");const a=crea("path",{fill:"none",stroke:"#d08a00","stroke-width":1.1},s),o=crea("text",{x,y:q+R+7.4},$("VALORI"));let y=null;
+ for(const[n,v]of Object.entries({role:"slider",tabindex:0,"aria-label":nome,"aria-valuemin":0,"aria-valuemax":100}))s.setAttribute(n,v);
+ disegni[k]=()=>{const g=-150+3*p[k],r=d=>[x+R*Math.sin(d*Math.PI/180),q-R*Math.cos(d*Math.PI/180)].map(n=>n.toFixed(2)).join(" "),da=/^g_/.test(k)?0:-150;
+  l.setAttribute("transform",`rotate(${g} ${x} ${q})`);a.setAttribute("d",`M${r(Math.min(da,g))}A${R} ${R} 0 ${Math.abs(g-da)>180?1:0} 1 ${r(Math.max(da,g))}`);
   o.textContent=testo(k);s.setAttribute("aria-valuenow",Math.round(p[k]));s.setAttribute("aria-valuetext",testo(k))};
  s.addEventListener("pointerdown",e=>{e.preventDefault();s.focus({preventScroll:true});s.setPointerCapture(e.pointerId);y=e.clientY});
  s.addEventListener("pointermove",e=>{if(y!==null){gira(k,p[k]+(y-e.clientY)*(e.shiftKey?.08:.5));y=e.clientY}});
@@ -1401,13 +1582,27 @@ function manopola(k,nome,dove,grande){
  s.addEventListener("keydown",e=>{const v={ArrowUp:1,ArrowRight:1,ArrowDown:-1,ArrowLeft:-1}[e.code];if(v){e.preventDefault();gira(k,p[k]+v*(e.shiftKey?.2:2))}});
 }
 let salva=0;
-function gira(k,v){p[k]=Math.min(100,Math.max(0,v));mandaP(k);disegni[k]();mappa();clearTimeout(salva);salva=setTimeout(()=>{try{localStorage.setItem(CH,JSON.stringify({...p,corse:2}))}catch{}},300)}
-NT.forEach((n,i)=>manopola("t_"+(i+1),n,$("tagli"),true));
-VIE.forEach((n,i)=>{const d=document.createElement("div");d.className="via";d.innerHTML=`<button type="button" class="kill" aria-pressed="false" title="Kill ${n}, tasto ${i+1}">${n}</button>`;$("vie").append(d);
- d.firstChild.addEventListener("click",()=>{fissi[i]=1-fissi[i];uccidi(i)});
- manopola("g_"+(i+1),"GAIN",d);manopola("p_"+(i+1),"POSITION",d);manopola("w_"+(i+1),"WIDTH",d)});
-for(const[k,n]of[["growl","GROWL"],["nastro","NASTRO"],["ingresso","INGRESSO"],["volume","VOLUME D'ASCOLTO"]])manopola(k,n,$("altri"),true);
-function uccidi(i){mandaK(i);const g=!!(fissi[i]||tenuti[i]),d=$("vie").children[i];d.classList.toggle("giu",g);d.firstChild.setAttribute("aria-pressed",g);mappa()}
+function gira(k,v){p[k]=Math.min(100,Math.max(0,v));mandaP(k);disegni[k]();mappa();clearTimeout(salva);salva=setTimeout(()=>{try{localStorage.setItem(CH,JSON.stringify({...p,corse:3}))}catch{}},300)}
+NT.forEach((n,i)=>manopola("t_"+(i+1),"TAGLIO_"+n.replace(" / ","_"),"Taglio "+n));
+const leve=VIE.map((n,i)=>{for(const[c,t]of[["g","GAIN"],["p","POSITION"],["w","WIDTH"]])manopola(c+"_"+(i+1),t+"_"+n,t+" "+n);
+ // levetta ON-OFF-(ON): meta' alta = FISSO, meta' bassa = MOLLA
+ const s=pezzo("KILL_"+n),cc=s.querySelectorAll("circle"),x=+cc[0].getAttribute("cx"),y=+cc[0].getAttribute("cy");cc[0].classList.add("fuoco");s.classList.add("lev");
+ crea("rect",{x:x-8,y:y-10,width:16,height:20,fill:"transparent"},s);
+ for(const[a,v]of Object.entries({role:"button",tabindex:0,"aria-label":"Kill "+n+", tasto "+(i+1),"aria-pressed":false}))s.setAttribute(a,v);
+ s.addEventListener("pointerdown",e=>{e.preventDefault();const b=cc[0].getBoundingClientRect();
+  if(e.clientY<b.top+b.height/2||fissi[i])fissi[i]=1-fissi[i];else{s.setPointerCapture(e.pointerId);tenuti[i]=1}uccidi(i)});
+ for(const a of["pointerup","pointercancel"])s.addEventListener(a,()=>{if(tenuti[i]){tenuti[i]=0;uccidi(i)}});
+ s.addEventListener("keydown",e=>{if(e.code==="Enter"){e.preventDefault();fissi[i]=1-fissi[i];uccidi(i)}});
+ return{s,ghiera:cc[0],leva:cc[1],y}});
+for(const[k,n]of[["growl","GROWL"],["nastro","NASTRO"],["ingresso","INGRESSO"]])manopola(k,n,n);
+disegni.volume=()=>{$("volume").value=p.volume};$("volume").oninput=e=>gira("volume",+e.target.value);$("volume").onchange=e=>e.target.blur();
+function uccidi(i){mandaK(i);const g=!!(fissi[i]||tenuti[i]),l=leve[i];l.s.setAttribute("aria-pressed",g);l.ghiera.setAttribute("fill",g?"#e0553c":"#8a8a84");l.leva.setAttribute("cy",l.y+(fissi[i]?-2.2:tenuti[i]?2.2:0));mappa()}
+// LED come nella scheda: bande lette prima dei kill, verde -18, giallo +12, rosso +18 dBu tenuto mezzo secondo; meter da -3 a +24 a passi di 3
+const ledB=VIE.map(n=>pezzo("LED_"+n)),ledM=Array.from({length:10},(_,i)=>{const e=pezzo("METER_"+(i+1));return{e,c:e.getAttribute("fill")}}),lb=[-90,-90,-90,-90,-90],rosso=[0,0,0,0,0];
+function luci(b){const ora=performance.now();
+ ledB.forEach((e,i)=>{lb[i]=Math.max(dbu(b[i]),lb[i]-.8);if(lb[i]>=18)rosso[i]=ora+500;e.setAttribute("fill",ora<rosso[i]?"#ff3b2a":lb[i]>=12?"#ffb700":lb[i]>=-18?"#22c43a":"#4a4f49")});
+ ledM.forEach((l,i)=>l.e.setAttribute("fill",ho>=-3+3*i?l.c:"#4a4f49"))}
+luci([0,0,0,0,0]);
 function inserisci(){dentro=!dentro;manda({k:"dentro",v:dentro?1:0});$("dentro").setAttribute("aria-pressed",dentro);$("dentro").textContent=dentro?"Preamp inserito":"Preamp escluso";mappa()}
 
 // grafico: risposta calcolata (tagli, kill, EQ), senza GROWL e NASTRO

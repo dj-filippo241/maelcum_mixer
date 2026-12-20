@@ -25,7 +25,25 @@ export function motore() {
   cambia("nastro, gmed } = this.P", "nastro, gmed, t_1, t_2, t_3, t_4 } = this.P");
   cambia("s_growl, s_nastro } = this.H", "s_growl, s_nastro, s_t_1, s_t_2, s_t_3, s_t_4 } = this.H");
   cambia("s_growl, s_nastro });", "s_growl, s_nastro, s_t_1, s_t_2, s_t_3, s_t_4 });");
+  // livello delle bande PRIMA dei kill, per i LED: si legge a ogni campione, nel primo dei quattro passi
+  ["v0", "v1", "v2", "v3", "p4"].forEach((v, i) => {
+    const da = `zv = ${v};`, n = s.indexOf(da);
+    if (n < 0) throw new Error("banda non trovata nel motore: " + v);
+    s = s.slice(0, n) + `${da} if (abs(zv) > this.bande[${i}]) this.bande[${i}] = abs(zv);` + s.slice(n + da.length);
+  });
+  cambia("\tprocess(iL, iR, uscite, n) {", "\tbande = [0, 0, 0, 0, 0];\n\tprocess(iL, iR, uscite, n) {");
   return s + readFileSync(new URL("lettore.js", import.meta.url), "utf8");
+}
+
+// il frontale e' quello di preamp/pannello/pannello.svg, senza fori e quote: se cambia il pannello, si rilancia questo file
+export function pannello() {
+  const s = readFileSync(new URL("../pannello/pannello.svg", import.meta.url), "utf8");
+  const g = ["FONDO", "FORI_RACK", "COMANDI", "SCRITTE"].map((n) => {
+    const r = new RegExp(`<g id="${n}">\\n[\\s\\S]*?\\n</g>\\n(?=<g id="|</svg>)`).exec(s);
+    if (!r) throw new Error("livello mancante nel pannello: " + n);
+    return r[0];
+  });
+  return `<svg id="pannello" viewBox="0 0 482.6 132.5" role="group" aria-label="Pannello del preamp">\n${g.join("")}<g id="VALORI"></g></svg>`;
 }
 
 // il riddim di prova e' quello del banco (web/app.js)
@@ -39,6 +57,6 @@ function riddim() {
 if (process.argv[1] === new URL(import.meta.url).pathname) {
   const m = readFileSync(new URL("modello.html", import.meta.url), "utf8");
   writeFileSync(new URL("index.html", import.meta.url),
-    m.replace("/*MOTORE*/", () => motore()).replace("/*RIDDIM*/", () => riddim()).replace("/*TAGLI*/", () => JSON.stringify(TAGLI)));
+    m.replace("/*MOTORE*/", () => motore()).replace("<!--PANNELLO-->", () => pannello()).replace("/*RIDDIM*/", () => riddim()).replace("/*TAGLI*/", () => JSON.stringify(TAGLI)));
   console.log("preamp/prova/index.html scritto");
 }

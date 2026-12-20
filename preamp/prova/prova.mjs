@@ -1,9 +1,9 @@
 // Prova in node del motore della pagina: uguale al banco coi tagli di oggi, somma piatta, kill, manopole in corsa, peso.
-import { writeFileSync, mkdtempSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
-import { motore, TAGLI } from "./genera.mjs";
+import { motore, pannello, TAGLI } from "./genera.mjs";
 globalThis.sampleRate = 48000;
 const f = join(mkdtempSync(join(tmpdir(), "preamp-")), "motore.mjs");
 writeFileSync(f, motore());
@@ -52,4 +52,16 @@ esito(Math.abs(k1 + 19.5) < 0.5 && Math.abs(k2 + 34.1) < 0.8, `kill KICK al cent
   for (let k = 0; k < sec * FS / B; k++) { b.rendi(o); for (const s of o) p = Math.max(p, Math.abs(s)); }
   const c = (performance.now() - t0) / sec / 10;
   esito(p <= 0.9, `protezione: picco in uscita ${p.toFixed(2)}`); esito(c < 60, `peso: ${c.toFixed(0)} % di un core con GROWL e NASTRO a meta'`); }
+// 40 Hz col taglio a 60: LR4 = -1,57 dB per calcolo
+{ const a = [[40, 0], [120, 1], [600, 2], [3000, 3], [14000, 4]].map(([hz, i]) => {
+    const d = new Nuovo(); d.set(["k_sub", "k_kick", "k_mid", "k_high", "k_super"][i], 1);
+    const x = Float32Array.from({ length: B * 400 }, (_, k) => 0.2 * Math.sin(2 * Math.PI * hz * k / FS)), o = [[new Float32Array(B), new Float32Array(B)]];
+    for (let k = 0; k < 400; k++) { if (k === 300) d.bande.fill(0); const y = x.subarray(k * B, k * B + B); d.process(y, y, o, B); }
+    return [d.bande.indexOf(Math.max(...d.bande)) === i, 20 * Math.log10(d.bande[i] / 0.2)]; });
+  esito(a.every(([g, v]) => g && Math.abs(v) < 1.7), `LED: ogni nota accende la sua banda anche col kill inserito; livelli ${a.map((v) => v[1].toFixed(1)).join(" ")} dB`); }
+{ const s = pannello(), m = readFileSync(new URL("modello.html", import.meta.url), "utf8");
+  const ids = ["INGRESSO", "GROWL", "NASTRO", "TAGLIO_SUB_KICK", "TAGLIO_KICK_MID", "TAGLIO_MID_HIGH", "TAGLIO_HIGH_SUPER",
+    ...["SUB", "KICK", "MID", "HIGH", "SUPER"].flatMap((b) => ["GAIN_", "POSITION_", "WIDTH_", "KILL_", "LED_"].map((c) => c + b)), ...Array.from({ length: 10 }, (_, i) => "METER_" + (i + 1))];
+  const manca = ids.filter((i) => !s.includes(`id="${i}"`));
+  esito(!manca.length && m.includes("<!--PANNELLO-->"), `pannello: ${ids.length} pezzi con un nome${manca.length ? ", mancano " + manca : ""}`); }
 console.log(errori ? `NON PASSA (${errori})` : "PASSA"); process.exit(errori ? 1 : 0);

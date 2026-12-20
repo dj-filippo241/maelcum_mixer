@@ -38,8 +38,8 @@ export class Banco {
     }
   }
   meter() {
-    const m = { in: this.pkIn, out: this.pkOut, prot: this.protMin, pos: this.x ? this.pos / this.x.length : 0 };
-    this.pkIn = this.pkOut = 0; this.protMin = 1; return m;
+    const m = { in: this.pkIn, out: this.pkOut, prot: this.protMin, bande: [...this.d.bande], pos: this.x ? this.pos / this.x.length : 0 };
+    this.pkIn = this.pkOut = 0; this.protMin = 1; this.d.bande.fill(0); return m;
   }
 }
 if (typeof AudioWorkletProcessor !== "undefined") registerProcessor("preamp", class extends AudioWorkletProcessor {
