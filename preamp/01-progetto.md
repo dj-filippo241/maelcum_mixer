@@ -19,6 +19,11 @@
 
 Le schede si rifanno: senza il connettore del mixer (C96), in mono e coi tagli nuovi.
 
+## Comandi confermati da Filippo (2026-12-20)
+
+- INGRESSO: muto a sinistra, volume invariato (0 dB) a tre quarti di corsa, +6 dB a destra.
+- LED delle bande: leggono prima del kill, quindi restano accesi anche a banda spenta. Nel mixer leggono dopo.
+
 ## Schede: tante piccole e uguali
 
 Il produttore fa almeno 5 copie di ogni disegno, e sotto 100 x 100 mm il prezzo crolla. Quindi:
