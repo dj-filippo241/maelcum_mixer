@@ -2,6 +2,8 @@
 
 ![Schema a blocchi](blocchi.svg)
 
+![Tutte le schede e i cavi](totale.svg)
+
 ## Cosa si riusa e cosa è nuovo
 
 | Blocco | Da dove viene | Stato |
@@ -122,5 +124,5 @@ I tre insieme: ~2.611 €, 4U.
 2. Pannello deciso da Filippo.
 3. Schede, ordine, montaggio, taratura.
 
-Generati da: `python3 preamp/costo.py`, `python3 preamp/blocchi.py`.
+Generati da: `python3 preamp/costo.py`, `python3 preamp/blocchi.py`, `python3 preamp/totale.py`.
 Verificato in: conti sì / preventivi solo telaio e CD74HC4053 / banco no.
