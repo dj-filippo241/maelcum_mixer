@@ -32,9 +32,10 @@ const livello = (hz, tagli, kill) => {
   let c = 0, s = 0, da = n >> 1; for (let k = da; k < n; k++) { c += y[k] * Math.cos(2 * Math.PI * hz * k / FS); s += y[k] * Math.sin(2 * Math.PI * hz * k / FS); }
   return 20 * Math.log10(2 * Math.hypot(c, s) / (n - da) / 0.2);
 };
-const CASI = { "oggi": [60, 250, 1200, 8000], "tutti in basso": [40, 120, 600, 3000], "tutti in alto": [120, 400, 2400, 10000], "1 e 2 uniti": [120, 120, 1200, 8000] };
+const CASI = { "oggi": [60, 250, 1200, 8000], "tutti in basso": [40, 120, 500, 2700], "tutti in alto": [120, 500, 2700, 10000],
+  "1 e 2 uniti": [120, 120, 1200, 8000], "2 e 3 uniti": [60, 500, 500, 8000], "3 e 4 uniti": [60, 250, 2700, 2700] };
 for (const [n, c] of Object.entries(CASI)) {
-  const v = [30, 60, 120, 250, 600, 1200, 3000, 8000, 14000].map((h) => livello(h, c));
+  const v = [30, 60, 120, 250, 500, 1200, 2700, 8000, 14000].map((h) => livello(h, c));
   esito(Math.max(...v.map(Math.abs)) < 0.1, `somma piatta, ${n}: ${Math.min(...v).toFixed(3)} / ${Math.max(...v).toFixed(3)} dB`);
 }
 const k1 = livello(122, [60, 250, 1200, 8000], "k_kick"), k2 = livello(126, [40, 400, 1200, 8000], "k_kick");

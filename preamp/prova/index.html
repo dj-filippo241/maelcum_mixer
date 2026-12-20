@@ -317,8 +317,8 @@ function jstep(vg, vs2, vc, idd) {
 	df = 1 + dgs * 150.0 + dds * (1605.0392860607237);
 	return max(idd - (idd - i) / df, 0);
 }
-export const PARAMS = {"k_sub":{"def":0,"min":0,"max":1},"k_kick":{"def":0,"min":0,"max":1},"k_mid":{"def":0,"min":0,"max":1},"k_high":{"def":0,"min":0,"max":1},"k_super":{"def":0,"min":0,"max":1},"g_1":{"def":50,"min":0,"max":100},"g_2":{"def":50,"min":0,"max":100},"g_3":{"def":50,"min":0,"max":100},"g_4":{"def":50,"min":0,"max":100},"g_5":{"def":50,"min":0,"max":100},"p_1":{"def":50,"min":0,"max":100},"p_2":{"def":50,"min":0,"max":100},"p_3":{"def":50,"min":0,"max":100},"p_4":{"def":50,"min":0,"max":100},"p_5":{"def":50,"min":0,"max":100},"w_1":{"def":50,"min":0,"max":100},"w_2":{"def":50,"min":0,"max":100},"w_3":{"def":50,"min":0,"max":100},"w_4":{"def":50,"min":0,"max":100},"w_5":{"def":50,"min":0,"max":100},"growl":{"def":0,"min":0,"max":100},"nastro":{"def":0,"min":0,"max":100},"t_1":{"def":36.90702464285426,"min":0,"max":100},"t_2":{"def":60.96227194194184,"min":0,"max":100},"t_3":{"def":50,"min":0,"max":100},"t_4":{"def":81.46606380871364,"min":0,"max":100},"gmed":{"def":2,"min":0,"max":2}};
-const HISTORY = {"s_g_1":50,"s_g_2":50,"s_g_3":50,"s_g_4":50,"s_g_5":50,"s_p_1":50,"s_p_2":50,"s_p_3":50,"s_p_4":50,"s_p_5":50,"s_w_1":50,"s_w_2":50,"s_w_3":50,"s_w_4":50,"s_w_5":50,"s_growl":50,"s_nastro":0,"s_t_1":36.90702464285426,"s_t_2":60.96227194194184,"s_t_3":50,"s_t_4":81.46606380871364};
+export const PARAMS = {"k_sub":{"def":0,"min":0,"max":1},"k_kick":{"def":0,"min":0,"max":1},"k_mid":{"def":0,"min":0,"max":1},"k_high":{"def":0,"min":0,"max":1},"k_super":{"def":0,"min":0,"max":1},"g_1":{"def":50,"min":0,"max":100},"g_2":{"def":50,"min":0,"max":100},"g_3":{"def":50,"min":0,"max":100},"g_4":{"def":50,"min":0,"max":100},"g_5":{"def":50,"min":0,"max":100},"p_1":{"def":50,"min":0,"max":100},"p_2":{"def":50,"min":0,"max":100},"p_3":{"def":50,"min":0,"max":100},"p_4":{"def":50,"min":0,"max":100},"p_5":{"def":50,"min":0,"max":100},"w_1":{"def":50,"min":0,"max":100},"w_2":{"def":50,"min":0,"max":100},"w_3":{"def":50,"min":0,"max":100},"w_4":{"def":50,"min":0,"max":100},"w_5":{"def":50,"min":0,"max":100},"growl":{"def":0,"min":0,"max":100},"nastro":{"def":0,"min":0,"max":100},"t_1":{"def":36.90702464285426,"min":0,"max":100},"t_2":{"def":51.43022656698319,"min":0,"max":100},"t_3":{"def":51.91350098388457,"min":0,"max":100},"t_4":{"def":82.95746790305641,"min":0,"max":100},"gmed":{"def":2,"min":0,"max":2}};
+const HISTORY = {"s_g_1":50,"s_g_2":50,"s_g_3":50,"s_g_4":50,"s_g_5":50,"s_p_1":50,"s_p_2":50,"s_p_3":50,"s_p_4":50,"s_p_5":50,"s_w_1":50,"s_w_2":50,"s_w_3":50,"s_w_4":50,"s_w_5":50,"s_growl":50,"s_nastro":0,"s_t_1":36.90702464285426,"s_t_2":51.43022656698319,"s_t_3":51.91350098388457,"s_t_4":82.95746790305641};
 export class Dispositivo {
 	constructor() {
 		this.P = {};
@@ -365,9 +365,9 @@ export class Dispositivo {
 			s_t_4 = t_4 + t10 * (s_t_4 - t_4);
 			sr4 = samplerate * 4;
 			gx0 = tan(pi * 40 * pow(3, s_t_1 / 100) / sr4);
-			gx1 = tan(pi * 120 * pow(3.3333333333333335, s_t_2 / 100) / sr4);
-			gx2 = tan(pi * 600 * pow(4, s_t_3 / 100) / sr4);
-			gx3 = tan(pi * 3000 * pow(3.3333333333333335, s_t_4 / 100) / sr4);
+			gx1 = tan(pi * 120 * pow(4.166666666666667, s_t_2 / 100) / sr4);
+			gx2 = tan(pi * 500 * pow(5.4, s_t_3 / 100) / sr4);
+			gx3 = tan(pi * 2700 * pow(3.7037037037037037, s_t_4 / 100) / sr4);
 			a0 = 1 - k_sub;
 			a1 = 1 - k_kick;
 			a2 = 1 - k_mid;
@@ -1230,7 +1230,7 @@ if (typeof AudioWorkletProcessor !== "undefined") registerProcessor("preamp", cl
 <script>
 "use strict";
 {
-const TAGLI=[[40,120,60],[120,400,250],[600,2400,1200],[3000,10000,8000]],VIE=["SUB","KICK","MID","HIGH","SUPER"],KK=["k_sub","k_kick","k_mid","k_high","k_super"];
+const TAGLI=[[40,120,60],[120,500,250],[500,2700,1200],[2700,10000,8000]],VIE=["SUB","KICK","MID","HIGH","SUPER"],KK=["k_sub","k_kick","k_mid","k_high","k_super"];
 const NT=["SUB / KICK","KICK / MID","MID / HIGH","HIGH / SUPER"];
 const POS=[[20,6],[80,5],[250,6],[800,6.25],[3000,20/3]],SU=[15,15,15,12,9];
 const $=i=>document.getElementById(i),NS="http://www.w3.org/2000/svg";
@@ -1240,7 +1240,10 @@ TAGLI.forEach((t,i)=>INI["t_"+(i+1)]=tDa(i,t[2]));
 for(let i=1;i<6;i++)for(const c of"gpw")INI[c+"_"+i]=50;
 const p={...INI},fissi=[0,0,0,0,0],tenuti=[0,0,0,0,0];let dentro=true;
 const CH="preamp-prova";
-try{const d=JSON.parse(localStorage.getItem(CH));for(const k in INI)if(Number.isFinite(d?.[k]))p[k]=Math.min(100,Math.max(0,d[k]))}catch{}
+try{const d=JSON.parse(localStorage.getItem(CH));
+ // manopole salvate prima del cambio di corse del 20/12: stessi Hz sulla corsa nuova
+ if(d&&!d.corse)[[40,120],[120,400],[600,2400],[3000,10000]].forEach(([a,b],i)=>{d["t_"+(i+1)]=tDa(i,a*(b/a)**(d["t_"+(i+1)]/100))});
+ for(const k in INI)if(Number.isFinite(d?.[k]))p[k]=Math.min(100,Math.max(0,d[k]))}catch{}
 const virg=(x,n)=>x.toFixed(n).replace(".",","),segno=(x,n=1)=>(x>0.04?"+":x<-0.04?"−":"")+virg(Math.abs(x),n);
 const hz=f=>f<1000?Math.round(f)+" Hz":virg(f/1000,f<3000?2:1)+" kHz";
 // leggi delle manopole: le stesse del motore
@@ -1398,7 +1401,7 @@ function manopola(k,nome,dove,grande){
  s.addEventListener("keydown",e=>{const v={ArrowUp:1,ArrowRight:1,ArrowDown:-1,ArrowLeft:-1}[e.code];if(v){e.preventDefault();gira(k,p[k]+v*(e.shiftKey?.2:2))}});
 }
 let salva=0;
-function gira(k,v){p[k]=Math.min(100,Math.max(0,v));mandaP(k);disegni[k]();mappa();clearTimeout(salva);salva=setTimeout(()=>{try{localStorage.setItem(CH,JSON.stringify(p))}catch{}},300)}
+function gira(k,v){p[k]=Math.min(100,Math.max(0,v));mandaP(k);disegni[k]();mappa();clearTimeout(salva);salva=setTimeout(()=>{try{localStorage.setItem(CH,JSON.stringify({...p,corse:2}))}catch{}},300)}
 NT.forEach((n,i)=>manopola("t_"+(i+1),n,$("tagli"),true));
 VIE.forEach((n,i)=>{const d=document.createElement("div");d.className="via";d.innerHTML=`<button type="button" class="kill" aria-pressed="false" title="Kill ${n}, tasto ${i+1}">${n}</button>`;$("vie").append(d);
  d.firstChild.addEventListener("click",()=>{fissi[i]=1-fissi[i];uccidi(i)});

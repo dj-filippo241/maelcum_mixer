@@ -4,7 +4,7 @@
 // Uso: node preamp/prova/genera.mjs && node preamp/prova/prova.mjs
 import { readFileSync, writeFileSync } from "node:fs";
 
-export const TAGLI = [[40, 120, 60], [120, 400, 250], [600, 2400, 1200], [3000, 10000, 8000]]; // min, max, partenza (Hz)
+export const TAGLI = [[40, 120, 60], [120, 500, 250], [500, 2700, 1200], [2700, 10000, 8000]]; // min, max, partenza (Hz)
 const inizio = TAGLI.map(([a, b, f]) => (100 * Math.log(f / a)) / Math.log(b / a));
 
 export function motore() {

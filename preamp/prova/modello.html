@@ -89,7 +89,10 @@ TAGLI.forEach((t,i)=>INI["t_"+(i+1)]=tDa(i,t[2]));
 for(let i=1;i<6;i++)for(const c of"gpw")INI[c+"_"+i]=50;
 const p={...INI},fissi=[0,0,0,0,0],tenuti=[0,0,0,0,0];let dentro=true;
 const CH="preamp-prova";
-try{const d=JSON.parse(localStorage.getItem(CH));for(const k in INI)if(Number.isFinite(d?.[k]))p[k]=Math.min(100,Math.max(0,d[k]))}catch{}
+try{const d=JSON.parse(localStorage.getItem(CH));
+ // manopole salvate prima del cambio di corse del 20/12: stessi Hz sulla corsa nuova
+ if(d&&!d.corse)[[40,120],[120,400],[600,2400],[3000,10000]].forEach(([a,b],i)=>{d["t_"+(i+1)]=tDa(i,a*(b/a)**(d["t_"+(i+1)]/100))});
+ for(const k in INI)if(Number.isFinite(d?.[k]))p[k]=Math.min(100,Math.max(0,d[k]))}catch{}
 const virg=(x,n)=>x.toFixed(n).replace(".",","),segno=(x,n=1)=>(x>0.04?"+":x<-0.04?"−":"")+virg(Math.abs(x),n);
 const hz=f=>f<1000?Math.round(f)+" Hz":virg(f/1000,f<3000?2:1)+" kHz";
 // leggi delle manopole: le stesse del motore
@@ -181,7 +184,7 @@ function manopola(k,nome,dove,grande){
  s.addEventListener("keydown",e=>{const v={ArrowUp:1,ArrowRight:1,ArrowDown:-1,ArrowLeft:-1}[e.code];if(v){e.preventDefault();gira(k,p[k]+v*(e.shiftKey?.2:2))}});
 }
 let salva=0;
-function gira(k,v){p[k]=Math.min(100,Math.max(0,v));mandaP(k);disegni[k]();mappa();clearTimeout(salva);salva=setTimeout(()=>{try{localStorage.setItem(CH,JSON.stringify(p))}catch{}},300)}
+function gira(k,v){p[k]=Math.min(100,Math.max(0,v));mandaP(k);disegni[k]();mappa();clearTimeout(salva);salva=setTimeout(()=>{try{localStorage.setItem(CH,JSON.stringify({...p,corse:2}))}catch{}},300)}
 NT.forEach((n,i)=>manopola("t_"+(i+1),n,$("tagli"),true));
 VIE.forEach((n,i)=>{const d=document.createElement("div");d.className="via";d.innerHTML=`<button type="button" class="kill" aria-pressed="false" title="Kill ${n}, tasto ${i+1}">${n}</button>`;$("vie").append(d);
  d.firstChild.addEventListener("click",()=>{fissi[i]=1-fissi[i];uccidi(i)});
