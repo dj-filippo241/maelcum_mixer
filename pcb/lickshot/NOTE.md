@@ -13,6 +13,18 @@ Rigenerare (~4 minuti; con `--solo-schema` pochi secondi):
 
 ## Stato
 
+- **PASSA** v0.3 (2026-12-23, correzioni della revisione): Freerouting chiuso al 1o tentativo su 6, DRC senza
+  errori né aperti, ERC 0. Controllo audio: A1 1, A2 2 (SATD ha 2 via), A3 7, A4 0. **Non ancora da ordinare**:
+  vedi «Prima dell'ordine».
+  - LED dell'LFO: U1D a riposo sta a 4,5 V e, collegato direttamente al rivelatore, teneva acceso il LED anche a
+    FIRE aperto, contro la dec. 200. Ora 1 uF in serie (C12) e 1N4148W verso massa (D5). LTspice
+    (`sim/lickshot/led-fire-prima.cir`, `led-fire.cir`), FIRE aperto: da 0,447 mA a meno di 1 nA; FIRE chiuso:
+    0,447 mA a 64 e a 16 Hz.
+  - VGG del BBD: 3,3 uF verso massa (C23), a 4 mm da U20.14, come nello schema del datasheet V3205D p. 4.
+  - Connettori JST XH col verso obbligato: J1 (12 V) a 4 vie, J3 (uscita) a 3, J2 (FIRE) e J4 (accensione) a 2.
+    J1 e J3 non si scambiano più. J2 e J4 si possono ancora scambiare, ma vanno a due contatti semplici.
+  - Scritte in serigrafia: nome, funzione dei connettori, + e - su J1, S (segnale) e G (massa) su J3.
+  - Distinta: codici dei pot e LED ad alta efficienza in `bom.csv`; pezzi non saldati in `bom-fuori-scheda.csv`.
 - **PASSA** v0.2 (2026-12-18, dec. 201): pannello nuovo, specchiatura corretta, incavo per FIRE, pot
   Alpha RD901F-20. Freerouting chiuso al 2o tentativo su 6. Controllo audio: A1 1, A2 1, A3 7, A4 0.
   U6 = make-up + mix, U7 = buffer del giro + saturazione (prima mescolati: i passivi dei diodi
@@ -27,7 +39,7 @@ Rigenerare (~4 minuti; con `--solo-schema` pochi secondi):
   `d.link_pairs = True` per i trimmer a reostato). Controllo audio A1 da 2 a 3.
 - Giro del 2026-11-18 (280 x 80, prima delle correzioni): PASSA al 4o tentativo su 4.
 - Silicio (dec. 198: un BBD e un clock): TLC2272 x5, CD4069UB, CD4046B, V3205D, V3102, 78L09, 78L05, 2N3904, 1N5819,
-  1N4148 + 1N4148W x2. Trimmer: 2 polarizzazioni, 2 cancellazioni del clock, fondo scala di TEMPO
+  1N4148 + 1N4148W x4 (v0.3). Trimmer: 2 polarizzazioni, 2 cancellazioni del clock, fondo scala di TEMPO
   (3266W), taratura del giro (3224W SMD 500k). Dopo la dec. 198: una polarizzazione e una
   cancellazione.
 - Preventivi per 5 schede: `PREVENTIVI.md` (calcolati su 280 x 80).
@@ -47,10 +59,24 @@ Rigenerare (~4 minuti; con `--solo-schema` pochi secondi):
   21/11: i Bourns non hanno il 250k e il 100k C non si trova a magazzino. Il LED da 3 mm è a 90
   gradi (impronta Z 6 mm) e sporge 4 mm.
 - Levetta di accensione (dec. 199) davanti a sinistra: fili su J4, in serie sul +12 V prima del
-  1N5819. LED dell'LFO solo a FIRE premuto (dec. 200): U1D + rivelatore di picco + 2N3904 sul catodo.
+  1N5819. LED dell'LFO solo a FIRE premuto (dec. 200): U1D + 1 uF in serie + rivelatore di picco + 2N3904 sul catodo.
 - FIRE (levetta ON-OFF-(ON), dec. 201, i due contatti in parallelo), jack d'uscita e presa DC stanno
   sui pannelli e arrivano coi fili: J2 (FIRE, dietro l'incavo), J3 (uscita) e J1 (DC) sul bordo dietro.
 - Quattro fori M3 senza pad: la massa arriva solo dal MONO (RISULTATI §6).
+
+## Prima dell'ordine
+
+1. Un pot vero in mano: passo 2,5 mm, albero a 6,5 mm dal piano, piedino 1 a sinistra col tester, prova sulla
+   stampa in scala 1:1.
+2. Un V3205SD vero in mano: 15,24 mm fra i piedini 1 e 4.
+3. Un MN3102 / V3102D / BL3102 disponibile (esaurito da Musikding il 2026-12-23).
+4. Linguetta dei pot: il disegno Alpha ne mostra una larga 2 mm che sporge 0,7 mm dal fronte, 6 mm sotto l'asse.
+   Il pannello non ha il foro: ~3 mm sotto ogni pot, oppure 1 mm d'aria fra pot e pannello. Da vedere sul pezzo.
+5. I file per la fabbrica (Gerber, foratura, posizioni) non esistono ancora.
+
+All'ascolto, non sull'ordine: con la porta vera del CD4069 l'LFO arriva a 28-30 colpi/s invece di 33 (simulato);
+RV3 sposta solo ~14 ms e non recupera il +-20 % del pot TEMPO; accendere la FLETCHER col MONO chiuso (colpo
+sotto l'udibile fino a ~4,5 V sul jack).
 
 ## Le scelte NOTA (da decidere o verificare)
 

@@ -172,3 +172,17 @@ fondo scala).
 
 Verificato in: Python no / LTspice sì (stadi audio con TLC2272 tarato sul
 modello TI, BBD ideali) / Live no.
+
+## 8. LED dell'LFO a FIRE aperto (dec. 200, 2026-12-23)
+
+`led-fire-prima.cir` (scheda v0.2) e `led-fire.cir` (v0.3: 1 µF in serie dopo U1D e 1N4148W verso
+massa). CD4069UB come MOS di livello 1 tarati sul dato TI (2,6 mA tipici a 10 V). Picco di corrente
+nel LED:
+
+| | FIRE chiuso, 64 / 16 Hz | FIRE aperto, 64 / 16 Hz |
+|---|---|---|
+| v0.2 | 0,449 / 0,449 mA | **0,447 / 0,447 mA** |
+| v0.3 | 0,448 / 0,447 mA | 0,26 / 0,03 nA |
+
+U1D autopolarizzato riposa a VDD/2 (4,5 V): senza condensatore quella tensione fissa caricava il
+rivelatore. Verificato in: Python no / LTspice sì / Live no.

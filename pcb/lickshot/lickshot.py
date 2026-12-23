@@ -37,7 +37,14 @@ POT_FP = "maelcum_fp:Potentiometer_Alpha_RD901F-20_Single_Horizontal"
 POT_ANCORA = (0.0, 5.0)        # asse dell'albero sul bordo della scheda (disegno Alpha: 5 mm dai fori)
 LED_FP = "LED_THT:LED_D3.0mm_Horizontal_O3.81mm_Z6.0mm"
 LED_ANCORA = (1.27, 8.04)      # punta del LED (corpo da y 3,81 a 7,61 + cupola)
-HDR2 = "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
+# Connettori coi fili (2026-12-23): JST XH, col verso obbligato e misure diverse dove uno scambio fa danni.
+# J1 (12 V) a 4 vie, J3 (uscita) a 3: la spina dei 12 V non entra altrove, quella d'uscita non entra in J4.
+# In J1 i 12 V e la massa stanno ai due capi: una spina a 2 vie infilata li' non li mette in corto.
+# J2 e J4 restano a 2 vie: vanno a due contatti semplici, scambiarli non rompe niente.
+def xh(n):
+    return "Connector_JST:JST_XH_B%dB-XH-A_1x%02d_P2.50mm_Vertical" % (n, n)
+
+
 
 # ---------------------------------------------------------------- simboli (pinout: lickshot.md §4)
 TLC2272 = boxsym("TLC2272", [
@@ -103,8 +110,28 @@ class LickDesign(pcbgen.DesignRiprova):
                 else:
                     cf.SetPosition(pcbnew.VECTOR2I(p.x + (1 if dx >= 0 else -1) * pcbnew.FromMM(0.25), p.y))
 
+    scritte = ()        # [(testo, x, y, altezza mm)] in serigrafia, sul lato dei componenti
 
-d = LickDesign("lickshot", HERE, "FLETCHER - lickshot rack 1U (dec. 179-198) - bozza v0.2", board=(280, 95), rev="0.2-bozza")
+    def build_pcb(self, layers=4):
+        import pcbnew
+        path = super().build_pcb(layers)
+        b = pcbnew.LoadBoard(path)
+        for testo, x, y, h in self.scritte:
+            t = pcbnew.PCB_TEXT(b)
+            t.SetText(testo)
+            t.SetLayer(pcbnew.F_SilkS)
+            t.SetPosition(pcbnew.VECTOR2I(pcbnew.FromMM(50.0 + x), pcbnew.FromMM(50.0 + y)))
+            t.SetTextSize(pcbnew.VECTOR2I(pcbnew.FromMM(h), pcbnew.FromMM(h)))
+            t.SetTextThickness(pcbnew.FromMM(h * 0.15))
+            b.Add(t)
+        for fp in b.GetFootprints():        # la scritta dice già la sigla dei connettori
+            if any(s[0].split()[0] == fp.GetReference() for s in self.scritte):
+                fp.Reference().SetVisible(False)
+        b.Save(path)
+        return path
+
+
+d = LickDesign("lickshot", HERE, "FLETCHER - lickshot rack 1U (dec. 179-198) - bozza v0.3", board=(280, 95), rev="0.3-bozza")
 d.gnd = "AGND"
 d.route_tries = 6
 d.link_pairs = True   # cursore e capo dei trimmer a reostato sulla stessa rete (TMPB, POST)
@@ -121,11 +148,15 @@ COM = {c["nome"]: c for c in PAN["comandi"]}
 d.tacche = [(COM["FIRE"]["x"] - X0 - 9, COM["FIRE"]["x"] - X0 + 9, 22)]
 
 
+POT_CODICI = {"100k C": "POT-A9F15PC100K-0832", "500k B": "POT-A9F15PB500K-0753", "250k B": "POT-A9F15PB250K-0752",
+              "10k B": "POT-A9F15PB10K-0748", "10k A": "POT-A9F15PA10K-0740"}      # Retroamplis, letti il 2026-12-23
+
+
 def pot(nome, reti, val, nota):
     c = COM[nome]
     return d.part("RV", POT, val, POT_FP, {"1": reti[0], "2": reti[1], "3": reti[2]},
                   place=(c["x"] - X0, H, 0), anchor=POT_ANCORA,
-                  note="%s; manopola %s, x %.0f mm sul pannello" % (nota, nome, c["x"]))
+                  note="%s; manopola %s, x %.0f mm sul pannello; Retroamplis %s" % (nota, nome, c["x"], POT_CODICI[val]))
 
 
 def opa(ref, a, b, note=""):
@@ -141,11 +172,11 @@ def trim(a, w, b, val, note):
 
 # ---------------------------------------------------------------- alimentazione (§3.1, RISULTATI §6)
 d.block = "ALIMENTAZIONE 12 V -> +9 V e +5 V"
-d.part("J", "Connector_Generic:Conn_01x02", "ingresso DC (cavo)", HDR2, {1: "RAW12", 2: "AGND"}, ref="J1",
-       place=(265, 6, 0), note="NOTA: filo verso la presa DC con blocco sul pannello dietro (dec. 189); "
+d.part("J", "Connector_Generic:Conn_01x04", "ingresso DC (cavo)", xh(4), {1: "RAW12", 4: "AGND"}, ref="J1",
+       place=(262, 6, 0), note="NOTA: filo verso la presa DC con blocco sul pannello dietro (dec. 189); "
                                 "negativo flottante, la massa arriva dal MONO (RISULTATI §6)")
-d.part("J", "Connector_Generic:Conn_01x02", "accensione (cavo)", HDR2, {1: "RAW12", 2: "SW12"}, ref="J4",
-       place=(4, 55, 0), note="fili verso la levetta ON/OFF sul pannello davanti, a sinistra dopo il nome (dec. 199)")
+d.part("J", "Connector_Generic:Conn_01x02", "accensione (cavo)", xh(2), {1: "RAW12", 2: "SW12"}, ref="J4",
+       place=(3.5, 55, 90), note="fili verso la levetta ON/OFF sul pannello davanti, a sinistra dopo il nome (dec. 199)")
 d.part("D", "Diode:1N5819", "1N5819", "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal", {"A": "SW12", "K": "VIN"},
        note="protezione contro l'inversione (~0,35 V)")
 d.CP("VIN", "AGND", "100u 25V")
@@ -160,7 +191,7 @@ d.part("U", "Regulator_Linear:L78L05_TO92", "78L05", "Package_TO_SOT_THT:TO-92_I
        {"VI": "VIN5", "VO": "+5V", "GND": "AGND"}, ref="U11", note="5 V per BBD e clock (0,15 W)")
 d.C("+5V", "AGND", "100n")
 d.CP("+5V", "AGND", "47u 16V", fp="Capacitor_THT:CP_Radial_D5.0mm_P2.00mm",
-     note="NOTA: serbatoio per le correnti del clock (2 x 2800 pF a 100 kHz)")
+     note="NOTA: serbatoio per le correnti del clock (2800 pF fino a 50 kHz, un BBD: dec. 198)")
 
 d.block = "VDD/2: partitore e buffer"
 d.R("+9V", "VMIDR", "10k")
@@ -184,13 +215,17 @@ d.part("Q", "Transistor_BJT:2N3904", "2N3904", "Package_TO_SOT_THT:TO-92_Inline_
        {"B": "RAMP", "C": "+9V", "E": "LEDE"}, note="inseguitore del LED sull'uscita dell'integratore")
 d.R("LEDE", "LEDA", "10k")
 c = COM["LFO"]
-d.part("D", "Device:LED", "LED 3 mm rosso", LED_FP, {1: "LEDK", 2: "LEDA"}, place=(c["x"] - X0, H + 4.0, 0),
-       anchor=LED_ANCORA, note="NOTA: LED a 90 gradi, sporge 4 mm dal bordo per entrare nel pannello; l'altezza Z va fatta coincidere con quella dell'albero dei pot")
+d.part("D", "Device:LED", "LED 3 mm rosso alta efficienza", LED_FP, {1: "LEDK", 2: "LEDA"}, place=(c["x"] - X0, H + 4.0, 0),
+       anchor=LED_ANCORA, note="NOTA: corrente di picco 0,45 mA, serve un LED ad alta efficienza; a 90 gradi, sporge 4 mm dal bordo per entrare nel pannello; l'altezza Z va fatta coincidere con quella dell'albero dei pot")
 
 d.block = "LED SOLO A FIRE PREMUTO (dec. 200)"
 d.C("FIREOUT", "LDIN", "100n", note="il colpo dopo il tasto: c'e solo a FIRE premuto")
 d.R("LDIN", "LDOUT", "1M", note="U1D autopolarizzato: amplifica il colpo fino ai rail")
-d.part("D", "Diode:1N4148W", "1N4148W", "Diode_SMD:D_SOD-123", {"A": "LDOUT", "K": "LDEN"}, note="rivelatore di picco")
+d.part("D", "Diode:1N4148W", "1N4148W", "Diode_SMD:D_SOD-123", {"A": "LDAC", "K": "LDEN"}, note="rivelatore di picco")
+# U1D a riposo sta a VDD/2, non a massa: senza il condensatore in serie quei 4,5 V fissi tenevano
+# acceso il LED anche a FIRE spento (2026-12-23, sim/lickshot/led-fire-prima.cir e led-fire.cir)
+d.C("LDOUT", "LDAC", "1u", C12, note="ferma la tensione fissa di U1D (VDD/2): passa solo il colpo")
+d.part("D", "Diode:1N4148W", "1N4148W", "Diode_SMD:D_SOD-123", {"A": "AGND", "K": "LDAC"}, note="ricarica il condensatore in serie a ogni semionda bassa")
 d.C("LDEN", "AGND", "470n", note="~50 ms: il LED si spegne ~0,1 s dopo il rilascio")
 d.R("LDEN", "AGND", "100k")
 d.R("LDEN", "LDB", "100k")
@@ -224,7 +259,7 @@ d.C("VCOOUT", "HPA", "100n film", "Capacitor_THT:C_Rect_L7.2mm_W3.5mm_P5.00mm_FK
 d.R("HPA", "GN", "110k", note="x0,173 col 19k1: 0,78 V di plateau. Niente partitore verso VMID: il VCO "
                               "gira sempre e i suoi fronti scuotevano VDD/2 (RISULTATI-scheda §3)")
 d.R("GN", "COLPO", "19k1", note="0,78 V di plateau = 0 dBu (dec. 187)")
-d.part("J", "Connector_Generic:Conn_01x02", "FIRE (cavo)", HDR2, {1: "COLPO", 2: "FIREOUT"}, ref="J2",
+d.part("J", "Connector_Generic:Conn_01x02", "FIRE (cavo)", xh(2), {1: "COLPO", 2: "FIREOUT"}, ref="J2",
        place=(COM["FIRE"]["x"] - X0, H - 28, 90), note="fili verso la levetta FIRE ON-OFF-(ON) sul pannello, i due contatti in parallelo (dec. 201)")
 d.R("FIREOUT", "VMID", "100k", note="NOTA: tasto aperto = VOLUME a VDD/2, niente ingresso flottante")
 
@@ -248,6 +283,7 @@ d.part("U", V3205, "V3205D", DIP14, {int(V3205_PAD[str(k)]): v for k, v in {
     7: "BBD1IN", 6: "CP1A", 2: "CP2A", 8: "VGGA", 1: "AGND", 3: "B1O1", 4: "B1O2", 5: "+5V"}.items()},
     ref="U20", note="BBD 1; contenitore speciale lungo 19,2 mm sui fori 1-2, 6-9, 13-14 della DIP-14")
 d.C("+5V", "AGND", "100n")
+d.C("VGGA", "AGND", "3u3", C12, note="VGG del BBD: 3,3 uF verso massa, vicino a U20.14 (datasheet V3205D p. 4, schema d'applicazione)")
 d.R("B1O1", "AGND", "100k", note="carico delle uscite a source follower: RL 100k del datasheet V3205D")
 d.R("B1O2", "AGND", "100k")
 trim("B1O1", "BBD1OUT", "B1O2", "10k", "cancellazione del clock, BBD 1 (schema d'applicazione BL3102)")
@@ -266,7 +302,7 @@ d.R("MKC", "MKN", "47k", note="47k: il cursore del trimmer di cancellazione (~3k
 d.R("MKN", "MKT", "100k")
 d.part("RV", "Device:R_Potentiometer_Trim", "500k", "Potentiometer_SMD:Potentiometer_Bourns_3224W_Vertical",
        {1: "MKT", 2: "POST", 3: "POST"}, note="SMD 4 mm (3224W, 11 giri): col 3266 il blocco cresceva e l'eco perdeva il posto. Taratura del giro: SUM -> POST = 0 dB (~280k in tutto); 100k-600k copre "
-     "da -6,6 a +9 dB di guadagno d'inserzione dei due V3205D (datasheet: +-4 dB per chip; RISULTATI-scheda §2)")
+     "da -6,6 a +9 dB di guadagno d'inserzione del V3205D (datasheet: +-4 dB; RISULTATI-scheda §2)")
 opa("U6", ("VMID", "MKN", "POST"), ("VMID", "MXN", "MIX"),
     note="A: make-up; B: mix invertente")
 d.R("DRY", "MXN", "10k")
@@ -276,7 +312,7 @@ d.R("MIX", "OUTR", "100")
 d.CP("OUTR", "JOUT", "10u 25V", fp="Capacitor_THT:CP_Radial_D5.0mm_P2.00mm",
      note="NOTA: elettrolitico col + verso il mix (VDD/2), il jack sta a 0 V")
 d.R("JOUT", "AGND", "100k", note="scarica: passa-alto 0,17 Hz sul MONO da 1 MOhm")
-d.part("J", "Connector_Generic:Conn_01x02", "uscita (cavo)", HDR2, {1: "JOUT", 2: "AGND"}, ref="J3",
+d.part("J", "Connector_Generic:Conn_01x03", "uscita (cavo)", xh(3), {1: "JOUT", 3: "AGND"}, ref="J3",
        place=(240, 6, 0), note="NOTA: filo verso il jack mono sul pannello dietro (dec. 187)")
 
 # ---------------------------------------------------------------- giro (giro-att14.cir)
@@ -314,11 +350,48 @@ for k, (x, y) in enumerate(((4, 71), (276, 71), (4, 4), (276, 45)), 1):
     d.part("H", "Mechanical:MountingHole", "M3", "MountingHole:MountingHole_3.2mm_M3", {}, ref="H%d" % k,
            place=(x, y, 0), note="NOTA: foro senza pad; massa unica dal MONO (RISULTATI §6)")
 
+d.scritte = [
+    ("FLETCHER v0.3", 140, 6, 2.0),
+    ("J1 DC 12V", 262, 12.5, 1.2), ("+", 254, 6, 1.5), ("-", 270, 6, 1.5),
+    ("J3 OUT", 240, 12.5, 1.2), ("S", 233.5, 6, 1.2), ("G", 246.5, 6, 1.2),
+    ("J4 POWER SW", 7, 44.5, 1.0),
+    ("J2 FIRE", COM["FIRE"]["x"] - X0, 59, 1.0),
+]
+
 d.audio_rules = {
     "sensibili": r"^(SUMN|MKN|MXN|GN|DEPN|SATN|BBD[12]IN|HPN|SATD)$",
     "rumorose": r"^(CP[12][AB]|OSC\d|VGG[AB]|SCH|SCHA|SCHIN|VCOOUT|VCOC2?|RAW12|VIN5?)$",
     "regolatori": ["U10", "U11"],
 }
 
+# ---------------------------------------------------------------- pezzi fuori dalla scheda
+# bom.csv elenca solo i pezzi saldati: questi servono per finire la macchina (2026-12-23)
+FUORI = [
+    (1, "zoccolo DIP-14, file a 7,62 mm", "U20 (V3205SD)", "Musikding scrive «16 Pin»: misurare 15,24 mm fra i piedini 1 e 4 prima di ordinare la scheda"),
+    (1, "zoccolo DIP-8", "U22 (V3102D / MN3102)", ""),
+    (1, "V3205SD di scorta", "U20", ""),
+    (1, "V3102D / MN3102 / BL3102 di scorta", "U22", "esaurito da Musikding il 2026-12-23: trovare il clock prima di pagare il V3205SD; mai un MN3101"),
+    (7, "manopola per albero liscio da 6,35 mm, con vite", "RV dei comandi", ""),
+    (1, "levetta ON-OFF-(ON)", "FIRE, su J2", "dec. 201; i due contatti in parallelo; candidato Multicomp Pro 1MS5T1B1M1QE"),
+    (1, "levetta ON-OFF", "accensione, su J4", "dec. 199"),
+    (1, "jack 6,35 mm mono da pannello", "uscita, su J3", "dec. 187"),
+    (1, "presa DC da pannello con blocco", "alimentazione, su J1", "dec. 189"),
+    (1, "alimentatore a spina 12 V DC stabilizzato, isolato", "alimentazione", "dec. 189; polarità da accordare con la presa"),
+    (1, "JST XHP-4", "spina di J1", "fili ai posti 1 (+12 V) e 4 (massa), 2 e 3 vuoti"),
+    (1, "JST XHP-3", "spina di J3", "fili ai posti 1 (segnale) e 3 (massa), 2 vuoto"),
+    (2, "JST XHP-2", "spine di J2 e J4", ""),
+    (8, "contatto a crimpare JST SXH-001T-P0.6", "spine J1-J4", "o cavetti XH già crimpati"),
+    (4, "distanziale M3 da ~9,35 mm con viti", "H1-H4", "togliere lo spessore del fondo (NOTE.md, scelta 2)"),
+]
+
+
+def bom_fuori():
+    with open(os.path.join(HERE, "bom-fuori-scheda.csv"), "w") as f:
+        f.write("quantita;pezzo;dove;nota\n")
+        for r in FUORI:      # la nota non porta «;», che separa le colonne
+            f.write("%d;%s;%s;%s\n" % (r[0], r[1], r[2], r[3].replace(";", ",")))
+
+
 if __name__ == "__main__":
+    bom_fuori()
     d.build(route="--no-route" not in sys.argv)
