@@ -2,29 +2,32 @@ quantita;valore;impronta;riferimenti;nota
 2;100u 25V;CP_Radial_D8.0mm_P3.50mm;C1 C5;
 1;1u film;C_Rect_L7.2mm_W4.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2;C10;C1 dell'integratore, film
 1;100n;C_0805_2012Metric;C11;il colpo dopo il tasto: c'e solo a FIRE premuto
-1;470n;C_0805_2012Metric;C12;~50 ms: il LED si spegne ~0,1 s dopo il rilascio
-1;100n film;C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2;C16;C1 del VCO, film
-1;100n film;C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2;C17;passa-alto 14,5 Hz con 110k
-1;1u;C_1206_3216Metric;C19;dal dominio 9 V al BBD a 5 V
+1;1u;C_1206_3216Metric;C12;ferma la tensione fissa di U1D (VDD/2): passa solo il colpo
+1;470n;C_0805_2012Metric;C13;~50 ms: il LED si spegne ~0,1 s dopo il rilascio
+1;100n film;C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2;C17;C1 del VCO, film
+1;100n film;C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2;C18;passa-alto 14,5 Hz con 110k
 1;330n;C_0805_2012Metric;C2;ingresso del 78L09
-1;1u;C_1206_3216Metric;C20;NOTA: tiene pulita la polarizzazione
-1;220p C0G;C_0805_2012Metric;C23;C del clock: 50-5 kHz con 22k...282k, cioe 41-405 ms con un BBD (dec. 198; fit MN3102 Fig. 1 scalato con C, RISULTATI-lickshot-v02 §4)
-1;1u;C_1206_3216Metric;C24;accoppiamento dal BBD (3,4 Hz con 47k)
-1;10u 25V;CP_Radial_D5.0mm_P2.00mm;C26;NOTA: elettrolitico col + verso il mix (VDD/2), il jack sta a 0 V
-1;100n film;C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2;C27;passa-alto del giro, 150 Hz
-11;100n;C_0805_2012Metric;C3 C6 C9 C13 C14 C15 C18 C21 C22 C25 C28;
+1;1u;C_1206_3216Metric;C20;dal dominio 9 V al BBD a 5 V
+1;1u;C_1206_3216Metric;C21;NOTA: tiene pulita la polarizzazione
+1;3u3;C_1206_3216Metric;C23;VGG del BBD: 3,3 uF verso massa, vicino a U20.14 (datasheet V3205D p. 4, schema d'applicazione)
+1;220p C0G;C_0805_2012Metric;C25;C del clock: 50-5 kHz con 22k...282k, cioe 41-405 ms con un BBD (dec. 198; fit MN3102 Fig. 1 scalato con C, RISULTATI-lickshot-v02 §4)
+1;1u;C_1206_3216Metric;C26;accoppiamento dal BBD (3,4 Hz con 47k)
+1;10u 25V;CP_Radial_D5.0mm_P2.00mm;C28;NOTA: elettrolitico col + verso il mix (VDD/2), il jack sta a 0 V
+1;100n film;C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2;C29;passa-alto del giro, 150 Hz
+11;100n;C_0805_2012Metric;C3 C6 C9 C14 C15 C16 C19 C22 C24 C27 C30;
 1;10u 25V;CP_Radial_D5.0mm_P2.00mm;C4;
-1;47u 16V;CP_Radial_D5.0mm_P2.00mm;C7;NOTA: serbatoio per le correnti del clock (2 x 2800 pF a 100 kHz)
+1;47u 16V;CP_Radial_D5.0mm_P2.00mm;C7;NOTA: serbatoio per le correnti del clock (2800 pF fino a 50 kHz, un BBD: dec. 198)
 1;10u;C_1206_3216Metric;C8;NOTA: filtra il rumore del partitore (1,6 Hz)
 1;1N5819;D_DO-41_SOD81_P10.16mm_Horizontal;D1;protezione contro l'inversione (~0,35 V)
 1;1N4148;D_DO-35_SOD27_P7.62mm_Horizontal;D2;D3: risalita veloce, discesa lenta (il tono cade a ogni colpo)
-1;LED 3 mm rosso;LED_D3.0mm_Horizontal_O3.81mm_Z6.0mm;D3;NOTA: LED a 90 gradi, sporge 4 mm dal bordo per entrare nel pannello; l'altezza Z va fatta coincidere con quella dell'albero dei pot
+1;LED 3 mm rosso alta efficienza;LED_D3.0mm_Horizontal_O3.81mm_Z6.0mm;D3;NOTA: corrente di picco 0,45 mA, serve un LED ad alta efficienza; a 90 gradi, sporge 4 mm dal bordo per entrare nel pannello; l'altezza Z va fatta coincidere con quella dell'albero dei pot
 1;1N4148W;D_SOD-123;D4;rivelatore di picco
-2;1N4148W;D_SOD-123;D5 D6;saturazione
-1;ingresso DC (cavo);PinHeader_1x02_P2.54mm_Vertical;J1;NOTA: filo verso la presa DC con blocco sul pannello dietro (dec. 189); negativo flottante, la massa arriva dal MONO (RISULTATI §6)
-1;FIRE (cavo);PinHeader_1x02_P2.54mm_Vertical;J2;fili verso la levetta FIRE ON-OFF-(ON) sul pannello, i due contatti in parallelo (dec. 201)
-1;uscita (cavo);PinHeader_1x02_P2.54mm_Vertical;J3;NOTA: filo verso il jack mono sul pannello dietro (dec. 187)
-1;accensione (cavo);PinHeader_1x02_P2.54mm_Vertical;J4;fili verso la levetta ON/OFF sul pannello davanti, a sinistra dopo il nome (dec. 199)
+1;1N4148W;D_SOD-123;D5;ricarica il condensatore in serie a ogni semionda bassa
+2;1N4148W;D_SOD-123;D6 D7;saturazione
+1;ingresso DC (cavo);JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical;J1;NOTA: filo verso la presa DC con blocco sul pannello dietro (dec. 189); negativo flottante, la massa arriva dal MONO (RISULTATI §6)
+1;FIRE (cavo);JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical;J2;fili verso la levetta FIRE ON-OFF-(ON) sul pannello, i due contatti in parallelo (dec. 201)
+1;uscita (cavo);JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical;J3;NOTA: filo verso il jack mono sul pannello dietro (dec. 187)
+1;accensione (cavo);JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical;J4;fili verso la levetta ON/OFF sul pannello davanti, a sinistra dopo il nome (dec. 199)
 1;2N3904;TO-92_Inline_Wide;Q1;inseguitore del LED sull'uscita dell'integratore
 1;2N3904;TO-92_Inline_Wide;Q2;chiude il catodo del LED solo a FIRE premuto
 1;47;R_1206_3216Metric;R1;47 ohm + 100 uF: picchi del clock fuori dal ramo dei 9 V
@@ -51,16 +54,16 @@ quantita;valore;impronta;riferimenti;nota
 1;1M;R_0805_2012Metric;R8;U1D autopolarizzato: amplifica il colpo fino ai rail
 5;100k;R_0805_2012Metric;R9 R10 R23 R25 R28;
 1;10k;Potentiometer_Bourns_3266W_Vertical;RV1;NOTA: polarizzazione dell'ingresso del BBD 1, da tarare sul pezzo
-1;10k B;Potentiometer_Alpha_RD901F-20_Single_Horizontal;RV10;guadagno del giro fino a 1,1; manopola RIPETIZIONI, x 324 mm sul pannello
-1;10k A;Potentiometer_Alpha_RD901F-20_Single_Horizontal;RV11;eco al quadrato del modello; manopola LIVELLO ECO, x 358 mm sul pannello
+1;10k B;Potentiometer_Alpha_RD901F-20_Single_Horizontal;RV10;guadagno del giro fino a 1,1; manopola RIPETIZIONI, x 324 mm sul pannello; Retroamplis POT-A9F15PB10K-0748
+1;10k A;Potentiometer_Alpha_RD901F-20_Single_Horizontal;RV11;eco al quadrato del modello; manopola LIVELLO ECO, x 358 mm sul pannello; Retroamplis POT-A9F15PA10K-0740
 1;10k;Potentiometer_Bourns_3266W_Vertical;RV2;cancellazione del clock, BBD 1 (schema d'applicazione BL3102)
 1;10k;Potentiometer_Bourns_3266W_Vertical;RV3;fondo scala di TEMPO (reostato)
-1;500k;Potentiometer_Bourns_3224W_Vertical;RV4;SMD 4 mm (3224W, 11 giri): col 3266 il blocco cresceva e l'eco perdeva il posto. Taratura del giro: SUM -> POST = 0 dB (~280k in tutto); 100k-600k copre da -6,6 a +9 dB di guadagno d'inserzione dei due V3205D (datasheet: +-4 dB per chip; RISULTATI-scheda §2)
-1;100k C;Potentiometer_Alpha_RD901F-20_Single_Horizontal;RV5;reostato fra pin 3 e cursore: R scende in modo esponenziale, ottave uguali e nota che sale in senso orario (dec. 194); logaritmico inverso (C): un A coi capi scambiati NON fa la stessa curva; manopola ALTEZZA, x 92 mm sul pannello
-1;500k B;Potentiometer_Alpha_RD901F-20_Single_Horizontal;RV6;reostato fra cursore e pin 3: R scende in senso orario, colpi più fitti (modello lineare); manopola VELOCITÀ, x 126 mm sul pannello
-1;10k B;Potentiometer_Alpha_RD901F-20_Single_Horizontal;RV7;fra VDD/2 e la rampa (dec. 190); manopola PROFONDITÀ, x 168 mm sul pannello
-1;10k A;Potentiometer_Alpha_RD901F-20_Single_Horizontal;RV8;legge quadratica del modello; manopola VOLUME, x 202 mm sul pannello
-1;250k B;Potentiometer_Alpha_RD901F-20_Single_Horizontal;RV9;reostato fra pin 1 e cursore: ritardo che cresce in senso orario (dec. 193, lineare); manopola TEMPO, x 290 mm sul pannello
+1;500k;Potentiometer_Bourns_3224W_Vertical;RV4;SMD 4 mm (3224W, 11 giri): col 3266 il blocco cresceva e l'eco perdeva il posto. Taratura del giro: SUM -> POST = 0 dB (~280k in tutto); 100k-600k copre da -6,6 a +9 dB di guadagno d'inserzione del V3205D (datasheet: +-4 dB; RISULTATI-scheda §2)
+1;100k C;Potentiometer_Alpha_RD901F-20_Single_Horizontal;RV5;reostato fra pin 3 e cursore: R scende in modo esponenziale, ottave uguali e nota che sale in senso orario (dec. 194); logaritmico inverso (C): un A coi capi scambiati NON fa la stessa curva; manopola ALTEZZA, x 92 mm sul pannello; Retroamplis POT-A9F15PC100K-0832
+1;500k B;Potentiometer_Alpha_RD901F-20_Single_Horizontal;RV6;reostato fra cursore e pin 3: R scende in senso orario, colpi più fitti (modello lineare); manopola VELOCITÀ, x 126 mm sul pannello; Retroamplis POT-A9F15PB500K-0753
+1;10k B;Potentiometer_Alpha_RD901F-20_Single_Horizontal;RV7;fra VDD/2 e la rampa (dec. 190); manopola PROFONDITÀ, x 168 mm sul pannello; Retroamplis POT-A9F15PB10K-0748
+1;10k A;Potentiometer_Alpha_RD901F-20_Single_Horizontal;RV8;legge quadratica del modello; manopola VOLUME, x 202 mm sul pannello; Retroamplis POT-A9F15PA10K-0740
+1;250k B;Potentiometer_Alpha_RD901F-20_Single_Horizontal;RV9;reostato fra pin 1 e cursore: ritardo che cresce in senso orario (dec. 193, lineare); manopola TEMPO, x 290 mm sul pannello; Retroamplis POT-A9F15PB250K-0752
 1;CD4069UBM;SOIC-14_3.9x8.7mm_P1.27mm;U1;U1A + U1B trigger di Schmitt, U1C integratore di Miller; U1D sente FIRE per il LED (dec. 200); U1E-F ingressi a massa
 1;78L09;TO-92_Inline_Wide;U10;9 V per CMOS e op-amp (61 mW)
 1;78L05;TO-92_Inline_Wide;U11;5 V per BBD e clock (0,15 W)

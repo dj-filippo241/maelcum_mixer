@@ -1,0 +1,57 @@
+* FLETCHER, LED dell'LFO solo a FIRE premuto (dec. 200), scheda v0.3 (2026-12-23); CD4069UB = MOS livello 1
+* FIRE acceso fra 0,4 e 0,8 s; periodo del colpo 15,6 ms (64 Hz) e 62,5 ms (16 Hz)
+.param per=15.6m
+.step param per list 15.6m 62.5m
+.param kk=0.63m rvel=1
+Vdd vdd 0 9
+.subckt inv a y vdd vss
+Mn y a vss vss N L=1u W=1u
+Mp y a vdd vdd P L=1u W=1u
+Cy y 0 20p
+.ends
+.model N NMOS(Vto=1.5 Kp={kk} Lambda=0.02)
+.model P PMOS(Vto=-1.5 Kp={kk} Lambda=0.02)
+X1 schin scha vdd 0 inv
+X2 scha sch vdd 0 inv
+X3 intin ramp vdd 0 inv
+R4 ramp schin 10k
+R5 sch schin 22k
+C10 ramp intin 1u
+R6 sch vela 33k
+RV6 vela intin {rvel}
+D2 intin sch DA
+.model DA D(Is=2.52n Rs=0.568 N=1.752 Cjo=4p)
+Q1 vdd ramp lede QA
+.model QA NPN(Is=6.7f Bf=200 Vaf=74)
+R7 lede leda 10k
+D3 leda ledk DL
+.model DL D(Is=1e-18 N=2 Rs=5)
+* il colpo: quadra da 0,78 V
+Vf src 0 PULSE(3.72 5.28 0 1u 1u {per/2} {per})
+Sf src fireout ctl 0 SW
+Rvm fireout vmid 9.1k
+Vm vmid 0 4.5
+Vc ctl 0 PWL(0 0 0.4 0 0.4001 1 0.8 1 0.8001 0)
+.model SW SW(Ron=1 Roff=1G Vt=.5)
+C11 fireout ldin 100n
+R8 ldin ldout 1Meg
+X4 ldin ldout vdd 0 inv
+Cx ldout lx 1u
+D4 lx lden DA
+D9 0 lx DA
+C12 lden 0 470n
+R9 lden 0 100k
+R10 lden ldb 100k
+Q2 ledk ldb 0 QA
+.tran 0 1.4 0 20u uic
+
+.meas tran rmax MAX V(ramp) FROM .2 TO 1.4
+.meas tran rmin MIN V(ramp) FROM .2 TO 1.4
+.meas tran t1 WHEN V(sch)=4.5 FALL=3
+.meas tran t2 WHEN V(sch)=4.5 FALL=4
+.meas tran ILEDfuori MAX I(D3) FROM 1.1 TO 1.4
+.meas tran ILEDdentro MAX I(D3) FROM .5 TO .8
+.meas tran LDENfuori AVG V(lden) FROM 1.2 TO 1.4
+.meas tran LDOUTfuori AVG V(ldout) FROM 1.2 TO 1.4
+.meas tran LDENdentro AVG V(lden) FROM .6 TO .8
+.end
