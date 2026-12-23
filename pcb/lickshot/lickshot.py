@@ -124,6 +124,9 @@ class LickDesign(pcbgen.DesignRiprova):
             t.SetTextSize(pcbnew.VECTOR2I(pcbnew.FromMM(h), pcbnew.FromMM(h)))
             t.SetTextThickness(pcbnew.FromMM(h * 0.15))
             b.Add(t)
+        for fp in b.GetFootprints():        # la scritta dice già la sigla dei connettori
+            if any(s[0].split()[0] == fp.GetReference() for s in self.scritte):
+                fp.Reference().SetVisible(False)
         b.Save(path)
         return path
 
@@ -349,9 +352,9 @@ for k, (x, y) in enumerate(((4, 71), (276, 71), (4, 4), (276, 45)), 1):
 
 d.scritte = [
     ("FLETCHER v0.3", 140, 6, 2.0),
-    ("J1 DC 12V", 265.75, 12.5, 1.2), ("+", 258, 6, 1.5), ("-", 273.7, 6, 1.5),
-    ("J3 OUT", 242.5, 12.5, 1.2), ("S", 236, 6, 1.2), ("G", 249, 6, 1.2),
-    ("J4 POWER SW", 8, 47.5, 1.0),
+    ("J1 DC 12V", 262, 12.5, 1.2), ("+", 254, 6, 1.5), ("-", 270, 6, 1.5),
+    ("J3 OUT", 240, 12.5, 1.2), ("S", 233.5, 6, 1.2), ("G", 246.5, 6, 1.2),
+    ("J4 POWER SW", 7, 44.5, 1.0),
     ("J2 FIRE", COM["FIRE"]["x"] - X0, 59, 1.0),
 ]
 
@@ -364,7 +367,7 @@ d.audio_rules = {
 # ---------------------------------------------------------------- pezzi fuori dalla scheda
 # bom.csv elenca solo i pezzi saldati: questi servono per finire la macchina (2026-12-23)
 FUORI = [
-    (1, "zoccolo DIP-14, file a 7,62 mm", "U20 (V3205SD)", "Musikding scrive «16 Pin»: misurare 15,24 mm fra i piedini 1 e 4 prima di saldare"),
+    (1, "zoccolo DIP-14, file a 7,62 mm", "U20 (V3205SD)", "Musikding scrive «16 Pin»: misurare 15,24 mm fra i piedini 1 e 4 prima di ordinare la scheda"),
     (1, "zoccolo DIP-8", "U22 (V3102D / MN3102)", ""),
     (1, "V3205SD di scorta", "U20", ""),
     (1, "V3102D / MN3102 / BL3102 di scorta", "U22", "esaurito da Musikding il 2026-12-23: trovare il clock prima di pagare il V3205SD; mai un MN3101"),
@@ -385,8 +388,8 @@ FUORI = [
 def bom_fuori():
     with open(os.path.join(HERE, "bom-fuori-scheda.csv"), "w") as f:
         f.write("quantita;pezzo;dove;nota\n")
-        for r in FUORI:
-            f.write("%d;%s;%s;%s\n" % r)
+        for r in FUORI:      # la nota non porta «;», che separa le colonne
+            f.write("%d;%s;%s;%s\n" % (r[0], r[1], r[2], r[3].replace(";", ",")))
 
 
 if __name__ == "__main__":

@@ -13,9 +13,9 @@
   "tentativi": 1
  },
  "drc": {
-  "violations/warning/silk_edge_clearance": 5,
-  "violations/warning/silk_overlap": 6,
-  "violations/warning/silk_over_copper": 5,
+  "violations/warning/silk_edge_clearance": 4,
+  "violations/warning/silk_overlap": 3,
+  "violations/warning/silk_over_copper": 4,
   "atteso/warning/net_conflict": 11
  },
  "controllo_audio": {
@@ -33,13 +33,13 @@
     {
      "regola": "A2",
      "oggetto": "SATD",
-     "misura": 35.55,
+     "misura": 35.45,
      "soglia": 25.0,
      "nota": "lunghezza di pista (mm)"
     },
     {
      "regola": "A2",
-     "oggetto": "SATD",
+     "oggetto": "SATN",
      "misura": 2,
      "soglia": 1,
      "nota": "numero di via"
@@ -48,17 +48,17 @@
    "A3": [
     {
      "regola": "A3",
-     "oggetto": "C20.2 (BBD1IN)",
-     "misura": 6.88,
-     "soglia": 6.0,
-     "nota": "dal pin U20.13, pista 8.0 mm"
-    },
-    {
-     "regola": "A3",
      "oggetto": "R23.2 (BBD1IN)",
      "misura": 6.32,
      "soglia": 6.0,
-     "nota": "dal pin U20.13, pista 7.8 mm"
+     "nota": "dal pin U20.13, pista 10.4 mm"
+    },
+    {
+     "regola": "A3",
+     "oggetto": "C20.2 (BBD1IN)",
+     "misura": 6.88,
+     "soglia": 6.0,
+     "nota": "dal pin U20.13, pista 6.9 mm"
     },
     {
      "regola": "A3",
@@ -72,21 +72,21 @@
      "oggetto": "R31.1 (MXN)",
      "misura": 9.95,
      "soglia": 6.0,
-     "nota": "dal pin U6.6, pista 12.4 mm"
-    },
-    {
-     "regola": "A3",
-     "oggetto": "R37.1 (SATN)",
-     "misura": 9.61,
-     "soglia": 6.0,
-     "nota": "dal pin U7.6, pista 10.1 mm"
+     "nota": "dal pin U6.6, pista 11.7 mm"
     },
     {
      "regola": "A3",
      "oggetto": "R38.1 (SATN)",
      "misura": 10.5,
      "soglia": 6.0,
-     "nota": "dal pin U7.6, pista 11.9 mm"
+     "nota": "dal pin U7.6, pista 12.6 mm"
+    },
+    {
+     "regola": "A3",
+     "oggetto": "R37.1 (SATN)",
+     "misura": 9.61,
+     "soglia": 6.0,
+     "nota": "dal pin U7.6, pista 23.7 mm"
     },
     {
      "regola": "A3",
@@ -118,12 +118,12 @@
     "U22.1 (+5V) -> C24"
    ],
    "A2_lunghezza_max_mm": [
-    35.55,
+    35.45,
     "SATD"
    ],
    "A2_via_max": [
     2,
-    "SATD"
+    "SATN"
    ],
    "A3_distanza_max_mm": [
     14.77,
@@ -181,10 +181,5 @@
  ],
  "esito": "PASSA",
  "errori": [],
- "peggiorato": [
-  "drc violations/warning/silk_edge_clearance: 4 -> 5",
-  "drc violations/warning/silk_overlap: 3 -> 6",
-  "drc violations/warning/silk_over_copper: 4 -> 5",
-  "controllo audio A2: 1 -> 2"
- ]
+ "peggiorato": []
 }

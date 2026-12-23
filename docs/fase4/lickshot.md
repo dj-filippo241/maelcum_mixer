@@ -87,8 +87,10 @@ dall'integratore), U1C integratore di Miller con C1 1 µF film; corrente
 da R6 33k (dec. 195; Nold: 22k) + VELOCITÀ 500k. Diodo D3 1N4148 fisso in parallelo alla
 resistenza di carica: risalita veloce, discesa lenta, il tono cade a
 ogni colpo. Soglie a 6/22 e 16/22 di VDD. LED: inseguitore 2N3904
-sull'uscita dell'integratore, LED e 10k. Le porte libere del CD4069UB
-(U1D-F) hanno l'ingresso a massa.
+sull'uscita dell'integratore, LED e 10k. U1D sente il colpo dopo
+FIRE e, con 1 µF in serie, un rivelatore di picco e un 2N3904 sul catodo, accende il LED solo a FIRE
+premuto (dec. 200; 1 µF e diodo verso massa aggiunti il 2026-12-23: senza, il LED restava acceso,
+`sim/lickshot/led-fire.cir`). Le porte libere (U1E-F) hanno l'ingresso a massa.
 
 ### 3.3 PROFONDITÀ (dec. 190) [PROVVISORIO]
 
@@ -226,7 +228,7 @@ clock dei due BBD, fondo scala di TEMPO).
    mix, alimentazione~~ (v0.3). Resta: IDD del V3205D dal datasheet.
 5. ~~Scheda~~: `pcb/lickshot/lickshot.py` a PASSA (2026-11-18): una
    scheda orizzontale 280 x 95 mm (80 fino al 2026-11-18) coi pot Alpha RD901F-20 a 90 gradi alle x
-   della dec. 201 (v0.2, 2026-12-18); FIRE, jack e DC coi fili. Scelte da confermare in
+   della dec. 201 (v0.2, 2026-12-18; v0.3, 2026-12-23: LED, condensatore su VGG, connettori); FIRE, jack e DC coi fili. Scelte da confermare in
    `pcb/lickshot/NOTE.md` (scheda orizzontale, pot C di ALTEZZA,
    saturazione con un op-amp in meno, valori attorno ai BBD).
 6. ~~Stadi veri della scheda~~ (2026-11-18, `sim/lickshot/RISULTATI-scheda.md`):
