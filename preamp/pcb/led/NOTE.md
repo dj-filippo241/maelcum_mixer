@@ -11,3 +11,7 @@ I LED stanno sul frontale e arrivano coi fili (J4, J5): la posizione la decide F
   dell'uscita (+23 dBu coi ±17 V): l'ultimo LED non si sarebbe mai acceso. Ora avvisa 2 dB prima. Il chip LM3915 è preso ideale.
 - LED bicolori ad anodo comune. L'alimentazione dei LED è un LM317 in contenitore SMD a 5 V.
 - Condensatori dei chip a 6-13 mm (consigliati 3): solo luci, accettato.
+
+## 2026-12-23
+
+Serigrafia: nome della scheda e nome di ogni filo, aggiunti con `../solo_scritte.py`. Pezzi e piste non cambiano. DRC rifatto: 0 errori.

@@ -32,3 +32,14 @@ Prove: `../simula_io_led.py`.
 D90-D93, quattro S1M dai due fili d'uscita alle alimentazioni, come nella fig. 8 del THAT 1606/1646: se l'uscita finisce in un ingresso
 microfonico coi 48 V, la scarica va ai condensatori di alimentazione e non all'op-amp. Simulata in uso normale: guadagni uguali e nessuna
 distorsione aggiunta a +20 dBu. La scarica dei 48 V non è simulata. Rifatta: PASSA.
+
+## Correzioni del 2026-12-23, dopo la revisione indipendente
+
+- **10 pF C0G** (sigle da C101) fra ingresso invertente e uscita: CM, HM, DM. La capacità d'ingresso dell'op-amp toglieva margine di stabilità.
+  Margine di fase, modello `../stabilita.py` (op-amp lineare con 8 pF d'ingresso e 4 pF di pista): DM da 22 a 78 gradi, CM da 9 a 73, HM da 24 a 78. Al banco: onda quadra e oscilloscopio.
+  Sul differenziale lo stesso 10 pF sta anche fra DP e massa, per non perdere reiezione.
+- **Filtro d'ingresso più deciso**: PH-PC da 220 pF a 1 nF, VM-VB da 100 a 150 pF. I tagli campionano a 250 kHz e questa scheda è l'unico
+  filtro prima di loro. Numeri in `../stabilita.md`.
+- U2 spostato di 4 mm a destra per far posto ai condensatori.
+- Serigrafia: nome della scheda e nome di ogni filo accanto ai connettori.
+- **Da decidere (Filippo)**: R26 da 1M a 3,3M porta il silenzio all'accensione da 1,5 a circa 5 s [calcolo della revisione]. Non applicato.

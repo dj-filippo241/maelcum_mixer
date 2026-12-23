@@ -33,12 +33,14 @@ R("INC", "F1", "9.53k"); R("F1", "AGND", "9.53k", note="pad -6 dB"); d.R("IN", "
 R("FB", "F3", "1.33k"); R("F3", "F4", "1.33k"); c0g("F3", "E5", "3.9n"); c0g("F4", "AGND", "1n")
 R("E5", "DS1N", "2k2"); R("DBG", "DS1N", "2k2"); R("DS1N", "DY1", "2k2")
 R("DWG", "AGND", "3.65k", note="carico del cursore: meta' corsa 30 %")
+d.stab(("DS1N", "DY1"))
 opa4(d, "U1", ("F1", "FB", "FB"), ("F4", "E5", "E5"), ("AGND", "DS1N", "DY1"), ("DWG", "DBG", "DBG"))
 d.block = "GROWL: bassi sotto 250 Hz, medi fino a 2,5 kHz"
 for t, a, z in (("GA", "E5", "GLP1"), ("GB", "GLP1", "GLOW")):
     R(a, t + "1", "9k31"); R(t + "1", t + "2", "9k31"); film(t + "1", z, "100n"); film(t + "2", "AGND", "47n")
 R("E5", "GRP", "10k"); R("GRP", "AGND", "10k"); R("GLOW", "GRN", "10k"); R("GRN", "GREST", "10k")
 R("GREST", "GMC", "9k31"); c0g("GMC", "AGND", "6.8n")
+d.stab(("GRN", "GREST"))
 opa4(d, "U2", ("GA2", "GLP1", "GLP1"), ("GB2", "GLOW", "GLOW"), ("GRP", "GRN", "GREST"), ("GMC", "GMID", "GMID"))
 d.block = "GROWL: saturatori e miscela"
 d.Rf("GLB", "AGND", "1.1k 1%", 85, 31, 90); R("GLW", "AGND", "3.65k", note="spinta dei bassi: da circa 0 a +20 dB"); R("GLD", "GLGN", "1k"); R("GLGN", "GLOUT", "47k")
@@ -49,6 +51,7 @@ dd("GMGN", "GMA1", 74, 83); dd("GMA1", "GMA2", 26, 88); dd("GMA2", "GMA3", 38, 8
 dd("GMOUT", "GMB1", 50, 88); dd("GMB1", "GMB2", 62, 88); dd("GMB2", "GMB3", 74, 88); R("GMB3", "GMGN", "4k7")
 np("GLOUT", "GLAC", "22u"); R("GLAC", "GDN", "11k1"); np("GMOUT", "GMAC", "10u"); R("GMAC", "GDN", "14k", note="pari livello a piccolo segnale con la spinta a +3 dB")
 R("GLOW", "GDN", "10k"); R("GMID", "GDN", "10k"); R("GDN", "DDG", "10k")
+d.stab(("GLGN", "GLOUT"), ("GMGN", "GMOUT"), ("GDN", "DDG"))
 opa4(d, "U3", ("AGND", "GLGN", "GLOUT"), ("GLW", "GLD", "GLD"), ("AGND", "GMGN", "GMOUT"), ("AGND", "GDN", "DDG"))
 d.block = "USCITA"; d.Rf("DY1", "OUT", "22", 17, 70, 90)
 d.block = "PUNTI DI MISURA"; d.misure(("E5", "GLOW", "GMID", "DY1", "AGND"))

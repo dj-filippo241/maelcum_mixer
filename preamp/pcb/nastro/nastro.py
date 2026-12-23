@@ -9,7 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, os.path
 from comune import *
 CF = "Capacitor_SMD:C_1812_4532Metric"
 d = Scheda("nastro", HERE, "PREAMP NASTRO: tape-style saturator, output make-up", board=(100, 100), rev="0.1-bozza")
-d.posti = {"U4": (49, 23), "U5": (40, 47), "U6": (33, 76), "U7": (69, 76)}
+d.posti = {"U4": (49, 23), "U5": (40, 47), "U6": (33, 76), "U7": (72, 76)}
 def R(a, b, v, **k): d.R(a, b, v + (P01 if "%" not in v else ""), **k)
 def film(a, b, v, **k): d.C(a, b, v + " film", CF, **k)
 def c0g(a, b, v, **k): d.C(a, b, v + " 1% C0G", C12, **k)
@@ -18,7 +18,7 @@ def np(a, b, v, **k): d.C(a, b, v + " 25V bipolare", CP6, **k)
 d.block = "CONNETTORI"
 d.xh("J1", ["+18V", "AGND", "AGND", "AGND", "-18V"], "alimentazione +-18", (8, 26, 90))
 d.xh("J2", ["DY1", "AGND", "AGND"], "dalla GROWL", (8, 45, 90)); d.xh("J6", ["OUT", "AGND", "MET", "AGND"], "uscita e meter", (8, 70, 90))
-d.xh("J4", ["DTP", "DWT", "AGND", "LSP", "LSN"], "NASTRO 10k+10k lin", (93, 45, 270))
+d.xh("J4", ["DTP", "DWT", "AGND", "LSP", "LSN", None], "NASTRO 10k+10k lin, 6 libero", (93, 45, 270))
 d.fori()
 d.block = "ALIMENTAZIONE"
 d.fisso("C", "Device:C_Polarized", "47u 35V", CP6, "+18V", "AGND", 18, 6); d.fisso("C", "Device:C_Polarized", "47u 35V", CP6, "AGND", "-18V", 27, 6)
@@ -32,15 +32,18 @@ d.block = "NASTRO: spinta, JFET, ritorno, differenza"
 R("NU4", "NUS", "20k"); R("NUS", "NE5C", "10k"); c0g("NE5C", "AGND", "5.1n")
 R("LSN", "AGND", "1k"); R("LSP", "LSN", "4.32k", note="reostato 10k in parallelo: 0-3,0k, fino a +12 dB")
 d.R("LSP", "LGATE", "10k")
-d.part("Q", "Transistor_FET:MMBFJ113", "MMBFJ310", "Package_TO_SOT_SMD:SOT-23", {"D": "LDRAIN", "G": "LGATE", "S": "LJS1"}, ref="Q1", place=(76, 43, 0), note="1 D, 2 S, 3 G")
+d.part("Q", "Transistor_FET:MMBFJ113", "MMBFJ310LT1G", "Package_TO_SOT_SMD:SOT-23", {"D": "LDRAIN", "G": "LGATE", "S": "LJS1"}, ref="Q1", place=(76, 43, 0), note="1 D, 2 S, 3 G")
+d.part("D", "Device:D_Zener", "BZT52C5V1", "Diode_SMD:D_SOD-123", {1: "LGZ", 2: "LGATE"}, ref="D101", place=(83, 41, 0), note="gate mai sotto circa -5,7 V: MMBFJ310 regge 25 V fra gate e drain. Sotto -4 V il JFET e' gia' spento")
+d.part("D", "Diode:1N4148W", "1N4148W", "Diode_SMD:D_SOD-123", {"A": "AGND", "K": "LGZ"}, ref="D102", place=(83, 45, 0), note="blocca il verso positivo")
 d.Rf("+18V", "LDRAIN", "1k5 1%", 76, 38); d.Rf("LJS1", "LJS2", "150 1%", 76, 48); d.Rf("LJS2", "AGND", "910 1%", 70, 49, 90)
 d.fisso("C", "Device:C_Polarized", "2200u 10V", "Capacitor_THT:CP_Radial_D10.0mm_P5.00mm", "LJS2", "AGND", 75, 57)
-d.fisso("C", "Device:C_Polarized", "10u 25V", "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm", "LDRAIN", "LTAC", 69, 41, 90)
+d.fisso("C", "Device:C_Polarized", "1u 50V", "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm", "LDRAIN", "LTAC", 69, 41, 90, note="1u, non 10u: a 10u l'uscita parte spostata di volt all'accensione e a ogni colpo; taglio a 3,3 Hz")
 d.part("RV", "Device:R_Potentiometer_Trim", "20k", TRIM, {1: "LTAC", 2: "LTR", 3: "LTR"}, ref="RV1", place=(66, 34, 0), note="LIVELLO DEL NASTRO: i JFET sono tutti diversi; parte da 12,2k")
 R("LTR", "LTN", "36k5"); R("LTN", "NWN", "9k53")
 R("NWN", "ND1", "4k87"); R("ND1", "ND1C", "10k"); c0g("ND1C", "AGND", "1.8n")
 R("NW2", "ND2N", "20k"); R("ND2N", "ND2C", "10k"); c0g("ND2C", "AGND", "5.1n")
 R("NW", "NXP", "10k"); R("NXP", "AGND", "4k99"); R("DY1", "NXN", "10k"); R("NXN", "DSEL", "10k")
+d.stab(("LTN", "NWN"), ("ND2N", "NW2"), ("NXN", "DSEL"))
 opa4(d, "U5", ("NUS", "LSN", "LSP"), ("AGND", "LTN", "NWN"), ("ND1", "ND2N", "NW2"), ("NXP", "NXN", "DSEL"))
 d.block = "NASTRO: de-enfasi e miscela"
 prev = "NW2"
@@ -51,6 +54,7 @@ d.block = "SOMMA, +6 dB, servo"
 R("DY1", "DS2N", "2k2"); R("DBT", "DS2N", "2k2"); R("DS2N", "DY2", "2k2")
 R("DY2", "NMU", "10k"); R("NMU", "VOUT", "20k"); d.R("DY2", "MET", "1k")
 d.R("VOUT", "SVI", "1M"); film("SVI", "SVO", "100n"); d.R("SVO", "MUP", "100k"); d.R("MUP", "AGND", "1k"); d.R("VOUT", "OUT", "22")
+d.stab(("DS2N", "DY2"), ("NMU", "VOUT"))
 opa4(d, "U7", ("AGND", "DS2N", "DY2"), ("MUP", "NMU", "VOUT"), ("AGND", "SVI", "SVO"), ("AGND", "SPARE", "SPARE"))
 d.block = "PUNTI DI MISURA"; d.misure(("LSP", "NWN", "NW", "VOUT", "AGND"))
 d.audio_rules = {"sensibili": r"^(DS2N|LTN|NXN|NMU|SVI|LGATE)$", "cavo": r"^(DWT|LSN)$", "rumorose": r"^NESSUNA$", "regolatori": []}

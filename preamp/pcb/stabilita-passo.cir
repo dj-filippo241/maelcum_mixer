@@ -1,0 +1,31 @@
+* passo su un invertente: capacita' d'ingresso OPA1654 (6p+2p) + pista 4p; Rg/Rf come GMGN/LTN, 10k/10k, 10k/20k
+.subckt OPS n o
+Cn n 0 12p
+G1 0 a 0 n 1m
+Ra a 0 1g
+Ca a 0 {1m/(2*pi*18meg)}
+G2 0 c a 0 1m
+R2 c 0 1k
+C2 c 0 {1/(2*pi*40meg*1k)}
+E2 o 0 c 0 1
+.ends
+.step param cf list 0.001p 10p
+V1 in 0 PULSE(0 .1 1u 1n 1n 1 2)
+Ra1 in n1 10k
+Rf1 n1 o1 10k
+Cf1 n1 o1 {cf}
+X1 n1 o1 OPS
+Ra2 in n2 10k
+Rf2 n2 o2 20k
+Cf2 n2 o2 {cf}
+X2 n2 o2 OPS
+Ra3 in n3 48.7k
+Rf3 n3 o3 9.53k
+Cf3 n3 o3 {cf}
+X3 n3 o3 OPS
+.tran 0 8u 0 1n
+.meas tran s1 PARAM 0
+.meas tran k1 MIN V(o1)
+.meas tran k2 MIN V(o2)
+.meas tran k3 MIN V(o3)
+.end

@@ -67,3 +67,10 @@ ceramici. C5 e C6 spostati di 0,6 mm per fargli posto; le sigle degli altri pezz
 
 C91, lo stesso elettrolitico fra +4V5 e massa (sì di Filippo, 2026-12-20): smorza il LM317L coi ceramici. In uscita ci sono ora 20 uF:
 sopra 10 uF onsemi consiglia un diodo da uscita a ingresso, per un ingresso messo in corto. Non c'è: a 4,5 V l'energia è poca [valutazione mia].
+
+## Correzioni del 2026-12-23, dopo la revisione indipendente
+
+- **10 pF C0G** (sigle da C101) fra ingresso invertente e uscita: NS. La capacità d'ingresso dell'op-amp toglieva margine di stabilità.
+  Margine di fase, modello `../stabilita.py` (op-amp lineare con 8 pF d'ingresso e 4 pF di pista): NS da 5 a 67 gradi (15 pF per lato dell'interruttore compresi). Al banco: onda quadra e oscilloscopio.
+- U9 è **LM337LM/NOPB** (TI): il codice onsemi di prima non risulta in vendita. Stesso contenitore, stessi piedini (revisione del 23/12).
+- Serigrafia: nome della scheda e nome di ogni filo accanto ai connettori.

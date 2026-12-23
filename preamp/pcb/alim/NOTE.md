@@ -31,3 +31,10 @@ Simulazione (`sim-alim.cir`) con 0,55 A per ramo, spina da 18 V con 13 % di cadu
 - Si unisce ad AGND in un punto solo, dopo i condensatori: R90 e R91, 0 ohm in parallelo. **Vanno montati tutti e due**: senza, le schede
   restano senza massa di riferimento. Prima i picchi passavano nello stesso piano che va alle sette uscite.
 - Nessuno dei due poli della presa 18 V~ tocca il telaio. Rifatta: PASSA. Il ronzio si misura solo al banco.
+
+## 2026-12-23
+
+Serigrafia: nome della scheda e nome di ogni filo, aggiunti con `../solo_scritte.py`. Pezzi e piste non cambiano. DRC rifatto: 0 errori.
+
+**Regolatori**: il dorso di U1 e U2 sta circa 7 mm dal fianco del telaio. Serve una staffa di alluminio, da disegnare col telaio in mano; isolante anche sulla vite.
+Portafusibile: servono **due** clip Littelfuse 111.

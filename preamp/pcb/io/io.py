@@ -10,7 +10,7 @@ import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, os.path.join(HERE, "..")]
 from comune import *
 d = Scheda("io", HERE, "PREAMP IO: balanced in and out, input level, mute relay", board=(100, 100), rev="0.1-bozza")
-d.posti = {"U1": (49, 27), "U2": (49, 54), "U3": (60, 78)}
+d.posti = {"U1": (49, 27), "U2": (53, 54), "U3": (60, 78)}
 def R(a, b, v, **k): d.R(a, b, v + P01, **k)
 f = d.fisso; CP = "Device:C_Polarized"
 d.block = "CONNETTORI"
@@ -27,13 +27,15 @@ for t, y in (("H", 18), ("C", 28)):
     f("C", CP, "22u 25V bipolare", CP6, "A" + t, "B" + t, 25, y)
     d.Rf("B" + t, "P" + t, "470 0.1%", 17, 36 if t == "H" else 40); d.Rf("B" + t, "AGND", "100k 0.1%", 25, 36 if t == "H" else 40)
     for a, k, x in (("P" + t, "+18V", 33), ("-18V", "P" + t, 33)): d.part("D", "Diode:1N4148W", "1N4148W", "Diode_SMD:D_SOD-123", {"A": a, "K": k}, place=(33, (12 if t == "H" else 36) + (0 if a[0] == "P" else 3.5), 0))
-f("C", "Device:C", "220p C0G", C08, "PH", "PC", 25, 44)
+f("C", "Device:C", "1n C0G", C08, "PH", "PC", 25, 44, note="con VM-VB: -10 dB a 250 kHz, prima dei tagli che campionano")
 d.Rf("CHASSIS", "AGND", "10", 17, 44); f("C", "Device:C", "100n 50V X7R", C08, "CHASSIS", "AGND", 17, 48)
 R("QC", "DM", "10k"); R("DM", "VD", "10k"); R("QH", "DP", "10k"); R("DP", "AGND", "10k")
+d.stab(("DM", "VD"), ("DP", "AGND"))
 opa4(d, "U1", ("PH", "QH", "QH"), ("PC", "QC", "QC"), ("DP", "DM", "VD"), ("VW", "VX", "VX"), note="C differenziale, D cursore del volume")
 d.block = "VOLUME e USCITA BILANCIATA"
-R("VX", "VM", "5k1"); R("VM", "VB", "10.2k"); d.C("VM", "VB", "100p C0G"); d.R("VB", "SEND", "22"); d.R("VW", "VB", "1M", note="cursore staccato = muto")
+R("VX", "VM", "5k1"); R("VM", "VB", "10.2k"); d.C("VM", "VB", "150p C0G"); d.R("VB", "SEND", "22"); d.R("VW", "VB", "1M", note="cursore staccato = muto")
 R("RET", "CM", "20k"); R("CM", "OC", "10k"); R("OC", "HM", "10k"); R("HM", "OH", "10k"); d.R("RET", "AGND", "1M")
+d.stab(("CM", "OC"), ("HM", "OH"))
 d.Rf("OC", "ZC", "47 1%", 33, 66); d.Rf("OH", "ZH", "47 1%", 33, 70)
 opa4(d, "U2", ("AGND", "VM", "VB"), ("AGND", "CM", "OC"), ("AGND", "HM", "OH"), ("AGND", "SPARE", "SPARE"))
 d.part("K", "Relay:G6K-2", "G6K-2F DC12", "Relay_SMD:Relay_DPDT_Omron_G6K-2F", {1: "KP", 8: "KD", 3: "WH", 4: "ZH", 2: "AGND", 6: "WC", 5: "ZC", 7: "AGND"}, ref="K1", place=(24, 72, 0), note="a riposo l'uscita e' a massa; bobina da verificare sul datasheet: ~1,3 k")
