@@ -28,12 +28,14 @@ for c, P in copie:
         if f.startswith("MountingHole"): continue
         if f.startswith("JST_XH"): v = "JST XH %s vie, dritto + spina e contatti" % re.search(r"1x(\d+)", f)[1].lstrip("0")
         elif f.startswith("PinHeader"): v = "punto di misura, pin 2,54"
-        tot[(re.sub(r"(_3\.9x.*|_L?P[\d.]+mm.*|_\d{4}Metric)", "", f), norma(v))][c] += 1
+        if v in ("100n 1% C0G", "47n 1% C0G"): v = v.replace("1% C0G", "C0G 5%, uguali fra loro dentro ogni scheda: comprarne 25, gruppi col capacimetro")   # all'1 % non si trovano (datasheet.md)
+        if f.startswith("Fuseholder_Clip"): v = "clip Littelfuse 111 per fusibile 5x20, 2 per portafusibile"
+        tot[(re.sub(r"(_3\.9x.*|_L?P[\d.]+mm.*|_\d{4}Metric)", "", f), norma(v))][c] += 2 if f.startswith("Fuseholder_Clip") else 1
 F = [("Pannello", "pot lineare 10k singolo, GAIN con scatto al centro", 5), ("Pannello", "pot lineare 10k singolo (4 TAGLI, 5 POSITION, INGRESSO)", 10), ("Pannello", "pot log 1k singolo, WIDTH", 5),
      ("Pannello", "pot lineare 10k+10k doppio, GROWL e NASTRO", 2), ("Pannello", "levetta ON-OFF-(ON)", 5), ("Pannello", "LED bicolore rosso/verde 3 mm, anodo comune", 5),
      ("Pannello", "LED 3 mm, meter: 1 blu 4 verdi 2 gialli 1 ambra 1 rosso 1 viola", 10), ("Pannello", "manopola 24 mm", 12), ("Pannello", "manopola 15 mm", 10),
-     ("Retro", "XLR femmina da pannello", 1), ("Retro", "XLR maschio da pannello", 1), ("Retro", "presa per l'alimentatore 18 V~", 1), ("Retro", "alimentatore a spina 18 V~ 2 A", 1),
-     ("Interno", "fusibile T2,5A 5x20", 1), ("Interno", "kit isolante TO-220", 2)]
+     ("Retro", "XLR femmina da pannello", 1), ("Retro", "XLR maschio da pannello", 1), ("Retro", "presa per l'alimentatore 18 V~", 1), ("Retro", "alimentatore a spina 18 V~ 2 A", 1), ("Retro", "interruttore di accensione", 1),
+     ("Interno", "fusibile T2,5A 5x20", 1), ("Interno", "kit isolante TO-220", 2), ("Interno", "staffa di alluminio da ~7 mm fra i due regolatori e il fianco: DA DISEGNARE", 1)]
 with open(os.path.join(Q, "lista-spesa.csv"), "w", newline="") as h:
     w = csv.writer(h, delimiter=";"); w.writerow(["quantita", "valore", "formato", "dove"])
     for (f, v), c in sorted(tot.items()): w.writerow([sum(c.values()), v, f, ", ".join("%s x%d" % x if x[1] > 1 else x[0] for x in c.items())])
