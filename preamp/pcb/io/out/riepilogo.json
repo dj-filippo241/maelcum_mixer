@@ -1,6 +1,6 @@
 {
  "modulo": "io",
- "componenti": 83,
+ "componenti": 87,
  "reti": 43,
  "controllo_netlist": [],
  "erc": {
@@ -16,7 +16,7 @@
  },
  "drc": {
   "violations/warning/silk_edge_clearance": 2,
-  "violations/warning/silk_overlap": 8,
+  "violations/warning/silk_overlap": 11,
   "violations/warning/silk_over_copper": 7
  },
  "controllo_audio": {
@@ -40,8 +40,22 @@
    "A2": [
     {
      "regola": "A2",
+     "oggetto": "DM",
+     "misura": 26.65,
+     "soglia": 25.0,
+     "nota": "lunghezza di pista (mm)"
+    },
+    {
+     "regola": "A2",
+     "oggetto": "DP",
+     "misura": 25.54,
+     "soglia": 25.0,
+     "nota": "lunghezza di pista (mm)"
+    },
+    {
+     "regola": "A2",
      "oggetto": "HM",
-     "misura": 44.95,
+     "misura": 39.85,
      "soglia": 25.0,
      "nota": "lunghezza di pista (mm)"
     },
@@ -55,7 +69,7 @@
     {
      "regola": "A2",
      "oggetto": "VW",
-     "misura": 88.2,
+     "misura": 74.58,
      "soglia": 40.0,
      "nota": "lunghezza di pista (mm)"
     },
@@ -69,7 +83,7 @@
     {
      "regola": "A2",
      "oggetto": "VX",
-     "misura": 30.13,
+     "misura": 33.19,
      "soglia": 25.0,
      "nota": "lunghezza di pista (mm)"
     },
@@ -84,45 +98,66 @@
    "A3": [
     {
      "regola": "A3",
+     "oggetto": "R15.1 (CM)",
+     "misura": 10.2,
+     "soglia": 6.0,
+     "nota": "dal pin U2.6, pista 11.0 mm"
+    },
+    {
+     "regola": "A3",
+     "oggetto": "R7.1 (DM)",
+     "misura": 9.95,
+     "soglia": 6.0,
+     "nota": "dal pin U1.9, pista 10.7 mm"
+    },
+    {
+     "regola": "A3",
      "oggetto": "R6.2 (DM)",
      "misura": 9.53,
      "soglia": 6.0,
-     "nota": "dal pin U1.9, pista 12.1 mm"
+     "nota": "dal pin U1.9, pista 11.8 mm"
+    },
+    {
+     "regola": "A3",
+     "oggetto": "R9.1 (DP)",
+     "misura": 7.29,
+     "soglia": 6.0,
+     "nota": "dal pin U1.10, pista 11.0 mm"
     },
     {
      "regola": "A3",
      "oggetto": "R8.2 (DP)",
      "misura": 11.92,
      "soglia": 6.0,
-     "nota": "dal pin U1.10, pista 12.6 mm"
+     "nota": "dal pin U1.10, pista 12.9 mm"
     },
     {
      "regola": "A3",
      "oggetto": "R16.2 (HM)",
-     "misura": 16.64,
+     "misura": 20.02,
      "soglia": 6.0,
-     "nota": "dal pin U2.9, pista 39.6 mm"
+     "nota": "dal pin U2.9, pista 30.0 mm"
     },
     {
      "regola": "A3",
      "oggetto": "C11.1 (VM)",
      "misura": 10.03,
      "soglia": 6.0,
-     "nota": "dal pin U2.2, pista 11.9 mm"
+     "nota": "dal pin U2.2, pista 11.4 mm"
     },
     {
      "regola": "A3",
      "oggetto": "R13.1 (VW)",
-     "misura": 25.75,
+     "misura": 23.43,
      "soglia": 6.0,
-     "nota": "dal pin U1.12, pista 28.7 mm"
+     "nota": "dal pin U1.12, pista 31.7 mm"
     },
     {
      "regola": "A3",
      "oggetto": "R10.1 (VX)",
-     "misura": 24.85,
+     "misura": 23.73,
      "soglia": 6.0,
-     "nota": "dal pin U1.13, pista 28.8 mm"
+     "nota": "dal pin U1.13, pista 31.3 mm"
     }
    ],
    "A4": [],
@@ -146,7 +181,7 @@
     "U2.4 (+18V) -> C12"
    ],
    "A2_lunghezza_max_mm": [
-    88.2,
+    74.58,
     "VW"
    ],
    "A2_via_max": [
@@ -154,12 +189,12 @@
     "HM"
    ],
    "A3_distanza_max_mm": [
-    25.75,
-    "R13.1 -> U1.12 (VW)"
+    23.73,
+    "R10.1 -> U1.13 (VX)"
    ],
    "A4_cm_max_pf": [
-    0.0154,
-    "HM"
+    0.0,
+    ""
    ],
    "A5_distanza_min_mm": [
     99.0,
@@ -168,8 +203,8 @@
   },
   "conteggio": {
    "A1": 2,
-   "A2": 6,
-   "A3": 6,
+   "A2": 8,
+   "A3": 9,
    "A4": 0,
    "A5": 0
   }
@@ -179,17 +214,21 @@
   "disaccoppiamento: U1 con C9, C10",
   "disaccoppiamento: U2 con C12, C13",
   "disaccoppiamento: U3 con C18",
-  "grappolo: U1 con 4 passivi",
-  "grappolo: U2 con 10 passivi",
+  "grappolo: U1 con 6 passivi",
+  "grappolo: U2 con 12 passivi",
   "grappolo: U3 con 6 passivi",
-  "gruppo U1: x 42-60, y 19-34",
-  "gruppo U2: x 34-56, y 45-64",
+  "gruppo U1: x 42-64, y 19-34",
+  "gruppo U2: x 32-64, y 45-61",
   "gruppo U3: x 56-75, y 72-84",
-  "fanout di massa: 25 via, 0 senza posto libero",
+  "fanout di massa: 26 via, 0 senza posto libero",
   "piste fra pad gemelli: 0",
   "Freerouting (io, 4 tentativi al più): giro 1 (-mp 40): Freerouting chiuso, DRC 0 aperti, errori 0"
  ],
  "esito": "PASSA",
  "errori": [],
- "peggiorato": []
+ "peggiorato": [
+  "drc violations/warning/silk_overlap: 8 -> 11",
+  "controllo audio A2: 6 -> 8",
+  "controllo audio A3: 6 -> 9"
+ ]
 }

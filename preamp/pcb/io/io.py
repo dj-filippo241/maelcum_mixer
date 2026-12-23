@@ -10,7 +10,7 @@ import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, os.path.join(HERE, "..")]
 from comune import *
 d = Scheda("io", HERE, "PREAMP IO: balanced in and out, input level, mute relay", board=(100, 100), rev="0.1-bozza")
-d.posti = {"U1": (49, 27), "U2": (49, 54), "U3": (60, 78)}
+d.posti = {"U1": (49, 27), "U2": (53, 54), "U3": (60, 78)}
 def R(a, b, v, **k): d.R(a, b, v + P01, **k)
 f = d.fisso; CP = "Device:C_Polarized"
 d.block = "CONNETTORI"
