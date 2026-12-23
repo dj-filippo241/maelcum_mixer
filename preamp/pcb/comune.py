@@ -1,6 +1,6 @@
 """Pezzi comuni delle schede del PREAMP: posti scelti a mano, connettori, alimentazione, 4053, comparatore con manopola.
 La TAGLIO (gia' a PASSA) non lo usa: ha le stesse funzioni nel suo file."""
-import os, sys
+import os, re, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "pcb", "tools"))
 from pcbgen import DesignRiprova, boxsym
 from celle_vca import opa4, opa2, SOIC8, C12, TRIM, diode
@@ -18,6 +18,30 @@ HC4053 = boxsym("CD74HC4053", [
     ("16", "VCC", "power_in"), ("8", "GND", "power_in"), ("7", "VEE", "power_in")],
     fp="Package_SO:SOIC-16_3.9x9.9mm_P1.27mm", desc="Triplo SPDT. Pinout TI SCHS122O tabella 4-3 (2026-12-20)")
 
+def stab_vicini(clus):
+    """i 10 pF di stabilita' (C101 in su) prendono per primi il posto accanto all'ingresso dell'op-amp"""
+    return {u: sorted(v, key=lambda t: not re.match(r"C1\d\d$", t[0])) for u, v in clus.items()}
+NOMI = {"AGND": "0V", "PGND": "0V", "+18V": "+17", "-18V": "-17", "CHASSIS": "TEL", None: "vuoto"}
+def scritte(d, b):
+    """Serigrafia: nome della scheda in alto e il nome di ogni filo nella striscia fra connettore e bordo.
+    Le reti si chiamano ancora +-18V, la tensione vera e' 17 V: si scrive quella."""
+    import pcbnew
+    mm = pcbnew.FromMM; W, H = d.board; X0 = Y0 = 50.0
+    def testo(t, x, y, h, rot=0, largo=None):
+        q = pcbnew.PCB_TEXT(b); q.SetText(t); q.SetLayer(pcbnew.F_SilkS)
+        w = min(h, largo / max(len(t), 1) / 1.02) if largo else h
+        q.SetTextSize(pcbnew.VECTOR2I(mm(w), mm(h))); q.SetTextThickness(mm(max(.12, min(w, h) * .15)))
+        q.SetTextAngleDegrees(rot); q.SetPosition(pcbnew.VECTOR2I(mm(X0 + x), mm(Y0 + y))); b.Add(q)
+    testo("AEROL " + d.name.upper(), W / 2, 1.9, 1.5)
+    for p in d.parts:
+        if not p.ref.startswith("J"): continue
+        fp = b.FindFootprintByReference(p.ref); pads = [q for q in fp.Pads() if q.GetNumber()]
+        xs = [q.GetPosition().x / 1e6 - X0 for q in pads]; ys = [q.GetPosition().y / 1e6 - Y0 for q in pads]
+        for q, x, y in zip(pads, xs, ys):
+            n = p.nets.get(q.GetNumber()); t = NOMI.get(n, n)
+            if max(ys) - min(ys) > 1: testo(t, 2.4 if x < W / 2 else W - 2.1, y, 1.0, 0, 3.4)
+            else: testo(t, x, H - 5.6, 1.0, 0, 2.3)
+
 class Scheda(DesignRiprova):
     """d.posti = {chip: (x, y)}: il chip coi suoi passivi va intero a quel posto (centro del chip, mm)."""
     posti = {}
@@ -25,6 +49,7 @@ class Scheda(DesignRiprova):
         super().__init__(*a, **k)
         self.gnd = "AGND"; self.link_pairs = self.cluster_fuori = self.fanout_more = self.lato_dal_pad = True
         self.power_nets("+18V", "-18V", "AGND", width=0.6); self.power_nets("+4V5", "-4V5", width=0.4)
+    def _clusters(self, groups): return stab_vicini(super()._clusters(groups))
     def _place_near(self, fps, free, groups, fixed_boxes, X0, Y0, W, H, mm, gap):
         import pcbnew
         persi = [p.ref for p in free if p.ref not in self.posti]
@@ -51,6 +76,8 @@ class Scheda(DesignRiprova):
                     for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1)): o.Append(mm(50 + x), mm(50 + y))
             b.Save(pcb)
         super().pours(pcb)
+        import pcbnew
+        b = pcbnew.LoadBoard(pcb); scritte(self, b); b.Save(pcb)
     def fori(self, telaio=()):
         """telaio = numeri dei fori con la corona a CHASSIS: il distanziale di metallo li unisce al telaio"""
         W, H = self.board
@@ -73,7 +100,7 @@ class Scheda(DesignRiprova):
         f("C", "Device:C_Polarized", "47u 35V", CP6, "+18V", "AGND", 18, 8); f("C", "Device:C_Polarized", "47u 35V", CP6, "AGND", "-18V", 27, 8)
         self.part("U", "Regulator_Linear:LM317L_SO8", "LM317LDR2G", SOIC8, {1: "+18V", 2: "+4V5", 3: "+4V5", 6: "+4V5", 7: "+4V5", 4: "ADJP"}, ref=up, place=(41, 7, 0))
         self.Rf("+4V5", "ADJP", "240 1%", 38.5, 12); self.Rf("ADJP", "AGND", "620 1%", 43, 12, note="1,25 (1 + 620/240) = 4,48 V")
-        self.part("U", "Regulator_Linear:LM337L_SO8", "LM337LDR2G", SOIC8, {1: "-4V5", 2: "-18V", 3: "-18V", 6: "-18V", 7: "-18V", 4: "ADJN"}, ref=um, place=(62, 7, 0))
+        self.part("U", "Regulator_Linear:LM337L_SO8", "LM337LM/NOPB", SOIC8, {1: "-4V5", 2: "-18V", 3: "-18V", 6: "-18V", 7: "-18V", 4: "ADJN"}, ref=um, place=(62, 7, 0))
         self.Rf("-4V5", "ADJN", "240 1%", 59.5, 12); self.Rf("ADJN", "AGND", "620 1%", 64, 12)
         f("C", C, "1u 50V X7R", C12, "+18V", "AGND", 34.5, 7, 90); f("C", C, "1u 50V X7R", C12, "AGND", "-18V", 68.5, 7, 90)
         f("C", C, "10u 16V X7R", C12, "+4V5", "AGND", 46.9, 7, 90); f("C", C, "10u 16V X7R", C12, "AGND", "-4V5", 56.1, 7, 90)
