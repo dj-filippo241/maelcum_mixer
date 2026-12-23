@@ -163,6 +163,11 @@ contenitore; un venditore europeo dei CoolAudio.
   stadi l'uno, Electric Druid, Portogallo, 2,20 € + IVA da 10 pezzi, 93 a magazzino [V]) con un solo
   V3102: 1400 pF di clock per chip, in tutto 2800 come il V3205 (datasheet MN3208 p. 86). Scheda da
   rifare, taratura del giro da ricontrollare (inserzione fino a ±8 dB).
+- **Aggiornamento 2026-12-23 (revisione): MN3102 / V3102D «Momentan nicht verfügbar» da Musikding**, il V3205SD
+  è disponibile [V]. Trovare prima il clock (MN3102, V3102D o BL3102, mai MN3101), poi pagare i due chip insieme.
+  La pagina del V3205SD scrive «16 Pin IC-Sockel», il datasheet dà 15,24 mm fra i piedini 1 e 4, cioè DIP-14:
+  misurare il chip prima di ordinare la scheda. I pezzi fuori dalla scheda (zoccoli, manopole, levette, jack,
+  presa, alimentatore, spine XH, distanziali) sono in `bom-fuori-scheda.csv`; i codici Retroamplis dei pot in `bom.csv`.
 - **Pot, 2026-12-18: Alpha RD901F-20-15R1 per tutti e sette** (albero parallelo alla scheda; disegno Alpha
   TW-700147). Musikding, pagine «Alpha Potentiometer 9mm», piedini diritti: 500k B e 250k B disponibili,
   1,30 € [V]; 10k B, 10k A (1,30 €) e 100k C (2,20 €) «momentan nicht verfügbar» [V]. NON prendere la
