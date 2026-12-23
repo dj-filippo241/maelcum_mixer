@@ -1,6 +1,6 @@
 {
  "modulo": "cella-eq",
- "componenti": 69,
+ "componenti": 72,
  "reti": 35,
  "controllo_netlist": [],
  "erc": {},
@@ -14,8 +14,8 @@
  },
  "drc": {
   "violations/warning/silk_edge_clearance": 2,
-  "violations/warning/silk_overlap": 42,
-  "violations/warning/silk_over_copper": 2,
+  "violations/warning/silk_overlap": 48,
+  "violations/warning/silk_over_copper": 6,
   "atteso/warning/net_conflict": 5
  },
  "controllo_audio": {
@@ -33,7 +33,7 @@
     {
      "regola": "A2",
      "oggetto": "GW",
-     "misura": 105.82,
+     "misura": 88.55,
      "soglia": 40.0,
      "nota": "lunghezza di pista (mm)"
     },
@@ -47,58 +47,58 @@
     {
      "regola": "A2",
      "oggetto": "M1",
-     "misura": 44.62,
+     "misura": 51.5,
      "soglia": 25.0,
      "nota": "lunghezza di pista (mm)"
     },
     {
      "regola": "A2",
      "oggetto": "M2",
-     "misura": 25.53,
+     "misura": 35.99,
      "soglia": 25.0,
      "nota": "lunghezza di pista (mm)"
     },
     {
      "regola": "A2",
      "oggetto": "NI",
-     "misura": 25.94,
+     "misura": 31.74,
+     "soglia": 25.0,
+     "nota": "lunghezza di pista (mm)"
+    },
+    {
+     "regola": "A2",
+     "oggetto": "NO",
+     "misura": 27.74,
      "soglia": 25.0,
      "nota": "lunghezza di pista (mm)"
     },
     {
      "regola": "A2",
      "oggetto": "NS",
-     "misura": 30.51,
+     "misura": 41.08,
      "soglia": 25.0,
      "nota": "lunghezza di pista (mm)"
     },
     {
      "regola": "A2",
      "oggetto": "POT_B",
-     "misura": 50.6,
+     "misura": 54.47,
      "soglia": 40.0,
      "nota": "lunghezza di pista (mm)"
     },
     {
      "regola": "A2",
      "oggetto": "POT_W",
-     "misura": 49.11,
+     "misura": 41.14,
      "soglia": 40.0,
      "nota": "lunghezza di pista (mm)"
     },
     {
      "regola": "A2",
      "oggetto": "WW",
-     "misura": 80.48,
+     "misura": 82.53,
      "soglia": 40.0,
      "nota": "lunghezza di pista (mm)"
-    },
-    {
-     "regola": "A2",
-     "oggetto": "WW",
-     "misura": 3,
-     "soglia": 1,
-     "nota": "numero di via"
     }
    ],
    "A3": [
@@ -114,21 +114,42 @@
      "oggetto": "R20.2 (NI)",
      "misura": 16.76,
      "soglia": 6.0,
-     "nota": "dal pin U2.6, pista 20.7 mm"
+     "nota": "dal pin U2.6, pista 21.5 mm"
+    },
+    {
+     "regola": "A3",
+     "oggetto": "R12.1 (NO)",
+     "misura": 9.95,
+     "soglia": 6.0,
+     "nota": "dal pin U1.13, pista 10.5 mm"
     },
     {
      "regola": "A3",
      "oggetto": "R13.2 (NO)",
-     "misura": 9.95,
+     "misura": 13.24,
      "soglia": 6.0,
-     "nota": "dal pin U1.13, pista 13.9 mm"
+     "nota": "dal pin U1.13, pista 15.5 mm"
     },
     {
      "regola": "A3",
      "oggetto": "R14.2 (NO)",
-     "misura": 13.24,
+     "misura": 13.57,
      "soglia": 6.0,
-     "nota": "dal pin U1.13, pista 14.7 mm"
+     "nota": "dal pin U1.13, pista 18.5 mm"
+    },
+    {
+     "regola": "A3",
+     "oggetto": "R7.2 (NS)",
+     "misura": 9.95,
+     "soglia": 6.0,
+     "nota": "dal pin U1.2, pista 11.2 mm"
+    },
+    {
+     "regola": "A3",
+     "oggetto": "R8.1 (NS)",
+     "misura": 9.95,
+     "soglia": 6.0,
+     "nota": "dal pin U1.2, pista 10.7 mm"
     },
     {
      "regola": "A3",
@@ -136,13 +157,6 @@
      "misura": 12.81,
      "soglia": 6.0,
      "nota": "dal pin U1.2, pista 15.6 mm"
-    },
-    {
-     "regola": "A3",
-     "oggetto": "R8.1 (NS)",
-     "misura": 9.95,
-     "soglia": 6.0,
-     "nota": "dal pin U1.2, pista 11.3 mm"
     }
    ],
    "A4": [],
@@ -169,30 +183,30 @@
     "U4.6 (+4V5) -> C15"
    ],
    "A2_lunghezza_max_mm": [
-    105.82,
+    88.55,
     "GW"
    ],
    "A2_via_max": [
-    3,
-    "WW"
+    2,
+    "GW"
    ],
    "A3_distanza_max_mm": [
     16.76,
     "R20.2 -> U2.6 (NI)"
    ],
    "A4_cm_max_pf": [
-    0.0124,
-    "WW"
+    0.0112,
+    "M1"
    ],
    "A5_distanza_min_mm": [
-    7.02,
-    "GW vicino a U9"
+    14.89,
+    "NO vicino a U8"
    ]
   },
   "conteggio": {
    "A1": 1,
    "A2": 10,
-   "A3": 6,
+   "A3": 8,
    "A4": 0,
    "A5": 0
   }
@@ -203,11 +217,11 @@
   "disaccoppiamento: U2 con C11, C12",
   "disaccoppiamento: U3 con C13, C14",
   "disaccoppiamento: U4 con C15",
-  "grappolo: U1 con 14 passivi",
-  "grappolo: U2 con 5 passivi",
+  "grappolo: U1 con 16 passivi",
+  "grappolo: U2 con 6 passivi",
   "grappolo: U4 con 5 passivi",
-  "gruppo U1: x 20-53, y 22-40",
-  "gruppo U2: x 20-42, y 52-64",
+  "gruppo U1: x 17-53, y 23-40",
+  "gruppo U2: x 20-46, y 52-64",
   "gruppo U3: x 54-68, y 25-35",
   "gruppo U4: x 55-77, y 51-64",
   "fanout di massa: 34 via, 0 senza posto libero",
@@ -216,5 +230,8 @@
  ],
  "esito": "PASSA",
  "errori": [],
- "peggiorato": []
+ "peggiorato": [
+  "drc violations/warning/silk_overlap: 44 -> 48",
+  "drc violations/warning/silk_over_copper: 4 -> 6"
+ ]
 }
