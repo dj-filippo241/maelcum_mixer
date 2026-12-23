@@ -77,6 +77,7 @@ def integ(a, m, o, x):
     d.R(a, x, val(V["R"]) + " 0.1%"); d.C(m, o, cap(V["C"]), C12, note="1% o scelti a gruppi col capacimetro")
 
 P01 = " 0.1%"
+def stab(n, a, b): d.part("C", "Device:C", "10p C0G", C08, {1: a, 2: b}, ref="C%d" % n, note="stabilita' dell'op-amp")   # preamp/pcb/stabilita.py
 d.power_nets("+18V", "-18V", "AGND", width=0.6)
 d.power_nets("+4V5", "-4V5", width=0.4)
 
@@ -107,6 +108,7 @@ d.R("IN", "SV", "10k" + P01); d.R("SV", "V", "10k" + P01)
 d.R("SV", "B2", val(SOMME["RB2"]) + P01); d.R("SV", "B4", "10k" + P01)
 d.R("PV", "B1", val(SOMME["RB1"]) + P01); d.R("PV", "B3", val(SOMME["RB1"]) + P01); d.R("PV", "AGND", val(SOMME["RPG"]) + P01)
 for a, m, o, x in (("V", "M1", "B1", "X1"), ("B1", "M2", "B2", "X2"), ("B2", "M3", "B3", "X3")): integ(a, m, o, x)
+stab(101, "SV", "V")
 opa4(d, "U1", ("PV", "SV", "V"), ("AGND", "M1", "B1"), ("AGND", "M2", "B2"), ("AGND", "M3", "B3"))
 d.R("IN", "AGND", "1M", note="ingresso definito a cavo staccato")
 G = ("GATES",) * 3
@@ -121,6 +123,7 @@ d.R("SS", "SUMO", "10k" + P01); d.R("SUMO", "SUM_OUT", "22")
 d.R("SUM_IN", "SW", "10k" + P01); d.R("SW", "W", "10k" + P01); d.R("SW", "C2", "10k" + P01)
 d.R("PW", "C1", val(SOMME["RC1"]) + P01); d.R("PW", "AGND", val(SOMME["RWG"]) + P01)
 d.R("B4", "BAND", "1k", note="prelievo per il LED della banda, prima del kill")
+stab(102, "SH", "HPO"); stab(103, "SS", "SUMO"); stab(104, "SW", "W")
 opa4(d, "U2", ("AGND", "M4", "B4"), ("AGND", "SH", "HPO"), ("AGND", "SS", "SUMO"), ("PW", "SW", "W"))
 
 d.block = "COMPENSAZIONE DI FASE e triangolo"

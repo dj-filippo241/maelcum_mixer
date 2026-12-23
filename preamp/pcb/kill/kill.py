@@ -36,6 +36,7 @@ d.R("SUM_IN", "NS", "10k" + P01); d.R("HP_IN", "XK", "10k" + P01); d.R("NS", "SO
 d.R("SO", "F1", "1.2k 1%"); d.C("F1", "AGND", "2.2n 1% C0G")
 d.R("F2", "F3", "1.33k 1%"); d.R("F3", "F4", "1.33k 1%"); d.C("F3", "FO", "3.9n 1% C0G"); d.C("F4", "AGND", "1n 1% C0G")
 d.R("FO", "OUT", "22")
+d.stab(("NS", "SO"))
 opa4(d, "U1", ("AGND", "NS", "SO"), ("F1", "F2", "F2"), ("F4", "FO", "FO"), ("AGND", "SPARE", "SPARE"), note="D di riserva")
 d.block = "KILL SUPER"
 d.hc("U2", ("XK", "NS", "AGND"), ("AGND",) * 3, ("AGND",) * 3, ("KILL5", "AGND", "AGND"), note="due sezioni libere a massa")

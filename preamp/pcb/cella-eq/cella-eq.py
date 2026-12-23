@@ -31,12 +31,14 @@ d.R("BP", "X2", val(V["R"]) + P01); d.C("M2", "LP", cap(V["C"]), C12)
 d.R("IN", "NO", "10k" + P01); d.R("NO", "OUTA", "10k" + P01); d.R("GW", "NO", val(V["RG"]) + P01, note="fissa il massimo del GAIN")
 d.R("NDQ", "NO", val(valori.RN) + P01, note="buco con GAIN tutto a sinistra"); d.R("OUTA", "OUT", "22")
 d.R("IN", "AGND", "1M")
+d.stab(("NS", "HP"), ("NO", "OUTA"))
 opa4(d, "U1", ("AGND", "NS", "HP"), ("AGND", "M1", "BP"), ("AGND", "M2", "LP"), ("AGND", "NO", "OUTA"))
 
 d.block = "WIDTH e GAIN"
 d.Rf("WB", "AGND", "110" + P01, 85.5, 33, note="larghezza minima: Q 3"); d.R("DQ", "NW", "1.8k" + P01); d.R("NW", "AGND", "200" + P01)
 d.R("DQ", "NI", "2k" + P01); d.R("NI", "NDQ", "2k" + P01)
 d.R("WW", "AGND", "100k", note="cursore staccato: niente effetto")
+d.stab(("NI", "NDQ"))
 opa2(d, "U2", ("WW", "NW", "DQ"), ("AGND", "NI", "NDQ"))
 d.Rf("CT", "GW", "4.7k 1%", 58.5, 69); d.part("RV", "Device:R_Potentiometer_Trim", "10k", TRIM, {1: "AGND", 2: "CT", 3: "DQ"}, ref="RV1", place=(50, 68, 0), note="CENTRO: 0 dB con la manopola GAIN sullo scatto")
 

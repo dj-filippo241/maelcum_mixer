@@ -58,6 +58,12 @@ class Scheda(DesignRiprova):
             if i + 1 in telaio:
                 self.part("H", "Mechanical:MountingHole_Pad", "CHASSIS", "MountingHole:MountingHole_3.2mm_M3_Pad", {1: "CHASSIS"}, ref="H%d" % (i + 1), place=(x, y, 0), note="foro di fissaggio, a CHASSIS"); continue
             self.part("H", "Mechanical:MountingHole", "M3", "MountingHole:MountingHole_3.2mm_M3", {}, ref="H%d" % (i + 1), place=(x, y, 0))
+    def stab(self, *coppie):
+        """10 pF C0G fra ingresso invertente e uscita: compensa la capacita' d'ingresso dell'op-amp (preamp/pcb/stabilita.py).
+        Sigle da C101 in su: le altre non cambiano numero."""
+        for a, b in coppie:
+            self._stab = getattr(self, "_stab", 100) + 1
+            self.part("C", "Device:C", "10p C0G", C08, {1: a, 2: b}, ref="C%d" % self._stab, note="stabilita' dell'op-amp")
     def misure(self, reti, x0=26, passo=12):
         for n, net in enumerate(reti):
             self.part("TP", "Connector_Generic:Conn_01x01", net, "Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical", {1: net}, ref="TP%d" % (n + 1), place=(x0 + passo * n, self.board[1] - 3.5, 0))
