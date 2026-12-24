@@ -18,7 +18,7 @@ else:
     for f in sorted(glob.glob(D + "/thd-*.log") + glob.glob(D + "/duo-*.log"), key=lambda x: (x.split("-")[-1], x)):
         t = open(f, "rb").read().replace(b"\0", b"").decode("latin1")
         r = []
-        for b in t.split("Fourier components of")[1:]:
+        for b in t.split("N-Period")[1:]:
             a1 = float(re.search(r"^\s+1\s+\S+\s+(\S+)", b, re.M)[1]); h = [100 * float(re.search(r"^\s+%d\s+\S+\s+\S+\s+(\S+)" % k, b, re.M)[1]) for k in (2, 3)]
             p = float(re.search(r"Partial Harmonic Distortion:\s*([\d.e+-]+)%", b)[1]); r.append("%6.3f V %5.2f%% H2 %5.2f H3 %5.2f" % (a1, p, *h))
         print("%-20s" % os.path.basename(f)[:-4], " | ".join(r))

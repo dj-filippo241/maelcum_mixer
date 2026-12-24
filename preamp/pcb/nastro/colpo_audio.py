@@ -1,5 +1,5 @@
 """Musica sintetica di prova per il colpo della NASTRO: rullante e accordo in levare da soli, poi con cassa e basso.
-python3 colpo_audio.py sorgente <file.wav>            scrive la sorgente (mono, 48 kHz, 24 bit, 1.0 = 4 V sulla scheda)
+python3 colpo_audio.py sorgente <file.wav>            scrive la sorgente (mono, 48 kHz, 24 bit, meta' ampiezza: x4,5 = 3,2 V di picco, +9 dBu)
 python3 colpo_audio.py finale <da.wav> <a.wav> <dB>   guadagno uguale per tutti i file del confronto"""
 import math, random, sys, wave
 FS = 48000
@@ -32,5 +32,5 @@ def sorgente():
     return x
 if __name__ == "__main__":
     if sys.argv[1] == "sorgente":
-        x = sorgente(); p = max(map(abs, x)); print("picco", p); scrivi(sys.argv[2], x)
+        x = sorgente(); p = max(map(abs, x)); print("picco", p); scrivi(sys.argv[2], [.5 * v for v in x])
     else: g = 10 ** (float(sys.argv[4]) / 20); x = [v * g for v in leggi(sys.argv[2])]; print("picco", max(map(abs, x))); scrivi(sys.argv[3], x)

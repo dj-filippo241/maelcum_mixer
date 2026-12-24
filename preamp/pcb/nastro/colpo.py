@@ -46,3 +46,9 @@ if __name__ == "__main__":
                   [".meas tran m1 AVG V(OUT) FROM .1 TO .2", ".meas tran m2 AVG V(OUT) FROM .2 TO .3", ".meas tran su MAX V(LENTO)", ".meas tran giu MIN V(LENTO)", ".meas tran coda AVG V(OUT) FROM .5 TO .7"])
         a = n + [".param tn=1", ".step param tn LIST 0 0.5 1", "Vi IN 0 AC 1", ".ac dec 60 5 40k"]
         scrivi("colpo-%s-ac" % k, a + [".meas ac g%d FIND mag(V(OUT)) AT %d" % (x, x) for x in (20, 30, 40, 50, 60, 80, 120, 200, 1000, 5000, 10000, 20000)] + [".meas ac p%d FIND ph(V(OUT)) AT %d" % (x, x) for x in (40, 60)])
+    # musica (src.wav da colpo_audio.py) e rumore
+    for k in ("oggi", "inc-100n", "inc-47n"):
+        n = [x for x in RIM[k]]
+        for t in (.5, 1): scrivi("aud-%s-%g" % (k, t), n + [".param tn=%g" % t, 'Vw W 0 wavefile="src.wav" chan=0', "Ew IN 0 W 0 4.5", "Eo OW 0 OUT 0 .05", ".tran 0 7 0 8u", ".options plotwinsize=0", ".save V(OW) V(OUT)", '.wave "aud-%s-%g-out.wav" 24 48000 V(OW)' % (k, t)])
+        P = (20, 31.5, 50, 80, 125, 200, 315, 500, 800, 1250, 2000, 3150, 5000, 8000, 12500, 20000)
+        scrivi("rum-" + k, n + [".param tn=1", ".step param tn LIST 0 0.5 1", "Vi IN 0 AC 1", ".noise V(OUT) Vi dec 40 10 30k", ".meas noise g1k FIND V(gain) AT 1000"] + [".meas noise on%d FIND V(onoise) AT %g" % (i + 1, f) for i, f in enumerate(P)])
