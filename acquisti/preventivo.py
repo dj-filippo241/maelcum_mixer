@@ -7,27 +7,16 @@ USD = 1 / 1.0678          # cambio BCE del 2026-12-23
 IVA = 1.22
 jl = USD * IVA             # da dollari a euro con IVA
 QUI = os.path.dirname(os.path.abspath(__file__))
-EXT = 3.07                # $ per ogni tipo «Extended», per scheda diversa
 
 
-def montaggio(punti, tipi_ext, pezzi):
-    """JLCPCB Economic, minimo 2 schede: attivazione, stencil, conferma, punti, tipi Extended, pezzi (2 schede). In $."""
-    return 8.18 + 1.53 + 0.45 + 2 * punti * 0.0016 + tipi_ext * EXT + pezzi
-
-
-# pezzi per 2 schede, $: TLC2272 0,3764 (0,3002 da 50), 3224W 1,4474, CD4069 0,2148, CD4046 0,686 (19/11), 4013 0,238,
-# TLC555 0,229, BCM857 0,1709; passivi stimati 1,5 e 2,5
-P_FL = 10 * .3764 + 2 * 1.4474 + 2 * .2148 + 2 * .686 + 1.5
-P_MO = 18 * .3764 + 4 * 1.4474 + 2 * .238 + 4 * .229 + 4 * .1709 + 2.5
-# tipi Extended. FLETCHER: 7 passivi (10k7 110k 12k7 19k1 40k2 3u3 47/1206) + 4; MOLLY: gli stessi 7 + 750k + 5
 # Tutto saldato in fabbrica; telai e frontali li fa Filippo (2026-12-24): qui non ci sono.
 # AEROL: 15 schede in 4 pannelli (preamp/fabbrica.py; prezzo del 200 x 200, 49,70 $ per 5, usato per tutti), montaggio da montaggio_aerol.py: 695 $ per 2 copie.
 # S: 50 $ di pezzi senza prezzo (LM337LM, C0G). Pezzi coi piedini: 3,58 $ a ordine + 0,0173 $ a punto, 2 copie; pezzi S.
 def piedini(punti, pezzi, ordini=1): return 3.58 * ordini + 2 * punti * .0173 + 2 * pezzi
 R = [  # voce, FLETCHER, MOLLY, AEROL, insieme (None = somma), segno
     ("Circuiti stampati JLCPCB, 5 per tipo (il minimo)", 41.50 * jl, 46.10 * jl, 4 * 49.70 * jl, None, "V, IVA S"),
-    ("Montaggio dei pezzi piccoli, 2 copie (il minimo)", montaggio(209, 5, P_FL) * jl, montaggio(358, 9, P_MO) * jl, (695 + 50) * jl, None, "listino V, tipi rari contati"),
-    ("Montaggio dei pezzi coi piedini, 2 copie", piedini(78, 6) * jl, piedini(85, 6) * jl, piedini(546, 22, 4) * jl, None, "listino V, pezzi S"),
+    # FLETCHER e MOLLY: letti su JLCPCB il 24/12 coi file veri, senza IVA (59,31 e 79,58 euro). AEROL: calcolo; +12 $ per il rele' giusto (C397197, 7,99 $ l'uno).
+    ("Montaggio e pezzi, 2 copie (il minimo)", 59.31 * IVA, 79.58 * IVA, (695 + 50 + 12 + piedini(546, 22, 4)) * jl, None, "V le prime due, AEROL calcolo; IVA S"),
     ("Spedizione JLCPCB", 30.60 * jl, 30.60 * jl, 40 * jl, 60 * jl, "V le prime due, resto S"),
     ("Chip dell'eco e il suo clock, da infilare", 17.25, 17.25, 0, None, "V, clock esaurito"),
     ("Pot", 22.85, 23.95, 70, None, "V; AEROL S (22, anche doppi e a scatto)"),
@@ -45,4 +34,3 @@ with open(os.path.join(QUI, "preventivo.csv"), "w", newline="") as f:
 for r in righe: print("| " + r[0] + " | " + " | ".join(f"{x:.0f}" for x in r[1:5]) + f" | {r[5]} |")
 print("| **Totale** | " + " | ".join(f"**{x:.0f}**" for x in tot) + " | |")
 print("# somma separate", round(sum(tot[:3])), "risparmio insieme", round(sum(tot[:3]) - tot[3]))
-print("# se anche i pezzi coi piedini pagano il tipo (~65)", round(65 * EXT * jl))

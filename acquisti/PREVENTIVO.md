@@ -7,21 +7,22 @@ fabbrica, frontali e telai li faccio io»). Euro, IVA compresa. Calcolo: `python
 | Voce | FLETCHER da sola | MOLLY da sola | AEROL da solo | Insieme | Fonte |
 |---|---|---|---|---|---|
 | Circuiti stampati JLCPCB, 5 per tipo (il minimo) | 47 | 53 | 227 | 327 | V, IVA S |
-| Montaggio dei pezzi piccoli, 2 copie (il minimo) | 41 | 64 | 851 | 957 | listino V, tipi rari contati |
-| Montaggio dei pezzi coi piedini, 2 copie | 21 | 21 | 88 | 130 | listino V, pezzi S |
+| Montaggio e pezzi, 2 copie (il minimo) | 72 | 97 | 953 | 1123 | V le prime due, AEROL calcolo; IVA S |
 | Spedizione JLCPCB | 35 | 35 | 46 | 69 | V le prime due, resto S |
 | Chip dell'eco e il suo clock, da infilare | 17 | 17 | 0 | 34 | V, clock esaurito |
 | Pot | 23 | 24 | 70 | 117 | V; AEROL S (22, anche doppi e a scatto) |
 | Manopole, levette, jack, prese, alimentatore, LED, fili | 30 | 43 | 135 | 207 | levette V, resto P / S |
 | Spedizioni dei negozi | 35 | 35 | 45 | 50 | S |
-| **Totale** | **250** | **292** | **1462** | **1891** | |
+| **Totale** | **260** | **304** | **1476** | **1927** | |
 
-- Separate 2003, insieme 1891: 112 in meno, tutti di spedizioni. Prima dei valori comuni e dell'OPA1679 erano 2136: **245 in meno**.
+- **Prezzi letti su JLCPCB coi file veri** (24/12, senza spedizione): FLETCHER 98,12 € (circuiti 38,81 + montaggio e pezzi 59,31);
+  MOLLY 122,70 € (43,12 + 79,58). Il sito non dice se l'IVA è compresa: qui è aggiunta per prudenza.
+- Separate 2039, insieme 1927: 112 in meno, tutti di spedizioni. Prima dei valori comuni e dell'OPA1679 la stima era 2136.
 - **La fabbrica monta minimo 2 copie**: i pezzi montati sono pagati doppi e resta una seconda serie di schede montate per ogni macchina.
 - **AEROL in 4 pannelli** (`preamp/fabbrica.py`): 4 TAGLIO; 5 EQ e un posto vuoto (200 × 240); KILL, GROWL, IO, LED; NASTRO e ALIM (200 × 100).
   Montaggio 695 $, contro 1.070 una scheda alla volta (`python3 acquisti/montaggio_aerol.py`). Se la fabbrica chiede un sovrapprezzo
   per più disegni in un pannello, qui manca. NASTRO e ALIM non sono pronte da ordinare: per questo stanno da sole.
-- Non so se i pezzi coi piedini pagano anche il sovrapprezzo per tipo: se sì, circa 230 in più (64 tipi).
+- I pezzi coi piedini non pagano il sovrapprezzo per tipo: FLETCHER ne paga 5, MOLLY 9 (letto sul sito).
 - L'AEROL a mano costava ~683 senza telaio: la saldatura in fabbrica vale circa 780.
 
 **Resta da fare a mano:** i 14 pot di FLETCHER e MOLLY (gli Alpha non sono in catalogo; si possono spedire alla fabbrica), i chip dell'eco e
@@ -54,7 +55,7 @@ AEROL, resistenze all'1 %: rifatte con valori comuni le manopole di TAGLIO 1 e 3
 del 3,2 %), i regolatori locali (4,44 V invece di 4,48), il LED (soglie 0,35-0,48 dB più basse) e un partitore della IO. Restano 17
 sovrapprezzi. Lasciate precise TAGLIO 2 e 4, EQ SUB e MID: coi valori comuni si spostavano di più. Anche quelle allo 0,1 % restano (54).
 
-## File per la fabbrica (pronti, non caricati)
+## File per la fabbrica (FLETCHER e MOLLY caricati solo per il prezzo; AEROL non caricato)
 
 | Macchina | Cartella | Pezzi montati |
 |---|---|---|
@@ -65,7 +66,12 @@ sovrapprezzi. Lasciate precise TAGLIO 2 e 4, EQ SUB e MID: coi valori comuni si 
 In ogni cartella: circuito stampato (`gerber.zip`), elenco pezzi, posizioni, e `a-mano.csv` con i pezzi che la fabbrica non ha.
 
 Da guardare prima di caricarli:
-- **Verso dei pezzi**: chip, diodi, transistor ed elettrolitici si controllano nell'anteprima della fabbrica. Da qui non si può verificare.
+- **Verso dei pezzi**: corretto codice per codice (`GIRA_COD` in `pcb/tools/fabbrica.py`), misurato con `pcb/tools/versi_jlc.py` contro il
+  catalogo. Si riguarda comunque nell'anteprima prima di pagare: un codice cambiato può avere un verso diverso.
+  AEROL, 22 codici non controllati (il catalogo ha bloccato le richieste): connettori a 7, 8 e 11 vie, LED 0805, diodo SOD-323, relè,
+  alcuni chip SOIC ed elettrolitici. Hanno il verso della loro forma; si guardano nell'anteprima quando si carica l'AEROL.
+- **AEROL, relè**: il codice era del G6K-2F-Y, che ha i piedini a passo diverso (Omron: 3,2 e 2,2 mm). La scheda vuole il G6K-2F: C397197,
+  7,99 $, 30 pezzi disponibili il 24/12. Le due clip del fusibile si saldano a mano.
 - **AEROL, 4 condensatori** (GROWL C4, C5, C13; NASTRO C6): all'1 % non ci sono, il codice nel file è al 5 %. I 6 da 2,7 nF di TAGLIO 4 al 2 %.
 - **AEROL, pezzi non trovati**: LM337LM (10), film da 47 a 180 nF, elettrolitici bipolari, 100 nF C0G del LED, 5,1 nF, 11,1k.
 - **FLETCHER**: il film da 1 µF può essere più largo del disegno di 0,5 mm; il CD4046 in catalogo non è quello di Texas Instruments.

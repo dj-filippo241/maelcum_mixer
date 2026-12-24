@@ -4,7 +4,7 @@ Uso: python3 preamp/fabbrica.py     Esce: preamp/fabbrica/<pannello>/ con gerber
 NASTRO e ALIM stanno da sole: al 24/12 non sono pronte da ordinare (01-progetto.md). Codici: codici_jlc.csv, letti il 2026-12-24."""
 import csv, json, os, re, subprocess, sys, tempfile, uuid, zipfile
 Q = os.path.dirname(os.path.abspath(__file__)); CLI = "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli"; sys.path.insert(0, os.path.join(Q, "..", "pcb", "tools")); from sexpr import Q as S, dump, parse
-import importlib.util; _m = importlib.util.spec_from_file_location("fabbrica_jlc", os.path.join(Q, "..", "pcb", "tools", "fabbrica.py")); _f = importlib.util.module_from_spec(_m); _m.loader.exec_module(_f); posizioni = _f.posizioni
+import importlib.util; _m = importlib.util.spec_from_file_location("fabbrica_jlc", os.path.join(Q, "..", "pcb", "tools", "fabbrica.py")); _f = importlib.util.module_from_spec(_m); _m.loader.exec_module(_f); posizioni, verso = _f.posizioni, _f.verso
 P = {"taglio": [["TAGLIO 1", "TAGLIO 2"], ["TAGLIO 3", "TAGLIO 4 (MASTER)"]], "eq": [["EQ SUB", "EQ KICK"], ["EQ MID", "EQ HIGH"], ["EQ SUPER", None]],
      "misto": [["KILL", "GROWL"], ["IO", "LED"]], "nastro-alim": [["NASTRO", "ALIM"]]}
 norma = lambda v: re.sub(r"(\d+)k(\d+)", r"\1.\2k", v)
@@ -72,7 +72,7 @@ def pannello(nome, righe):
                     if not c or not c["lcsc"]: mano.setdefault((val, fp), []).append(D); continue
                     assert r in pos, (n, r)
                     bom.setdefault((c["lcsc"], c["sigla"], fp, c["tipo"], c["nota"]), []).append(D); q = pos[r]
-                    cpl.append([D, "%.4fmm" % (q[0] + x - ox), "%.4fmm" % (q[1] - y + oy), q[2], "%g" % q[3]])
+                    cpl.append([D, "%.4fmm" % (q[0] + x - ox), "%.4fmm" % (q[1] - y + oy), q[2], "%g" % ((q[3] + verso(c["lcsc"], q[4])) % 360)])
             x += w
             if n is not righe[iy][-1] and x < 200 and iy == 0: tagli.append(((x, 0), (x, None)))
         y += a; W = max(W, x)
