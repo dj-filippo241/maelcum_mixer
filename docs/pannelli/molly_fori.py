@@ -1,13 +1,13 @@
 """Legge docs/pannelli/molly-1u.svg (il primo cerchio di ogni comando e' il centro) e scrive:
 molly-1u.json = posizioni per la scheda (pcb/molly/molly.py); molly-1u-fori.dxf = fori del pannello in mm, 1:1.
-Fori PROVVISORI (livello PROVVISORI del DXF): ONDA, RIPARTI, INVERTI, finche' il pezzo non e' scelto."""
+Fori PROVVISORI (livello PROVVISORI del DXF): RIPARTI e INVERTI, finche' non c'e' il pezzo in mano."""
 import json, os, re
 import xml.etree.ElementTree as ET
 Q = os.path.dirname(os.path.abspath(__file__)); W, H = 482.6, 44.45
 POT = (7.2, "Alpha RD901F-20, boccola M7")
 FORI = {k: POT for k in ("PITCH", "VELOCITA", "PROFONDITA", "VOLUME", "VOLUME_ECO", "FEEDBACK", "RIPETIZIONI")}
-FORI.update(ONDA=(10.2, "PROVVISORIO: commutatore non scelto"), RIPARTI=(12.2, "PROVVISORIO: pulsante non scelto"),
-            INVERTI=(12.2, "PROVVISORIO: pulsante non scelto"), TRIGGER=(6.5, "Multicomp Pro DPDT, 1/4-40 UNS"),
+FORI.update(ONDA=(9.6, "Lorlin CK1026, boccola 9,52 mm; la spina antirotazione si taglia"), RIPARTI=(12.2, "PROVVISORIO: tipo PBS-11 a molla"),
+            INVERTI=(12.2, "PROVVISORIO: tipo PBS-11A con ritenuta"), TRIGGER=(6.5, "Multicomp Pro DPDT, 1/4-40 UNS"),
             ACCENSIONE=(6.5, "levetta con boccola da 1/4 di pollice"), LED_LFO=(3.2, "LED da 3 mm"))
 com = {}
 for g in ET.parse(os.path.join(Q, "molly-1u.svg")).iter("{http://www.w3.org/2000/svg}g"):

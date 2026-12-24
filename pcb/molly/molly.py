@@ -2,7 +2,7 @@
 
 Catena (docs/fase4/molly.md):
  rampa TLC555 (VELOCITA) -> triangolo, sega, quadra, seno -> ONDA -> INVERTI -> PROFONDITA
-   -> somma con PITCH -> esponenziale THAT 320 -> TLC555 al doppio della nota -> CD4013 (quadra)
+   -> somma con PITCH -> esponenziale BCM857BS -> TLC555 al doppio della nota -> CD4013 (quadra)
    -> passa-alto 31 Hz -> TRIGGER -> VOLUME -> eco della FLETCHER (un V3205D) -> uscita 0 dBu.
 
 La parte davanti viene da sim/molly/*.inc: stessi nodi, stessi valori. L'eco, il mix e l'uscita sono
@@ -31,12 +31,11 @@ CD4013 = boxsym("CD4013B", [
     ("1", "Q1", "output"), ("2", "~{Q1}", "output"), ("13", "Q2", "output"), ("12", "~{Q2}", "output"),
     ("14", "VDD", "power_in")], fp=SOIC14,
     desc="Doppio flip-flop D. Pinout TI SCHS023E (rev. settembre 2016), Pin Functions")
-THAT320 = boxsym("THAT320", [
-    ("1", "C1", "passive"), ("2", "B1", "passive"), ("3", "E1", "passive"),
-    ("5", "E3", "passive"), ("6", "B3", "passive"), ("7", "C3", "passive"), ("4", "SUB", "passive")], [
-    ("14", "C2", "passive"), ("13", "B2", "passive"), ("12", "E2", "passive"),
-    ("10", "E4", "passive"), ("9", "B4", "passive"), ("8", "C4", "passive"), ("11", "SUB2", "passive")],
-    ref="Q", fp=SOIC14, desc="4 PNP appaiati THAT 320S14-U. Pinout THAT Doc 600041 Rev 04, Figure 2")
+BCM857_FP = "Package_TO_SOT_SMD:SOT-363_SC-70-6"
+BCM857 = boxsym("BCM857BS", [("1", "E1", "passive"), ("2", "B1", "passive"), ("3", "C2", "passive")],
+                [("6", "C1", "passive"), ("5", "B2", "passive"), ("4", "E2", "passive")], ref="Q",
+                fp=BCM857_FP,
+                desc="2 PNP uguali (VBE entro 2 mV). Pinout Diodes DS37299 Rev. 2-2 (giugno 2023), Pin-Out")
 
 X0, L, H = 32.0, 360.0, 95.0
 COM = json.load(open(os.path.join(HERE, "..", "..", "docs", "pannelli", "molly-1u.json")))["comandi"]
@@ -52,8 +51,9 @@ d.gnd = "AGND"
 d.route_tries = 6
 d.link_pairs = True
 # incavi nel bordo davanti per i pezzi montati sul pannello. Levetta: corpo 11,4 x 12,85 mm (Multicomp Pro, datasheet
-# 3189193). Commutatore e pulsanti non scelti: incavi larghi, PROVVISORI
-d.tacche = [(px("ONDA") - 15, px("ONDA") + 15, 38), (px("RIPARTI") - 9, px("INVERTI") + 9, 32), (px("TRIGGER") - 9, px("TRIGGER") + 9, 22)]
+# 3189193). Commutatore Lorlin CK: diametro 28,2, 21,1 mm fino ai terminali (datasheet Farnell 4633463).
+# Pulsanti tipo PBS-11: foro 12, corpo 18,4, lunghi 30 in tutto (dai venditori): da confermare sul pezzo
+d.tacche = [(px("ONDA") - 15.5, px("ONDA") + 15.5, 30), (px("RIPARTI") - 12, px("INVERTI") + 12, 34), (px("TRIGGER") - 9, px("TRIGGER") + 9, 22)]
 d.power_nets("+9V", "+5V", "VIN", "VIN5", "RAW12", "AGND")
 
 
@@ -105,7 +105,7 @@ opa("U3", ("VMIDR", "VMIDA", "VMIDA"), ("VMIDA", "GN", "COLPO"),
     note="A: VDD/2 dell'audio, separato dai fronti dell'LFO; B: voce a 0 dBu")
 
 # ---------------------------------------------------------------- LFO (sim/molly/lfo.inc)
-d.block = "NUCLEO: correnti esponenziali (THAT 320), rampa dell'LFO, RIPARTI, voce"   # un blocco solo: tiene corti RAMP, VCAP, PITB, VREF1
+d.block = "NUCLEO: correnti esponenziali (BCM857BS), rampa dell'LFO, RIPARTI, voce"   # un blocco solo: tiene corti RAMP, VCAP, PITB, VREF1
 d.R("VELW", "VELX", "47k")
 d.R("VELX", "VELB", "12k7", note="59,7k in due valori gia' in distinta; con 1k: +-74 mV sulla base di Q4, 0,1-30 Hz (300 volte)")
 d.R("VELB", "VMID", "1k")
@@ -116,10 +116,10 @@ d.C("LREF", "LDRV", "1n C0G", note="compensazione dell'anello")
 opa("U4", ("VMID", "LREF", "LDRV"), ("RAMP", "SAWN", "SAW"),
     note="A: anello del riferimento; B: rampa x1,33 = VMID +-1,5 V (dente di sega)")
 d.R("LDRV", "LEM", "1k")
-d.part("Q", THAT320, "THAT320S14-U", SOIC14,
-       {"C1": "VREF1", "B1": "VMID", "E1": "VEM", "C2": "VCAP", "B2": "PITB", "E2": "VEM",
-        "C3": "LREF", "B3": "VMID", "E3": "LEM", "C4": "RAMP", "B4": "VELB", "E4": "LEM",
-        "SUB": "AGND", "SUB2": "AGND"}, ref="Q1", note="Q1-Q2 voce, Q3-Q4 LFO; stesso chip, stessa temperatura")
+d.part("Q", BCM857, "BCM857BS-7-F", BCM857_FP, {"1": "VEM", "2": "PITB", "3": "VREF1", "4": "VEM", "5": "VMID", "6": "VCAP"},
+       ref="Q1", note="voce: 2 = riferimento, 1 = corrente. Al posto del THAT 320 (2026-12-24): costa ~50 volte meno")
+d.part("Q", BCM857, "BCM857BS-7-F", BCM857_FP, {"1": "LEM", "2": "VELB", "3": "LREF", "4": "LEM", "5": "VMID", "6": "RAMP"},
+       ref="Q3", note="LFO: 2 = riferimento, 1 = corrente")
 
 d.C("RAMP", "AGND", "100n film", FILM, note="rampa 2,25-4,5 V; due da 100n, come nella FLETCHER")
 d.C("RAMP", "AGND", "100n film", FILM)
@@ -131,7 +131,7 @@ d.R("RAMP", "LTHR", "100k")
 d.part("D", "Diode:1N4148W", "1N4148W", "Diode_SMD:D_SOD-123", {"A": "LTHR", "K": "+9V"}, note="ferma l'impulso di RIPARTI")
 d.R("VMID", "LCONT", "1k")
 d.C("LCONT", "AGND", "100n")
-d.part("J", "Connector_Generic:Conn_01x02", "RIPARTI (cavo)", xh(2), {1: "+9V", 2: "RPB"}, ref="J7", place=(px("RIPARTI"), H - 38, 0),
+d.part("J", "Connector_Generic:Conn_01x02", "RIPARTI (cavo)", xh(2), {1: "+9V", 2: "RPB"}, ref="J7", place=(px("RIPARTI"), H - 40, 0),
        note="pulsante normalmente aperto")
 d.R("RPB", "RPA", "1k")
 d.R("RPA", "AGND", "1M")
@@ -187,12 +187,12 @@ d.R("SINE", "SNN", "10k")
 
 d.block = "ONDA, INVERTI, somma con PITCH"
 d.part("J", "Connector_Generic:Conn_01x05", "ONDA (cavo)", xh(5), {1: "TRI", 2: "SAW", 3: "SQR", 4: "SINE", 5: "WSEL"},
-       ref="J5", place=(px("ONDA"), H - 44, 0), note="commutatore 1 via 4 posizioni; 5 = comune")
+       ref="J5", place=(px("ONDA"), H - 37, 0), note="commutatore 1 via 4 posizioni; 5 = comune")
 d.R("WSEL", "VMID", "1M", note="tiene fermo il nodo fra una posizione e l'altra")
 d.R("WSEL", "INVN", "100k")
 d.R("INVN", "LFO", "100k")
 d.R("WSEL", "INVP", "100k")
-d.part("J", "Connector_Generic:Conn_01x02", "INVERTI (cavo)", xh(2), {1: "INVP", 2: "VMID"}, ref="J6", place=(px("INVERTI"), H - 38, 0),
+d.part("J", "Connector_Generic:Conn_01x02", "INVERTI (cavo)", xh(2), {1: "INVP", 2: "VMID"}, ref="J6", place=(px("INVERTI"), H - 40, 0),
        note="chiuso = onda rovesciata. Pulsante che resta o a molla: stesso circuito, cambia il pezzo")
 opa("U7", ("INVP", "INVN", "LFO"), ("VMID", "SUMC", "CV"), note="A: +1 o -1; B: somma, 0,65 V per ottava, verso opposto")
 d.R("DEPW", "SUMC", "47k", note="PROFONDITA tutta = +-2 ottave")
@@ -299,9 +299,9 @@ for k, (x, y) in enumerate(((4, 74), (L - 4, 74), (4, 4), (L - 4, 40), (px("ONDA
            note="foro senza pad; massa unica dal MONO")
 
 # ---------------------------------------------------------------- nucleo piazzato a mano
-# Attorno al THAT 320: a sinistra gli anelli (U8 voce, U4 LFO), a destra i due TLC555. Il piazzamento automatico
+# Attorno alle due coppie BCM857BS: a sinistra gli anelli (U8 voce, U4 LFO), a destra i due TLC555. Il piazzamento automatico
 # lasciava PITB, VCAP e RAMP lunghe 8-29 cm (2026-12-24)
-CHIP = {"Q1": (152, 32, 0), "U8": (139, 22, 180), "U4": (144, 44, 0), "U2": (166, 20, 0), "U1": (171, 42, 0), "U14": (183, 21, 0)}
+CHIP = {"Q1": (152, 27, 0), "Q3": (152, 36.5, 0), "U8": (139, 22, 180), "U4": (144, 44, 0), "U2": (166, 20, 0), "U1": (171, 42, 0), "U14": (183, 21, 0)}
 DEC = {"U8": (132.5, 24, 90), "U4": (147.5, 38.6, 0), "U2": (170.5, 15.3, 0), "U1": (176, 37, 0), "U14": (183, 14.3, 0)}
 PASS = {("C", "VOCE", "HPX"): (200, 12, 0), ("C", "HPX", "HPA"): (200, 18, 0),
         ("C", "VREF1", "VDRV"): (145.5, 22.5, 90), ("R", "VDRV", "VEM"): (145.5, 27.5, 0), ("RV", "VREF1", "TUNE"): (146, 14.5, 0),
@@ -331,8 +331,8 @@ assert not PASS and not film, PASS
 
 d.scritte = [("MOLLY MILLIONS v0.1", 60, 4, 2.0), ("J1 DC 12V", L - 18, 12.5, 1.2), ("+", L - 26, 6, 1.5), ("-", L - 10, 6, 1.5),
              ("J3 OUT", L - 42, 12.5, 1.2), ("S", L - 48.5, 6, 1.2), ("G", L - 35.5, 6, 1.2), ("J4 POWER SW", 8, 46, 1.0),
-             ("J5 ONDA", px("ONDA"), H - 51, 1.0), ("J7 RIPARTI", px("RIPARTI"), H - 45, 1.0),
-             ("J6 INVERTI", px("INVERTI"), H - 45, 1.0), ("J2 TRIGGER", px("TRIGGER"), H - 35, 1.0)]
+             ("J5 ONDA", px("ONDA"), H - 44, 1.0), ("J7 RIPARTI", px("RIPARTI"), H - 47, 1.0),
+             ("J6 INVERTI", px("INVERTI"), H - 47, 1.0), ("J2 TRIGGER", px("TRIGGER"), H - 35, 1.0)]
 
 d.audio_rules = {
     "sensibili": r"^(SUMN|MKN|MXN|GN|SATN|BBD1IN|HPN|SATD|SUMC|PITB|VELB|VREF1|LREF|RAMP|VCAP)$",

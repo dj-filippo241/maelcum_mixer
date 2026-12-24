@@ -18,8 +18,8 @@ Schema: `pcb/molly/molly.py`; da leggere: `pcb/molly/leggibile/molly.pdf`. Prove
 - **Un nucleo solo per le quattro onde.** Un condensatore sale e un TLC555 lo scarica: è il dente di sega. Le altre tre onde
   si ricavano da lì. Così RIPARTI, che scarica il condensatore, le riporta tutte al punto più basso.
 - **RIPARTI agisce quando premi**, con un impulso di 0,1 ms. Tenerlo premuto non blocca l'onda.
-- **INVERTI** è un op-amp che vale +1 o −1. Il pulsante che resta e quello a molla usano gli stessi due fili: cambia il pezzo.
-- **Manopole lineari per PITCH e VELOCITÀ.** La curva musicale la fa il THAT 320, quattro transistor nello stesso chip:
+- **INVERTI** è un op-amp che vale +1 o −1. Il pulsante ha la ritenuta: resta premuto finché non lo premi ancora (dec. 210).
+- **Manopole lineari per PITCH e VELOCITÀ.** La curva musicale la fanno due coppie di transistor uguali (BCM857BS):
   a ogni tratto di corsa corrispondono le stesse ottave, su tutta la gamma.
 - **La voce gira al doppio e si divide per due** (CD4013): la quadra è esatta al 50 %.
 - **LED dell'LFO** (dec. 207 e 208): segue l'onda, solo a trigger acceso. La levetta del trigger è a due vie, ON-OFF-(ON):
@@ -29,7 +29,7 @@ Schema: `pcb/molly/molly.py`; da leggere: `pcb/molly/leggibile/molly.pdf`. Prove
 
 ## 3. Scelte aperte (di Filippo)
 
-1. INVERTI che resta o a molla: non cambia lo schema.
+1. Forme d'onda e gamme: da confermare all'ascolto (dec. 205).
 2. Pannello: disposizione approvata (dec. 209), colori e grafica di Filippo.
 
 ## 4. Limiti noti
@@ -37,4 +37,5 @@ Schema: `pcb/molly/molly.py`; da leggere: `pcb/molly/leggibile/molly.pdf`. Prove
 - **Temperatura.** Fra 10 e 40 °C la nota agli estremi del PITCH si sposta di 3-5 semitoni; a metà corsa resta ferma. Per una
   sirena la compensazione non serve (giudizio di Claude). Se dà fastidio: un resistore PTC al posto dell'1k su PITB.
 - **Accensione.** Il primo giro dell'LFO parte più in basso del normale; alla velocità minima dura fino a 20 s.
-- **Reperibilità** di THAT 320, V3205D e V3102: non controllata oggi. Niente ordini.
+- **Reperibilità** (2026-12-24): BCM857BS 0,17 $ e oltre 43.000 a magazzino (catalogo JLCPCB). V3102D esaurito da
+  op-electronics.com; V3205SD e V3102D disponibili da aionfx.com (USA). Niente ordini.

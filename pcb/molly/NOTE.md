@@ -2,23 +2,35 @@
 
 Fonte unica: `molly.py`. Rigenerare (~2 minuti): Python di KiCad, `pcb/molly/molly.py`; con `--solo-schema` pochi secondi.
 
-**PASSA**: Freerouting chiuso al 1o tentativo su 6, DRC senza errori né aperti, ERC 0. Controllo audio: A1 8, A2 5, A4 0, A5 0.
+**PASSA**: Freerouting chiuso al 1o tentativo su 6, DRC senza errori né aperti, ERC 0. Controllo audio: A1 8, A2 12, A4 0, A5 0.
 Restano avvisi di serigrafia (scritte sovrapposte). **Non da ordinare**: vedi sotto.
 
 - 360 × 95 mm, 4 strati, componenti sopra. Copre le x da 32 a 392 mm del pannello. Bordo davanti y = 95.
-- Il nucleo dell'intonazione (THAT 320, U1, U2, U4, U8, U14) è piazzato a mano. Con l'automatico PITB arrivava a 289 mm, VCAP
-  a 98 e RAMP a 96. Ora PITB sta sotto i 25 mm, VCAP a 32, RAMP a 54.
-- Incavi nel bordo davanti: ONDA 30 × 38 mm, RIPARTI e INVERTI insieme 42 × 32, TRIGGER 18 × 22.
+- Il nucleo dell'intonazione (Q1, Q3, U1, U2, U4, U8, U14) è piazzato a mano. Con l'automatico PITB arrivava a 289 mm, VCAP
+  a 98 e RAMP a 96. Ora PITB sta sotto i 25 mm, VCAP a 33, RAMP a 58.
+- Incavi nel bordo davanti: ONDA 31 × 30 mm, RIPARTI e INVERTI insieme 48 × 34, TRIGGER 18 × 22.
 - Connettori JST XH: J1 12 V (4 vie), J2 TRIGGER (6), J3 uscita (3), J5 ONDA (5), J4 J6 J7 accensione, INVERTI, RIPARTI (2).
   I tre a 2 vie si possono scambiare: vanno a contatti semplici, si inverte la funzione ma non si rompe niente (deduzione).
 
+## Pezzi scelti il 2026-12-24
+
+- **Q1 e Q3: BCM857BS-7-F** (Diodes DS37299), due PNP uguali entro 2 mV. Al posto del THAT 320: 0,34 $ in due contro 9,18 $
+  (prezzi letti il 24/12: catalogo JLCPCB e risultato di ricerca su Mouser). I 2 mV spostano la nota dell'8 %, si recuperano
+  col trimmer; sull'LFO restano, fino all'8 % di velocità. Un PNP qualunque (BC857BS, non uguale) non va bene.
+- **ONDA: Lorlin CK1026**, 3 vie 4 posizioni con fermo, contatti a saldare, albero 6,35 mm come i pot (datasheet Farnell
+  4633463). Foro 9,6 mm; corpo 28,2 mm, 21,1 mm fino ai terminali. Si usa una via sola. La spina antirotazione si taglia,
+  oppure un foro da 3,2 mm a 9,5 mm dal centro. Prezzo e disponibilità del CK1026 non letti.
+- **INVERTI: tipo PBS-11A**, con ritenuta (dec. 210). **RIPARTI: lo stesso tipo a molla.** Foro 12, corpo 18,4 mm, lungo 30 in
+  tutto: misure dei venditori, datasheet non letto. Il gemello a molla (PBS-11B) non l'ho trovato in vendita.
+
 ## Prima dell'ordine
 
-1. Scegliere commutatore e pulsanti: i loro incavi e fori sono provvisori (`docs/pannelli/molly_fori.py`).
+1. Pulsanti in mano: foro e incavo sono provvisori (`docs/pannelli/molly_fori.py`).
    La levetta è letta dal datasheet Multicomp Pro 1MD, DPDT: corpo 11,43 × 12,7 mm, 12,85 mm dietro. Il codice ON-OFF-(ON) è
    da confermare.
 2. Le stesse verifiche della FLETCHER sui pezzi in mano: pot, V3205SD, V3102, linguetta dei pot (`pcb/lickshot/NOTE.md`).
-3. Trovare THAT 320, V3205SD e V3102: disponibilità non controllata.
+3. Clock dell'eco: V3102D esaurito da op-electronics.com, disponibile da aionfx.com (letto il 24/12). Serve anche alla FLETCHER:
+   prenderne insieme per le due macchine.
 4. Provare la scheda nel telaio 1U della FLETCHER: dentro ci sono 415 mm, la scheda è 360 (misura da `pcb/lickshot/PREVENTIVI.md`).
 5. File per la fabbrica non generati.
 

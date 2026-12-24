@@ -3,7 +3,8 @@
 * TLC555: macro comportamentale (soglie da CONT, TRIG vince su THRES, ritardo ~0,2 us, scarica 25 ohm);
 * partitore interno di CONT 100k x3: deduzione, il datasheet SLFS043K non lo da'.
 .include ../lib/tlc2272s.inc
-.model QT PNP(Is=2f Bf=75 Vaf=60 Rb=25 Re=2 Cje=6p Cjc=3p Tf=0.5n XTB=1.5)
+* BCM857BS (coppia uguale, Diodes DS37299): modello tipico di un BC857B scritto a memoria, non del costruttore
+.model QT PNP(Is=2.014e-14 Nf=0.9974 Ise=6.578e-15 Ne=1.541 Bf=315 Ikf=0.079 Vaf=39.15 Rb=10 Re=0.663 Rc=0.718 Cje=11.35p Vje=0.707 Mje=0.381 Tf=0.655n Cjc=6.4p Vjc=0.495 Mjc=0.44)
 .model D1N4148 D(Is=2.52n Rs=0.568 N=1.752 Cjo=4p M=0.4 tt=20n)
 .model SDIS SW(Ron=25 Roff=1e12 Vt=-0.5 Vh=-0.2)
 .model SGEN SW(Ron=0.1 Roff=1e9 Vt=0.5 Vh=0.2)

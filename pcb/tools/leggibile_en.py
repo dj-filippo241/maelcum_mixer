@@ -268,7 +268,7 @@ BLOCKS = {
     "COMANDI DEL PANNELLO (pot orizzontali)": "PANEL CONTROLS (horizontal pots)",
     "FORI DI FISSAGGIO": "MOUNTING HOLES",
     # MOLLY MILLIONS (sirena)
-    "NUCLEO: correnti esponenziali (THAT 320), rampa dell'LFO, RIPARTI, voce": "CORE: exponential currents (THAT 320), LFO ramp, RESTART, voice",
+    "NUCLEO: correnti esponenziali (BCM857BS), rampa dell'LFO, RIPARTI, voce": "CORE: exponential currents (BCM857BS), LFO ramp, RESTART, voice",
     "ONDE: dente di sega, triangolo, quadra, seno": "WAVES: sawtooth, triangle, square, sine",
     "ONDA, INVERTI, somma con PITCH": "WAVE, INVERT, sum with PITCH",
     "TRIGGER: passa-alto 31 Hz e livello": "TRIGGER: 31 Hz high-pass and level",
