@@ -28,4 +28,5 @@ prezzo da leggere.
 
 ## Regola per le macchine nuove
 
-Prima di scegliere un valore, guardare `spesa-comune.csv`. Il montaggio in fabbrica si paga anche per tipo di pezzo.
+Prima di scegliere un valore, guardare `spesa-comune.csv`. JLCPCB fa pagare 3,07 $ solo per i tipi «Extended», e per ogni scheda
+diversa: chip, trimmer e i valori rari (10k7, 110k, 12k7, 19k1, 40k2, 750k, 3u3, 47 ohm 1206). Un valore «Basic» non paga.

@@ -26,8 +26,8 @@ Restano avvisi di serigrafia (scritte sovrapposte). **Non da ordinare**: vedi so
 ## Prima dell'ordine
 
 1. Pulsanti in mano: foro e incavo sono provvisori (`docs/pannelli/molly_fori.py`).
-   La levetta è letta dal datasheet Multicomp Pro 1MD, DPDT: corpo 11,43 × 12,7 mm, 12,85 mm dietro. Il codice ON-OFF-(ON) è
-   da confermare.
+   La levetta è letta dal datasheet Multicomp Pro 1MD, DPDT: corpo 11,43 × 12,7 mm, 12,85 mm dietro. Codice: 1MD5T1B1M1QE, On-Off-(On),
+   letto da Farnell il 24/12.
 2. Le stesse verifiche della FLETCHER sui pezzi in mano: pot, V3205SD, V3102, linguetta dei pot (`pcb/lickshot/NOTE.md`).
 3. Clock dell'eco: V3102D esaurito da op-electronics.com, disponibile da aionfx.com (letto il 24/12). Serve anche alla FLETCHER:
    prenderne insieme per le due macchine.
