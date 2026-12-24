@@ -3,7 +3,7 @@
 Uso: python3 pcb/tools/fabbrica.py pcb/molly/molly.kicad_pcb [...]
 Scrive <scheda>/fabbrica/: gerber.zip, bom-jlc.csv, cpl-jlc.csv, a-mano.csv. Codici dei pezzi: codici_jlc.csv (letti il 2026-12-24).
 Prima di ordinare: nell'anteprima di JLCPCB controllare verso e rotazione di chip, diodi, transistor ed elettrolitici."""
-import csv, json, os, re, subprocess, sys, tempfile, zipfile
+import csv, json, math, os, re, subprocess, sys, tempfile, zipfile
 CLI = "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli"; Q = os.path.dirname(os.path.abspath(__file__))
 COD = {r["valore"]: r for r in csv.DictReader(open(os.path.join(Q, "codici_jlc.csv")), delimiter=";")}
 def ohm(v):
@@ -14,6 +14,21 @@ for v, r in COD.items():                     # 0805W8F1002 = 100 x 10^2: la sigl
     if m:
         x = float(m[1]) * {"J": .1, "K": .01}.get(m[2], 10 ** int(m[2]) if m[2].isdigit() else 0)
         assert abs(x / ohm(v) - 1) < .001, "codice sbagliato per %s: %s" % (v, r["sigla"])
+sys.path.insert(0, Q)
+from sexpr import parse
+# gradi da aggiungere: il pezzo nel catalogo JLCPCB e' orientato in modo diverso dall'impronta KiCad (visto nell'anteprima della FLETCHER, 2026-12-24)
+GIRA = (("SOIC-", 270), ("DIP-", 270), ("SOT-23", 180), ("SOT-363", 270))
+def posizioni(pcb):
+    """{ref: (x, y, lato, gradi)} col centro dei pad: KiCad da' il piedino 1 per i pezzi coi piedini, JLCPCB vuole il centro. y verso l'alto."""
+    o = {}
+    for e in parse(open(pcb).read()):
+        if not (isinstance(e, list) and e[0] == "footprint"): continue
+        L = [x for x in e if isinstance(x, list)]; ref = next(x[2] for x in L if x[0] == "property" and x[1] == "Reference"); at = [float(z) for z in next(x for x in L if x[0] == "at")[1:]] + [0.]
+        P = [(float(q[1]), float(q[2])) for x in L if x[0] == "pad" for q in x if isinstance(q, list) and q[0] == "at"]
+        if not P: continue
+        cx, cy = ((min(z) + max(z)) / 2 for z in zip(*P)); r = math.radians(at[2]); f = e[1].split(":")[-1]
+        o[ref] = (at[0] + cx * math.cos(r) + cy * math.sin(r), -(at[1] - cx * math.sin(r) + cy * math.cos(r)), "Top" if ["layer", "F.Cu"] in L else "Bottom", (at[2] + next((g for k, g in GIRA if f.startswith(k)), 0)) % 360)
+    return o
 def chiave(v, f):
     if "JST_XH" in f: return "xh" + str(int(re.search(r"_1x(\d+)", f)[1]))
     if "3224W" in f: return v + " 3224W"
@@ -31,8 +46,8 @@ def fai(pcb):
         run("drill", "--excellon-separate-th", "-o", t + "/")
         with zipfile.ZipFile(os.path.join(o, "gerber.zip"), "w", zipfile.ZIP_DEFLATED) as z:
             for x in sorted(os.listdir(t)): z.write(os.path.join(t, x), x)
-        nf = len(os.listdir(t)); run("pos", "--format", "csv", "--units", "mm", "-o", os.path.join(t, "pos.csv"))
-        pos = {r["Ref"]: r for r in csv.DictReader(open(os.path.join(t, "pos.csv")))}
+        nf = len(os.listdir(t))
+    pos = posizioni(pcb)
     B, mano = {}, []
     for r in csv.DictReader(open(os.path.join(d, "bom.csv")), delimiter=";"):
         k = chiave(r["valore"], r["impronta"]); refs = r["riferimenti"].split()
@@ -44,9 +59,10 @@ def fai(pcb):
     tutti = [x for _, refs in B.values() for x in refs]; manca = [x for x in tutti if x not in pos]; assert not manca, (n, "senza posizione", manca)
     with open(os.path.join(o, "cpl-jlc.csv"), "w", newline="") as f:
         w = csv.writer(f); w.writerow(["Designator", "Mid X", "Mid Y", "Layer", "Rotation"])
-        for x in tutti: p = pos[x]; w.writerow([x, p["PosX"] + "mm", p["PosY"] + "mm", "Top" if p["Side"] == "top" else "Bottom", p["Rot"]])
+        for x in tutti: p = pos[x]; w.writerow([x, "%.4fmm" % p[0], "%.4fmm" % p[1], p[2], "%g" % p[3]])
     with open(os.path.join(o, "a-mano.csv"), "w", newline="") as f:
         w = csv.writer(f, delimiter=";"); w.writerow(["quantita", "valore", "riferimenti", "impronta"]); w.writerows(mano)
     ext = [k for k in B if COD[k]["tipo"] == "extended"]
     print("%s: %d file, %d pezzi montati, %d tipi, extended %d (%s) | a mano: %s" % (n, nf, len(tutti), len(B), len(ext), " ".join(ext), "; ".join("%d %s" % (a, b) for a, b, *_ in mano)))
-for p in sys.argv[1:]: fai(p)
+if __name__ == "__main__":
+    for p in sys.argv[1:]: fai(p)

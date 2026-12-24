@@ -4,6 +4,7 @@ Uso: python3 preamp/fabbrica.py     Esce: preamp/fabbrica/<pannello>/ con gerber
 NASTRO e ALIM stanno da sole: al 24/12 non sono pronte da ordinare (01-progetto.md). Codici: codici_jlc.csv, letti il 2026-12-24."""
 import csv, json, os, re, subprocess, sys, tempfile, uuid, zipfile
 Q = os.path.dirname(os.path.abspath(__file__)); CLI = "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli"; sys.path.insert(0, os.path.join(Q, "..", "pcb", "tools")); from sexpr import Q as S, dump, parse
+import importlib.util; _m = importlib.util.spec_from_file_location("fabbrica_jlc", os.path.join(Q, "..", "pcb", "tools", "fabbrica.py")); _f = importlib.util.module_from_spec(_m); _m.loader.exec_module(_f); posizioni = _f.posizioni
 P = {"taglio": [["TAGLIO 1", "TAGLIO 2"], ["TAGLIO 3", "TAGLIO 4 (MASTER)"]], "eq": [["EQ SUB", "EQ KICK"], ["EQ MID", "EQ HIGH"], ["EQ SUPER", None]],
      "misto": [["KILL", "GROWL"], ["IO", "LED"]], "nastro-alim": [["NASTRO", "ALIM"]]}
 norma = lambda v: re.sub(r"(\d+)k(\d+)", r"\1.\2k", v)
@@ -63,8 +64,7 @@ def pannello(nome, righe):
                     sposta(e, x - ox, y - oy); rinomina(e, pre); B.append(e)
             if n:
                 pz = pezzi(n)
-                with tempfile.TemporaryDirectory() as t:
-                    cli("pcb", "export", "pos", "--format", "csv", "--units", "mm", "-o", t + "/p.csv", src); pos = {r["Ref"]: r for r in csv.DictReader(open(t + "/p.csv"))}
+                pos = posizioni(src)
                 tag = {"TAGLIO": "T" + n[7:8], "EQ": n.replace("EQ ", "E")}.get(n.split()[0], n)
                 for r, (val, fp) in pz.items():
                     if fp.startswith(("MountingHole", "PinHeader")): continue
@@ -72,7 +72,7 @@ def pannello(nome, righe):
                     if not c or not c["lcsc"]: mano.setdefault((val, fp), []).append(D); continue
                     assert r in pos, (n, r)
                     bom.setdefault((c["lcsc"], c["sigla"], fp, c["tipo"], c["nota"]), []).append(D); q = pos[r]
-                    cpl.append([D, "%.4fmm" % (float(q["PosX"]) + x - ox), "%.4fmm" % (float(q["PosY"]) - y + oy), "Top" if q["Side"] == "top" else "Bottom", q["Rot"]])
+                    cpl.append([D, "%.4fmm" % (q[0] + x - ox), "%.4fmm" % (q[1] - y + oy), q[2], "%g" % q[3]])
             x += w
             if n is not righe[iy][-1] and x < 200 and iy == 0: tagli.append(((x, 0), (x, None)))
         y += a; W = max(W, x)
