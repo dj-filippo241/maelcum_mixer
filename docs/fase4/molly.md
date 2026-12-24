@@ -1,7 +1,7 @@
 # MOLLY MILLIONS, sirena dub in rack: circuito v0.1 (2026-12-24)
 
 > Stato: schema, scheda e fori del pannello; parte davanti simulata, niente al banco. Valori [PROVVISORIO]. La grafica del pannello è di
-> Filippo. Comandi: dec. 202 e 205. Nome: dec. 204. Riferimento sonoro: `web/sirena/`.
+> Filippo. Comandi: dec. 202, 205 e 212. Nome: dec. 204. Riferimento sonoro: `web/sirena/`.
 
 ## 1. Catena
 
@@ -29,7 +29,7 @@ Schema: `pcb/molly/molly.py`; da leggere: `pcb/molly/leggibile/molly.pdf`. Prove
 
 ## 3. Scelte aperte (di Filippo)
 
-1. Forme d'onda e gamme: da confermare all'ascolto (dec. 205).
+1. Forme d'onda e gamme: confermate da Filippo (dec. 212).
 2. Pannello: disposizione approvata (dec. 209), colori e grafica di Filippo.
 
 ## 4. Limiti noti
