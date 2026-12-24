@@ -34,7 +34,8 @@ Restano avvisi di serigrafia (scritte sovrapposte). **Non da ordinare**: vedi so
    FLETCHER: prenderne insieme per le due macchine.
 4. Telaio Slim Line 1U, come la FLETCHER (dec. 213): interno da x 33,8 a 448,8, scheda da 48 a 408. La levetta di accensione a x 41 ha circa
    7 mm per lato, fra il fianco e la scheda: provarla in mano prima di forare. Misure del telaio lette per il 2U, per l'1U solo da ricerca.
-5. File per la fabbrica in `fabbrica/`: versi visti nell'anteprima il 24/12. Da riguardare Q2, passato al 2N3904BU onsemi (C124482).
+5. File per la fabbrica in `fabbrica/`: versi visti nell'anteprima il 24/12, compresi J1 e Q2 (2N3904BU onsemi, C124482); anche Q1 e Q2
+   della FLETCHER, stesso codice.
 
 Verificato in: Python sì / LTspice sì (parte davanti, valori di oggi) / Live no.
 
