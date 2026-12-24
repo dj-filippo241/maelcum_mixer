@@ -433,3 +433,5 @@ Filippo ha suonato il libretto `proto-max/tutorial-live.html` dopo la Prova 0 pa
 203. **[F — 2026-12-22, «chiamiamolo AEROL per ora», confermata il 2026-12-24; riprende un nome scartato nella dec. 197] Il preamp mono si chiama AEROL, nome provvisorio.** Viene da *Neuromancer* di William Gibson: è lo zionita accanto a Maelcum. Scartati GARVEY, KILLING FLOOR (da *Johnny Mnemonic*), ROCKER e JUDGE. La cartella `preamp/` non cambia nome.
 
 204. **[F — 2026-12-24, «chiamala molly millions»; chiude il nome lasciato aperto dalla dec. 202] La sirena dub si chiama MOLLY MILLIONS.** Viene da William Gibson: Molly è la donna che in *Neuromancer* porta la fletcher, la pistola che dà il nome alla lickshot (dec. 197).
+
+205. **[F — 2026-12-24, «manca un lfo sinusoidale»; precisa la dec. 202] MOLLY MILLIONS: l'LFO ha anche il seno.** Nella prova da suonare le onde sono quattro: triangolo, dente di sega, quadra, seno. Le altre tre le ha messe Claude: restano da confermare all'ascolto.

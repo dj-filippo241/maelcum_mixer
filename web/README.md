@@ -36,7 +36,7 @@ con GROWL e NASTRO alzati il suono si interrompe.
 | `pedali.js` | eco a nastro, eco ping-pong, molla, riverbero | dai pedali di Federico |
 | `tools/prova.mjs` | prova a banco in node: suono, numeri validi, peso | a mano |
 | `fletcher/index.html` | la FLETCHER da sola, suonata con la tastiera, in un file unico (online: https://dj-filippo241.github.io/maelcum_mixer/web/fletcher/) | `tools/genera_fletcher.mjs` (motore da `strumenti.js`, pagina da `fletcher/modello.html`) |
-| `sirena/index.html` | MOLLY MILLIONS, la sirena dub (dec. 202 e 204), modello funzionale da suonare con la tastiera; gamme e pannello provvisori | a mano; prova: `node tools/prova_sirena.mjs` |
+| `sirena/index.html` | MOLLY MILLIONS, la sirena dub (dec. 202, 204, 205; online: https://dj-filippo241.github.io/maelcum_mixer/web/sirena/), modello funzionale da suonare con la tastiera; gamme e pannello provvisori | a mano; prova: `node tools/prova_sirena.mjs` |
 | `tools/dump_lickshot.mjs` | campioni della LICKSHOT per `prova_lickshot.py --web` (confronto col modello di MC-LICKSHOT) | a mano |
 
 Dopo un cambio in `proto-max` o nei pannelli:
