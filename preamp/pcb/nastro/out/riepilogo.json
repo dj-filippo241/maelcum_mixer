@@ -1,7 +1,7 @@
 {
  "modulo": "nastro",
- "componenti": 94,
- "reti": 53,
+ "componenti": 99,
+ "reti": 55,
  "controllo_netlist": [],
  "erc": {
   "warning/isolated_pin_label": 2
@@ -9,15 +9,14 @@
  "reti_diverse_schema": [],
  "routing": {
   "ok": true,
-  "aperti": {
-   "AGND": 3
-  },
-  "tentativi": 2
+  "aperti": {},
+  "tentativi": 4
  },
  "drc": {
+  "violations/error/courtyards_overlap": 1,
   "violations/warning/silk_edge_clearance": 2,
-  "violations/warning/silk_overlap": 3,
-  "violations/warning/silk_over_copper": 3,
+  "violations/warning/silk_overlap": 4,
+  "violations/warning/silk_over_copper": 6,
   "atteso/warning/net_conflict": 1
  },
  "controllo_audio": {
@@ -27,34 +26,34 @@
     {
      "regola": "A2",
      "oggetto": "DWT",
-     "misura": 75.97,
+     "misura": 74.5,
      "soglia": 40.0,
      "nota": "lunghezza di pista (mm)"
     },
     {
      "regola": "A2",
      "oggetto": "LGATE",
-     "misura": 73.88,
+     "misura": 73.07,
      "soglia": 25.0,
      "nota": "lunghezza di pista (mm)"
     },
     {
      "regola": "A2",
      "oggetto": "LGATE",
-     "misura": 2,
+     "misura": 4,
      "soglia": 1,
      "nota": "numero di via"
     },
     {
      "regola": "A2",
      "oggetto": "LSN",
-     "misura": 97.11,
+     "misura": 98.53,
      "soglia": 40.0,
      "nota": "lunghezza di pista (mm)"
     },
     {
      "regola": "A2",
-     "oggetto": "LSN",
+     "oggetto": "LTN",
      "misura": 2,
      "soglia": 1,
      "nota": "numero di via"
@@ -62,28 +61,28 @@
     {
      "regola": "A2",
      "oggetto": "NMU",
-     "misura": 29.88,
+     "misura": 51.61,
      "soglia": 25.0,
      "nota": "lunghezza di pista (mm)"
-    },
-    {
-     "regola": "A2",
-     "oggetto": "NMU",
-     "misura": 2,
-     "soglia": 1,
-     "nota": "numero di via"
     },
     {
      "regola": "A2",
      "oggetto": "NXN",
-     "misura": 25.48,
+     "misura": 25.87,
      "soglia": 25.0,
      "nota": "lunghezza di pista (mm)"
     },
     {
      "regola": "A2",
+     "oggetto": "NXN",
+     "misura": 2,
+     "soglia": 1,
+     "nota": "numero di via"
+    },
+    {
+     "regola": "A2",
      "oggetto": "SVI",
-     "misura": 28.93,
+     "misura": 28.12,
      "soglia": 25.0,
      "nota": "lunghezza di pista (mm)"
     }
@@ -108,56 +107,56 @@
      "oggetto": "R35.1 (DWT)",
      "misura": 7.29,
      "soglia": 6.0,
-     "nota": "dal pin U6.12, pista 9.0 mm"
+     "nota": "dal pin U6.12, pista 9.4 mm"
     },
     {
      "regola": "A3",
      "oggetto": "R12.2 (LSN)",
      "misura": 11.65,
      "soglia": 6.0,
-     "nota": "dal pin U5.2, pista 13.3 mm"
+     "nota": "dal pin U5.2, pista 18.7 mm"
     },
     {
      "regola": "A3",
      "oggetto": "R18.1 (LTN)",
-     "misura": 13.24,
+     "misura": 17.25,
      "soglia": 6.0,
-     "nota": "dal pin U5.6, pista 16.3 mm"
+     "nota": "dal pin U5.6, pista 22.7 mm"
     },
     {
      "regola": "A3",
      "oggetto": "R17.2 (LTN)",
      "misura": 10.2,
      "soglia": 6.0,
-     "nota": "dal pin U5.6, pista 11.0 mm"
+     "nota": "dal pin U5.6, pista 15.1 mm"
     },
     {
      "regola": "A3",
      "oggetto": "R39.2 (NMU)",
      "misura": 15.67,
      "soglia": 6.0,
-     "nota": "dal pin U7.6, pista 22.4 mm"
+     "nota": "dal pin U7.6, pista 44.4 mm"
     },
     {
      "regola": "A3",
      "oggetto": "R26.1 (NXN)",
      "misura": 17.14,
      "soglia": 6.0,
-     "nota": "dal pin U5.13, pista 24.9 mm"
+     "nota": "dal pin U5.13, pista 24.6 mm"
     },
     {
      "regola": "A3",
      "oggetto": "R25.2 (NXN)",
      "misura": 10.2,
      "soglia": 6.0,
-     "nota": "dal pin U5.13, pista 15.2 mm"
+     "nota": "dal pin U5.13, pista 14.1 mm"
     },
     {
      "regola": "A3",
      "oggetto": "R42.2 (SVI)",
      "misura": 16.64,
      "soglia": 6.0,
-     "nota": "dal pin U7.9, pista 20.0 mm"
+     "nota": "dal pin U7.9, pista 18.7 mm"
     },
     {
      "regola": "A3",
@@ -179,23 +178,23 @@
    "reti_sensibili": 8,
    "A1_padpad_max_mm": [
     2.08,
-    "U5.4 (+18V) -> C14"
+    "U7.4 (+18V) -> C22"
    ],
    "A1_pista_max_mm": [
     2.08,
-    "U5.4 (+18V) -> C14"
+    "U7.4 (+18V) -> C22"
    ],
    "A2_lunghezza_max_mm": [
-    97.11,
+    98.53,
     "LSN"
    ],
    "A2_via_max": [
-    2,
+    4,
     "LGATE"
    ],
    "A3_distanza_max_mm": [
-    17.14,
-    "R26.1 -> U5.13 (NXN)"
+    17.25,
+    "R18.1 -> U5.6 (LTN)"
    ],
    "A4_cm_max_pf": [
     0.0,
@@ -221,18 +220,24 @@
   "disaccoppiamento: U6 con C19, C20",
   "disaccoppiamento: U7 con C22, C23",
   "grappolo: U4 con 12 passivi",
-  "grappolo: U5 con 22 passivi",
+  "grappolo: U5 con 24 passivi",
   "grappolo: U6 con 11 passivi",
   "grappolo: U7 con 13 passivi",
   "gruppo U4: x 20-64, y 14-31",
-  "gruppo U5: x 18-69, y 40-54",
+  "gruppo U5: x 10-69, y 38-54",
   "gruppo U6: x 17-49, y 67-85",
   "gruppo U7: x 50-88, y 67-84",
   "fanout di massa: 28 via, 0 senza posto libero",
   "piste fra pad gemelli: 1",
-  "Freerouting (nastro, 4 tentativi al più): giro 1 (-mp 40): {'DY1': 1}, DRC 1 aperti, errori 0; giro 2 (-mp 20): Freerouting chiuso, DRC 0 aperti, errori 0"
+  "Freerouting (nastro, 4 tentativi al più): giro 1 (-mp 40): Freerouting chiuso, DRC 0 aperti, errori {'courtyards_overlap': 1}; giro 2 (-mp 20): Freerouting chiuso, DRC 0 aperti, errori {'courtyards_overlap': 1}; giro 3 (-mp 30): Freerouting chiuso, DRC 0 aperti, errori {'courtyards_overlap': 1}; giro 4 (-mp 15): Freerouting chiuso, DRC 0 aperti, errori {'courtyards_overlap': 1}"
  ],
- "esito": "PASSA",
- "errori": [],
- "peggiorato": []
+ "esito": "NON PASSA",
+ "errori": [
+  "DRC violations/error/courtyards_overlap: 1"
+ ],
+ "peggiorato": [
+  "drc violations/error/courtyards_overlap: 0 -> 1",
+  "drc violations/warning/silk_overlap: 3 -> 4",
+  "drc violations/warning/silk_over_copper: 3 -> 6"
+ ]
 }

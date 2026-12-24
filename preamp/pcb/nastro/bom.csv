@@ -2,10 +2,12 @@ quantita;valore;impronta;riferimenti;nota
 2;47u 35V;CP_Radial_D6.3mm_P2.50mm;C1 C2;
 1;2200u 10V;CP_Radial_D10.0mm_P5.00mm;C10;
 5;10p C0G;C_0805_2012Metric;C101 C102 C103 C104 C105;stabilita' dell'op-amp
-1;1u 50V;CP_Radial_D5.0mm_P2.00mm;C11;1u, non 10u: a 10u l'uscita parte spostata di volt all'accensione e a ogni colpo; taglio a 3,3 Hz
+1;1u 50V;CP_Radial_D5.0mm_P2.00mm;C11;1u, non 10u: a 10u l'uscita parte spostata di volt all'accensione e a ogni colpo; col ponte PT1 chiuso, taglio a 3 Hz
 1;1.8n 1% C0G;C_1206_3216Metric;C12;
 3;180n film;C_1812_4532Metric;C16 C17 C18;
 1;100n film;C_1812_4532Metric;C21;
+1;100n 1% C0G;C_1206_3216Metric;C24;incrocio a 32 Hz con R46-C25; 5% basta
+1;100n 1% C0G;C_1206_3216Metric;C25;incrocio dei bassi puliti; 5% basta
 3;150n film;C_1812_4532Metric;C3 C4 C5;
 1;1.5n 1% C0G;C_1206_3216Metric;C6;
 8;100n;C_0805_2012Metric;C7 C8 C14 C15 C19 C20 C22 C23;
@@ -16,6 +18,8 @@ quantita;valore;impronta;riferimenti;nota
 1;dalla GROWL;JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical;J2;
 1;NASTRO 10k+10k lin, 6 libero;JST_XH_B6B-XH-A_1x06_P2.50mm_Vertical;J4;
 1;uscita e meter;JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical;J6;
+1;PONTE COLPO A;PinHeader_1x02_P2.54mm_Vertical;PT1;chiuso con PT2 = come approvato; aperti tutti e due = bassi fermi
+1;PONTE COLPO B;PinHeader_1x02_P2.54mm_Vertical;PT2;sempre nella stessa posizione di PT1
 1;MMBFJ310LT1G;SOT-23;Q1;1 D, 2 S, 3 G
 4;36k5 0.1%;R_0805_2012Metric;R1 R3 R5 R17;
 1;1k 0.1%;R_0805_2012Metric;R11;
@@ -36,6 +40,7 @@ quantita;valore;impronta;riferimenti;nota
 2;1k;R_0805_2012Metric;R41 R44;
 1;100k;R_0805_2012Metric;R43;
 1;22;R_0805_2012Metric;R45;
+1;62k 1%;R_0805_2012Metric;R46;incrocio dei bassi puliti
 1;2k 0.1%;R_0805_2012Metric;R7;
 3;20k 0.1%;R_0805_2012Metric;R9 R21 R40;
 1;20k;Potentiometer_Bourns_3266W_Vertical;RV1;LIVELLO DEL NASTRO: i JFET sono tutti diversi; parte da 12,2k

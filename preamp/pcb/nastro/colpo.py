@@ -37,6 +37,11 @@ def incrocio(n, c, r, c2=None):   # C11 = c e, per i bassi che C11 toglie, LSP (
     return m + ["Rinc LSP LTP " + r, "Cinc LTP 0 " + (c2 or c)]
 RIM.update({"inc-220n": incrocio(B, "220n", "60.4k"), "inc-100n": incrocio(B, "100n", "60.4k"), "inc-47n": incrocio(B, "47n", "60.4k")})
 RIM.update({"ponti-chiusi": SCHEDA, "ponti-aperti": [x.replace("pt=1", "pt=0") for x in SCHEDA]})
+def jf(n, beta, vto): return ["\n".join(".model NJ310 NJF(Beta=%s Vto=%s Lambda=6m Cgs=25p Cgd=4p Is=10f)" % (beta, vto) if y.startswith(".model NJ310") else y for y in x.split("\n")) for x in n]
+AP = RIM["ponti-aperti"]
+RIM.update({"toll-c24su": [x.replace("Cn_C24 LDRAIN LTAC 100n", "Cn_C24 LDRAIN LTAC 105n").replace("Cn_C25 LTP 0 100n", "Cn_C25 LTP 0 95n").replace("LTP 62k", "LTP 61.4k") for x in AP],
+  "toll-c24giu": [x.replace("Cn_C24 LDRAIN LTAC 100n", "Cn_C24 LDRAIN LTAC 95n").replace("Cn_C25 LTP 0 100n", "Cn_C25 LTP 0 105n").replace("LTP 62k", "LTP 62.6k") for x in AP],
+  "jfet1-chiusi": jf(SCHEDA, "6m", -2), "jfet1-aperti": jf(AP, "6m", -2), "jfet2-chiusi": jf(SCHEDA, "1.42m", -6.5), "jfet2-aperti": jf(AP, "1.42m", -6.5)})
 F30 = ["Ef1 q0 0 OUT 0 1", "Rf1 q0 q1 5305", "Rf2 q1 q2 5305", "Cf1 q1 Q3 1.0824u", "Cf2 q2 0 0.9239u", "Ef2 Q3 0 q2 0 1",
        "Rf3 Q3 q4 5305", "Rf4 q4 q5 5305", "Cf3 q4 LENTO 2.6131u", "Cf4 q5 0 0.3827u", "Ef3 LENTO 0 q5 0 1"]
 def scrivi(f, n): open(os.path.join(DOVE, f + ".cir"), "w").write("\n".join(["* GENERATO da colpo.py"] + n + [".end", ""]))
