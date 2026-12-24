@@ -28,7 +28,8 @@ Schema: `pcb/molly/molly.py`; da leggere: `pcb/molly/leggibile/molly.pdf`. Prove
 ## 3. Scelte aperte (di Filippo)
 
 1. INVERTI che resta o a molla: non cambia lo schema.
-2. Pannello, interruttore di accensione, LED: non ci sono nello schema, a parte i comandi della dec. 202.
+2. LED dell'LFO (dec. 207): ora segue sempre l'onda. Sulla FLETCHER si accende solo a trigger premuto (dec. 200).
+3. Pannello: base in `docs/pannelli/molly-1u.svg`, la disposizione è di Filippo.
 
 ## 4. Limiti noti
 

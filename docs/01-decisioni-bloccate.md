@@ -437,3 +437,5 @@ Filippo ha suonato il libretto `proto-max/tutorial-live.html` dopo la Prova 0 pa
 205. **[F — 2026-12-24, «manca un lfo sinusoidale»; precisa la dec. 202] MOLLY MILLIONS: l'LFO ha anche il seno.** Nella prova da suonare le onde sono quattro: triangolo, dente di sega, quadra, seno. Le altre tre le ha messe Claude: restano da confermare all'ascolto.
 
 206. **[F — 2026-12-24, «corta»; chiude la durata dell'eco lasciata aperta dalla dec. 202] MOLLY MILLIONS: eco corta, fino a 0,41 secondi.** Un solo chip di ritardo (V3205D) col suo clock (V3102), come la FLETCHER (dec. 198). Scartata l'eco lunga, fino a 0,82 secondi, che chiedeva due chip in più. Lo schema v0.1 è già così.
+
+207. **[F — 2026-12-24, «aggiungi led e on off»; precisa la dec. 202] MOLLY MILLIONS: sul pannello ci sono anche il LED dell'LFO e la levetta di accensione.** Come sulla FLETCHER (dec. 199 e 200). Posizioni provvisorie di Claude: LED fra VELOCITÀ e PROFONDITÀ, accensione a sinistra di PITCH. Aperto: LED sempre acceso con l'LFO o solo a trigger premuto. Nello schema per ora segue sempre l'onda, INVERTI compreso.

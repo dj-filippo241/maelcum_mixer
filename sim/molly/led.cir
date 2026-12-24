@@ -1,0 +1,12 @@
+* LED dell'LFO (dec. 207): corrente ai due estremi dell'onda (LFO 3 e 6 V)
+Vdd vdd 0 9
+Vl lfo 0 PWL(0 3 1 6)
+Q2 vdd lfo lede Q2N3904
+Rl lede leda 1k
+Dl leda 0 LROSSO
+.model Q2N3904 NPN(Is=6.7f Bf=300 Vaf=74 Rb=10)
+.model LROSSO D(Is=1e-18 N=2 Rs=5)
+.tran 0 1 0 1m
+.meas tran basso FIND I(Rl) AT=0
+.meas tran alto FIND I(Rl) AT=1
+.end

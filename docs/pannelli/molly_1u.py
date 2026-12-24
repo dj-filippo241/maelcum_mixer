@@ -2,7 +2,7 @@
 
 Uso:  python3 docs/pannelli/molly_1u.py
 Scrive docs/pannelli/molly-1u.svg SOLO se non esiste: dopo la prima volta il file e' di Filippo.
-Comandi: dec. 202 e 205. LED dell'LFO e accensione non sono decisi: stanno sotto il pannello, fuori.
+Comandi: dec. 202, 205 e 207 (LED dell'LFO e accensione).
 Ogni comando e' un gruppo con un id (PITCH, ONDA...): da quelli si rileggono le posizioni. Unita': millimetri.
 Misure e colori della FLETCHER (lickshot_1u.py). La disposizione e' provvisoria: la decide Filippo.
 """
@@ -74,13 +74,11 @@ manopola("FEEDBACK", "FEEDBACK", 346, ECO)
 manopola("RIPETIZIONI", "RIPETIZIONI", 380, ECO)
 gruppo("LOGO", testo(402, 25, "MOLLY", 7.5, "bold", C["t_modulo"], "start", .6),
        testo(402, 33.5, "MILLIONS", 7.5, "bold", C["t_modulo"], "start", .6))
-y = H + 20      # fuori dal pannello
-gruppo("LED_LFO", cerchio(6, 1.5, ROSSO, y, f"stroke='{C['s_bottone']}' stroke-width='0.3'"), testo(6, y - 5, "LFO", 2.4, col=SOFT))
-gruppo("ACCENSIONE", cerchio(24, 3, C["s_bottone"], y), cerchio(24, 1.6, FONDO, y), testo(24, y - 5, "ON", 2.4, col=SOFT),
-       testo(24, y + 6.6, "OFF", 2.4, col=SOFT))
+gruppo("LED_LFO", cerchio(95, 1.5, ROSSO, Y, f"stroke='{C['s_bottone']}' stroke-width='0.3'"), testo(95, Y - 5, "LFO", 2.4, col=SOFT))
+gruppo("ACCENSIONE", cerchio(25, 3, C["s_bottone"]), cerchio(25, 1.6, FONDO), testo(25, Y - 5, "ON", 2.4, col=SOFT),
+       testo(25, Y + 6.6, "OFF", 2.4, col=SOFT))
 q = lambda x, yy, t, p="normal": testo(x, yy, t, 3, p, C["t_quote"], "start")
 gruppo("NOTE", q(0, -3.5, "MOLLY MILLIONS · base del pannello, 482,6 × 44,45 mm (1U) · tutto da spostare", "bold"),
-       q(0, H + 8, "Non decisi: trascinali sul pannello se li vuoi, altrimenti cancellali."),
        q(110, H + 8, "Ogni comando è un gruppo col suo nome: spostalo intero e non cambiare il nome."),
        q(110, H + 13, "Linee tratteggiate ai lati: oltre c'è la staffa del rack, niente comandi."),
        q(110, H + 18, "Manopole da 15 mm: almeno 20 mm fra un centro e l'altro. ONDA: almeno 25 mm dai vicini, il commutatore è più largo."),

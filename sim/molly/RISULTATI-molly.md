@@ -51,3 +51,7 @@ sono il 47k di PROFONDITÀ (sta in `insieme.cir`) e il 698k (nel netlist è somm
 - Il divisore CD4013, il rimbalzo dei pulsanti, rumore, clock del BBD.
 
 Verificato in: Python sì (confronto con la pagina) / LTspice sì (parte davanti) / Live no.
+
+## LED (`led.cir`, dec. 207)
+
+Corrente da 0,59 mA (onda in basso) a 3,44 mA (onda in alto).

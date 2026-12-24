@@ -62,7 +62,9 @@ d.block = "ALIMENTAZIONE 12 V -> +9 V e +5 V"
 d.part("J", "Connector_Generic:Conn_01x04", "ingresso DC (cavo)", xh(4), {1: "RAW12", 4: "AGND"}, ref="J1",
        note="NOTA: filo verso la presa DC con blocco sul pannello dietro (dec. 189); "
                                 "negativo flottante, la massa arriva dal MONO (RISULTATI §6)")
-d.part("D", "Diode:1N5819", "1N5819", "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal", {"A": "RAW12", "K": "VIN"},
+d.part("J", "Connector_Generic:Conn_01x02", "accensione (cavo)", xh(2), {1: "RAW12", 2: "SW12"}, ref="J4",
+       note="levetta ON/OFF sul pannello (dec. 207)")
+d.part("D", "Diode:1N5819", "1N5819", "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal", {"A": "SW12", "K": "VIN"},
        note="protezione contro l'inversione (~0,35 V)")
 d.CP("VIN", "AGND", "100u 25V")
 d.part("U", "Regulator_Linear:L78L09_TO92", "78L09", "Package_TO_SOT_THT:TO-92_Inline_Wide",
@@ -156,6 +158,12 @@ d.R("DEPW", "SUMC", "47k", note="PROFONDITA tutta = +-2 ottave")
 d.R("PITW", "SUMC", "100k", note="PITCH: 5,6 ottave")
 d.R("SUMC", "CV", "40k2")
 d.C("SUMC", "CV", "6n8 C0G", note="0,27 ms: toglie lo scatto delle onde a gradino, come nella pagina")
+
+d.part("Q", "Transistor_BJT:2N3904", "2N3904", "Package_TO_SOT_THT:TO-92_Inline_Wide",
+       {"B": "LFO", "C": "+9V", "E": "LEDE"}, ref="Q2", note="LED dell'LFO (dec. 207): segue l'onda scelta, INVERTI compreso")
+d.R("LEDE", "LEDA", "1k", note="LED da ~0,5 a ~3,5 mA")
+d.part("D", "Device:LED", "LED 3 mm rosso alta efficienza", "LED_THT:LED_D3.0mm_Horizontal_O3.81mm_Z6.0mm", {1: "AGND", 2: "LEDA"},
+       note="sul pannello fra VELOCITA e PROFONDITA")
 
 # ---------------------------------------------------------------- voce (sim/molly/voce.inc)
 d.block = "VOCE: corrente esponenziale, TLC555 al doppio della nota, CD4013"
