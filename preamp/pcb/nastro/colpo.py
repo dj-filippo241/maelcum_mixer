@@ -30,6 +30,10 @@ def piedi(n, v):            # condensatore sotto le tre resistenze di massa dell
 RIM = {"oggi": B, "c11-10u": cambia(B, "LDRAIN", "LTAC", "10u"), "c11-470n": cambia(B, "LDRAIN", "LTAC", "470n"), "c11-220n": cambia(B, "LDRAIN", "LTAC", "220n"),
   "diff-1u": serie(B, "DSEL", "DTP", "1u"), "diff-470n": serie(B, "DSEL", "DTP", "470n"), "piedi-1u": piedi(B, "1u"),
   "diff-c11-470n": serie(cambia(B, "LDRAIN", "LTAC", "470n"), "DSEL", "DTP", "470n")}
+def incrocio(n, c, r, c2=None):   # C11 = c e, per i bassi che C11 toglie, LSP (prima del transistor) nel + di U5B con r e c2: i due filtri si completano
+    m = [x.replace(" 0 LTN NWN ", " LTP LTN NWN ") for x in cambia(n, "LDRAIN", "LTAC", c)]
+    return m + ["Rinc LSP LTP " + r, "Cinc LTP 0 " + (c2 or c)]
+RIM.update({"inc-220n": incrocio(B, "220n", "60.4k"), "inc-100n": incrocio(B, "100n", "60.4k"), "inc-47n": incrocio(B, "47n", "60.4k")})
 F30 = ["Ef1 q0 0 OUT 0 1", "Rf1 q0 q1 5305", "Rf2 q1 q2 5305", "Cf1 q1 Q3 1.0824u", "Cf2 q2 0 0.9239u", "Ef2 Q3 0 q2 0 1",
        "Rf3 Q3 q4 5305", "Rf4 q4 q5 5305", "Cf3 q4 LENTO 2.6131u", "Cf4 q5 0 0.3827u", "Ef3 LENTO 0 q5 0 1"]
 def scrivi(f, n): open(os.path.join(DOVE, f + ".cir"), "w").write("\n".join(["* GENERATO da colpo.py"] + n + [".end", ""]))
