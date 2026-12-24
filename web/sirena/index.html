@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MOLLY MILLIONS da suonare</title>
+<style>
+:root{color-scheme:dark;--bg:#16483f;--scuro:#0b2b25;--ink:#f3efe4;--crema:#e9e4dc;--nero:#1d1d1b;--fuoco:#f2b632}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:auto;padding:clamp(18px,3vw,40px) 16px 48px}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 6px}
+h2{font-size:20px;margin:30px 0 8px}
+p{margin:0;max-width:68ch}
+#pan{display:block;width:100%;margin:24px 0 22px;touch-action:none;user-select:none;-webkit-user-select:none}
+#pan [role]{cursor:pointer;outline:none}
+#pan [role]:focus-visible .fuoco{stroke:#b4371f;stroke-width:1;stroke-dasharray:none}
+#tasti{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.col{display:grid;gap:6px;text-align:center}
+.col b{font-size:clamp(12px,1.2vw,15px);font-weight:600}
+output{font-weight:600;font-size:clamp(12px,1.5vw,18px);font-variant-numeric:tabular-nums}
+button{font:700 clamp(15px,1.8vw,22px)/1.1 "Helvetica Neue",Arial,sans-serif;color:var(--nero);background:var(--crema);border:0;border-radius:8px;box-shadow:0 5px 0 var(--scuro);min-height:54px;padding:4px;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+button small{display:block;font-weight:500;font-size:13px;margin-top:4px}
+button.giu,button[aria-pressed=true]{transform:translateY(4px);box-shadow:0 1px 0 var(--scuro);background:var(--fuoco)}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.riga{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:18px}
+#stato{min-height:24px;margin-top:18px;font-weight:600}
+@media(max-width:620px){#tasti{gap:4px}.col b{writing-mode:vertical-rl;transform:rotate(180deg);height:104px;justify-self:center;text-align:left}output{min-height:36px;line-height:1.15}}
+</style>
+</head>
+<body>
+<main>
+<h1>Suona MOLLY MILLIONS</h1>
+<p>Tieni premuta la barra spaziatrice, oppure premi L per lasciarla accesa. Le due file di lettere girano le manopole: sopra alza, sotto abbassa. Con Maiusc girano piano.</p>
+<svg id="pan" role="group" aria-label="Pannello di prova di MOLLY MILLIONS"></svg>
+<div id="tasti"></div>
+<div class="riga">
+<button id="fire" type="button">Spazio<small>trigger a molla</small></button>
+<button id="lock" type="button" aria-pressed="false">L<small>trigger fisso</small></button>
+<button id="riparti" type="button">N<small>riparti</small></button>
+<button id="inverti" type="button" aria-pressed="false">M<small>inverti</small></button>
+<button id="onda0" type="button" data-onda="0">1<small>triangolo</small></button>
+<button id="onda1" type="button" data-onda="1">2<small>dente di sega</small></button>
+<button id="onda2" type="button" data-onda="2">3<small>quadra</small></button>
+<button id="reset" type="button">0<small>come all'inizio</small></button>
+</div>
+<p id="stato" role="status"></p>
+<h2>Due scelte da fare a orecchio</h2>
+<p>Non sono comandi della macchina: servono solo a confrontare.</p>
+<div class="riga">
+<button type="button" data-molla="0">Inverti resta<small>finché lo ripremi</small></button>
+<button type="button" data-molla="1">Inverti a molla<small>solo mentre premi</small></button>
+<button type="button" data-bbd="1">Eco corta<small>fino a 0,41 secondi, un chip</small></button>
+<button type="button" data-bbd="2">Eco lunga<small>fino a 0,82 secondi, due chip</small></button>
+</div>
+<h2>Cosa è provvisorio</h2>
+<p>La disposizione del pannello, il colore e le gamme delle manopole. Il suono è un modello al computer: il fruscio e il fischio dei chip dell'eco qui mancano.</p>
+</main>
+<script id="motore">
+// MOLLY MILLIONS, sirena dub (dec. 202 e 204): modello funzionale, non un circuito. Gamme PROVVISORIE scelte da Claude.
+// LFO: fase 0..1, tutte le onde partono dal punto più basso; INVERTI le ribalta (partono dall'alto).
+// Eco: la stessa della FLETCHER (web/strumenti.js, dec. 191 e 198), con uno o due BBD da 4096 stadi.
+const G = { F0: 60, F1: 3000, L0: 0.1, L1: 30, OTT: 2, N: 4096, C0: 50e3, C1: 5e3, HP: 30, HPG: 150, VS: 1.5, GM: 1.1 };
+const hzVoce = (v) => G.F0 * Math.pow(G.F1 / G.F0, v / 100);
+const hzLfo = (v) => G.L0 * Math.pow(G.L1 / G.L0, v / 100);
+const ottave = (v) => (G.OTT * v) / 100; // sopra e sotto il pitch
+const tEco = (v, b) => (b * G.N / 2) * (1 / G.C0 + (1 / G.C1 - 1 / G.C0) * v / 100);
+const onda = (tipo, f) => tipo === 0 ? (f < 0.5 ? 4 * f - 1 : 3 - 4 * f) : tipo === 1 ? 2 * f - 1 : f < 0.5 ? -1 : 1;
+const LISCI = ["pitch", "vel", "prof", "vol", "eco", "rip", "tempo"];
+class Sirena {
+  constructor(fs) {
+    this.fs = fs; this.p = { pitch: 60, vel: 45, prof: 40, vol: 70, eco: 45, rip: 45, tempo: 60, onda: 0, inv: 0, trig: 0, bbd: 1 };
+    this.s = {}; for (const k of LISCI) this.s[k] = this.p[k];
+    this.lf = 0; this.m = -1; this.fase = 0; this.g = 0; this.hx = 0; this.hy = 0; this.gx = 0; this.gy = 0;
+    this.n = Math.ceil(fs) + 8; this.buf = new Float64Array(this.n); this.w = 0; this.ck = 0; this.hi = 0; this.ho = 0;
+    this.td = tEco(this.p.tempo, 1) * fs; this.f = 0;
+  }
+  msg({ k, v }) { if (k === "riparti") this.lf = 0; else if (k in this.p && Number.isFinite(+v)) this.p[k] = +v; }
+  rendi(out) {
+    const p = this.p, s = this.s, fs = this.fs, P2 = 2 * Math.PI;
+    const a = 1 - Math.exp(-1 / (0.01 * fs)), kt = 1 - Math.exp(-1 / (0.05 * fs)), kg = 1 - Math.exp(-1 / (0.002 * fs)), km = 1 - Math.exp(-1 / (0.0003 * fs));
+    const h = 1 / (1 + P2 * G.HP / fs), hg = 1 / (1 + P2 * G.HPG / fs);
+    for (let i = 0; i < out.length; i++) {
+      for (const k of LISCI) s[k] += (p[k] - s[k]) * a;
+      this.m += ((p.inv ? -1 : 1) * onda(p.onda, this.lf) - this.m) * km;
+      this.lf += hzLfo(s.vel) / fs; if (this.lf >= 1) this.lf -= 1;
+      this.f = Math.min(12000, hzVoce(s.pitch) * Math.pow(2, ottave(s.prof) * this.m));
+      const d = this.f / fs, x = quadra(this.fase, d);
+      this.fase += d; if (this.fase >= 1) this.fase -= 1;
+      this.hy = h * (this.hy + x - this.hx); this.hx = x;
+      this.g += ((p.trig ? 1 : 0) - this.g) * kg;
+      const v = s.vol / 100, dry = this.hy * this.g * v * v;
+      this.td += (tEco(s.tempo, p.bbd) * fs - this.td) * kt;
+      this.ck += (p.bbd * G.N) / (2 * this.td);
+      const tick = this.ck >= 1; if (tick) this.ck -= Math.floor(this.ck);
+      let r = this.w - this.td; if (r < 0) r += this.n;
+      const j = Math.floor(r), q = r - j, rd = this.buf[j % this.n] * (1 - q) + this.buf[(j + 1) % this.n] * q;
+      if (tick) this.ho = rd;
+      this.gy = hg * (this.gy + this.ho - this.gx); this.gx = this.ho;
+      if (tick) this.hi = dry + G.VS * Math.tanh((G.GM * (s.rip / 100) * this.gy) / G.VS);
+      this.buf[this.w] = this.hi; this.w = (this.w + 1) % this.n;
+      const e = s.eco / 100, y = dry + e * e * this.ho;
+      out[i] = Math.max(-1, Math.min(1, y * 0.3));
+    }
+  }
+}
+function quadra(t, d) { let y = t < 0.5 ? 1 : -1; y += blep(t, d); const u = t + 0.5; return y - blep(u >= 1 ? u - 1 : u, d); }
+function blep(t, d) { if (t < d) { t /= d; return t + t - t * t - 1; } if (t > 1 - d) { t = (t - 1) / d; return t * t + t + t + 1; } return 0; }
+</script>
+<script>
+{
+const COM=[["PITCH","pitch",40,"Q","A"],["VELOCITÀ","vel",74,"W","S"],["PROFONDITÀ","prof",108,"E","D"],["VOLUME","vol",176,"R","F"],["VOLUME ECO","eco",334,"T","G"],["FEEDBACK","rip",368,"Y","H"],["RIPETIZIONI","tempo",402,"U","J"]];
+const INI={pitch:60,vel:45,prof:40,vol:70,eco:45,rip:45,tempo:60};
+const ONDE=["triangolo","dente di sega","quadra"];
+const $=i=>document.getElementById(i),p={...INI},st={onda:0,inv:0,molla:0,bbd:1};
+const it=(x,d)=>x.toFixed(d).replace(".",",");
+const mostra={pitch:v=>Math.round(hzVoce(v))+" Hz",vel:v=>{const h=hzLfo(v);return h<1?"1 ogni "+it(1/h,1)+" s":it(h,1)+" al s"},prof:v=>"± "+it(ottave(v),1)+" ott.",vol:v=>Math.round(v)+" %",eco:v=>Math.round(v)+" %",rip:v=>Math.round(v)+" %",tempo:v=>Math.round(tEco(v,st.bbd)*1000)+" ms"};
+let ctx=null,motore=null,fisso=false;const dita=new Set();
+const manda=(k,v)=>{motore&&motore({k,v})};
+
+// pannello di prova, in millimetri (1U)
+const T=(x,y,t,s=3)=>`<text x="${x}" y="${y}" font-size="${s}" text-anchor="middle" fill="#1d1d1b" font-family="Helvetica Neue,Arial,sans-serif">${t}</text>`;
+const mano=([n,k,x])=>`<g role="slider" tabindex="0" data-k="${k}" aria-label="${n}" aria-valuemin="0" aria-valuemax="100"><rect x="${x-16}" y="8" width="32" height="34" fill="transparent"/><circle class="fuoco" cx="${x}" cy="27" r="9.1" fill="none" stroke="#6a6a65" stroke-width=".25" stroke-dasharray=".6 1.2"/><circle cx="${x}" cy="27" r="7.5" fill="${x<250?"#24443d":"#2c2f36"}"/><line class="ind" x1="${x}" y1="25" x2="${x}" y2="20.5" stroke="#f4f4f0" stroke-width=".9" stroke-linecap="round"/>${T(x,13.5,n)}</g>`;
+const bott=(x,n,id)=>`<g id="${id}" role="button" tabindex="0" aria-label="${n}"><rect x="${x-12}" y="8" width="24" height="34" fill="transparent"/><circle class="fuoco" cx="${x}" cy="27" r="6" fill="#8d8d88"/><circle class="tappo" cx="${x}" cy="27" r="4.8" fill="#f3efe4"/>${T(x,13.5,n)}</g>`;
+$("pan").setAttribute("viewBox","0 0 482.6 44.45");
+$("pan").innerHTML=`<rect width="482.6" height="44.45" rx=".8" fill="#e9e4dc"/>`+[8.1,474.5].flatMap(x=>[6.35,38.1].map(y=>`<rect x="${x-3.25}" y="${y-1.6}" width="6.5" height="3.2" rx="1.6" fill="#0b2b25"/>`)).join("")
++COM.map(mano).join("")
++`<g id="pOnda" role="button" tabindex="0" aria-label="Forma d'onda"><rect x="126" y="8" width="32" height="34" fill="transparent"/>${T(142,13.5,"ONDA")}<circle class="fuoco" cx="142" cy="27" r="6.6" fill="#24443d"/><line id="ago" x1="142" y1="27" x2="142" y2="21.5" stroke="#f4f4f0" stroke-width="1.2" stroke-linecap="round"/><path d="M130 24l2-4 2 4M139.5 19v-3l5 3M150 24v-3.5h2.5V24H155" fill="none" stroke="#1d1d1b" stroke-width=".5"/></g>`
++bott(216,"RIPARTI","pRip")+bott(246,"INVERTI","pInv")
++T(443,26,"MOLLY",7)+T(443,33.5,"MILLIONS",5.4)+T(286,13.5,"TRIGGER",3.4)+`<circle cx="286" cy="27" r="6.2" fill="#121210"/><circle cx="286" cy="27" r="4.4" fill="#8d8d88"/><line id="gambo" x1="286" y1="27" x2="286" y2="27" stroke="#c9c6bf" stroke-width="3.2" stroke-linecap="round"/><circle id="pomo" cx="286" cy="27" r="3.3" fill="#f2b632"/>`
++`<g id="pSu" role="switch" tabindex="0" aria-label="Trigger fisso"><rect class="fuoco" x="274" y="15" width="24" height="11" fill="transparent"/></g><g id="pGiu" role="button" tabindex="0" aria-label="Trigger a molla"><rect class="fuoco" x="274" y="26" width="24" height="17" fill="transparent"/></g>`;
+$("tasti").innerHTML=COM.map(([n,k,,s,g])=>`<div class="col"><b>${n}</b><button type="button" id="su-${k}" aria-label="${n}, alza">${s} +</button><output id="v-${k}"></output><button type="button" id="giu-${k}" aria-label="${n}, abbassa">${g} −</button></div>`).join("");
+
+function disegna(){
+ for(const [,k,x] of COM){const g=$("pan").querySelector(`[data-k=${k}]`);g.querySelector(".ind").setAttribute("transform",`rotate(${-150+3*p[k]} ${x} 27)`);g.setAttribute("aria-valuenow",Math.round(p[k]));g.setAttribute("aria-valuetext",mostra[k](p[k]));$("v-"+k).textContent=mostra[k](p[k])}
+ $("ago").setAttribute("transform",`rotate(${[-55,0,55][st.onda]} 142 27)`);
+ for(const b of document.querySelectorAll("[data-onda]"))b.setAttribute("aria-pressed",+b.dataset.onda===st.onda);
+ for(const b of document.querySelectorAll("[data-molla]"))b.setAttribute("aria-pressed",+b.dataset.molla===st.molla);
+ for(const b of document.querySelectorAll("[data-bbd]"))b.setAttribute("aria-pressed",+b.dataset.bbd===st.bbd);
+ $("inverti").setAttribute("aria-pressed",!!st.inv);$("pInv").querySelector(".tappo").setAttribute("fill",st.inv?"#f2b632":"#f3efe4");
+ const giu=dita.size>0,y=giu?34.5:fisso?20:27;$("gambo").setAttribute("y2",y);$("pomo").setAttribute("cy",y);
+ $("fire").classList.toggle("giu",giu);$("lock").setAttribute("aria-pressed",fisso);$("pSu").setAttribute("aria-checked",fisso);
+}
+const gira=(k,v)=>{p[k]=Math.min(100,Math.max(0,v));manda(k,p[k]);disegna()};
+const scelta=(k,v)=>{st[k]=v;manda(k,v);disegna()};
+async function avvia(){
+ if(ctx){if(ctx.state!=="running")ctx.resume();return}
+ ctx=new(window.AudioContext||window.webkitAudioContext)({latencyHint:"interactive"});ctx.resume();
+ const coda=`class P extends AudioWorkletProcessor{constructor(){super();this.m=new Sirena(sampleRate);this.port.onmessage=e=>this.m.msg(e.data)}process(_,o){const c=o[0];this.m.rendi(c[0]);for(let i=1;i<c.length;i++)c[i].set(c[0]);return true}}registerProcessor("sirena",P);`;
+ let m,n;
+ try{await ctx.audioWorklet.addModule(URL.createObjectURL(new Blob([$("motore").textContent+coda],{type:"text/javascript"})));n=new AudioWorkletNode(ctx,"sirena",{numberOfInputs:0,outputChannelCount:[2]});m=x=>n.port.postMessage(x)}
+ catch{const b=new Sirena(ctx.sampleRate);n=ctx.createScriptProcessor(512,0,2);n.onaudioprocess=e=>{const a=e.outputBuffer.getChannelData(0);b.rendi(a);e.outputBuffer.getChannelData(1).set(a)};m=x=>b.msg(x)}
+ n.connect(ctx.destination);window.nodo=n;motore=m;
+ for(const k in p)manda(k,p[k]);for(const k of["onda","inv","bbd"])manda(k,st[k]);trig();
+}
+function trig(){manda("trig",dita.size||fisso?1:0);disegna()}
+const spara=(id,su)=>{if(su){avvia();fisso=false;dita.add(id)}else if(!dita.delete(id))return;trig()};
+const blocca=()=>{avvia();if(!dita.size)fisso=!fisso;trig()};
+const riparti=su=>{for(const e of[$("riparti")])e.classList.toggle("giu",su);$("pRip").querySelector(".tappo").setAttribute("fill",su?"#f2b632":"#f3efe4");if(su){avvia();manda("riparti",1)}};
+const inverti=su=>{if(su)avvia();if(st.molla)scelta("inv",su?1:0);else if(su)scelta("inv",1-st.inv)};
+const azzera=()=>{for(const k in INI)gira(k,INI[k]);scelta("onda",0);scelta("inv",0)};
+
+const MAPPA={},att=new Map();for(const [,k,,s,g] of COM){MAPPA["Key"+s]=[k,1,"su-"+k];MAPPA["Key"+g]=[k,-1,"giu-"+k]}
+let piano=false,pr=0,giro=0;
+function passo(t){const d=Math.min(.05,(t-pr)/1000);pr=t;for(const[k,v]of att.values())gira(k,p[k]+v*d*(piano?8:45));giro=att.size?requestAnimationFrame(passo):0}
+function premi(id,m){if(att.has(id))return;avvia();att.set(id,m);$(m[2]).classList.add("giu");gira(m[0],p[m[0]]+m[1]*(piano?.2:1));if(!giro){pr=performance.now();giro=requestAnimationFrame(passo)}}
+function lascia(id){const m=att.get(id);if(m){att.delete(id);$(m[2]).classList.remove("giu")}}
+addEventListener("keydown",e=>{
+ piano=e.shiftKey;if(e.ctrlKey||e.metaKey||e.altKey)return;
+ const c=e.code,m=MAPPA[c],r=e.repeat;
+ if(c==="Space"){e.preventDefault();r||spara("sp",true)}
+ else if(c==="KeyL")r||blocca();
+ else if(c==="KeyN")r||riparti(true);
+ else if(c==="KeyM")r||inverti(true);
+ else if(/^Digit[123]$/.test(c))scelta("onda",+c[5]-1);
+ else if(c==="Digit0")r||azzera();
+ else if(m)premi(c,m);
+ else if(e.target.dataset?.k&&/^Arrow/.test(c)){e.preventDefault();const k=e.target.dataset.k;gira(k,p[k]+(/Up|Right/.test(c)?1:-1)*(piano?.2:2))}
+ else if(c==="Enter"&&e.target.closest?.("#pan [role]")){const i=e.target.id;if(!r){if(i==="pSu")blocca();if(i==="pOnda")scelta("onda",(st.onda+1)%3);if(i==="pRip"){riparti(true);setTimeout(()=>riparti(false),120)}if(i==="pInv"&&!st.molla)inverti(true)}}
+});
+addEventListener("keyup",e=>{piano=e.shiftKey;if(e.code==="Space"){e.preventDefault();spara("sp",false)}if(e.code==="KeyN")riparti(false);if(e.code==="KeyM")inverti(false);lascia(e.code)});
+addEventListener("blur",()=>{for(const i of[...att.keys()])lascia(i);for(const f of[...dita])spara(f,false);riparti(false);inverti(false);$("stato").textContent="Clicca sulla pagina per riprendere a suonare."});
+addEventListener("focus",()=>{$("stato").textContent=""});
+function tieni(el,su,giu){let on=false;const fine=()=>{if(on){on=false;giu()}};el.addEventListener("pointerdown",e=>{e.preventDefault();window.focus();try{el.setPointerCapture(e.pointerId)}catch{}on=true;su(e)});for(const n of["pointerup","pointercancel","lostpointercapture"])el.addEventListener(n,fine);el.addEventListener("contextmenu",e=>e.preventDefault())}
+for(const i of["fire","pGiu"])tieni($(i),()=>spara(i,true),()=>spara(i,false));
+for(const i of["riparti","pRip"])tieni($(i),()=>riparti(true),()=>riparti(false));
+for(const i of["inverti","pInv"])tieni($(i),()=>inverti(true),()=>inverti(false));
+$("lock").addEventListener("click",blocca);$("pSu").addEventListener("click",blocca);$("reset").addEventListener("click",azzera);
+$("pOnda").addEventListener("click",()=>scelta("onda",(st.onda+1)%3));
+for(const b of document.querySelectorAll("[data-onda]"))b.addEventListener("click",()=>scelta("onda",+b.dataset.onda));
+for(const b of document.querySelectorAll("[data-molla]"))b.addEventListener("click",()=>{scelta("inv",0);scelta("molla",+b.dataset.molla)});
+for(const b of document.querySelectorAll("[data-bbd]"))b.addEventListener("click",()=>scelta("bbd",+b.dataset.bbd));
+for(const c in MAPPA){const m=MAPPA[c];tieni($(m[2]),()=>premi("d"+c,m),()=>lascia("d"+c))}
+for(const g of $("pan").querySelectorAll("[data-k]")){const k=g.dataset.k;let y=null;tieni(g,e=>{avvia();y=e.clientY;g.focus({preventScroll:true})},()=>{y=null});g.addEventListener("pointermove",e=>{if(y===null)return;gira(k,p[k]+(y-e.clientY)*(e.shiftKey?.08:.5));y=e.clientY});g.addEventListener("dblclick",()=>gira(k,INI[k]))}
+disegna();
+}
+</script>
+</body>
+</html>
