@@ -74,6 +74,7 @@ Da guardare prima di caricarli:
   7,99 $, 30 pezzi disponibili il 24/12. Le due clip del fusibile si saldano a mano.
 - **AEROL, 4 condensatori** (GROWL C4, C5, C13; NASTRO C6): all'1 % non ci sono, il codice nel file è al 5 %. I 6 da 2,7 nF di TAGLIO 4 al 2 %.
 - **AEROL, pezzi non trovati**: LM337LM (10), film da 47 a 180 nF, elettrolitici bipolari, 100 nF C0G del LED, 5,1 nF, 11,1k.
+- **AEROL, NASTRO**: i ponticelli PT1 e PT2 si saldano a mano, coi cappucci **chiusi**: così suona come approvato. Senza cappucci il suono cambia.
 - **FLETCHER**: il film da 1 µF può essere più largo del disegno di 0,5 mm; il CD4046 in catalogo non è quello di Texas Instruments.
 
 ## Prima di pagare

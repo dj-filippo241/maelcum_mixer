@@ -67,7 +67,7 @@ def pannello(nome, righe):
                 pos = posizioni(src)
                 tag = {"TAGLIO": "T" + n[7:8], "EQ": n.replace("EQ ", "E")}.get(n.split()[0], n)
                 for r, (val, fp) in pz.items():
-                    if fp.startswith(("MountingHole", "PinHeader")): continue
+                    if fp.startswith(("MountingHole", "PinHeader_1x01")): continue
                     c = codice(val, fp); D = tag + "_" + r
                     if not c or not c["lcsc"]: mano.setdefault((val, fp), []).append(D); continue
                     assert r in pos, (n, r)
