@@ -37,14 +37,21 @@ d.part("D", "Device:D_Zener", "BZT52C5V1", "Diode_SMD:D_SOD-123", {1: "LGZ", 2: 
 d.part("D", "Diode:1N4148W", "1N4148W", "Diode_SMD:D_SOD-123", {"A": "AGND", "K": "LGZ"}, ref="D102", place=(83, 45, 0), note="blocca il verso positivo")
 d.Rf("+18V", "LDRAIN", "1k5 1%", 76, 38); d.Rf("LJS1", "LJS2", "150 1%", 76, 48); d.Rf("LJS2", "AGND", "910 1%", 70, 49, 90)
 d.fisso("C", "Device:C_Polarized", "2200u 10V", "Capacitor_THT:CP_Radial_D10.0mm_P5.00mm", "LJS2", "AGND", 75, 57)
-d.fisso("C", "Device:C_Polarized", "1u 50V", "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm", "LDRAIN", "LTAC", 69, 41, 90, note="1u, non 10u: a 10u l'uscita parte spostata di volt all'accensione e a ogni colpo; taglio a 3,3 Hz")
+d.fisso("C", "Device:C_Polarized", "1u 50V", "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm", "LDRAIN", "LTAP", 69, 41, 90, note="1u, non 10u: a 10u l'uscita parte spostata di volt all'accensione e a ogni colpo; col ponte PT1 chiuso, taglio a 3 Hz")
+HDR = "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
+# BASSI SOTTO I COLPI: ponti chiusi = NASTRO come approvato; aperti = C24 ferma il colpo sotto 32 Hz e R46-C25 rimettono gli stessi bassi, presi prima del JFET (colpo.py)
+d.part("PT", "Connector_Generic:Conn_01x02", "JUMPER", HDR, {1: "LTAP", 2: "LTAC"}, ref="PT1", place=(76, 28, 90), note="chiuso con PT2 = come approvato; aperti tutti e due = bassi fermi")
+d.part("PT", "Connector_Generic:Conn_01x02", "JUMPER", HDR, {1: "LTP", 2: "AGND"}, ref="PT2", place=(52, 60, 90), note="sempre nella stessa posizione di PT1")
+d.part("C", "Device:C", "100n 1% C0G", C12, {1: "LDRAIN", 2: "LTAC"}, ref="C24", place=(75, 33, 0), note="incrocio a 32 Hz con R46-C25; 5% basta")
+d.part("R", "Device:R", "62k 1%", R08, {1: "LSP", 2: "LTP"}, ref="R46", place=(38, 60, 0), note="incrocio dei bassi puliti")
+d.part("C", "Device:C", "100n 1% C0G", C12, {1: "LTP", 2: "AGND"}, ref="C25", place=(45, 60, 180), note="incrocio dei bassi puliti; 5% basta")
 d.part("RV", "Device:R_Potentiometer_Trim", "20k", TRIM, {1: "LTAC", 2: "LTR", 3: "LTR"}, ref="RV1", place=(66, 34, 0), note="LIVELLO DEL NASTRO: i JFET sono tutti diversi; parte da 12,2k")
 R("LTR", "LTN", "36k5"); R("LTN", "NWN", "9k53")
 R("NWN", "ND1", "4k87"); R("ND1", "ND1C", "10k"); c0g("ND1C", "AGND", "1.8n")
 R("NW2", "ND2N", "20k"); R("ND2N", "ND2C", "10k"); c0g("ND2C", "AGND", "5.1n")
 R("NW", "NXP", "10k"); R("NXP", "AGND", "4k99"); R("DY1", "NXN", "10k"); R("NXN", "DSEL", "10k")
 d.stab(("LTN", "NWN"), ("ND2N", "NW2"), ("NXN", "DSEL"))
-opa4(d, "U5", ("NUS", "LSN", "LSP"), ("AGND", "LTN", "NWN"), ("ND1", "ND2N", "NW2"), ("NXP", "NXN", "DSEL"))
+opa4(d, "U5", ("NUS", "LSN", "LSP"), ("LTP", "LTN", "NWN"), ("ND1", "ND2N", "NW2"), ("NXP", "NXN", "DSEL"))
 d.block = "NASTRO: de-enfasi e miscela"
 prev = "NW2"
 for k in (3, 4, 5): t, o = "ND%dN" % k, "NW" if k == 5 else "NW%d" % k; R(t, "AGND", "10k"); R(o, t, "19k6"); film(o, t, "180n"); prev = o

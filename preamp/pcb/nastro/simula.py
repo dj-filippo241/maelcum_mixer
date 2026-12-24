@@ -13,6 +13,7 @@ def scheda(m, pre, ren):
         a = [f(x) for x in p.nets.values()]
         if p.ref.startswith(("J", "TP", "H")) or (len(a) == 2 and set(a) <= {"0", "vp", "vm"}): continue
         if p.ref[:2] == "RV": n.append("R%s%s LTAC LTR 12.2k" % (pre, p.ref))
+        elif p.ref[:2] == "PT": n.append("R%s%s %s %s {if(pt==1,1m,1g)}" % (pre, p.ref, *a))     # ponti PT1 e PT2: pt 1 chiusi (come approvato), 0 aperti
         elif p.ref[0] in "RC": n.append("%s%s_%s %s %s %s" % (p.ref[0], pre, p.ref, a[0], a[1], num(p.value)))
         elif p.ref[0] == "D": n.append("D%s_%s %s %s %s" % (pre, p.ref, f(p.nets["2"]), f(p.nets["1"]), "DZ5V1" if p.value.startswith("BZT52") else "D4148"))
         elif p.ref[0] == "Q": n.append("J%s_%s %s %s %s NJ310" % (pre, p.ref, f(p.nets["1"]), f(p.nets["3"]), f(p.nets["2"])))
@@ -21,7 +22,7 @@ def scheda(m, pre, ren):
     return n
 BASE = [OPA, ".model D4148 D(Is=2.52n Rs=0.568 N=1.752 Cjo=4p M=0.4 tt=20n)", ".model DZ5V1 D(Is=1f Rs=10 N=1 Cjo=200p BV=5.1 IBV=5m NBV=3)", "VP vp 0 17", "VM vm 0 -17"] + scheda(growl, "g", {"OUT": "LINK", "SPARE": "SPG"}) + scheda(nastro, "n", {"DY1": "LINK"}) + [
  "Rpg1 DDG DWG {10k*(1-tg)+1}", "Rpg2 DWG 0 {10k*tg+1}", "Rpl1 GLOW GLW {10k*(1-tg)+1}", "Rpl2 GLW GLB {10k*tg+1}", "Rpm GMID GMR {if(mf==1,1m,5k*(1-tg)+1)}",
- "Rpn1 DTP DWT {10k*(1-tn)+1}", "Rpn2 DWT 0 {10k*tn+1}", "Rpr LSP LSN {10k*tn+1}", ".options noopiter cshunt=1e-15"]
+ "Rpn1 DTP DWT {10k*(1-tn)+1}", "Rpn2 DWT 0 {10k*tn+1}", "Rpr LSP LSN {10k*tn+1}", ".options noopiter cshunt=1e-15", ".param pt=1"]
 def scrivi(f, n): open(os.path.join(HERE, f), "w").write("\n".join(["* GENERATO da simula.py: non toccare a mano"] + n + [".end", ""]))
 if __name__ != "__main__": scrivi = lambda f, n: None
 scrivi("sim-ac.cir", BASE + [".param mf=1 tg=0 tn=0", "Vi IN 0 AC 1", ".ac dec 40 1 1meg"] + [".meas ac g%s FIND V(OUT) AT %s" % (t, x) for t, x in (("5", 5), ("20", 20), ("1k", 1000), ("20k", 2e4), ("60k", 6e4), ("250k", 2.5e5))])
