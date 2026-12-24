@@ -60,7 +60,7 @@ I medi del GROWL sono fissi a +3 dB (scelta del 18/12/2026).
 
 **Pannello**: 22 manopole e 5 levette. Proposta da modificare in `pannello/` (parte dal 5-way ridisegnato da Filippo). Decide Filippo.
 
-**Alimentazione**: ±17 V (`pcb/alim/NOTE.md`). ~0,38 A tipici per ramo, 0,55 A nel conto peggiore.
+**Alimentazione**: ±17 V (`pcb/alim/NOTE.md`). ~0,42 A tipici sul ramo positivo, 0,60 A nel conto peggiore (`pcb/alim/conti.py`).
 
 ## Documenti per costruirlo
 

@@ -36,5 +36,19 @@ Simulazione (`sim-alim.cir`) con 0,55 A per ramo, spina da 18 V con 13 % di cadu
 
 Serigrafia: nome della scheda e nome di ogni filo, aggiunti con `../solo_scritte.py`. Pezzi e piste non cambiano. DRC rifatto: 0 errori.
 
-**Regolatori**: il dorso di U1 e U2 sta circa 7 mm dal fianco del telaio. Serve una staffa di alluminio, da disegnare col telaio in mano; isolante anche sulla vite.
+**Regolatori**: la staffa è disegnata, vedi 2026-12-24 qui sotto.
 Portafusibile: servono **due** clip Littelfuse 111.
+
+## 2026-12-24: consumi, calore, barra dei regolatori
+
+Scheda, schema e piste non cambiano. DRC, ERC e confronto con lo schema rifatti: 0 errori. Conti: `conti.py`. Disegno: `staffa.py` → `staffa.svg`.
+
+- Consumi contati scheda per scheda: ramo positivo 0,42 A tipici e 0,60 massimi, negativo 0,35 e 0,48. Il massimo positivo supera gli 0,55 A di prima.
+- Calore massimo: 5,4 W su U1 (rete +10 %, tutto acceso, musica forte). In stanza a 25 gradi il silicio arriva a 108 gradi nel rack chiuso, a 40 gradi a 123 su 125.
+  Conto prudente, coefficienti d'aria dedotti. Da misurare: fianco oltre 70 gradi vuol dire dare aria al rack.
+- **Barra** di alluminio 25 x 8 x 60 fra i regolatori e il fianco del telaio (alluminio, 10 mm: pagina Audiophonics). La scheda sta a 4,9 mm dal fianco.
+- **Isolamento**: l'aletta di U1 è l'uscita, +17 V (TI SLVS044Z, fig. 5-2). Quella di U2 è l'ingresso, da -20 a -35 V (onsemi LM337, p. 1).
+  Foglio e boccola su tutti e due. Un isolante rotto manda la corrente nella resistenza da 10 ohm fra telaio e massa della IO: brucia lei, e il fusibile
+  può non saltare. Il tester fra alette e telaio, a cavi staccati, si usa prima di ogni prima accensione.
+- **U1 e U2 non li salda la fabbrica**: si avvitano alla barra e poi si saldano, altrimenti la meccanica tira sui piedini.
+- Il filo dalla presa a J1 passa lontano dalla IO, coi due conduttori attorcigliati, da 0,75 mm² almeno. Fino a F1 non ha fusibile: guaina isolante.
