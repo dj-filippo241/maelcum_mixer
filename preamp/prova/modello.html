@@ -79,7 +79,7 @@ body.sopra main{outline:3px dashed var(--oro);outline-offset:-8px}
 {
 const TAGLI=/*TAGLI*/,VIE=["SUB","KICK","MID","HIGH","SUPER"],KK=["k_sub","k_kick","k_mid","k_high","k_super"];
 const NT=["SUB / KICK","KICK / MID","MID / HIGH","HIGH / SUPER"];
-const POS=[[20,6],[80,5],[250,6],[800,6.25],[3000,20/3]],SU=[15,15,15,12,9];
+const POS=[[20,6],[80,5],[250,6],[800,6.25],[3000,20/3]];
 const $=i=>document.getElementById(i),NS="http://www.w3.org/2000/svg";
 const tDa=(i,f)=>100*Math.log(f/TAGLI[i][0])/Math.log(TAGLI[i][1]/TAGLI[i][0]),tA=(i,v)=>TAGLI[i][0]*(TAGLI[i][1]/TAGLI[i][0])**(v/100);
 // INGRESSO come nella scheda IO: muto a sinistra, 0 dB a tre quarti, +5,9 dB a destra (simulato)
@@ -97,7 +97,8 @@ try{const d=JSON.parse(localStorage.getItem(CH));
 const virg=(x,n)=>x.toFixed(n).replace(".",","),segno=(x,n=1)=>(x>0.04?"+":x<-0.04?"−":"")+virg(Math.abs(x),n);
 const hz=f=>f<1000?Math.round(f)+" Hz":virg(f/1000,f<3000?2:1)+" kHz";
 // leggi delle manopole: le stesse del motore
-const guad=(i,v)=>{const t=v/100;return t>=.5?10**(SU[i]/20*(t-.5)/.5):t>=.05?10**(-1.35*(.5-t)/.45):.0446683592150963*t/.05};
+/*GUADAGNO*/
+const guad=(i,v)=>guadagnoCella(v/100,...CELLA[i]);
 const kappa=v=>{const t=v/100,a=t<=.5?.4*t:.2+1.6*(t-.5);return(.1+.9*a)/.3};
 const fpos=(i,v)=>POS[i][0]*POS[i][1]**(v/100);
 const vol=v=>(v/100)**2*2;

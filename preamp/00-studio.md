@@ -81,7 +81,7 @@ Verificato in: Python sì / LTspice no / Live no.
 `preamp/prova/index.html`: file unico, si apre col doppio clic in Chrome. Si carica un brano dal computer
 (WAV, AIFF, FLAC, MP3) e si suona il preamp mono coi quattro tagli continui.
 
-- Motore: il lato L del 5-way del banco (`web/dsp/mc-5way-s-l.js`), copiato da `genera.mjs`. Cambiano solo i tagli. GROWL MEDI = FISSI +3.
+- Motore: il lato L del 5-way del banco (`web/dsp/mc-5way-s-l.js`), copiato da `genera.mjs`. Cambiano i tagli e il GAIN, che segue la CELLA EQ (dec. 214). GROWL MEDI = FISSI +3.
 - È il modello del suono: rumore, residui della commutazione ed errori di inseguimento del circuito non ci sono.
 - Comandi e disposizione sono di servizio. Il pannello lo decide Filippo.
 - Il motore si carica da un indirizzo `data:`: con `blob:` Chrome lo rifiuta da `file://`.

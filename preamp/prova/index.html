@@ -249,6 +249,8 @@ body.sopra main{outline:3px dashed var(--oro);outline-offset:-8px}
 </ul>
 </main>
 <script type="text/plain" id="motore">
+const K_CELLA = 7487.562189054725;
+const guadagnoCella = (t, rg, x) => { const a = 1e4 * t * (1 - t), r = 4700 + 1e4 * x * (1 - x); return Math.abs(1 + K_CELLA * ((t + a * x / r) / (1 + a * (1 / rg + 1 / r)) / rg - 1 / 7500)); };
 // GENERATO da web/tools/gen2js.mjs a partire da proto-max/MC-5WAY-S.genexpr (solo il lato L): non modificare.
 // Il codice DSP è quello del prototipo, riga per riga; cambiano solo dichiarazioni e ingressi/uscite.
 const pi = Math.PI, twopi = 2 * Math.PI, e = Math.E;
@@ -551,35 +553,35 @@ export class Dispositivo {
 			a4 = 1 - k_super;
 			ztm = 0.02 * sr4;
 			th = s_g_1 / 100;
-			gl = (th >= 0.5) * pow(10, 0.75 * (th - 0.5) / 0.5) + (th < 0.5) * (th >= 0.05) * pow(10, -1.35 * (0.5 - th) / 0.45) + (th < 0.05) * 0.0446683592150963 * th / 0.05;
+			gl = guadagnoCella(th, 1330, 0.20432321006479406);
 			b1 = gl - 1;
 			ge1 = tan(pi * 20.0 * pow(6.0, s_p_1 / 100) / sr4);
 			tw = s_w_1 / 100;
 			aw = (tw <= 0.5) * 0.4 * tw + (tw > 0.5) * (0.2 + 1.6 * (tw - 0.5));
 			ke1 = (0.1 + 0.9 * aw) / 0.3;
 			th = s_g_2 / 100;
-			gl = (th >= 0.5) * pow(10, 0.75 * (th - 0.5) / 0.5) + (th < 0.5) * (th >= 0.05) * pow(10, -1.35 * (0.5 - th) / 0.45) + (th < 0.05) * 0.0446683592150963 * th / 0.05;
+			gl = guadagnoCella(th, 1330, 0.20432321006479406);
 			b2 = gl - 1;
 			ge2 = tan(pi * 80.0 * pow(5.0, s_p_2 / 100) / sr4);
 			tw = s_w_2 / 100;
 			aw = (tw <= 0.5) * 0.4 * tw + (tw > 0.5) * (0.2 + 1.6 * (tw - 0.5));
 			ke2 = (0.1 + 0.9 * aw) / 0.3;
 			th = s_g_3 / 100;
-			gl = (th >= 0.5) * pow(10, 0.75 * (th - 0.5) / 0.5) + (th < 0.5) * (th >= 0.05) * pow(10, -1.35 * (0.5 - th) / 0.45) + (th < 0.05) * 0.0446683592150963 * th / 0.05;
+			gl = guadagnoCella(th, 1330, 0.20432321006479406);
 			b3 = gl - 1;
 			ge3 = tan(pi * 250.0 * pow(6.0, s_p_3 / 100) / sr4);
 			tw = s_w_3 / 100;
 			aw = (tw <= 0.5) * 0.4 * tw + (tw > 0.5) * (0.2 + 1.6 * (tw - 0.5));
 			ke3 = (0.1 + 0.9 * aw) / 0.3;
 			th = s_g_4 / 100;
-			gl = (th >= 0.5) * pow(10, 0.6 * (th - 0.5) / 0.5) + (th < 0.5) * (th >= 0.05) * pow(10, -1.35 * (0.5 - th) / 0.45) + (th < 0.05) * 0.0446683592150963 * th / 0.05;
+			gl = guadagnoCella(th, 1870, 0.48736050709108414);
 			b4 = gl - 1;
 			ge4 = tan(pi * 800.0 * pow(6.25, s_p_4 / 100) / sr4);
 			tw = s_w_4 / 100;
 			aw = (tw <= 0.5) * 0.4 * tw + (tw > 0.5) * (0.2 + 1.6 * (tw - 0.5));
 			ke4 = (0.1 + 0.9 * aw) / 0.3;
 			th = s_g_5 / 100;
-			gl = (th >= 0.5) * pow(10, 0.45 * (th - 0.5) / 0.5) + (th < 0.5) * (th >= 0.05) * pow(10, -1.35 * (0.5 - th) / 0.45) + (th < 0.05) * 0.0446683592150963 * th / 0.05;
+			gl = guadagnoCella(th, 2670, 0.8225084649748283);
 			b5 = gl - 1;
 			ge5 = tan(pi * 3000.0 * pow(6.666666666666667, s_p_5 / 100) / sr4);
 			tw = s_w_5 / 100;
@@ -1408,7 +1410,7 @@ if (typeof AudioWorkletProcessor !== "undefined") registerProcessor("preamp", cl
 {
 const TAGLI=[[40,120,60],[120,500,250],[500,2700,1200],[2700,10000,8000]],VIE=["SUB","KICK","MID","HIGH","SUPER"],KK=["k_sub","k_kick","k_mid","k_high","k_super"];
 const NT=["SUB / KICK","KICK / MID","MID / HIGH","HIGH / SUPER"];
-const POS=[[20,6],[80,5],[250,6],[800,6.25],[3000,20/3]],SU=[15,15,15,12,9];
+const POS=[[20,6],[80,5],[250,6],[800,6.25],[3000,20/3]];
 const $=i=>document.getElementById(i),NS="http://www.w3.org/2000/svg";
 const tDa=(i,f)=>100*Math.log(f/TAGLI[i][0])/Math.log(TAGLI[i][1]/TAGLI[i][0]),tA=(i,v)=>TAGLI[i][0]*(TAGLI[i][1]/TAGLI[i][0])**(v/100);
 // INGRESSO come nella scheda IO: muto a sinistra, 0 dB a tre quarti, +5,9 dB a destra (simulato)
@@ -1426,7 +1428,10 @@ try{const d=JSON.parse(localStorage.getItem(CH));
 const virg=(x,n)=>x.toFixed(n).replace(".",","),segno=(x,n=1)=>(x>0.04?"+":x<-0.04?"−":"")+virg(Math.abs(x),n);
 const hz=f=>f<1000?Math.round(f)+" Hz":virg(f/1000,f<3000?2:1)+" kHz";
 // leggi delle manopole: le stesse del motore
-const guad=(i,v)=>{const t=v/100;return t>=.5?10**(SU[i]/20*(t-.5)/.5):t>=.05?10**(-1.35*(.5-t)/.45):.0446683592150963*t/.05};
+const K_CELLA = 7487.562189054725;
+const guadagnoCella = (t, rg, x) => { const a = 1e4 * t * (1 - t), r = 4700 + 1e4 * x * (1 - x); return Math.abs(1 + K_CELLA * ((t + a * x / r) / (1 + a * (1 / rg + 1 / r)) / rg - 1 / 7500)); };
+const CELLA=[[1330,0.20432321006479406],[1330,0.20432321006479406],[1330,0.20432321006479406],[1870,0.48736050709108414],[2670,0.8225084649748283]];
+const guad=(i,v)=>guadagnoCella(v/100,...CELLA[i]);
 const kappa=v=>{const t=v/100,a=t<=.5?.4*t:.2+1.6*(t-.5);return(.1+.9*a)/.3};
 const fpos=(i,v)=>POS[i][0]*POS[i][1]**(v/100);
 const vol=v=>(v/100)**2*2;

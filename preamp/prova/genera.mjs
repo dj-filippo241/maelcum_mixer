@@ -7,7 +7,15 @@ import { readFileSync, writeFileSync } from "node:fs";
 export const TAGLI = [[40, 120, 60], [120, 500, 250], [500, 2700, 1200], [2700, 10000, 8000]]; // min, max, partenza (Hz)
 const inizio = TAGLI.map(([a, b, f]) => (100 * Math.log(f / a)) / Math.log(b / a));
 
-export function motore() {
+// GAIN: la curva della CELLA EQ disegnata (preamp/pcb/cella-eq/valori.py), scelta di Filippo del 24/12/2026: si ascolta quello che si avra' in mano.
+// Pot lineare 10k fra massa e DQ, cursore su RG, trimmer CENTRO a x; ritorna il guadagno della banda a risonanza. t = corsa 0..1
+const RG = [1330, 1330, 1330, 1870, 2670], K = 1e4 * 30.1 / 40.2;
+const guadagno = (t, rg, x) => { const a = 1e4 * t * (1 - t), r = 4700 + 1e4 * x * (1 - x); return Math.abs(1 + K * ((t + a * x / r) / (1 + a * (1 / rg + 1 / r)) / rg - 1 / 7500)); };
+export const CELLA = RG.map((rg) => { let lo = 0, hi = 1; const f = (x) => { const a = 2500, r = 4700 + 1e4 * x * (1 - x); return (0.5 + a * x / r) / (1 + a * (1 / rg + 1 / r)) / rg - 1 / 7500; };
+  for (let k = 0; k < 60; k++) { const m = (lo + hi) / 2; if (f(m) < 0) lo = m; else hi = m; } return [rg, lo]; });
+const GUADAGNO = `const K_CELLA = ${K};\nconst guadagnoCella = ${guadagno.toString().replace(/\bK\b/g, "K_CELLA")};\n`;
+
+export function motore(curvaScheda = true) {
   let s = readFileSync(new URL("../../web/dsp/mc-5way-s-l.js", import.meta.url), "utf8");
   const cambia = (da, a) => {
     if (s.split(da).length !== 2) throw new Error(`atteso una volta sola nel motore: ${da}`);
@@ -31,6 +39,11 @@ export function motore() {
     if (n < 0) throw new Error("banda non trovata nel motore: " + v);
     s = s.slice(0, n) + `${da} if (abs(zv) > this.bande[${i}]) this.bande[${i}] = abs(zv);` + s.slice(n + da.length);
   });
+  if (curvaScheda) {
+    let i = 0; s = s.replace(/gl = \(th >= 0\.5\).*?;/g, () => { const [rg, x] = CELLA[i++]; return `gl = guadagnoCella(th, ${rg}, ${x});`; });
+    if (i !== 5) throw new Error("curva del GAIN trovata " + i + " volte nel motore, attese 5");
+    s = GUADAGNO + s;
+  }
   cambia("\tprocess(iL, iR, uscite, n) {", "\tbande = [0, 0, 0, 0, 0];\n\tprocess(iL, iR, uscite, n) {");
   return s + readFileSync(new URL("lettore.js", import.meta.url), "utf8");
 }
@@ -57,6 +70,6 @@ function riddim() {
 if (process.argv[1] === new URL(import.meta.url).pathname) {
   const m = readFileSync(new URL("modello.html", import.meta.url), "utf8");
   writeFileSync(new URL("index.html", import.meta.url),
-    m.replace("/*MOTORE*/", () => motore()).replace("<!--PANNELLO-->", () => pannello()).replace("/*RIDDIM*/", () => riddim()).replace("/*TAGLI*/", () => JSON.stringify(TAGLI)));
+    m.replace("/*MOTORE*/", () => motore()).replace("<!--PANNELLO-->", () => pannello()).replace("/*RIDDIM*/", () => riddim()).replace("/*TAGLI*/", () => JSON.stringify(TAGLI)).replace("/*GUADAGNO*/", () => GUADAGNO + "const CELLA=" + JSON.stringify(CELLA) + ";"));
   console.log("preamp/prova/index.html scritto");
 }
