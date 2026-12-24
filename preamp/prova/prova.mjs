@@ -64,4 +64,12 @@ esito(Math.abs(k1 + 19.5) < 0.5 && Math.abs(k2 + 34.1) < 0.8, `kill KICK al cent
     ...["SUB", "KICK", "MID", "HIGH", "SUPER"].flatMap((b) => ["GAIN_", "POSITION_", "WIDTH_", "KILL_", "LED_"].map((c) => c + b)), ...Array.from({ length: 10 }, (_, i) => "METER_" + (i + 1))];
   const manca = ids.filter((i) => !s.includes(`id="${i}"`));
   esito(!manca.length && m.includes("<!--PANNELLO-->"), `pannello: ${ids.length} pezzi con un nome${manca.length ? ", mancano " + manca : ""}`); }
+// la pagina scritta e' quella del pannello di oggi: stessi nomi, stesse posizioni, stesse scritte, stesso motore
+{ const svg = readFileSync(new URL("../pannello/pannello.svg", import.meta.url), "utf8"), html = readFileSync(new URL("index.html", import.meta.url), "utf8");
+  const pos = (s) => [...s.slice(s.indexOf('<g id="COMANDI">') + 16, s.indexOf('<g id="SCRITTE">')).matchAll(/<(?:g|circle) id="(\w+)"(?:>\s*<circle)? cx="([\d.]+)" cy="([\d.]+)"/g)].map((m) => m.slice(1).join(" "));
+  const scr = (s) => [...s.matchAll(/<text x="[^>]*>[^<]*<\/text>/g)].map((m) => m[0]).filter((t) => t.includes("Helvetica Neue"));
+  const a = pos(svg), b = pos(html), c = scr(svg);
+  esito(a.length === 42 && a.join() === b.join(), `index.html: ${b.length} comandi con nome e posizione uguali a pannello.svg`);
+  esito(c.length > 40 && c.every((t) => html.includes(t)), `index.html: ${c.length} scritte uguali a pannello.svg`);
+  esito(html.includes(motore()), "index.html: motore aggiornato (altrimenti: node preamp/prova/genera.mjs)"); }
 console.log(errori ? `NON PASSA (${errori})` : "PASSA"); process.exit(errori ? 1 : 0);
