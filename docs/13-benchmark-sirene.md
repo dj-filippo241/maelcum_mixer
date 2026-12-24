@@ -126,3 +126,16 @@ un'eco più scura: da scegliere all'ascolto.
 - reverb.com/item/60929660 ; youtube.com/@radsauceelectronics9104 (Rad Sauce)
 - leftyssoundlab.com ; gaudimusic.bandcamp.com/merch/gaudi-dub-siren-2 ; circuitbenders.co.uk/forsale/dubsiren.html ; gearnews.com (Acapulco) ; fr.audiofanzine.com (S-CAT) ; mixcloud.com/DubMekanix
 - github.com: DeepFieldAudio/NJD-dub-siren , MITGameLab/dub-siren , lonesoulsurfer/Dub_Siren_V2 , Dub_Siren_V3 , Ekoplazm , Arduinobymyself/DubSiren , Avibes/dubsiren , EMajesty/weewoo , karig13/DubSiren
+
+## 8. Comandi chiesti da Filippo (24/12/2026)
+
+Parole sue: «pitch sirena, velocita lfo, profondita lfo, forma d'onda, trigger a
+tre posizioni on off e molla, un bottone per far ripartire l'onda, bottone per
+invertire direzione onda / volume delay feedback e velocita delle ripetizioni».
+
+Aperto: se la forma d'onda è dell'LFO, della voce o di entrambi; se «volume» è
+dell'eco o generale; se il tasto INVERTI vale finché è premuto o resta.
+
+Conseguenza (deduzione di Claude): ripartenza, inversione e profondità chiedono un
+LFO a op-amp (integratore + comparatore). L'LFO a transistor della NJD non le dà:
+la scheda Deep Field non basta come base. La strada è la 3 con l'eco della 2.
