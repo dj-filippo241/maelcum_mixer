@@ -119,7 +119,7 @@ if __name__ == "__main__":
             if f["tipo"] == "LED banda": T(x - 3, y + .8, "LED " + b2, 2, a="end")
             elif f["tipo"] == "levetta": T(x + 4.4, y + .6, "KILL", 2, a="start"); T(x + 4.4, y + 3, b2, 2, a="start")
             else: T(x, y - 5.6, f["nome"].replace("_", " ") if a != "TAGLIO" else "TAGLIO", 2)
-            if a == "TAGLIO": T(x, y + 6.6, b2.replace("_", " / "), 2)
+            if a == "TAGLIO": T(x, y + 6.6, f["nome"][7:].replace("_", " / "), 2)
     T(443.8, 98, "METER 1", 2); T(443.8, 35, "METER 10", 2)
     b0 = H + 24; P(f"M0 {b0}H{W}M0 {b0 - 2}v4M{W} {b0 - 2}v4", w=.25); T(W / 2, b0 - 1.2, it(W, 1), 3, "#b8322a"); P(f"M{W + 21} 0V{H}M{W + 19} 0h4M{W + 19} {H}h4", w=.25); T(W + 20, H / 2, it(H, 1), 3, "#b8322a", rot="-90")
     P(f"M{x0} {b0 + 7}H{x1}M{x0} {b0 + 5}v4M{x1} {b0 + 5}v4", "#2f6db5", .25); T(W / 2, b0 + 6, f"interno del telaio 415 (da x {it(x0, 1)} a x {it(x1, 1)})", 3, "#2f6db5")
