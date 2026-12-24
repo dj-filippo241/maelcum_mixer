@@ -1,30 +1,31 @@
 # Preventivo: 1 FLETCHER + 1 MOLLY MILLIONS + 1 AEROL (2026-12-24, richiesta di Filippo)
 
-Euro, IVA compresa. Calcolo: `python3 acquisti/preventivo.py`. Cambio BCE del 23/12: 1 € = 1,0678 $. Margine (stima): ±15 % per le
-prime due, ±25 % per l'AEROL. V = letto oggi, P = dal preventivo del 18/12, S = stima. Il lavoro non è contato. Niente è ordinato.
+Saldato in fabbrica (JLCPCB). **Telai e frontali li fa Filippo: qui non ci sono** (sue parole: «vorrei che mi saldassero le parti in
+fabbrica, frontali e telai li faccio io»). Euro, IVA compresa. Calcolo: `python3 acquisti/preventivo.py`. Cambio BCE del 23/12:
+1 € = 1,0678 $. Margine (stima): ±15 % le prime due, ±25 % l'AEROL. V = letto oggi, P = dal 18/12, S = stima. Niente è ordinato.
 
 | Voce | FLETCHER da sola | MOLLY da sola | AEROL da solo | Insieme | Fonte |
 |---|---|---|---|---|---|
-| Circuiti stampati JLCPCB, 5 per tipo (il minimo) | 47 | 53 | 73 | 173 | V, IVA S |
-| Montaggio dei pezzi piccoli in fabbrica (AEROL: a mano) | 62 | 78 | 0 | 140 | listino V, tipi col sovrapprezzo da catalogo V |
+| Circuiti stampati JLCPCB, 5 per tipo (il minimo) | 47 | 53 | 227 | 327 | V, IVA S |
+| Montaggio dei pezzi piccoli, 2 copie (il minimo) | 62 | 78 | 1061 | 1202 | listino V, tipi rari contati |
+| Montaggio dei pezzi coi piedini, 2 copie | 21 | 21 | 88 | 130 | listino V, pezzi S |
 | Spedizione JLCPCB | 35 | 35 | 46 | 69 | V le prime due, resto S |
-| Chip dell'eco e il suo clock | 17 | 17 | 0 | 34 | V, clock esaurito |
-| Pezzi piccoli e chip dell'AEROL | 0 | 0 | 304 | 304 | 2/3 catalogo V, 1/3 S |
+| Chip dell'eco e il suo clock, da infilare | 17 | 17 | 0 | 34 | V, clock esaurito |
 | Pot | 23 | 24 | 70 | 117 | V; AEROL S (22, anche doppi e a scatto) |
-| Altri pezzi da saldare a mano, TME | 15 | 16 | 0 | 31 | P / S |
-| Manopole, levette, jack, prese, alimentatore, LED, fili | 30 | 43 | 120 | 192 | levette V, resto P / S |
-| Spedizioni dei negozi | 45 | 45 | 70 | 75 | S |
-| Telaio Modushop, 1U / 1U / 3U | 68 | 68 | 100 | 237 | P / P / V |
-| Foratura del frontale (10 / 13 / 42 fori) | 30 | 43 | 73 | 146 | V |
-| Stampa del frontale | 37 | 37 | 37 | 110 | V; per il 3U da confermare |
-| Distanziali e viti | 4 | 5 | 15 | 24 | S |
-| Spedizione Modushop | 15 | 15 | 18 | 30 | S |
-| **Totale** | **429** | **478** | **926** | **1683** | |
+| Manopole, levette, jack, prese, alimentatore, LED, fili | 30 | 43 | 135 | 207 | levette V, resto P / S |
+| Spedizioni dei negozi | 35 | 35 | 45 | 50 | S |
+| **Totale** | **271** | **306** | **1672** | **2136** | |
 
-- Separate 1833, insieme 1683: **150 in meno**, tutti di spedizioni (stimate). Senza telai: 1136.
-- AEROL: 15 schede, circa 1.000 pezzi piccoli **da saldare a mano**. In fabbrica ognuna delle 15 varianti paga l'attivazione e i
-  suoi tipi rari: conto non fatto. Il vecchio conto (`preamp/01-progetto.md`) diceva 765-1.393 con correzioni e ricambi, qui esclusi.
-- Avanzano 3 + 3 schede nude di FLETCHER e MOLLY, 1 + 1 montate a metà e 25 dell'AEROL.
+- Separate 2248, insieme 2136: 112 in meno, tutti di spedizioni.
+- **La fabbrica monta minimo 2 copie**: i pezzi montati sono pagati doppi e resta una seconda serie di schede montate per ogni macchina.
+- **AEROL in 4 pannelli da 200 × 200 mm** (4 TAGLIO; 4 EQ; EQ SUPER + KILL + GROWL + NASTRO; IO + LED + ALIM): 879 $ di montaggio
+  contro 1.282 una scheda alla volta (`python3 acquisti/montaggio_aerol.py`). Pannelli da disegnare; se la fabbrica chiede un
+  sovrapprezzo sul circuito stampato per più disegni insieme, qui manca.
+- Non so se i pezzi coi piedini pagano anche il sovrapprezzo per tipo: se sì, fino a ~280 in più.
+- L'AEROL a mano costava ~683 senza telaio: la saldatura in fabbrica vale circa 1.000.
+
+**Resta da fare a mano:** i 14 pot di FLETCHER e MOLLY (gli Alpha non sono in catalogo; si possono spedire alla fabbrica), i chip dell'eco e
+l'LM3915 negli zoccoli, i fili di levette, jack, prese e pot dell'AEROL. LM337LM da far cercare alla fabbrica.
 
 ## Pezzi più comuni: cosa cambia (proposta, schede non toccate)
 
@@ -46,11 +47,12 @@ scheda e le due schede vanno ridisegnate.
 
 | Chip | Cambio | Risparmio | Giudizio |
 |---|---|---|---|
-| AEROL: 26 OPA1654 (2,64 $) | OPA1679 (0,77 $), stessi piedini | ~56 | **sì**: rumore uguale (4,5 nV/√Hz), banda 16 invece di 18 MHz, 9 invece di 10 V/µs |
+| AEROL: 26 OPA1654 (2,64 $) | OPA1679 (0,77 $), stessi piedini | ~111 (2 copie) | **sì**: rumore uguale (4,5 nV/√Hz), banda 16 invece di 18 MHz, 9 invece di 10 V/µs |
 | FLETCHER e MOLLY: 14 TLC2272 per coppia di macchine | TL072 | ~14 (28 pezzi: 2 schede per tipo) | no: a 9 V il TL072 non arriva vicino all'alimentazione (deduzione, non simulato) |
 | TLC555, CD4013, CD4046, CD4069, BCM857BS | nessuno | - | costano già 0,17-0,69 $ |
 
-Nell'AEROL cambiare le resistenze fa risparmiare poco: si saldano a mano, quindi niente sovrapprezzo di fabbrica.
+Nell'AEROL, col montaggio in fabbrica, 47 sovrapprezzi sono di resistenze all'1 % rare: rifatte con valori comuni, fino a ~165 in meno.
+Da scegliere una per una. Quelle allo 0,1 % (57 sovrapprezzi) restano: tengono precisi i filtri.
 
 ## Prima di pagare
 
