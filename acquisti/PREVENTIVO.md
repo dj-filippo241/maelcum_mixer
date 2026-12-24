@@ -83,7 +83,9 @@ Da guardare prima di caricarli:
 2. Lorlin CK1026: TME ne ha 0, minimo 50 pezzi; RS lo dà a 3,02 £ più IVA (risultato di ricerca, pagina non letta).
 3. Retroamplis è chiuso dal 25/12 al 3/1.
 4. Farnell scrive della partita IVA per gli ordini: controllare se vende a un privato.
-5. Le prove al banco e le verifiche nelle NOTE delle schede. AEROL: prima una scheda TAGLIO sola (`preamp/01-progetto.md`).
+5. AEROL, alimentatore: un 18 V alternata da 2,5-3 A chiuso, con spina europea, non è stato trovato (24/12). Finché manca non si ordina
+   lo stampato di ALIM: con un altro tipo di alimentatore la scheda cambia.
+6. Le prove al banco e le verifiche nelle NOTE delle schede. AEROL: prima una scheda TAGLIO sola (`preamp/01-progetto.md`).
 
 ## Fonti lette oggi
 
