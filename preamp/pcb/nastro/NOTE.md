@@ -38,7 +38,7 @@ Prove LTspice, `scoppio.py`, NASTRO al massimo (uscita OUT, in volt; «prima» =
 ## Il residuo del colpo (2026-12-24, notte): due ponti, la scelta è di Filippo
 
 **Causa.** Q1 piega un lato dell'onda più dell'altro. A ogni attacco la media della tensione sul drain si sposta. C11 lascia passare lo
-spostamento e U6 A, B, C lo rialzano di 2,96 volte l'uno (26 in tutto), perché rimettono i bassi tolti dall'enfasi. JFET senza asimmetria (Vto -6,5): niente colpo.
+spostamento e U6 A, B, C lo rialzano di 2,96 volte l'uno (26 in tutto), perché rimettono i bassi tolti dall'enfasi. Col JFET all'estremo Vto -6,5, che piega molto meno: niente colpo.
 
 **In scheda.** PT1 e PT2, da muovere sempre insieme, a macchina spenta. *Chiusi*: NASTRO approvato, stessi numeri di `RISULTATI.md`.
 *Aperti*: resta solo C24 da 100 nF, che ferma il colpo sotto 32 Hz; R46-C25 rimettono gli stessi bassi, presi da LSP prima di Q1. I due filtri si completano.
