@@ -17,7 +17,7 @@ resistenza fissa da -DQ fa il buco. Pot singolo 10k lineare con scatto al centro
 | SUPER | -55,6 | -7,6 | -4,1 | -2,3 | -1,1 | 0,0 | 1,1 | 2,2 | 3,7 | 5,7 | 9,0 |
 
 **Taratura**: trimmer RV1 (CENTRO), 0 dB con la manopola sullo scatto. Copre pot con tolleranza +-20 %. È l'unica taratura della scheda.
-La curva è [PROVVISORIA] fino all'ascolto di Filippo. La pagina di prova la segue dal 24/12 (dec. 214).
+Curva confermata da Filippo all'ascolto il 24/12, sulla pagina di prova che la segue (dec. 214 e 215).
 
 ## Varianti
 

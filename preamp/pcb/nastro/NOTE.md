@@ -35,7 +35,7 @@ Prove LTspice, `scoppio.py`, NASTRO al massimo (uscita OUT, in volt; «prima» =
 **Era aperto il 23/12, vedi sotto**: lo spostamento sul colpo si dimezza e si spegne in 0,1 s, ma non sparisce. Con 0,22 uF scende ancora e il taglio sale a
 15 Hz [revisione]. Il valore di C11 si sceglie al banco e a orecchio. C11 è forato: si cambia col saldatore.
 
-## Il residuo del colpo (2026-12-24, notte): due ponti, la scelta è di Filippo
+## Il residuo del colpo (2026-12-24, notte): due ponti, si montano chiusi (dec. 215)
 
 **Causa.** Q1 piega un lato dell'onda più dell'altro. A ogni attacco la media della tensione sul drain si sposta. C11 lascia passare lo
 spostamento e U6 A, B, C lo rialzano di 2,96 volte l'uno (26 in tutto), perché rimettono i bassi tolti dall'enfasi. Col JFET all'estremo Vto -6,5, che piega molto meno: niente colpo.
