@@ -19,7 +19,7 @@ def serie(n, a, b, v):      # condensatore in serie alla resistenza fra a e b, d
         if len(w) == 4 and x[0] == "R" and w[1] == a and w[2] == b: r += ["Cser%s %s %sX %s" % (a, a, a, v), " ".join([w[0], a + "X", b, w[3]])]; q += 1
         else: r.append(x)
     assert q == 1, (a, b, q); return r
-B = [x for x in s.BASE if not x.startswith("VP ")] + ["VP vp 0 PWL(0 0 60m 17)", ".param mf=1 tg=0"]
+B = [x for x in s.BASE if not x.startswith("VP ")] + ["VP vp 0 17", ".param mf=1 tg=0"]
 def piedi(n, v):            # condensatore sotto le tre resistenze di massa della de-enfasi: in continua guadagno 1
     r = []
     for x in n:
@@ -38,7 +38,7 @@ if __name__ == "__main__":
         n = n + F30
         for f in (200, 1000):
             for a in (1.0954, 3.88):
-                scrivi("colpo-%s-t%d-%g" % (k, f, a), n + [".param tn=1", ".step param tn LIST 0 0.5 1", "Bi IN 0 V=if(time>8,%g*sin(%g*(time-8)),0)" % (a, 6.283185 * f), ".tran 0 8.6 7.9 %g" % (1 / f / 100)] +
+                scrivi("colpo-%s-t%d-%g" % (k, f, a), n + [".param tn=1", ".step param tn LIST 0 0.5 1", "Bi IN 0 V=if(time>.1,%g*sin(%g*(time-.1)),0)" % (a, 6.283185 * f), ".tran 0 .8 0 %g" % (1 / f / 100)] +
                   [".meas tran m1 AVG V(OUT) FROM .1 TO .2", ".meas tran m2 AVG V(OUT) FROM .2 TO .3", ".meas tran su MAX V(LENTO)", ".meas tran giu MIN V(LENTO)", ".meas tran coda AVG V(OUT) FROM .5 TO .7"])
-        a = [x for x in n if not x.startswith("VP ")] + ["VP vp 0 17", ".param tn=1", ".step param tn LIST 0 0.5 1", "Vi IN 0 AC 1", ".ac dec 60 5 40k"]
+        a = n + [".param tn=1", ".step param tn LIST 0 0.5 1", "Vi IN 0 AC 1", ".ac dec 60 5 40k"]
         scrivi("colpo-%s-ac" % k, a + [".meas ac g%d FIND mag(V(OUT)) AT %d" % (x, x) for x in (20, 30, 40, 50, 60, 80, 120, 200, 1000, 5000, 10000, 20000)] + [".meas ac p%d FIND ph(V(OUT)) AT %d" % (x, x) for x in (40, 60)])
