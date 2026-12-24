@@ -1,4 +1,4 @@
-# PREAMP mono: blocchi, pezzi, costo (2026-12-20, todo 640)
+# AEROL (nome provvisorio, dec. 203), il preamp mono: blocchi, pezzi, costo (2026-12-20, todo 640)
 
 ![Schema a blocchi](blocchi.svg)
 
