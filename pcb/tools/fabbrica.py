@@ -19,7 +19,6 @@ from sexpr import parse
 # gradi da aggiungere alla rotazione KiCad: il pezzo nel catalogo JLCPCB e' orientato in modo diverso dall'impronta (2026-12-24).
 # Misurati con pcb/tools/versi_jlc.py (piedini del catalogo contro KiCad) e visti nell'anteprima della FLETCHER. Vince il codice, poi la forma.
 GIRA_COD = {"C158012": 180, "C144395": 180, "C157991": 180,   # JST XH 2, 4, 5 vie; 3 e 6 vie: 0
-            "C2874602": 180,   # 2N3904: nel catalogo 1 C, 2 B, 3 E
             "C2992430": 180}   # 1N4148 DO-35: nell'anteprima la fascia era dalla parte dell'anodo
 GIRA = (("SOIC-", 270), ("DIP-", 270), ("SOT-23", 180), ("SOT-363", 180), ("Potentiometer_Bourns_3266W", 270), ("Potentiometer_Bourns_3224W", 180), ("Relay_DPDT_Omron_G6K-2F", 270))
 def verso(cod, fp): return GIRA_COD[cod] if cod in GIRA_COD else next((g for k, g in GIRA if fp.startswith(k)), 0)
