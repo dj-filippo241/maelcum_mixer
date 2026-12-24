@@ -40,8 +40,8 @@ d.fisso("C", "Device:C_Polarized", "2200u 10V", "Capacitor_THT:CP_Radial_D10.0mm
 d.fisso("C", "Device:C_Polarized", "1u 50V", "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm", "LDRAIN", "LTAP", 69, 41, 90, note="1u, non 10u: a 10u l'uscita parte spostata di volt all'accensione e a ogni colpo; col ponte PT1 chiuso, taglio a 3 Hz")
 HDR = "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
 # BASSI SOTTO I COLPI: ponti chiusi = NASTRO come approvato; aperti = C24 ferma il colpo sotto 32 Hz e R46-C25 rimettono gli stessi bassi, presi prima del JFET (colpo.py)
-d.part("PT", "Connector_Generic:Conn_01x02", "PONTE COLPO A", HDR, {1: "LTAP", 2: "LTAC"}, ref="PT1", place=(76, 28, 90), note="chiuso con PT2 = come approvato; aperti tutti e due = bassi fermi")
-d.part("PT", "Connector_Generic:Conn_01x02", "PONTE COLPO B", HDR, {1: "LTP", 2: "AGND"}, ref="PT2", place=(52, 60, 90), note="sempre nella stessa posizione di PT1")
+d.part("PT", "Connector_Generic:Conn_01x02", "JUMPER", HDR, {1: "LTAP", 2: "LTAC"}, ref="PT1", place=(76, 28, 90), note="chiuso con PT2 = come approvato; aperti tutti e due = bassi fermi")
+d.part("PT", "Connector_Generic:Conn_01x02", "JUMPER", HDR, {1: "LTP", 2: "AGND"}, ref="PT2", place=(52, 60, 90), note="sempre nella stessa posizione di PT1")
 d.part("C", "Device:C", "100n 1% C0G", C12, {1: "LDRAIN", 2: "LTAC"}, ref="C24", place=(75, 33, 0), note="incrocio a 32 Hz con R46-C25; 5% basta")
 d.part("R", "Device:R", "62k 1%", R08, {1: "LSP", 2: "LTP"}, ref="R46", place=(38, 60, 0), note="incrocio dei bassi puliti")
 d.part("C", "Device:C", "100n 1% C0G", C12, {1: "LTP", 2: "AGND"}, ref="C25", place=(45, 60, 180), note="incrocio dei bassi puliti; 5% basta")
