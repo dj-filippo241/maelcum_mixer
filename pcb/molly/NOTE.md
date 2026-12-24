@@ -19,7 +19,7 @@ Restano avvisi di serigrafia (scritte sovrapposte). **Non da ordinare**: vedi so
    da confermare.
 2. Le stesse verifiche della FLETCHER sui pezzi in mano: pot, V3205SD, V3102, linguetta dei pot (`pcb/lickshot/NOTE.md`).
 3. Trovare THAT 320, V3205SD e V3102: disponibilità non controllata.
-4. Le due parti dello stesso telaio 1U: dentro ci sono 415 mm, la scheda è 360 (misura da `pcb/lickshot/PREVENTIVI.md`).
+4. Provare la scheda nel telaio 1U della FLETCHER: dentro ci sono 415 mm, la scheda è 360 (misura da `pcb/lickshot/PREVENTIVI.md`).
 5. File per la fabbrica non generati.
 
 Verificato in: Python sì / LTspice sì (parte davanti, valori di oggi) / Live no.
