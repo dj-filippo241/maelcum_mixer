@@ -114,8 +114,8 @@ copre la differenza.
 
 ### 3.5 Uscita del colpo e FIRE
 
-Onda quadra dal pin 4 → 100 nF film → 110k nell'ingresso invertente,
-19,1k di reazione (passa-alto a 14,5 Hz, dec. 194; Nold: 1 µF, 145 Hz;
+Onda quadra dal pin 4 → 100 nF film → 100k nell'ingresso invertente,
+17,4k (15k + 2,4k) di reazione (passa-alto a 15,9 Hz; valori comuni dalla dec. 211; Nold: 1 µF, 145 Hz;
 0,78 V di plateau) → FIRE → VOLUME
 (pot log) → buffer. FIRE è una levetta ON-OFF-(ON) a pannello, coi due
 contatti in parallelo (dec. 201; prima un pulsante): da aperta taglia il segnale, l'LFO gira sempre (ascoltato e accettato, dec. 190).

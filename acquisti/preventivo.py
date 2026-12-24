@@ -21,13 +21,12 @@ P_FL = 10 * .3764 + 2 * 1.4474 + 2 * .2148 + 2 * .686 + 1.5
 P_MO = 18 * .3764 + 4 * 1.4474 + 2 * .238 + 4 * .229 + 4 * .1709 + 2.5
 # tipi Extended. FLETCHER: 7 passivi (10k7 110k 12k7 19k1 40k2 3u3 47/1206) + 4; MOLLY: gli stessi 7 + 750k + 5
 # Tutto saldato in fabbrica; telai e frontali li fa Filippo (2026-12-24): qui non ci sono.
-# AEROL: 15 schede in 4 pannelli 200 x 200 (49,70 $ per 5), montaggio da montaggio_aerol.py: 879 $ per 2 copie.
+# AEROL: 15 schede in 4 pannelli (preamp/fabbrica.py; prezzo del 200 x 200, 49,70 $ per 5, usato per tutti), montaggio da montaggio_aerol.py: 695 $ per 2 copie.
 # S: 50 $ di pezzi senza prezzo (LM337LM, C0G). Pezzi coi piedini: 3,58 $ a ordine + 0,0173 $ a punto, 2 copie; pezzi S.
 def piedini(punti, pezzi, ordini=1): return 3.58 * ordini + 2 * punti * .0173 + 2 * pezzi
-A_OPA = 2 * 26 * (2.6423 - .7704)      # OPA1679 al posto di OPA1654, 2 copie
 R = [  # voce, FLETCHER, MOLLY, AEROL, insieme (None = somma), segno
     ("Circuiti stampati JLCPCB, 5 per tipo (il minimo)", 41.50 * jl, 46.10 * jl, 4 * 49.70 * jl, None, "V, IVA S"),
-    ("Montaggio dei pezzi piccoli, 2 copie (il minimo)", montaggio(199, 11, P_FL) * jl, montaggio(338, 13, P_MO) * jl, (879 + 50) * jl, None, "listino V, tipi rari contati"),
+    ("Montaggio dei pezzi piccoli, 2 copie (il minimo)", montaggio(209, 5, P_FL) * jl, montaggio(358, 9, P_MO) * jl, (695 + 50) * jl, None, "listino V, tipi rari contati"),
     ("Montaggio dei pezzi coi piedini, 2 copie", piedini(78, 6) * jl, piedini(85, 6) * jl, piedini(546, 22, 4) * jl, None, "listino V, pezzi S"),
     ("Spedizione JLCPCB", 30.60 * jl, 30.60 * jl, 40 * jl, 60 * jl, "V le prime due, resto S"),
     ("Chip dell'eco e il suo clock, da infilare", 17.25, 17.25, 0, None, "V, clock esaurito"),
@@ -46,4 +45,4 @@ with open(os.path.join(QUI, "preventivo.csv"), "w", newline="") as f:
 for r in righe: print("| " + r[0] + " | " + " | ".join(f"{x:.0f}" for x in r[1:5]) + f" | {r[5]} |")
 print("| **Totale** | " + " | ".join(f"**{x:.0f}**" for x in tot) + " | |")
 print("# somma separate", round(sum(tot[:3])), "risparmio insieme", round(sum(tot[:3]) - tot[3]))
-print("# valori rari FLETCHER e MOLLY", round(-15 * EXT * jl), "| OPA1679", round(-A_OPA * jl), "| se anche i pezzi coi piedini pagano il tipo (~80)", round(80 * EXT * jl))
+print("# se anche i pezzi coi piedini pagano il tipo (~65)", round(65 * EXT * jl))

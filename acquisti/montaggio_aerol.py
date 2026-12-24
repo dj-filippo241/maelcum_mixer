@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Montaggio in fabbrica (JLCPCB Economic, minimo 2 copie) delle 15 schede dell'AEROL: una a una o in 4 pannelli 200 x 200.
+"""Montaggio in fabbrica (JLCPCB Economic, minimo 2 copie) delle 15 schede dell'AEROL: una a una o in 4 pannelli (preamp/fabbrica.py).
 Conta i tipi «Extended» (3,07 $ l'uno per ordine) dalle distinte. Uso, dalla radice: python3 acquisti/montaggio_aerol.py"""
 import csv, json, re
 def nv(v): return re.sub(r'(\d+)([kM])(\d+)',r'\1.\3\2',v)
@@ -38,7 +38,7 @@ def ordine(boards,panel,copie=2):
     pts,ty,ext,c,miss=info(boards)
     return 8.18*(len(boards) if panel else 1)+1.53+.45+copie*pts*.0016+3.07*len(ext)+copie*c,len(ext),c,miss
 print('A singole:',round(sum(ordine([b],0)[0] for b in B)),'$; tipi pagati',sum(ordine([b],0)[1] for b in B))
-P=[[f for f in B if 'TAGLIO' in f],[f for f in B if 'EQ' in f][:4],['EQ SUPER','KILL','GROWL','NASTRO'],['IO','LED','ALIM']]
+P=[[f for f in B if 'TAGLIO' in f],[f for f in B if 'EQ' in f],['KILL','GROWL','IO','LED'],['NASTRO','ALIM']]
 tot=0
 for p in P:
     o=ordine(p,1);tot+=o[0];print(p,round(o[0]),'ext',o[1],'pezzi 1 copia',round(o[2],1),'senza prezzo',o[3])

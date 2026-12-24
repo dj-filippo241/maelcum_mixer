@@ -21,9 +21,9 @@ prima prova; se il banco mostra disturbo, si accorciano per primi.
 | Corsa | 40-120 Hz | 120-500 Hz | 500-2.700 Hz | 2,7-10 kHz |
 | C degli integratori (C7 C8 C9 C14 C17 C18) | 100 nF | 47 nF | 10 nF | 2,7 nF |
 | R degli integratori (R12 R13 R14 R16 R32 R33) | 12,4k | 6,34k | 5,49k | 5,49k |
-| R41 sopra la manopola | 750 | 549 | 442 | 604 |
-| R42 sotto la manopola | 5,49k | 3,65k | 2,8k | 4,22k |
-| R43 piega della corsa | 1,96k | 1,74k | 1,5k | 1,78k |
+| R41 sopra la manopola | 1k | 549 | 330 | 604 |
+| R42 sotto la manopola | 5,6k | 3,65k | 2,7k | 4,22k |
+| R43 piega della corsa | 3k | 1,74k | 1,5k | 1,78k |
 | Non montare | U3, R21 R22 R23 R28 R29 R32 R33, C17 C18 e i tre dell'orologio | R34 R35; C21 = 0 ohm | R34 R35; C21 = 0 ohm | niente (MASTER) |
 
 R34, R35 e C21 fanno il triangolo: montati su una scheda sola, altrimenti due orologi battono fra loro.
@@ -52,7 +52,7 @@ Il comparatore è un modello semplice col ritardo del datasheet. I numeri dell'i
 
 ## Prove al banco, nell'ordine
 
-1. Solo alimentazione: ±17 V, ±4,48 V, corrente sotto 60 mA per ramo [stima].
+1. Solo alimentazione: ±17 V, ±4,44 V, corrente sotto 60 mA per ramo [stima].
 2. TP2 triangolo, TP1 impulso: frequenza 250 kHz +-10 %, l'impulso si allarga girando la manopola.
 3. IN con un brano, uscita HP_OUT e TP4: ascolto dei due lati del taglio e della somma.
 4. Manopola girata piano e in fretta, senza musica e con musica: colpi e fruscio.

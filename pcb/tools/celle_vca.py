@@ -39,9 +39,9 @@ def opa2(d, ref, a, b, vp="+18V", vm="-18V", note="", value="OPA1612AIDR"):
     d.C("AGND", vm, "100n")
 
 
-def opa4(d, ref, a, b, c, e, vp="+18V", vm="-18V", note=""):
-    """OPA1654 quad: a, b, c, e = (ingresso +, ingresso -, uscita) delle sezioni A-D."""
-    d.part("U", OPA1654, "OPA1654AIDR", SOIC14, {
+def opa4(d, ref, a, b, c, e, vp="+18V", vm="-18V", note="", value="OPA1654AIDR"):
+    """OPA1654 quad (o un altro coi piedini standard, `value`): a, b, c, e = (ingresso +, ingresso -, uscita) delle sezioni A-D."""
+    d.part("U", OPA1654, value, SOIC14, {
         3: a[0], 2: a[1], 1: a[2], 5: b[0], 6: b[1], 7: b[2],
         10: c[0], 9: c[1], 8: c[2], 12: e[0], 13: e[1], 14: e[2],
         4: vp, 11: vm}, ref=ref, note=note)

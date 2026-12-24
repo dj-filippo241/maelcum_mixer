@@ -32,14 +32,14 @@ Rm2 vmidr 0 10k
 Cm1 vmidr 0 10u
 Xu3a vmidr vmid vdd 0 vmid TLC2272S
 
-* colpo: uscita del VCO 0/9 V -> 100 nF film -> 110k -> invertente x0,173 (U4B):
+* colpo: uscita del VCO 0/9 V -> 100 nF film -> 100k -> invertente x0,174 (U4B):
 * 0,78 V di plateau e passa-alto 14,5 Hz come prima. La scheda v0.1 aveva
 * 10 uF -> partitore 1k/100 verso VMID -> 10k, x1,91: a ogni fronte del VCO
 * (che gira sempre) +-4 mA nel buffer di VMID, VMID sobbalza di +-0,2 V e il
 * disturbo entra nel giro anche a FIRE aperto (RISULTATI-scheda.md §3).
 Chpa vcoout hpa 100n
-Rgi hpa gn 110k
-Rgf gn colpo 19.1k
+Rgi hpa gn 100k
+Rgf gn colpo 17.4k
 Xu4b vmid gn vdd 0 colpo TLC2272S
 * FIRE: tasto in serie, 100k verso VDD/2 a tasto aperto
 * (resistenza comandata dal tempo: 0,05 ohm premuto, 1 Gohm aperto)
@@ -55,7 +55,7 @@ Rs1 dry sumn 10k
 Rs2 fbx sumn 10k
 Rs3 sumn sum 10k
 Xu5b vmid sumn vdd 0 sum TLC2272S
-Ra1 sum att 40.2k
+Ra1 sum att 40k
 Ra2 att vmid 10k
 
 * BBD (uno solo dal 2026-11-19, dec. 198; prima due in fila): 1 uF, polarizzazione da trimmer 10k su +5 V (cursore a 2,5 V: 2,5k), 100k
@@ -77,7 +77,7 @@ Rmk1 mkc mkn {rmk}
 Rmk2 mkn post {rmkf}
 Xu6a vmid mkn vdd 0 post TLC2272S
 Chp post hpn 100n
-Rhp hpn vmid 10.7k
+Rhp hpn vmid 10.68k
 Xu6b hpn gy vdd 0 gy TLC2272S
 
 * RIPETIZIONI 10k fra VMID e GY, 12,7k/10k, diodi, x2,5 (U7A)

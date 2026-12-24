@@ -82,7 +82,7 @@ Mancano i Gerber (esclusi da Filippo il 20/12/2026) e la prova al banco.
 | Voce | Qtà | Totale, IVA esclusa | Fonte | Note |
 |---|---|---|---|---|
 | **Elettronica** | | **233 € – 444 €** | | |
-| OPA1654, 4 amplificatori per chip | 30 | 48 € – 84 € | B | sulle schede disegnate: 27; l'EQ a JFET ne voleva 3 in piu' |
+| OPA1679, 4 amplificatori per chip | 26 | ~23 € | V | 0,77 $ JLCPCB, 24/12; prima OPA1654 a 2,64 $ |
 | OPA1612, doppi | 5 | 28 € – 38 € | B | uno per cella EQ |
 | TL072H, doppi | 6 | 2 € – 5 € | S | LED e meter |
 | JFET doppio abbinato LSK389 | 10 | 40 € – 80 € | B | celle dell'EQ |

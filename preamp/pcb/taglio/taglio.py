@@ -13,10 +13,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "..", "pcb", "tools"))
 sys.path.insert(0, HERE)
 from pcbgen import DesignRiprova, boxsym, libsym
-from celle_vca import opa4, SOIC8, C12
+from celle_vca import SOIC8, C12
 from valori import righe, SOMME
 sys.path.append(os.path.join(HERE, ".."))
-from comune import scritte, stab_vicini
+from comune import opa4, scritte, stab_vicini
 
 T = 4
 V = righe()[T]
@@ -102,9 +102,9 @@ d.block = "ALIMENTAZIONE +-18 e +-4,5"      # posti fissi: striscia lungo il bor
 fisso("C", "Device:C_Polarized", "47u 35V", CP6, "+18V", "AGND", 18, 8)
 fisso("C", "Device:C_Polarized", "47u 35V", CP6, "AGND", "-18V", 27, 8)
 d.part("U", "Regulator_Linear:LM317L_SO8", "LM317LDR2G", SOIC8, {1: "+18V", 2: "+4V5", 3: "+4V5", 6: "+4V5", 7: "+4V5", 4: "ADJP"}, ref="U8", place=(41, 7, 0))
-fisso("R", "Device:R", "240 1%", R08, "+4V5", "ADJP", 38.5, 12); fisso("R", "Device:R", "620 1%", R08, "ADJP", "AGND", 43, 12, note="1,25 (1 + 620/240) = 4,48 V")
+fisso("R", "Device:R", "200 1%", R08, "+4V5", "ADJP", 38.5, 12); fisso("R", "Device:R", "510 1%", R08, "ADJP", "AGND", 43, 12, note="1,25 (1 + 510/200) = 4,44 V")
 d.part("U", "Regulator_Linear:LM337L_SO8", "LM337LM/NOPB", SOIC8, {1: "-4V5", 2: "-18V", 3: "-18V", 6: "-18V", 7: "-18V", 4: "ADJN"}, ref="U9", place=(62, 7, 0))
-fisso("R", "Device:R", "240 1%", R08, "-4V5", "ADJN", 59.5, 12); fisso("R", "Device:R", "620 1%", R08, "ADJN", "AGND", 64, 12)
+fisso("R", "Device:R", "200 1%", R08, "-4V5", "ADJN", 59.5, 12); fisso("R", "Device:R", "510 1%", R08, "ADJN", "AGND", 64, 12)
 fisso("C", "Device:C", "1u 50V X7R", C12, "+18V", "AGND", 34.5, 7, 90); fisso("C", "Device:C", "1u 50V X7R", C12, "AGND", "-18V", 68.5, 7, 90)
 fisso("C", "Device:C", "10u 16V X7R", C12, "+4V5", "AGND", 46.9, 7, 90); fisso("C", "Device:C", "10u 16V X7R", C12, "AGND", "-4V5", 56.1, 7, 90)
 d.part("C", "Device:C_Polarized", "10u 25V", "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm", {1: "AGND", 2: "-4V5"}, ref="C90", place=(51.5, 7, 0), note="elettrolitico: il LM337L lo chiede per non oscillare (TI SNVS780E); coi soli ceramici no")

@@ -2,8 +2,8 @@
 .include ../../../sim/lib/opamp-audio.inc
 VP vp 0 18
 VM vm 0 -18
-VL vl 0 4.48
-VN vn 0 -4.48
+VL vl 0 4.44
+VN vn 0 -4.44
 R_R34 SQ TM 4.87k
 C_C21 TM TRO 220p
 R_R35 TRO TRI 100
@@ -24,25 +24,25 @@ Rpa POT_A POT_W {10k*(1-th)}
 Rpb POT_W POT_B {10k*th}
 Rg GATE 0 1meg
 Cg GATES 0 60p
-.ic V(TRO)=2.2 V(TM)=2.24 V(HYS)=2.3
-Vd dd 0 4.48
+.ic V(TRO)=2.2 V(TM)=2.22 V(HYS)=2.3
+Vd dd 0 4.44
 XU3C VMID TM TRO vp vm OP1654
 XU3D 0 SPARE SPARE vp vm OP1654
-BA iA 0 V=2.24+2.24*tanh(300*(V(CTL)-V(TRIC)))
+BA iA 0 V=2.22+2.22*tanh(300*(V(CTL)-V(TRIC)))
 RdA iA jA 1k
 CdA jA 0 50p
-BeA eA 0 V=2.24+2.24*tanh(4*(V(jA)-2.24))
+BeA eA 0 V=2.22+2.22*tanh(4*(V(jA)-2.22))
 RoA eA GATE 50
-BB iB 0 V=2.24+2.24*tanh(300*(V(HYS)-V(VMID)))
+BB iB 0 V=2.22+2.22*tanh(300*(V(HYS)-V(VMID)))
 RdB iB jB 1k
 CdB jB 0 50p
-BeB eB 0 V=2.24+2.24*tanh(4*(V(jB)-2.24))
+BeB eB 0 V=2.22+2.22*tanh(4*(V(jB)-2.22))
 RoB eB SQ 50
 Cctl CTL 0 1p
 .tran 0 50u 0 10n
 .options cshunt=1e-15
-.meas tran periodo TRIG V(GATE) VAL=2.24 RISE=3 TARG V(GATE) VAL=2.24 RISE=11
-.meas tran ciclo AVG V(GATE)/4.48 FROM 20u TO 48u
+.meas tran periodo TRIG V(GATE) VAL=2.22 RISE=3 TARG V(GATE) VAL=2.22 RISE=11
+.meas tran ciclo AVG V(GATE)/4.44 FROM 20u TO 48u
 .meas tran tmax MAX V(TRI) FROM 20u TO 48u
 .meas tran tmin MIN V(TRI) FROM 20u TO 48u
 .meas tran ctl AVG V(CTL) FROM 20u TO 48u

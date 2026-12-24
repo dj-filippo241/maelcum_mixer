@@ -1,7 +1,7 @@
 """Margine di fase di ogni op-amp delle schede del PREAMP, con la capacita' d'ingresso che sim/lib/opamp-audio.inc non ha.
 Uso: <python di KiCad> preamp/pcb/stabilita.py [schede]
 Legge i collegamenti dagli script delle schede. Apre un anello alla volta, gli altri restano chiusi. Colonne: senza e coi 10 pF.
-Modello lineare: guadagno-banda 18 MHz (OPA1612 40), secondo polo a 40 MHz [assunto], 8 pF fra i due ingressi e verso massa
+Modello lineare: guadagno-banda 16 MHz (OPA1679; OPA1612 40), secondo polo a 40 MHz [assunto], 8 pF fra i due ingressi e verso massa
 (6 comuni, 2 differenziali), 4 pF di pista su ogni ingresso, interruttori chiusi 70 ohm con 15 pF per lato, pot a meta' o a fondo corsa.
 Diodi, JFET e capacita' dei cavi esclusi: non sostituisce l'oscilloscopio."""
 import cmath, importlib.util, math, os, re, sys
@@ -39,7 +39,7 @@ def analizza(nome, m, pos, con):
         elif p.value.startswith("CD74HC4053"):
             for c, k in (("14", "13"), ("15", "1"), ("4", "3")):
                 if N[c] != "AGND": Y += [("R", N[c], N[k], 70.0), ("C", N[c], "AGND", 15e-12), ("C", N[k], "AGND", 15e-12)]
-        elif p.value.startswith("OPA165"): OA += [(p.ref + s, *(N[i] for i in k), 18e6) for s, k in zip("ABCD", (("3", "2", "1"), ("5", "6", "7"), ("10", "9", "8"), ("12", "13", "14")))]
+        elif p.value.startswith(("OPA165", "OPA167")): OA += [(p.ref + s, *(N[i] for i in k), 16e6 if "167" in p.value else 18e6) for s, k in zip("ABCD", (("3", "2", "1"), ("5", "6", "7"), ("10", "9", "8"), ("12", "13", "14")))]
         elif p.value.startswith("OPA161"): OA += [(p.ref + s, *(N[i] for i in k), 40e6) for s, k in zip("AB", (("3", "2", "1"), ("5", "6", "7")))]
     for a, w, b in POT[nome]: Y += [("R", a, w, 1e4 * (1 - pos) + 1), ("R", w, b, 1e4 * pos + 1)]
     for _, p, q, o, _ in OA: Y += [("C", p, "AGND", 6e-12 + CP), ("C", q, "AGND", 6e-12 + CP), ("C", p, q, 2e-12)]

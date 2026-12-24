@@ -2,8 +2,8 @@
 Rv1 vdd velw {10k*vel+1}
 Rv2 velw 0 {10k*(1-vel)+1}
 * valori presi da FLETCHER e AEROL (2026-12-24): meno tipi di pezzo da comprare
-Rv3 velw velx 47k
-Rv3b velx velb 12.7k
+Rv3 velw velx 51k
+Rv3b velx velb 8.2k
 Rv4 velb vmid 1k
 Rv5 vdd velb 100k
 Cv velb vmid 10n
@@ -40,9 +40,11 @@ Dr2 rn ro D1N4148
 Xu5a vmid rn vdd 0 ro TLC2272S
 Rr3 saw tn 20k
 Rr4 hw tn 10k
-Rr5 tn trx 110k
+Rr5 tn trxmez 100k
+Rr5c trxmez trx 10k
 Rr5b trx 0 10k
-Rr6 tn tri 40.2k
+Rr6 tn trimez 20k
+Rr6b trimez tri 20k
 Xu5b vmid tn vdd 0 tri TLC2272S
 Rq1 saw sqp 10k
 Rq2 sqp sqo 1Meg
@@ -54,7 +56,8 @@ Rn2 snd snx 5.1k
 Dn1 snx vmid D1N4148
 Dn2 vmid snx D1N4148
 Xu6b snd snn vdd 0 sin TLC2272S
-Rn3 snn vmid 12.7k
+Rn3 snn snnmez 10k
+Rn3b snnmez vmid 2.7k
 Rn4 sin snn 10k
 * --- ONDA (0 tri, 1 sega, 2 quadra, 3 seno) e INVERTI (1 = chiuso)
 Ro1 tri wsel {if(onda==0,0.1,1e9)}

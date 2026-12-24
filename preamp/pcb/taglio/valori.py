@@ -11,7 +11,11 @@ def curva(rt, rb, rl, t):
     """tensione del cursore a corsa t (0-1): RL dal cursore al capo basso del pot"""
     lo, hi = max(RPOT * t, 1e-3), max(RPOT * (1 - t), 1e-3); p = lo * rl / (lo + rl)
     return VCC * (p + rb) / (rt + hi + p + rb)
+# terne di valori comuni (dec. 211): manopola spostata al massimo del 3,2 %; le altre bande passavano il 4 % e restano in E96
+COMUNI = {(40, 120): (1e3, 5.6e3, 3e3), (500, 2700): (330, 2.7e3, 1.5e3), (80, 400): (470, 3e3, 1.5e3), (800, 5000): (300, 2.4e3, 1.5e3),
+          (3000, 20000): (470, 2.4e3, 1.2e3)}
 def pot(lo, hi):
+    if (lo, hi) in COMUNI: return COMUNI[lo, hi]
     vlo, vhi = TMIN + TPP * DMAX * lo / hi, TMIN + TPP * DMAX; vm = TMIN + TPP * DMAX * math.sqrt(lo / hi)
     best = None
     for rl in E96:

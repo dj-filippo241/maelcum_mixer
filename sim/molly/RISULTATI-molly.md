@@ -49,7 +49,7 @@ sono il 47k di PROFONDITÀ (sta in `insieme.cir`), il 750k (nel netlist è somma
 ## Non simulato
 
 - TLC555 vero: macro mia, col partitore interno di CONT e il ritardo dedotti. L'intonazione si tara col trimmer.
-- Dal passa-alto a 31 Hz in poi: vale `sim/lickshot/RISULTATI-scheda.md`. Lì il condensatore è 100 nF, qui due in serie: 29 Hz.
+- Dal passa-alto a 31 Hz in poi: vale `sim/lickshot/RISULTATI-scheda.md`. Lì il condensatore è 100 nF, qui due in serie: 32 Hz coi valori della dec. 211.
 - Il divisore CD4013, il rimbalzo dei pulsanti, rumore, clock del BBD.
 
 Verificato in: Python sì (confronto con la pagina) / LTspice sì (parte davanti) / Live no.
@@ -57,3 +57,18 @@ Verificato in: Python sì (confronto con la pagina) / LTspice sì (parte davanti
 ## LED (`led.cir`, dec. 207)
 
 Corrente da 0,59 mA (onda in basso) a 3,44 mA (onda in alto).
+
+## Valori comuni (2026-12-24, dec. 211)
+
+Resistenze rare rifatte con due comuni in fila; trimmer di intonazione a ~330k. Tutto rifatto coi valori nuovi.
+
+| Prova | Esito |
+|---|---|
+| PITCH a 0, 25, 50, 75, 100 % | 61,7 / 164,6 / 427,5 / 1100 / 3280 Hz |
+| Velocità LFO, minimo, metà, massimo | 0,111 / 1,410 / 32,55 Hz |
+| Scarto delle onde dalla pagina, ottave | triangolo 0,13, sega 0,06, quadra 0,01, seno 0,33 |
+| Temperatura 10 e 40 °C, metà corsa | 426,2 e 428,3 Hz |
+| Temperatura, estremi | 55,2 e 66,8 Hz; 3856 e 2941 Hz |
+| `insieme.cir` | nota da 371 a 1042 Hz |
+
+`confronta_schema.py`: 54 uguali; i «diversi» sono il 47k, l'1k del LED e i 470k + 220k sommati al trimmer nel netlist.

@@ -46,7 +46,7 @@ for k, (a, b) in enumerate((("WH", "+18V"), ("-18V", "WH"), ("WC", "+18V"), ("-1
     d.part("D", "Device:D", "S1M", "Diode_SMD:D_SMA", {1: b, 2: a}, ref="D%d" % (90 + k), place=(27, 50 + 3.8 * k, 0), note="uscita verso le alimentazioni")
 d.block = "SILENZIO"
 d.Rf("ACS", "ACI", "91k", 82, 88); d.Rf("ACI", "AGND", "100k", 76, 88); f("C", "Device:C", "470n 25V X7R", C12, "ACI", "AGND", 70, 88)
-d.Rf("+18V", "V9", "20k 1%", 45, 88); d.Rf("V9", "V3", "13.3k 1%", 39, 88); d.Rf("V3", "AGND", "6.65k 1%", 33, 88)
+d.Rf("+18V", "V9", "30k 1%", 45, 88); d.Rf("V9", "V3", "20k 1%", 39, 88); d.Rf("V3", "AGND", "10k 1%", 33, 88)
 d.R("+18V", "TI", "1M"); d.C("TI", "AGND", "2.2u 25V X7R", C12, note="~1,5 s"); d.R("TI", "TD", "100")
 d.part("U", "Comparator:LM393", "LM393DR", SOIC8, {3: "ACI", 2: "V3", 1: "TD", 5: "TI", 6: "V9", 7: "G", 8: "+18V", 4: "AGND"}, ref="U3"); d.C("+18V", "AGND", "100n")
 d.R("+18V", "G", "22k"); d.R("G", "AGND", "22k", note="gate a 9 V"); d.C("G", "AGND", "10n C0G")

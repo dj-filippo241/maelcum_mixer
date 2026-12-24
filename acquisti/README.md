@@ -5,11 +5,11 @@ Una copia di ogni macchina, senza scorta. Non è un ordine: niente acquisti senz
 
 | Macchina | Tipi di pezzo | In comune con le altre |
 |---|---|---|
-| FLETCHER | 49 | 41 |
-| MOLLY MILLIONS | 53 | 50 (prima 47 su 66) |
-| AEROL | 182 | 26 |
+| FLETCHER | 48 | 40 |
+| MOLLY MILLIONS | 53 | 46 |
+| AEROL | 175 | 27 |
 
-Tipi da comprare in tutto: 217, invece dei 284 di tre liste separate. Solo di MOLLY restano BCM857BS, TLC555 e CD4013: insieme circa 1 $.
+Tipi da comprare in tutto: 209, invece dei 276 di tre liste separate. Solo di MOLLY restano BCM857BS, TLC555 e CD4013: insieme circa 1 $.
 
 Dove una riga unisce condensatori con tensioni diverse, si compra la tensione più alta.
 
@@ -29,4 +29,4 @@ prezzo da leggere.
 ## Regola per le macchine nuove
 
 Prima di scegliere un valore, guardare `spesa-comune.csv`. JLCPCB fa pagare 3,07 $ solo per i tipi «Extended», e per ogni scheda
-diversa: chip, trimmer e i valori rari (10k7, 110k, 12k7, 19k1, 40k2, 750k, 3u3, 47 ohm 1206). Un valore «Basic» non paga.
+diversa: chip, trimmer e i valori rari. Un valore «Basic» non paga: elenco in `pcb/tools/codici_jlc.csv` e `preamp/codici_jlc.csv`.

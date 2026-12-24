@@ -3,10 +3,13 @@ La TAGLIO (gia' a PASSA) non lo usa: ha le stesse funzioni nel suo file."""
 import os, re, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "pcb", "tools"))
 from pcbgen import DesignRiprova, boxsym
-from celle_vca import opa4, opa2, SOIC8, C12, TRIM, diode
+from celle_vca import opa4 as _opa4, opa2, SOIC8, C12, TRIM, diode
 C08, R08 = "Capacitor_SMD:C_0805_2012Metric", "Resistor_SMD:R_0805_2012Metric"
 CP6 = "Capacitor_THT:CP_Radial_D6.3mm_P2.50mm"
 P01 = " 0.1%"
+def opa4(*a, **k):
+    """OPA1679 al posto dell'OPA1654 (dec. 211): stessi piedini (TI SBOS855E, OUT A 1 ... OUT D 14, V+ 4, V- 11), 4,5 nV, 16 MHz, un terzo del prezzo"""
+    return _opa4(*a, value="OPA1679IDR", **k)
 def val(x): return "%gk" % round(x / 1e3, 3) if x >= 1e3 else "%g" % x
 def cap(c): return "%gn" % round(c * 1e9, 3) + " 1% C0G"
 
@@ -99,9 +102,9 @@ class Scheda(DesignRiprova):
         C, f = "Device:C", self.fisso
         f("C", "Device:C_Polarized", "47u 35V", CP6, "+18V", "AGND", 18, 8); f("C", "Device:C_Polarized", "47u 35V", CP6, "AGND", "-18V", 27, 8)
         self.part("U", "Regulator_Linear:LM317L_SO8", "LM317LDR2G", SOIC8, {1: "+18V", 2: "+4V5", 3: "+4V5", 6: "+4V5", 7: "+4V5", 4: "ADJP"}, ref=up, place=(41, 7, 0))
-        self.Rf("+4V5", "ADJP", "240 1%", 38.5, 12); self.Rf("ADJP", "AGND", "620 1%", 43, 12, note="1,25 (1 + 620/240) = 4,48 V")
+        self.Rf("+4V5", "ADJP", "200 1%", 38.5, 12); self.Rf("ADJP", "AGND", "510 1%", 43, 12, note="1,25 (1 + 510/200) = 4,44 V")
         self.part("U", "Regulator_Linear:LM337L_SO8", "LM337LM/NOPB", SOIC8, {1: "-4V5", 2: "-18V", 3: "-18V", 6: "-18V", 7: "-18V", 4: "ADJN"}, ref=um, place=(62, 7, 0))
-        self.Rf("-4V5", "ADJN", "240 1%", 59.5, 12); self.Rf("ADJN", "AGND", "620 1%", 64, 12)
+        self.Rf("-4V5", "ADJN", "200 1%", 59.5, 12); self.Rf("ADJN", "AGND", "510 1%", 64, 12)
         f("C", C, "1u 50V X7R", C12, "+18V", "AGND", 34.5, 7, 90); f("C", C, "1u 50V X7R", C12, "AGND", "-18V", 68.5, 7, 90)
         f("C", C, "10u 16V X7R", C12, "+4V5", "AGND", 46.9, 7, 90); f("C", C, "10u 16V X7R", C12, "AGND", "-4V5", 56.1, 7, 90)
         self.part("C", "Device:C_Polarized", "10u 25V", "Capacitor_THT:CP_Radial_D5.0mm_P2.00mm", {1: "AGND", 2: "-4V5"}, ref="C90", place=(51.5, 7, 0), note="elettrolitico: il LM337L lo chiede per non oscillare (TI SNVS780E); coi soli ceramici no")

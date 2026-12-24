@@ -30,3 +30,5 @@ Limite: modello lineare, senza diodi, JFET, impedenza d'uscita dell'op-amp e cap
 
 - TAGLIO: al massimo 0,07 dB di differenza a 20 kHz. KILL: uguale fino a 60 kHz.
 - CELLA EQ: SUB uguale; MID entro 0,06 dB. SUPER: frequenze più alte del 2 %, buco con GAIN a sinistra da -76 a -47 dB.
+
+Dal 2026-12-24 i quad sono OPA1679 (16 MHz invece di 18): rifatto `stabilita.py`, il peggiore resta 65 gradi.

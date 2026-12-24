@@ -25,7 +25,7 @@ Schema: `pcb/molly/molly.py`; da leggere: `pcb/molly/leggibile/molly.pdf`. Prove
 - **LED dell'LFO** (dec. 207 e 208): segue l'onda, solo a trigger acceso. La levetta del trigger è a due vie, ON-OFF-(ON):
   una via porta il suono, l'altra chiude il LED verso massa. Serve quindi un pezzo a sei contatti.
 - **Dal trigger in poi è la FLETCHER**: eco corta con un V3205D (fino a 0,41 s, dec. 206), saturazione nel giro, uscita 0 dBu, 12 V da alimentatore a spina.
-  Cambia il passa-alto: 29 Hz (30 nella pagina).
+  Cambia il passa-alto: 32 Hz (30 nella pagina).
 
 ## 3. Scelte aperte (di Filippo)
 

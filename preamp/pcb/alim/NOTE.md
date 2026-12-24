@@ -8,7 +8,7 @@ Separata dalla IO: i picchi di corrente dei raddrizzatori (4 A) restano lontani 
 - L'OPA1654 ha 36 V raccomandati. Un regolatore da 18 V con la sua tolleranza del 4 % arriva a 37.
 - Costo: 0,5 dB di margine in meno sul livello massimo.
 
-Corrente, dai datasheet: 27 OPA1654 (216 mA tipici, 270 massimi), 5 OPA1612 (36 / 45), partitori dei 20 regolatori locali (52),
+Corrente, dai datasheet: 26 OPA1679 al posto degli OPA1654 dal 24/12 (208 mA tipici, 291 massimi su tutta la temperatura), 5 OPA1612 (36 / 45), partitori dei 20 regolatori locali (52),
 TL072H e comparatori (~20 / 30), LED (~35), relè (9), JFET (~9). Ramo positivo ~0,38 A tipici e ~0,45 A massimi, più il segnale.
 Simulazione (`sim-alim.cir`) con 0,55 A per ramo, spina da 18 V con 13 % di caduta [stima]:
 

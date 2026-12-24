@@ -1,7 +1,7 @@
 {
  "modulo": "lickshot",
- "componenti": 107,
- "reti": 70,
+ "componenti": 112,
+ "reti": 74,
  "controllo_netlist": [],
  "erc": {},
  "reti_diverse_schema": [],
@@ -14,7 +14,7 @@
  },
  "drc": {
   "violations/warning/silk_edge_clearance": 4,
-  "violations/warning/silk_overlap": 3,
+  "violations/warning/silk_overlap": 4,
   "violations/warning/silk_over_copper": 4,
   "atteso/warning/net_conflict": 11
  },
@@ -26,21 +26,21 @@
      "oggetto": "U22.1 (+5V)",
      "misura": 9.65,
      "soglia": 3.0,
-     "nota": "pad-pad verso C24, pista 10.8 mm"
+     "nota": "pad-pad verso C25, pista 10.8 mm"
     }
    ],
    "A2": [
     {
      "regola": "A2",
      "oggetto": "SATD",
-     "misura": 35.45,
+     "misura": 36.55,
      "soglia": 25.0,
      "nota": "lunghezza di pista (mm)"
     },
     {
      "regola": "A2",
      "oggetto": "SATN",
-     "misura": 2,
+     "misura": 3,
      "soglia": 1,
      "nota": "numero di via"
     }
@@ -48,7 +48,7 @@
    "A3": [
     {
      "regola": "A3",
-     "oggetto": "R23.2 (BBD1IN)",
+     "oggetto": "R25.2 (BBD1IN)",
      "misura": 6.32,
      "soglia": 6.0,
      "nota": "dal pin U20.13, pista 10.4 mm"
@@ -62,38 +62,38 @@
     },
     {
      "regola": "A3",
-     "oggetto": "C29.2 (HPN)",
+     "oggetto": "C30.2 (HPN)",
      "misura": 14.77,
      "soglia": 6.0,
      "nota": "dal pin U7.3, pista 15.3 mm"
     },
     {
      "regola": "A3",
-     "oggetto": "R31.1 (MXN)",
+     "oggetto": "R33.1 (MXN)",
      "misura": 9.95,
      "soglia": 6.0,
-     "nota": "dal pin U6.6, pista 11.7 mm"
+     "nota": "dal pin U6.6, pista 11.9 mm"
     },
     {
      "regola": "A3",
-     "oggetto": "R38.1 (SATN)",
+     "oggetto": "R42.1 (SATN)",
      "misura": 10.5,
      "soglia": 6.0,
-     "nota": "dal pin U7.6, pista 12.6 mm"
+     "nota": "dal pin U7.6, pista 15.3 mm"
     },
     {
      "regola": "A3",
-     "oggetto": "R37.1 (SATN)",
+     "oggetto": "R41.1 (SATN)",
      "misura": 9.61,
      "soglia": 6.0,
-     "nota": "dal pin U7.6, pista 23.7 mm"
+     "nota": "dal pin U7.6, pista 9.1 mm"
     },
     {
      "regola": "A3",
-     "oggetto": "R18.2 (SUMN)",
+     "oggetto": "R19.2 (SUMN)",
      "misura": 10.37,
      "soglia": 6.0,
-     "nota": "dal pin U5.6, pista 12.3 mm"
+     "nota": "dal pin U5.6, pista 11.9 mm"
     }
    ],
    "A4": [],
@@ -111,23 +111,23 @@
    "reti_sensibili": 9,
    "A1_padpad_max_mm": [
     9.65,
-    "U22.1 (+5V) -> C24"
+    "U22.1 (+5V) -> C25"
    ],
    "A1_pista_max_mm": [
     10.82,
-    "U22.1 (+5V) -> C24"
+    "U22.1 (+5V) -> C25"
    ],
    "A2_lunghezza_max_mm": [
-    35.45,
+    36.55,
     "SATD"
    ],
    "A2_via_max": [
-    2,
+    3,
     "SATN"
    ],
    "A3_distanza_max_mm": [
     14.77,
-    "C29.2 -> U7.3 (HPN)"
+    "C30.2 -> U7.3 (HPN)"
    ],
    "A4_cm_max_pf": [
     0.0,
@@ -154,32 +154,34 @@
   "disaccoppiamento: U2 con C16",
   "disaccoppiamento: U5 con C19",
   "disaccoppiamento: U20 con C22",
-  "disaccoppiamento: U22 con C24",
-  "disaccoppiamento: U6 con C27",
-  "disaccoppiamento: U7 con C30",
-  "grappolo: U3 con 4 passivi",
+  "disaccoppiamento: U22 con C25",
+  "disaccoppiamento: U6 con C28",
+  "disaccoppiamento: U7 con C31",
+  "grappolo: U3 con 5 passivi",
   "grappolo: U1 con 7 passivi",
-  "grappolo: U4 con 5 passivi",
+  "grappolo: U4 con 6 passivi",
   "grappolo: U2 con 3 passivi",
-  "grappolo: U5 con 5 passivi",
-  "grappolo: U20 con 6 passivi",
+  "grappolo: U5 con 6 passivi",
+  "grappolo: U20 con 7 passivi",
   "grappolo: U22 con 2 passivi",
   "grappolo: U6 con 7 passivi",
-  "grappolo: U7 con 6 passivi",
-  "blocco «BUFFER DELLA RAMPA, VDD/2 e PROFONDITA (»: x 114-140, y 58-87, 7 pin di connettore",
-  "blocco «MAKE-UP x5, MIX E USCITA 0 dBu (TLC2272)»: x 182-234, y 68-87, 7 pin di connettore",
-  "blocco «GIRO: PASSA-ALTO 150 Hz E SATURAZIONE (T»: x 180-223, y 49-67, 7 pin di connettore",
+  "grappolo: U7 con 7 passivi",
+  "blocco «BUFFER DELLA RAMPA, VDD/2 e PROFONDITA (»: x 100-149, y 70-87, 7 pin di connettore",
+  "blocco «MAKE-UP x5, MIX E USCITA 0 dBu (TLC2272)»: x 176-228, y 66-84, 7 pin di connettore",
+  "blocco «GIRO: PASSA-ALTO 150 Hz E SATURAZIONE (T»: x 166-209, y 43-64, 7 pin di connettore",
   "blocco «LFO CD4069UB: trigger di Schmitt + integ»: x 40-89, y 46-87, 5 pin di connettore",
-  "blocco «VOLUME, SOMMA DEL GIRO, ATTENUATORE -14 »: x 152-179, y 44-61, 5 pin di connettore",
-  "blocco «LED SOLO A FIRE PREMUTO (dec. 200)»: x 90-113, y 70-84, 3 pin di connettore",
-  "blocco «ECO: un V3205D, un V3102 (TEMPO), dec. 1»: x 223-264, y 18-68, 3 pin di connettore",
+  "blocco «VOLUME, SOMMA DEL GIRO, ATTENUATORE -14 »: x 130-157, y 49-69, 5 pin di connettore",
+  "blocco «LED SOLO A FIRE PREMUTO (dec. 200)»: x 90-122, y 55-69, 3 pin di connettore",
+  "blocco «ECO: un V3205D, un V3102 (TEMPO), dec. 1»: x 210-250, y 15-65, 3 pin di connettore",
   "blocco «VCO CD4046B (ALTEZZA)»: x 22-66, y 26-46, 1 pin di connettore",
   "blocco «ALIMENTAZIONE 12 V -> +9 V e +5 V»: x 8-37, y 46-84, 3 pin di connettore",
-  "fanout di massa: 33 via, 1 senza posto libero",
+  "fanout di massa: 34 via, 1 senza posto libero",
   "piste fra pad gemelli: 3",
   "Freerouting (lickshot, 6 tentativi al più): giro 1 (-mp 40): Freerouting chiuso, DRC 0 aperti, errori 0"
  ],
  "esito": "PASSA",
  "errori": [],
- "peggiorato": []
+ "peggiorato": [
+  "drc violations/warning/silk_overlap: 3 -> 4"
+ ]
 }

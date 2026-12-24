@@ -10,7 +10,7 @@ P = m.d.parts; by = {p.ref: p for p in P}; nn = lambda x: {"AGND": "0", "+18V": 
 def num(v):
     v = v.split()[0]; q = re.match(r"^(\d+)([kRnup])(\d+)$", v); return (q[1] + "." + q[3] + q[2] if q else v).replace("M", "meg")
 def base(reti, dentro):
-    n = ["* GENERATO da simula.py dalla scheda kill.py: non toccare a mano", ".include ../../../sim/lib/opamp-audio.inc", "VP vp 0 17", "VM vm 0 -17", "VL vl 0 4.48"]
+    n = ["* GENERATO da simula.py dalla scheda kill.py: non toccare a mano", ".include ../../../sim/lib/opamp-audio.inc", "VP vp 0 17", "VM vm 0 -17", "VL vl 0 4.44"]
     for p in P:
         a = list(p.nets.values())
         if p.ref[0] in "RC" and len(a) == 2 and not set(a) <= {"AGND", "+18V", "-18V", "+4V5", "-4V5"} and not set(a) & {"ADJP", "ADJN"} and bool(set(a) & reti) == dentro:
@@ -33,19 +33,19 @@ for r in ("U3", "U4"):
         a, b, o = (by[r].nets.get(str(z)) for z in (a, b, o)); c += 1
         if o: n += ["Bc%d k%d 0 V=limit(2e5*(V(%s)-V(%s)+%s),-1,1)" % (c, c, nn(a), nn(b), {2: "6.6m", 4: "-6.6m"}.get(c, "0")), "Rk%d k%d h%d 1k" % (c, c, c), "Ck%d h%d 0 1n" % (c, c), "Sc%d %s 0 0 h%d COLL" % (c, nn(o), c)]
 n += [".model COLL SW(Ron=60 Roff=100meg Vt=0 Vh=-.1)"]
-H = "Vhigh=4.48 Vlow=0 Td=15n Trise=15n Tfall=15n"
+H = "Vhigh=4.44 Vlow=0 Td=15n Trise=15n Tfall=15n"
 for a, y in ((1, 2), (3, 4), (5, 6), (9, 8), (11, 10), (13, 12)):
     c += 1; o = by["U5"].nets.get(str(y))
     if o: n.append("A%d %s 0 0 0 0 %s 0 0 SCHMITT Vt=2.2 Vh=.4 %s" % (c, nn(by["U5"].nets[str(a)]), o, H))
 for r in ("U6", "U7"):
     for a, b, y in ((1, 2, 3), (4, 5, 6), (9, 10, 8), (12, 13, 11)):
         c += 1; o = by[r].nets.get(str(y))
-        if o: n.append("A%d %s %s 0 0 0 0 %s 0 XOR Ref=2.24 %s" % (c, nn(by[r].nets[str(a)]), nn(by[r].nets[str(b)]), o, H))
+        if o: n.append("A%d %s %s 0 0 0 0 %s 0 XOR Ref=2.22 %s" % (c, nn(by[r].nets[str(a)]), nn(by[r].nets[str(b)]), o, H))
 for r in ("U10", "U11", "U12"):
     for dd, ck, pre, clr, qq in ((2, 3, 4, 1, 5), (12, 11, 10, 13, 9)):
         c += 1; x = by[r].nets; o = x.get(str(qq))
-        if o: assert x[str(pre)] == x[str(clr)] == "+4V5"; n.append("A%d %s 0 %s 0 0 0 %s 0 DFLOP Ref=2.24 %s" % (c, x[str(dd)], x[str(ck)], o, H))
-n += [".options cshunt=1e-15", ".tran 0 160m 20m 2u", ".meas tran dmax MAX V(DITH) FROM 40m TO 160m", ".meas tran dmin MIN V(DITH) FROM 40m TO 160m", ".meas tran tdit TRIG V(OQ) VAL=2.24 RISE=2 TARG V(OQ) VAL=2.24 RISE=6"]
+        if o: assert x[str(pre)] == x[str(clr)] == "+4V5"; n.append("A%d %s 0 %s 0 0 0 %s 0 DFLOP Ref=2.22 %s" % (c, x[str(dd)], x[str(ck)], o, H))
+n += [".options cshunt=1e-15", ".tran 0 160m 20m 2u", ".meas tran dmax MAX V(DITH) FROM 40m TO 160m", ".meas tran dmin MIN V(DITH) FROM 40m TO 160m", ".meas tran tdit TRIG V(OQ) VAL=2.22 RISE=2 TARG V(OQ) VAL=2.22 RISE=6"]
 for i, b in m.VIE.items():
-    n += [".meas tran off%d FIND V(%s) WHEN V(KILL%d)=2.24 FALL=LAST" % (i, b, i), ".meas tran on%d FIND V(%s) WHEN V(KILL%d)=2.24 RISE=LAST" % (i, b, i)]
+    n += [".meas tran off%d FIND V(%s) WHEN V(KILL%d)=2.22 FALL=LAST" % (i, b, i), ".meas tran on%d FIND V(%s) WHEN V(KILL%d)=2.22 RISE=LAST" % (i, b, i)]
 scrivi("sim-logica.cir", n)

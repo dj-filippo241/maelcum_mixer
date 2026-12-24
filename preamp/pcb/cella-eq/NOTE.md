@@ -23,15 +23,15 @@ La curva è [PROVVISORIA] fino all'ascolto di Filippo.
 
 | | 1 SUB | 2 KICK | 3 MID | 4 HIGH | 5 SUPER |
 |---|---|---|---|---|---|
-| Corsa di POSITION, Hz | 20 - 121 | 78 - 396 | 250 - 1502 | 816 - 5034 | 2997 - 20019 |
-| A metà manopola, Hz | 49 | 177 | 613 | 2021 | 7751 |
+| Corsa di POSITION, Hz | 20 - 121 | 78 - 395 | 250 - 1502 | 789 - 5151 | 3081 - 19451 |
+| A metà manopola, Hz | 49 | 176 | 613 | 2048 | 7669 |
 | Massimo del GAIN | +15 dB | +15 dB | +15 dB | +12 dB | +9 dB |
 | C7 C8 | 100 nF | 47 nF | 10 nF | 4,7 nF | 1 nF |
 | R9 R10 | 12,4k | 8,06k | 10k | 6,34k | 7,5k |
 | R13 (massimo del GAIN) | 1,33k | 1,33k | 1,33k | 1,87k | 2,67k |
-| R25 sopra POSITION | 402 | 464 | 402 | 383 | 365 |
-| R26 sotto POSITION | 2,55k | 3,01k | 2,55k | 2,49k | 2,32k |
-| R27 piega della corsa | 1,37k | 1,58k | 1,37k | 1,33k | 1,3k |
+| R25 sopra POSITION | 402 | 470 | 402 | 300 | 470 |
+| R26 sotto POSITION | 2,55k | 3k | 2,55k | 2,4k | 2,4k |
+| R27 piega della corsa | 1,37k | 1,5k | 1,37k | 1,5k | 1,2k |
 
 ## Cavi
 

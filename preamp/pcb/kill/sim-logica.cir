@@ -2,7 +2,7 @@
 .include ../../../sim/lib/opamp-audio.inc
 VP vp 0 17
 VM vm 0 -17
-VL vl 0 4.48
+VL vl 0 4.44
 R_R12 BAND1 CI1 22k
 R_R13 ZC1 CI1 22meg
 R_R14 vl ZC1 4.7k
@@ -95,34 +95,34 @@ Rk6 k6 h6 1k
 Ck6 h6 0 1n
 Sc6 OQ 0 0 h6 COLL
 .model COLL SW(Ron=60 Roff=100meg Vt=0 Vh=-.1)
-A9 ZR1 0 0 0 0 ZN1 0 0 SCHMITT Vt=2.2 Vh=.4 Vhigh=4.48 Vlow=0 Td=15n Trise=15n Tfall=15n
-A10 ZR2 0 0 0 0 ZN2 0 0 SCHMITT Vt=2.2 Vh=.4 Vhigh=4.48 Vlow=0 Td=15n Trise=15n Tfall=15n
-A11 ZR3 0 0 0 0 ZN3 0 0 SCHMITT Vt=2.2 Vh=.4 Vhigh=4.48 Vlow=0 Td=15n Trise=15n Tfall=15n
-A12 ZR4 0 0 0 0 ZN4 0 0 SCHMITT Vt=2.2 Vh=.4 Vhigh=4.48 Vlow=0 Td=15n Trise=15n Tfall=15n
-A13 ZR5 0 0 0 0 ZN5 0 0 SCHMITT Vt=2.2 Vh=.4 Vhigh=4.48 Vlow=0 Td=15n Trise=15n Tfall=15n
-A15 ZC1 ZN1 0 0 0 0 CK1 0 XOR Ref=2.24 Vhigh=4.48 Vlow=0 Td=15n Trise=15n Tfall=15n
-A16 ZC2 ZN2 0 0 0 0 CK2 0 XOR Ref=2.24 Vhigh=4.48 Vlow=0 Td=15n Trise=15n Tfall=15n
-A17 ZC3 ZN3 0 0 0 0 CK3 0 XOR Ref=2.24 Vhigh=4.48 Vlow=0 Td=15n Trise=15n Tfall=15n
-A18 ZC4 ZN4 0 0 0 0 CK4 0 XOR Ref=2.24 Vhigh=4.48 Vlow=0 Td=15n Trise=15n Tfall=15n
-A19 ZC5 ZN5 0 0 0 0 CK5 0 XOR Ref=2.24 Vhigh=4.48 Vlow=0 Td=15n Trise=15n Tfall=15n
-A23 KD1 0 CK1 0 0 0 KILL1 0 DFLOP Ref=2.24 Vhigh=4.48 Vlow=0 Td=15n Trise=15n Tfall=15n
-A24 KD2 0 CK2 0 0 0 KILL2 0 DFLOP Ref=2.24 Vhigh=4.48 Vlow=0 Td=15n Trise=15n Tfall=15n
-A25 KD3 0 CK3 0 0 0 KILL3 0 DFLOP Ref=2.24 Vhigh=4.48 Vlow=0 Td=15n Trise=15n Tfall=15n
-A26 KD4 0 CK4 0 0 0 KILL4 0 DFLOP Ref=2.24 Vhigh=4.48 Vlow=0 Td=15n Trise=15n Tfall=15n
-A27 KD5 0 CK5 0 0 0 KILL5 0 DFLOP Ref=2.24 Vhigh=4.48 Vlow=0 Td=15n Trise=15n Tfall=15n
+A9 ZR1 0 0 0 0 ZN1 0 0 SCHMITT Vt=2.2 Vh=.4 Vhigh=4.44 Vlow=0 Td=15n Trise=15n Tfall=15n
+A10 ZR2 0 0 0 0 ZN2 0 0 SCHMITT Vt=2.2 Vh=.4 Vhigh=4.44 Vlow=0 Td=15n Trise=15n Tfall=15n
+A11 ZR3 0 0 0 0 ZN3 0 0 SCHMITT Vt=2.2 Vh=.4 Vhigh=4.44 Vlow=0 Td=15n Trise=15n Tfall=15n
+A12 ZR4 0 0 0 0 ZN4 0 0 SCHMITT Vt=2.2 Vh=.4 Vhigh=4.44 Vlow=0 Td=15n Trise=15n Tfall=15n
+A13 ZR5 0 0 0 0 ZN5 0 0 SCHMITT Vt=2.2 Vh=.4 Vhigh=4.44 Vlow=0 Td=15n Trise=15n Tfall=15n
+A15 ZC1 ZN1 0 0 0 0 CK1 0 XOR Ref=2.22 Vhigh=4.44 Vlow=0 Td=15n Trise=15n Tfall=15n
+A16 ZC2 ZN2 0 0 0 0 CK2 0 XOR Ref=2.22 Vhigh=4.44 Vlow=0 Td=15n Trise=15n Tfall=15n
+A17 ZC3 ZN3 0 0 0 0 CK3 0 XOR Ref=2.22 Vhigh=4.44 Vlow=0 Td=15n Trise=15n Tfall=15n
+A18 ZC4 ZN4 0 0 0 0 CK4 0 XOR Ref=2.22 Vhigh=4.44 Vlow=0 Td=15n Trise=15n Tfall=15n
+A19 ZC5 ZN5 0 0 0 0 CK5 0 XOR Ref=2.22 Vhigh=4.44 Vlow=0 Td=15n Trise=15n Tfall=15n
+A23 KD1 0 CK1 0 0 0 KILL1 0 DFLOP Ref=2.22 Vhigh=4.44 Vlow=0 Td=15n Trise=15n Tfall=15n
+A24 KD2 0 CK2 0 0 0 KILL2 0 DFLOP Ref=2.22 Vhigh=4.44 Vlow=0 Td=15n Trise=15n Tfall=15n
+A25 KD3 0 CK3 0 0 0 KILL3 0 DFLOP Ref=2.22 Vhigh=4.44 Vlow=0 Td=15n Trise=15n Tfall=15n
+A26 KD4 0 CK4 0 0 0 KILL4 0 DFLOP Ref=2.22 Vhigh=4.44 Vlow=0 Td=15n Trise=15n Tfall=15n
+A27 KD5 0 CK5 0 0 0 KILL5 0 DFLOP Ref=2.22 Vhigh=4.44 Vlow=0 Td=15n Trise=15n Tfall=15n
 .options cshunt=1e-15
 .tran 0 160m 20m 2u
 .meas tran dmax MAX V(DITH) FROM 40m TO 160m
 .meas tran dmin MIN V(DITH) FROM 40m TO 160m
-.meas tran tdit TRIG V(OQ) VAL=2.24 RISE=2 TARG V(OQ) VAL=2.24 RISE=6
-.meas tran off1 FIND V(BAND1) WHEN V(KILL1)=2.24 FALL=LAST
-.meas tran on1 FIND V(BAND1) WHEN V(KILL1)=2.24 RISE=LAST
-.meas tran off2 FIND V(BAND2) WHEN V(KILL2)=2.24 FALL=LAST
-.meas tran on2 FIND V(BAND2) WHEN V(KILL2)=2.24 RISE=LAST
-.meas tran off3 FIND V(BAND3) WHEN V(KILL3)=2.24 FALL=LAST
-.meas tran on3 FIND V(BAND3) WHEN V(KILL3)=2.24 RISE=LAST
-.meas tran off4 FIND V(BAND4) WHEN V(KILL4)=2.24 FALL=LAST
-.meas tran on4 FIND V(BAND4) WHEN V(KILL4)=2.24 RISE=LAST
-.meas tran off5 FIND V(HP_IN) WHEN V(KILL5)=2.24 FALL=LAST
-.meas tran on5 FIND V(HP_IN) WHEN V(KILL5)=2.24 RISE=LAST
+.meas tran tdit TRIG V(OQ) VAL=2.22 RISE=2 TARG V(OQ) VAL=2.22 RISE=6
+.meas tran off1 FIND V(BAND1) WHEN V(KILL1)=2.22 FALL=LAST
+.meas tran on1 FIND V(BAND1) WHEN V(KILL1)=2.22 RISE=LAST
+.meas tran off2 FIND V(BAND2) WHEN V(KILL2)=2.22 FALL=LAST
+.meas tran on2 FIND V(BAND2) WHEN V(KILL2)=2.22 RISE=LAST
+.meas tran off3 FIND V(BAND3) WHEN V(KILL3)=2.22 FALL=LAST
+.meas tran on3 FIND V(BAND3) WHEN V(KILL3)=2.22 RISE=LAST
+.meas tran off4 FIND V(BAND4) WHEN V(KILL4)=2.22 FALL=LAST
+.meas tran on4 FIND V(BAND4) WHEN V(KILL4)=2.22 RISE=LAST
+.meas tran off5 FIND V(HP_IN) WHEN V(KILL5)=2.22 FALL=LAST
+.meas tran on5 FIND V(HP_IN) WHEN V(KILL5)=2.22 RISE=LAST
 .end

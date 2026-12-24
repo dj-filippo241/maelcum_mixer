@@ -74,6 +74,13 @@ def trim(a, w, b, val, note):
     return d.part("RV", "Device:R_Potentiometer_Trim", val, TRIM, {1: a, 2: w, 3: b}, note=note)
 
 
+
+def RR(a, b, v1, v2, mezzo, note=""):
+    """Due resistenze comuni in fila al posto di un valore raro (3,07 $ a tipo in fabbrica, dec. 211)."""
+    d.R(a, mezzo, v1, note=note)
+    d.R(mezzo, b, v2)
+
+
 d.block = "ALIMENTAZIONE 12 V -> +9 V e +5 V"
 d.part("J", "Connector_Generic:Conn_01x04", "ingresso DC (cavo)", xh(4), {1: "RAW12", 4: "AGND"}, ref="J1", place=(L - 18, 6, 0),
        note="NOTA: filo verso la presa DC con blocco sul pannello dietro (dec. 189); "
@@ -88,7 +95,7 @@ d.part("U", "Regulator_Linear:L78L09_TO92", "78L09", "Package_TO_SOT_THT:TO-92_I
 d.C("VIN", "AGND", "330n", note="ingresso del 78L09")
 d.C("+9V", "AGND", "100n")
 d.CP("+9V", "AGND", "10u 25V", fp="Capacitor_THT:CP_Radial_D5.0mm_P2.00mm")
-d.R("VIN", "VIN5", "47", fp="Resistor_SMD:R_1206_3216Metric", note="47 ohm + 100 uF: picchi del clock fuori dal ramo dei 9 V")
+d.R("VIN", "VIN5", "47", note="47 ohm + 100 uF: picchi del clock fuori dal ramo dei 9 V")
 d.CP("VIN5", "AGND", "100u 25V")
 d.part("U", "Regulator_Linear:L78L05_TO92", "78L05", "Package_TO_SOT_THT:TO-92_Inline_Wide",
        {"VI": "VIN5", "VO": "+5V", "GND": "AGND"}, ref="U11", note="5 V per BBD e clock (0,15 W)")
@@ -106,8 +113,8 @@ opa("U3", ("VMIDR", "VMIDA", "VMIDA"), ("VMIDA", "GN", "COLPO"),
 
 # ---------------------------------------------------------------- LFO (sim/molly/lfo.inc)
 d.block = "NUCLEO: correnti esponenziali (BCM857BS), rampa dell'LFO, RIPARTI, voce"   # un blocco solo: tiene corti RAMP, VCAP, PITB, VREF1
-d.R("VELW", "VELX", "47k")
-d.R("VELX", "VELB", "12k7", note="59,7k in due valori gia' in distinta; con 1k: +-74 mV sulla base di Q4, 0,1-30 Hz (300 volte)")
+d.R("VELW", "VELX", "51k")
+d.R("VELX", "VELB", "8k2", note="59,2k in due valori comuni; con 1k: +-74 mV sulla base di Q4, 0,1-30 Hz (300 volte)")
 d.R("VELB", "VMID", "1k")
 d.R("+9V", "VELB", "100k", note="centra la gamma: a meta corsa ~1,8 Hz")
 d.C("VELB", "VMID", "10n C0G")
@@ -142,8 +149,8 @@ d.R("CV", "PITX", "20k")
 d.R("PITX", "PITB", "15k")
 d.R("PITB", "VMID", "1k")
 d.part("RV", "Device:R_Potentiometer_Trim", "500k", "Potentiometer_SMD:Potentiometer_Bourns_3224W_Vertical",
-       {1: "VREF1", 2: "TUNE", 3: "TUNE"}, note="intonazione: a meta PITCH e PROFONDITA zero, 424 Hz (~270k); stesso trimmer della make-up")
-d.R("TUNE", "AGND", "750k")
+       {1: "VREF1", 2: "TUNE", 3: "TUNE"}, note="intonazione: a meta PITCH e PROFONDITA zero, 424 Hz (~330k); stesso trimmer della make-up")
+RR("TUNE", "AGND", "470k", "220k", "TUNMEZ")
 d.C("VREF1", "VDRV", "1n C0G", note="compensazione dell'anello")
 opa("U8", ("VMID", "VREF1", "VDRV"), ("VMIDR", "VMID", "VMID"), note="A: anello del riferimento; B: VDD/2 di LFO e voce")
 d.R("VDRV", "VEM", "1k")
@@ -171,8 +178,8 @@ opa("U5", ("VMID", "RECN", "RECO"), ("VMID", "TRN", "TRI"), note="A: mezza onda;
 d.R("SAW", "TRN", "20k")
 d.R("HALF", "TRN", "10k")
 d.R("TRX", "AGND", "10k")
-d.R("TRN", "TRX", "110k", note="alza il triangolo di 1,5 V")
-d.R("TRN", "TRI", "40k2")
+RR("TRN", "TRX", "100k", "10k", "TRXMEZ", note="alza il triangolo di 1,5 V")
+RR("TRN", "TRI", "20k", "20k", "TRIMEZ")
 d.R("SAW", "SQP", "10k")
 d.R("SQP", "SQO", "1M", note="isteresi")
 opa("U6", ("SQP", "VMID", "SQO"), ("SND", "SNN", "SINE"), note="A: comparatore della quadra; B: guadagno del seno")
@@ -182,7 +189,7 @@ d.R("TRI", "SND", "10k")
 d.R("SND", "SNX", "5k1", note="coi diodi arrotonda il triangolo: errore massimo 0,26 ottave a PROFONDITA tutta")
 d.part("D", "Diode:1N4148W", "1N4148W", "Diode_SMD:D_SOD-123", {"A": "SNX", "K": "VMID"}, note="seno")
 d.part("D", "Diode:1N4148W", "1N4148W", "Diode_SMD:D_SOD-123", {"A": "VMID", "K": "SNX"}, note="seno")
-d.R("SNN", "VMID", "12k7")
+RR("SNN", "VMID", "10k", "2k7", "SNNMEZ")
 d.R("SINE", "SNN", "10k")
 
 d.block = "ONDA, INVERTI, somma con PITCH"
@@ -197,7 +204,7 @@ d.part("J", "Connector_Generic:Conn_01x02", "INVERTI (cavo)", xh(2), {1: "INVP",
 opa("U7", ("INVP", "INVN", "LFO"), ("VMID", "SUMC", "CV"), note="A: +1 o -1; B: somma, 0,65 V per ottava, verso opposto")
 d.R("DEPW", "SUMC", "47k", note="PROFONDITA tutta = +-2 ottave")
 d.R("PITW", "SUMC", "100k", note="PITCH: 5,6 ottave")
-d.R("SUMC", "CV", "40k2")
+RR("SUMC", "CV", "20k", "20k", "CVMEZ")
 d.C("SUMC", "CV", "10n C0G", note="0,4 ms: toglie lo scatto delle onde a gradino, come nella pagina")
 
 d.part("Q", "Transistor_BJT:2N3904", "2N3904", "Package_TO_SOT_THT:TO-92_Inline_Wide",
@@ -208,10 +215,10 @@ d.part("D", "Device:LED", "LED 3 mm rosso alta efficienza", LED_FP, {1: "LEDK", 
        note="sul pannello fra VELOCITA e PROFONDITA")
 
 d.block = "TRIGGER: passa-alto 31 Hz e livello"
-d.C("VOCE", "HPX", "100n film", FILM, note="due da 100n in serie = 50n: 29 Hz con 110k")
+d.C("VOCE", "HPX", "100n film", FILM, note="due da 100n in serie = 50n: 32 Hz con 100k")
 d.C("HPX", "HPA", "100n film", FILM)
-d.R("HPA", "GN", "110k")
-d.R("GN", "COLPO", "19k1", note="0,78 V di plateau = 0 dBu")
+d.R("HPA", "GN", "100k")
+RR("GN", "COLPO", "15k", "2k4", "GNMEZ", note="0,78 V di plateau = 0 dBu")
 d.part("J", "Connector_Generic:Conn_01x06", "TRIGGER (cavo)", xh(6), {1: "COLPO", 2: "FIREOUT", 5: "LEDK", 6: "AGND"}, ref="J2", place=(px("TRIGGER"), H - 28, 0),
        note="levetta ON-OFF-(ON) a due vie, i due lati in parallelo: suono (1-2) e LED (5-6), dec. 202 e 208. 6 posti: non si scambia con J1")
 d.R("FIREOUT", "VMIDA", "100k")
@@ -223,7 +230,7 @@ opa("U9", ("VOLW", "DRY", "DRY"), ("VMIDA", "SUMN", "SUM"),
 d.R("DRY", "SUMN", "10k")
 d.R("FB", "SUMN", "10k")
 d.R("SUMN", "SUM", "10k")
-d.R("SUM", "ATT", "40k2", note="attenuatore -14 dB (0,2) prima dei BBD")
+RR("SUM", "ATT", "20k", "20k", "ATTMEZ", note="attenuatore -14 dB (0,2) prima dei BBD")
 d.R("ATT", "VMIDA", "10k")
 
 d.block = "ECO: un V3205D, un V3102 (TEMPO), dec. 198"
@@ -235,7 +242,8 @@ d.part("U", V3205, "V3205D", DIP14, {int(V3205_PAD[str(k)]): v for k, v in {
     7: "BBD1IN", 6: "CP1A", 2: "CP2A", 8: "VGGA", 1: "AGND", 3: "B1O1", 4: "B1O2", 5: "+5V"}.items()},
     ref="U20", note="BBD 1; contenitore speciale lungo 19,2 mm sui fori 1-2, 6-9, 13-14 della DIP-14")
 d.C("+5V", "AGND", "100n")
-d.C("VGGA", "AGND", "3u3", C12, note="VGG del BBD: 3,3 uF verso massa, vicino a U20.14 (datasheet V3205D p. 4, schema d'applicazione)")
+d.C("VGGA", "AGND", "2u2", C12, note="VGG del BBD: 2,2 + 1 uF verso massa, vicino a U20.14 (datasheet V3205D p. 4: 3,3 uF)")
+d.C("VGGA", "AGND", "1u", C12)
 d.R("B1O1", "AGND", "100k", note="carico delle uscite a source follower: RL 100k del datasheet V3205D")
 d.R("B1O2", "AGND", "100k")
 trim("B1O1", "BBD1OUT", "B1O2", "10k", "cancellazione del clock, BBD 1 (schema d'applicazione BL3102)")
@@ -273,10 +281,10 @@ d.part("J", "Connector_Generic:Conn_01x03", "uscita (cavo)", xh(3), {1: "JOUT", 
 d.block = "GIRO: PASSA-ALTO 150 Hz E SATURAZIONE (TLC2272)"
 d.C("POST", "HPN", "100n film", "Capacitor_THT:C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2",
     note="passa-alto del giro, 150 Hz")
-d.R("HPN", "VMIDA", "10k7")
+RR("HPN", "VMIDA", "10k", "680", "HPMEZ")
 opa("U13", ("HPN", "GY", "GY"), ("SATD", "SATN", "FB"),
     note="A: buffer dopo il passa-alto; B: guadagno dopo la saturazione")
-d.R("RIPW", "SATD", "12k7", note="NOTA: 12,7k/10k = 0,44 (1,1 x 0,4 del netlist) prima dei diodi")
+RR("RIPW", "SATD", "10k", "2k7", "RIPMEZ", note="NOTA: 12,7k/10k = 0,44 (1,1 x 0,4 del netlist) prima dei diodi")
 d.R("SATD", "VMIDA", "10k")
 d.part("D", "Diode:1N4148W", "1N4148W", "Diode_SMD:D_SOD-123", {"A": "SATD", "K": "VMIDA"}, note="saturazione")
 d.part("D", "Diode:1N4148W", "1N4148W", "Diode_SMD:D_SOD-123", {"A": "VMIDA", "K": "SATD"}, note="saturazione")
@@ -305,7 +313,7 @@ CHIP = {"Q1": (152, 27, 0), "Q3": (152, 36.5, 0), "U8": (139, 22, 180), "U4": (1
 DEC = {"U8": (132.5, 24, 90), "U4": (147.5, 38.6, 0), "U2": (170.5, 15.3, 0), "U1": (176, 37, 0), "U14": (183, 14.3, 0)}
 PASS = {("C", "VOCE", "HPX"): (200, 12, 0), ("C", "HPX", "HPA"): (200, 18, 0),
         ("C", "VREF1", "VDRV"): (145.5, 22.5, 90), ("R", "VDRV", "VEM"): (145.5, 27.5, 0), ("RV", "VREF1", "TUNE"): (146, 14.5, 0),
-        ("R", "TUNE", "AGND"): (153, 14.5, 0), ("R", "PITX", "PITB"): (160, 29.5, 0), ("R", "PITB", "VMID"): (160, 32, 0),
+        ("R", "TUNE", "TUNMEZ"): (153, 14.5, 0), ("R", "TUNMEZ", "AGND"): (153, 17, 0), ("R", "PITX", "PITB"): (160, 29.5, 0), ("R", "PITB", "VMID"): (160, 32, 0),
         ("R", "CV", "PITX"): (165, 29.5, 0), ("C", "VCAP", "AGND"): (159, 24.5, 0), ("R", "VDIS", "VCAP"): (173.5, 19, 90),
         ("R", "VMID", "VCONT"): (174, 23.5, 0), ("C", "VCONT", "AGND"): (174, 26, 0), ("R", "LDIS", "RAMP"): (171, 36.5, 0),
         ("R", "RAMP", "LTHR"): (171, 47.8, 0), ("D", "LTHR", "+9V"): (179.5, 44, 0), ("C", "RPA", "LTHR"): (179, 41, 0),

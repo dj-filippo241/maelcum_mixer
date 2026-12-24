@@ -32,6 +32,11 @@ Restano avvisi di serigrafia (scritte sovrapposte). **Non da ordinare**: vedi so
 3. Clock dell'eco: V3102D esaurito da op-electronics.com, disponibile da aionfx.com (letto il 24/12). Serve anche alla FLETCHER:
    prenderne insieme per le due macchine.
 4. Provare la scheda nel telaio 1U della FLETCHER: dentro ci sono 415 mm, la scheda è 360 (misura da `pcb/lickshot/PREVENTIVI.md`).
-5. File per la fabbrica non generati.
+5. File per la fabbrica in `fabbrica/`: verso dei pezzi da controllare nell'anteprima della fabbrica, prima di pagare.
 
 Verificato in: Python sì / LTspice sì (parte davanti, valori di oggi) / Live no.
+
+## Valori comuni (2026-12-24, dec. 211)
+
+40,2k = 20k + 20k; 12,7k = 10k + 2,7k; 10,7k = 10k + 680; 19,1k / 110k = (15k + 2,4k) / 100k; 750k = 470k + 220k; 3,3 µF = 2,2 + 1;
+47 Ω in 0805. VELOCITÀ: 51k + 8,2k. Scheda rigenerata: PASSA. File per la fabbrica: `python3 pcb/tools/fabbrica.py pcb/molly/molly.kicad_pcb`.

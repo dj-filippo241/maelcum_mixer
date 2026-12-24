@@ -7,27 +7,27 @@ fabbrica, frontali e telai li faccio io»). Euro, IVA compresa. Calcolo: `python
 | Voce | FLETCHER da sola | MOLLY da sola | AEROL da solo | Insieme | Fonte |
 |---|---|---|---|---|---|
 | Circuiti stampati JLCPCB, 5 per tipo (il minimo) | 47 | 53 | 227 | 327 | V, IVA S |
-| Montaggio dei pezzi piccoli, 2 copie (il minimo) | 62 | 78 | 1061 | 1202 | listino V, tipi rari contati |
+| Montaggio dei pezzi piccoli, 2 copie (il minimo) | 41 | 64 | 851 | 957 | listino V, tipi rari contati |
 | Montaggio dei pezzi coi piedini, 2 copie | 21 | 21 | 88 | 130 | listino V, pezzi S |
 | Spedizione JLCPCB | 35 | 35 | 46 | 69 | V le prime due, resto S |
 | Chip dell'eco e il suo clock, da infilare | 17 | 17 | 0 | 34 | V, clock esaurito |
 | Pot | 23 | 24 | 70 | 117 | V; AEROL S (22, anche doppi e a scatto) |
 | Manopole, levette, jack, prese, alimentatore, LED, fili | 30 | 43 | 135 | 207 | levette V, resto P / S |
 | Spedizioni dei negozi | 35 | 35 | 45 | 50 | S |
-| **Totale** | **271** | **306** | **1672** | **2136** | |
+| **Totale** | **250** | **292** | **1462** | **1891** | |
 
-- Separate 2248, insieme 2136: 112 in meno, tutti di spedizioni.
+- Separate 2003, insieme 1891: 112 in meno, tutti di spedizioni. Prima dei valori comuni e dell'OPA1679 erano 2136: **245 in meno**.
 - **La fabbrica monta minimo 2 copie**: i pezzi montati sono pagati doppi e resta una seconda serie di schede montate per ogni macchina.
-- **AEROL in 4 pannelli da 200 × 200 mm** (4 TAGLIO; 4 EQ; EQ SUPER + KILL + GROWL + NASTRO; IO + LED + ALIM): 879 $ di montaggio
-  contro 1.282 una scheda alla volta (`python3 acquisti/montaggio_aerol.py`). Pannelli da disegnare; se la fabbrica chiede un
-  sovrapprezzo sul circuito stampato per più disegni insieme, qui manca.
-- Non so se i pezzi coi piedini pagano anche il sovrapprezzo per tipo: se sì, fino a ~280 in più.
-- L'AEROL a mano costava ~683 senza telaio: la saldatura in fabbrica vale circa 1.000.
+- **AEROL in 4 pannelli** (`preamp/fabbrica.py`): 4 TAGLIO; 5 EQ e un posto vuoto (200 × 240); KILL, GROWL, IO, LED; NASTRO e ALIM (200 × 100).
+  Montaggio 695 $, contro 1.070 una scheda alla volta (`python3 acquisti/montaggio_aerol.py`). Se la fabbrica chiede un sovrapprezzo
+  per più disegni in un pannello, qui manca. NASTRO e ALIM non sono pronte da ordinare: per questo stanno da sole.
+- Non so se i pezzi coi piedini pagano anche il sovrapprezzo per tipo: se sì, circa 230 in più (64 tipi).
+- L'AEROL a mano costava ~683 senza telaio: la saldatura in fabbrica vale circa 780.
 
 **Resta da fare a mano:** i 14 pot di FLETCHER e MOLLY (gli Alpha non sono in catalogo; si possono spedire alla fabbrica), i chip dell'eco e
 l'LM3915 negli zoccoli, i fili di levette, jack, prese e pot dell'AEROL. LM337LM da far cercare alla fabbrica.
 
-## Pezzi più comuni: cosa cambia (proposta, schede non toccate)
+## Pezzi più comuni: cosa è cambiato (fatto il 2026-12-24, dec. 211)
 
 FLETCHER e MOLLY, valori rari che pagano 3,07 $ a tipo. Quasi tutti si rifanno con due valori comuni in fila.
 
@@ -42,8 +42,7 @@ FLETCHER e MOLLY, valori rari che pagano 3,07 $ a tipo. Quasi tutti si rifanno c
 | 3,3 µF | 2,2 µF + 1 µF in parallelo | -3 % | filtro di un piedino del chip dell'eco |
 | 750k (solo MOLLY) | 470k + 220k | 0 dopo la taratura (trimmer a ~330k) | intonazione |
 
-Se si usa la coppia 17,4k / 100k, il 110k resta solo nel triangolo di MOLLY. Risparmio: circa 53. Servono 5-10 resistenze in più per
-scheda e le due schede vanno ridisegnate.
+Il 110k resta solo nel triangolo di MOLLY. Le due schede sono ridisegnate e passano i controlli.
 
 | Chip | Cambio | Risparmio | Giudizio |
 |---|---|---|---|
@@ -51,8 +50,25 @@ scheda e le due schede vanno ridisegnate.
 | FLETCHER e MOLLY: 14 TLC2272 per coppia di macchine | TL072 | ~14 (28 pezzi: 2 schede per tipo) | no: a 9 V il TL072 non arriva vicino all'alimentazione (deduzione, non simulato) |
 | TLC555, CD4013, CD4046, CD4069, BCM857BS | nessuno | - | costano già 0,17-0,69 $ |
 
-Nell'AEROL, col montaggio in fabbrica, 47 sovrapprezzi sono di resistenze all'1 % rare: rifatte con valori comuni, fino a ~165 in meno.
-Da scegliere una per una. Quelle allo 0,1 % (57 sovrapprezzi) restano: tengono precisi i filtri.
+AEROL, resistenze all'1 %: rifatte con valori comuni le manopole di TAGLIO 1 e 3, EQ KICK, HIGH e SUPER (capi della corsa spostati al massimo
+del 3,2 %), i regolatori locali (4,44 V invece di 4,48), il LED (soglie 0,35-0,48 dB più basse) e un partitore della IO. Restano 17
+sovrapprezzi. Lasciate precise TAGLIO 2 e 4, EQ SUB e MID: coi valori comuni si spostavano di più. Anche quelle allo 0,1 % restano (54).
+
+## File per la fabbrica (pronti, non caricati)
+
+| Macchina | Cartella | Pezzi montati |
+|---|---|---|
+| FLETCHER | `pcb/lickshot/fabbrica/` | 100 |
+| MOLLY MILLIONS | `pcb/molly/fabbrica/` | 161 |
+| AEROL, 4 pannelli | `preamp/fabbrica/taglio`, `eq`, `misto`, `nastro-alim` | vedi sotto |
+
+In ogni cartella: circuito stampato (`gerber.zip`), elenco pezzi, posizioni, e `a-mano.csv` con i pezzi che la fabbrica non ha.
+
+Da guardare prima di caricarli:
+- **Verso dei pezzi**: chip, diodi, transistor ed elettrolitici si controllano nell'anteprima della fabbrica. Da qui non si può verificare.
+- **AEROL, 4 condensatori** (GROWL C4, C5, C13; NASTRO C6): all'1 % non ci sono, il codice nel file è al 5 %. I 6 da 2,7 nF di TAGLIO 4 al 2 %.
+- **AEROL, pezzi non trovati**: LM337LM (10), film da 47 a 180 nF, elettrolitici bipolari, 100 nF C0G del LED, 5,1 nF, 11,1k.
+- **FLETCHER**: il film da 1 µF può essere più largo del disegno di 0,5 mm; il CD4046 in catalogo non è quello di Texas Instruments.
 
 ## Prima di pagare
 

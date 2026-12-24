@@ -116,3 +116,9 @@ sotto l'udibile fino a ~4,5 V sul jack).
 
 Verificato in: Python no / LTspice sì (stadi audio della scheda col TLC2272 tarato sul modello TI,
 BBD ideali: `sim/lickshot/scheda.inc`, RISULTATI-scheda.md) / Live no.
+
+## Valori comuni (2026-12-24, dec. 211)
+
+Le note sopra citano i valori di prima. Ora: 40,2k = 20k + 20k; 12,7k = 10k + 2,7k; 10,7k = 10k + 680; colpo 100 nF -> 100k con
+15k + 2,4k di reazione (passa-alto 15,9 Hz); 3,3 uF = 2,2 + 1; 47 ohm in 0805. Guadagno del giro +0,035 dB (`scheda-anello`).
+Scheda rigenerata: PASSA. File per la fabbrica: `python3 pcb/tools/fabbrica.py pcb/lickshot/lickshot.kicad_pcb`.

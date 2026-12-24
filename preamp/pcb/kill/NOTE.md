@@ -55,7 +55,7 @@ J2 dal TAGLIO 4 · J3 BAND dei quattro TAGLI · J4 alla CELLA EQ 1 · J5 KILL ai
 ## Da verificare
 
 - LM339B, non LM339: errore di soglia 3,5 mV massimo, 5,5 in temperatura (datasheet TI, tab. 6.7). Con isteresi e corrente d'ingresso
-  fanno ~9 mV, sotto i 13 del triangolo. Il datasheet dà i numeri da 5 V in su; qui lavora a 4,48 V (funziona da 2 V).
+  fanno ~9 mV, sotto i 13 del triangolo. Il datasheet dà i numeri da 5 V in su; qui lavora a 4,44 V (funziona da 2 V).
 - LED delle vie e meter: scheda a parte dietro il frontale, coi circuiti del 5-way (`docs/fase2/five-way-led-livello.md`).
 
 Rifare: `<python di KiCad> preamp/pcb/kill/kill.py`, poi `simula.py` e `sim/run_ltspice.sh`.

@@ -5,16 +5,17 @@ quantita;valore;impronta;riferimenti;nota
 1;1u;C_1206_3216Metric;C12;ferma la tensione fissa di U1D (VDD/2): passa solo il colpo
 1;470n;C_0805_2012Metric;C13;~50 ms: il LED si spegne ~0,1 s dopo il rilascio
 1;100n film;C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2;C17;C1 del VCO, film
-1;100n film;C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2;C18;passa-alto 14,5 Hz con 110k
+1;100n film;C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2;C18;passa-alto 15,9 Hz con 100k
 1;330n;C_0805_2012Metric;C2;ingresso del 78L09
 1;1u;C_1206_3216Metric;C20;dal dominio 9 V al BBD a 5 V
 1;1u;C_1206_3216Metric;C21;NOTA: tiene pulita la polarizzazione
-1;3u3;C_1206_3216Metric;C23;VGG del BBD: 3,3 uF verso massa, vicino a U20.14 (datasheet V3205D p. 4, schema d'applicazione)
-1;220p C0G;C_0805_2012Metric;C25;C del clock: 50-5 kHz con 22k...282k, cioe 41-405 ms con un BBD (dec. 198; fit MN3102 Fig. 1 scalato con C, RISULTATI-lickshot-v02 §4)
-1;1u;C_1206_3216Metric;C26;accoppiamento dal BBD (3,4 Hz con 47k)
-1;10u 25V;CP_Radial_D5.0mm_P2.00mm;C28;NOTA: elettrolitico col + verso il mix (VDD/2), il jack sta a 0 V
-1;100n film;C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2;C29;passa-alto del giro, 150 Hz
-11;100n;C_0805_2012Metric;C3 C6 C9 C14 C15 C16 C19 C22 C24 C27 C30;
+1;2u2;C_1206_3216Metric;C23;VGG del BBD: 2,2 + 1 uF verso massa, vicino a U20.14 (datasheet V3205D p. 4: 3,3 uF)
+1;1u;C_1206_3216Metric;C24;
+1;220p C0G;C_0805_2012Metric;C26;C del clock: 50-5 kHz con 22k...282k, cioe 41-405 ms con un BBD (dec. 198; fit MN3102 Fig. 1 scalato con C, RISULTATI-lickshot-v02 §4)
+1;1u;C_1206_3216Metric;C27;accoppiamento dal BBD (3,4 Hz con 47k)
+1;10u 25V;CP_Radial_D5.0mm_P2.00mm;C29;NOTA: elettrolitico col + verso il mix (VDD/2), il jack sta a 0 V
+11;100n;C_0805_2012Metric;C3 C6 C9 C14 C15 C16 C19 C22 C25 C28 C31;
+1;100n film;C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2;C30;passa-alto del giro, 150 Hz
 1;10u 25V;CP_Radial_D5.0mm_P2.00mm;C4;
 1;47u 16V;CP_Radial_D5.0mm_P2.00mm;C7;NOTA: serbatoio per le correnti del clock (2800 pF fino a 50 kHz, un BBD: dec. 198)
 1;10u;C_1206_3216Metric;C8;NOTA: filtra il rumore del partitore (1,6 Hz)
@@ -30,29 +31,32 @@ quantita;valore;impronta;riferimenti;nota
 1;accensione (cavo);JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical;J4;fili verso la levetta ON/OFF sul pannello davanti, a sinistra dopo il nome (dec. 199)
 1;2N3904;TO-92_Inline_Wide;Q1;inseguitore del LED sull'uscita dell'integratore
 1;2N3904;TO-92_Inline_Wide;Q2;chiude il catodo del LED solo a FIRE premuto
-1;47;R_1206_3216Metric;R1;47 ohm + 100 uF: picchi del clock fuori dal ramo dei 9 V
+1;47;R_0805_2012Metric;R1;47 ohm + 100 uF: picchi del clock fuori dal ramo dei 9 V
 1;10k;R_0805_2012Metric;R11;RG
 1;5k1;R_0805_2012Metric;R12;RF: G 1,51 a 9 V (lickshot.md §6 punto 1)
 1;10k;R_0805_2012Metric;R13;R in serie al pin 9
 1;10k;R_0805_2012Metric;R14;R1 fisso: tetto a 700 Hz
-1;110k;R_0805_2012Metric;R15;x0,173 col 19k1: 0,78 V di plateau. Niente partitore verso VMID: il VCO gira sempre e i suoi fronti scuotevano VDD/2 (RISULTATI-scheda §3)
-1;19k1;R_0805_2012Metric;R16;0,78 V di plateau = 0 dBu (dec. 187)
-1;100k;R_0805_2012Metric;R17;NOTA: tasto aperto = VOLUME a VDD/2, niente ingresso flottante
-12;10k;R_0805_2012Metric;R2 R3 R7 R18 R19 R20 R22 R29 R30 R31 R36 R37;
-1;40k2;R_0805_2012Metric;R21;attenuatore -14 dB (0,2) prima dei BBD
-1;100k;R_0805_2012Metric;R24;carico delle uscite a source follower: RL 100k del datasheet V3205D
-1;22k;R_0805_2012Metric;R26;fisso: 50 kHz a TEMPO zero (41 ms)
-1;47k;R_0805_2012Metric;R27;47k: il cursore del trimmer di cancellazione (~3k) sposta il guadagno di 0,4 dB, non di 1,4
-1;100;R_0805_2012Metric;R32;
-1;100k;R_0805_2012Metric;R33;scarica: passa-alto 0,17 Hz sul MONO da 1 MOhm
-1;10k7;R_0805_2012Metric;R34;
-1;12k7;R_0805_2012Metric;R35;NOTA: 12,7k/10k = 0,44 (1,1 x 0,4 del netlist) prima dei diodi
-1;15k;R_0805_2012Metric;R38;x2,5 dopo i diodi
+1;100k;R_0805_2012Metric;R15;x0,174 con 15k + 2k4: 0,78 V di plateau. Niente partitore verso VMID: il VCO gira sempre e i suoi fronti scuotevano VDD/2 (RISULTATI-scheda §3)
+1;15k;R_0805_2012Metric;R16;0,78 V di plateau = 0 dBu (dec. 187)
+1;2k4;R_0805_2012Metric;R17;
+1;100k;R_0805_2012Metric;R18;NOTA: tasto aperto = VOLUME a VDD/2, niente ingresso flottante
+13;10k;R_0805_2012Metric;R2 R3 R7 R19 R20 R21 R24 R31 R32 R33 R36 R40 R41;
+1;20k;R_0805_2012Metric;R22;attenuatore -14 dB (0,2) prima dei BBD
+1;20k;R_0805_2012Metric;R23;
+1;100k;R_0805_2012Metric;R26;carico delle uscite a source follower: RL 100k del datasheet V3205D
+1;22k;R_0805_2012Metric;R28;fisso: 50 kHz a TEMPO zero (41 ms)
+1;47k;R_0805_2012Metric;R29;47k: il cursore del trimmer di cancellazione (~3k) sposta il guadagno di 0,4 dB, non di 1,4
+1;100;R_0805_2012Metric;R34;
+1;100k;R_0805_2012Metric;R35;scarica: passa-alto 0,17 Hz sul MONO da 1 MOhm
+1;680;R_0805_2012Metric;R37;
+1;10k;R_0805_2012Metric;R38;NOTA: 12,7k/10k = 0,44 (1,1 x 0,4 del netlist) prima dei diodi
+1;2k7;R_0805_2012Metric;R39;
 1;10k;R_0805_2012Metric;R4;R4 di Nold: soglie 6/22 e 16/22 di VDD con R1
+1;15k;R_0805_2012Metric;R42;x2,5 dopo i diodi
 1;22k;R_0805_2012Metric;R5;R1 di Nold
 1;33k;R_0805_2012Metric;R6;dec. 195 (Nold: 22k): massimo 33 colpi/s
 1;1M;R_0805_2012Metric;R8;U1D autopolarizzato: amplifica il colpo fino ai rail
-5;100k;R_0805_2012Metric;R9 R10 R23 R25 R28;
+5;100k;R_0805_2012Metric;R9 R10 R25 R27 R30;
 1;10k;Potentiometer_Bourns_3266W_Vertical;RV1;NOTA: polarizzazione dell'ingresso del BBD 1, da tarare sul pezzo
 1;10k B;Potentiometer_Alpha_RD901F-20_Single_Horizontal;RV10;guadagno del giro fino a 1,1; manopola RIPETIZIONI, x 324 mm sul pannello; Retroamplis POT-A9F15PB10K-0748
 1;10k A;Potentiometer_Alpha_RD901F-20_Single_Horizontal;RV11;eco al quadrato del modello; manopola LIVELLO ECO, x 358 mm sul pannello; Retroamplis POT-A9F15PA10K-0740

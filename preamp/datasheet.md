@@ -4,8 +4,9 @@
 |---|---|---|---|
 | LM317 (TI) | scarto minimo | 3 V consigliati | ±17 V al posto di ±18 |
 | LM337 (TI) | scarto | prove da 2,5-3 V in su | come sopra |
-| OPA1654 (TI) | alimentazione raccomandata | 36 V in tutto (massimo assoluto 40) | 34 V |
-| OPA1654 | corrente per canale | 2 mA tipici, 2,5 massimi | 27 chip: 216-270 mA |
+| OPA1679 (TI, SBOS855E; al posto dell'OPA1654 dal 24/12) | alimentazione | ±2,25-±18 V, 36 V in tutto | 34 V |
+| OPA1679 | corrente per canale | 2 mA tipici, 2,8 massimi in temperatura | 26 chip: 208-291 mA |
+| OPA1679 | rumore, banda, velocità | 4,5 nV/√Hz, 16 MHz, 9 V/µs (OPA1654: 4,5, 18 e 10) | margine peggiore 65 gradi, come prima |
 | OPA1612 (TI) | corrente per canale | 3,6 mA tipici, 4,5 massimi | 5 chip: 36-45 mA |
 | CD74HC4053 (TI) | VCC - VEE | massimo assoluto 10,5 V | 9 V |
 | MCP6562 (Microchip) | alimentazione | 1,8-5,5 V | 4,5 V |

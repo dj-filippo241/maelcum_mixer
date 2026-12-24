@@ -171,6 +171,13 @@ def trim(a, w, b, val, note):
 
 
 # ---------------------------------------------------------------- alimentazione (§3.1, RISULTATI §6)
+
+def RR(a, b, v1, v2, mezzo, note=""):
+    """Due resistenze comuni in fila al posto di un valore raro (3,07 $ a tipo in fabbrica, dec. 211)."""
+    d.R(a, mezzo, v1, note=note)
+    d.R(mezzo, b, v2)
+
+
 d.block = "ALIMENTAZIONE 12 V -> +9 V e +5 V"
 d.part("J", "Connector_Generic:Conn_01x04", "ingresso DC (cavo)", xh(4), {1: "RAW12", 4: "AGND"}, ref="J1",
        place=(262, 6, 0), note="NOTA: filo verso la presa DC con blocco sul pannello dietro (dec. 189); "
@@ -185,7 +192,7 @@ d.part("U", "Regulator_Linear:L78L09_TO92", "78L09", "Package_TO_SOT_THT:TO-92_I
 d.C("VIN", "AGND", "330n", note="ingresso del 78L09")
 d.C("+9V", "AGND", "100n")
 d.CP("+9V", "AGND", "10u 25V", fp="Capacitor_THT:CP_Radial_D5.0mm_P2.00mm")
-d.R("VIN", "VIN5", "47", fp="Resistor_SMD:R_1206_3216Metric", note="47 ohm + 100 uF: picchi del clock fuori dal ramo dei 9 V")
+d.R("VIN", "VIN5", "47", note="47 ohm + 100 uF: picchi del clock fuori dal ramo dei 9 V")
 d.CP("VIN5", "AGND", "100u 25V")
 d.part("U", "Regulator_Linear:L78L05_TO92", "78L05", "Package_TO_SOT_THT:TO-92_Inline_Wide",
        {"VI": "VIN5", "VO": "+5V", "GND": "AGND"}, ref="U11", note="5 V per BBD e clock (0,15 W)")
@@ -255,10 +262,10 @@ d.R("VCOR", "ALTA", "10k", note="R1 fisso: tetto a 700 Hz")
 # ---------------------------------------------------------------- colpo e FIRE (§3.5)
 d.block = "COLPO: passa-alto 14,5 Hz, guadagno a 0 dBu, FIRE"
 d.C("VCOOUT", "HPA", "100n film", "Capacitor_THT:C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2",
-    note="passa-alto 14,5 Hz con 110k")
-d.R("HPA", "GN", "110k", note="x0,173 col 19k1: 0,78 V di plateau. Niente partitore verso VMID: il VCO "
+    note="passa-alto 15,9 Hz con 100k")
+d.R("HPA", "GN", "100k", note="x0,174 con 15k + 2k4: 0,78 V di plateau. Niente partitore verso VMID: il VCO "
                               "gira sempre e i suoi fronti scuotevano VDD/2 (RISULTATI-scheda §3)")
-d.R("GN", "COLPO", "19k1", note="0,78 V di plateau = 0 dBu (dec. 187)")
+RR("GN", "COLPO", "15k", "2k4", "GNMEZ", note="0,78 V di plateau = 0 dBu (dec. 187)")
 d.part("J", "Connector_Generic:Conn_01x02", "FIRE (cavo)", xh(2), {1: "COLPO", 2: "FIREOUT"}, ref="J2",
        place=(COM["FIRE"]["x"] - X0, H - 28, 90), note="fili verso la levetta FIRE ON-OFF-(ON) sul pannello, i due contatti in parallelo (dec. 201)")
 d.R("FIREOUT", "VMID", "100k", note="NOTA: tasto aperto = VOLUME a VDD/2, niente ingresso flottante")
@@ -270,7 +277,7 @@ opa("U5", ("VOLW", "DRY", "DRY"), ("VMID", "SUMN", "SUM"),
 d.R("DRY", "SUMN", "10k")
 d.R("FB", "SUMN", "10k")
 d.R("SUMN", "SUM", "10k")
-d.R("SUM", "ATT", "40k2", note="attenuatore -14 dB (0,2) prima dei BBD")
+RR("SUM", "ATT", "20k", "20k", "ATTMEZ", note="attenuatore -14 dB (0,2) prima dei BBD")
 d.R("ATT", "VMID", "10k")
 
 # ---------------------------------------------------------------- BBD e clock (§3.6)
@@ -283,7 +290,8 @@ d.part("U", V3205, "V3205D", DIP14, {int(V3205_PAD[str(k)]): v for k, v in {
     7: "BBD1IN", 6: "CP1A", 2: "CP2A", 8: "VGGA", 1: "AGND", 3: "B1O1", 4: "B1O2", 5: "+5V"}.items()},
     ref="U20", note="BBD 1; contenitore speciale lungo 19,2 mm sui fori 1-2, 6-9, 13-14 della DIP-14")
 d.C("+5V", "AGND", "100n")
-d.C("VGGA", "AGND", "3u3", C12, note="VGG del BBD: 3,3 uF verso massa, vicino a U20.14 (datasheet V3205D p. 4, schema d'applicazione)")
+d.C("VGGA", "AGND", "2u2", C12, note="VGG del BBD: 2,2 + 1 uF verso massa, vicino a U20.14 (datasheet V3205D p. 4: 3,3 uF)")
+d.C("VGGA", "AGND", "1u", C12)
 d.R("B1O1", "AGND", "100k", note="carico delle uscite a source follower: RL 100k del datasheet V3205D")
 d.R("B1O2", "AGND", "100k")
 trim("B1O1", "BBD1OUT", "B1O2", "10k", "cancellazione del clock, BBD 1 (schema d'applicazione BL3102)")
@@ -321,10 +329,10 @@ d.part("J", "Connector_Generic:Conn_01x03", "uscita (cavo)", xh(3), {1: "JOUT", 
 d.block = "GIRO: PASSA-ALTO 150 Hz E SATURAZIONE (TLC2272)"
 d.C("POST", "HPN", "100n film", "Capacitor_THT:C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2",
     note="passa-alto del giro, 150 Hz")
-d.R("HPN", "VMID", "10k7")
+RR("HPN", "VMID", "10k", "680", "HPMEZ")
 opa("U7", ("HPN", "GY", "GY"), ("SATD", "SATN", "FB"),
     note="A: buffer dopo il passa-alto; B: guadagno dopo la saturazione")
-d.R("RIPW", "SATD", "12k7", note="NOTA: 12,7k/10k = 0,44 (1,1 x 0,4 del netlist) prima dei diodi")
+RR("RIPW", "SATD", "10k", "2k7", "RIPMEZ", note="NOTA: 12,7k/10k = 0,44 (1,1 x 0,4 del netlist) prima dei diodi")
 d.R("SATD", "VMID", "10k")
 d.part("D", "Diode:1N4148W", "1N4148W", "Diode_SMD:D_SOD-123", {"A": "SATD", "K": "VMID"}, note="saturazione")
 d.part("D", "Diode:1N4148W", "1N4148W", "Diode_SMD:D_SOD-123", {"A": "VMID", "K": "SATD"}, note="saturazione")
