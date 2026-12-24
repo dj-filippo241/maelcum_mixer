@@ -52,7 +52,7 @@ d.route_tries = 6
 d.link_pairs = True
 # incavi nel bordo davanti per i pezzi montati sul pannello. Levetta: corpo 11,4 x 12,85 mm (Multicomp Pro, datasheet
 # 3189193). Commutatore Lorlin CK: diametro 28,2, 21,1 mm fino ai terminali (datasheet Farnell 4633463).
-# Pulsanti tipo PBS-11: foro 12, corpo 18,4, lunghi 30 in tutto (dai venditori): da confermare sul pezzo
+# Pulsanti PBS-11A e PBS-11B: M12 x 1, ghiera 17,2, dado 15, 29,2 dietro la ghiera (disegno Pollin D420468-D)
 d.tacche = [(px("ONDA") - 15.5, px("ONDA") + 15.5, 30), (px("RIPARTI") - 12, px("INVERTI") + 12, 34), (px("TRIGGER") - 9, px("TRIGGER") + 9, 22)]
 d.power_nets("+9V", "+5V", "VIN", "VIN5", "RAW12", "AGND")
 

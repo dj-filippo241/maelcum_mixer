@@ -9,7 +9,7 @@ fabbrica, frontali e telai li faccio io»). Euro, IVA compresa. Calcolo: `python
 | Circuiti stampati JLCPCB, 5 per tipo (il minimo) | 47 | 53 | 227 | 327 | V, IVA S |
 | Montaggio e pezzi, 2 copie (il minimo) | 72 | 97 | 953 | 1123 | V le prime due, AEROL calcolo; IVA S |
 | Spedizione JLCPCB | 35 | 35 | 46 | 69 | V le prime due, resto S |
-| Chip dell'eco e il suo clock, da infilare | 17 | 17 | 0 | 34 | V, clock esaurito |
+| Chip dell'eco e il suo clock, da infilare | 17 | 17 | 0 | 34 | V |
 | Pot | 23 | 24 | 70 | 117 | V; AEROL S (22, anche doppi e a scatto) |
 | Manopole, levette, jack, prese, alimentatore, LED, fili | 30 | 43 | 135 | 207 | levette V, resto P / S |
 | Spedizioni dei negozi | 35 | 35 | 45 | 50 | S |
@@ -79,14 +79,16 @@ Da guardare prima di caricarli:
 
 ## Prima di pagare
 
-1. Clock dell'eco (MN3102 / V3102D): esaurito da Musikding e da op-electronics.com. Aion FX (USA) lo dà disponibile, 4,50 $;
-   spedizione e dogana non lette. V3205SD disponibile da Musikding, 12,50 €.
+1. Clock dell'eco, MN3102 (riletto il 24/12 sera): **OP Electronics, Italia, 4,50 €, 15 pezzi**; riserva electronic-studio.com, Germania,
+   2,45 €, disponibile (spedizione in Italia non letta). Musikding esaurito. V3205SD da Musikding, 12,50 €, disponibile.
 2. Lorlin CK1026: TME ne ha 0, minimo 50 pezzi; RS lo dà a 3,02 £ più IVA (risultato di ricerca, pagina non letta).
 3. Retroamplis è chiuso dal 25/12 al 3/1.
 4. Farnell scrive della partita IVA per gli ordini: controllare se vende a un privato.
 5. AEROL, alimentatore: un 18 V alternata da 2,5-3 A chiuso, con spina europea, non è stato trovato (24/12). Finché manca non si ordina
    lo stampato di ALIM: con un altro tipo di alimentatore la scheda cambia.
-6. Le prove al banco e le verifiche nelle NOTE delle schede. AEROL: prima una scheda TAGLIO sola (`preamp/01-progetto.md`).
+6. Pulsanti di MOLLY: INVERTI = PBS-11A, Pollin (Germania), 0,70 €, disponibile, spedizione in Italia 9,99 €. RIPARTI = PBS-11B:
+   esaurito da Pollin il 24/12 in tutti i colori trovati; Lüdeke lo ha ma non spedisce fuori dalla Germania. Si riguarda a gennaio.
+7. Le prove al banco e le verifiche nelle NOTE delle schede. AEROL: prima una scheda TAGLIO sola (`preamp/01-progetto.md`).
 
 ## Fonti lette oggi
 
@@ -95,5 +97,8 @@ Da guardare prima di caricarli:
 - OPA1679: https://www.ti.com/lit/ds/symlink/opa1679.pdf (SBOS855E); OPA1654: https://www.ti.com/lit/ds/symlink/opa1654.pdf (SBOS477B).
 - Levette: https://it.farnell.com/multicomp-pro/1md5t1b1m1qe/interruttore-dpdt/dp/9473572 (2,79 € + IVA) e
   https://it.farnell.com/multicomp-pro/1ms5t1b1m1qe/interruttore-spdt/dp/9473475 (2,35 € + IVA). Tutte e due ON-OFF-(ON).
-- Pot: retroamplis.com, articolo POT-A9F15P. Eco: https://www.musikding.de/V3205SD e https://www.musikding.de/MN3102-V3102D.
+- Pot: retroamplis.com, articolo POT-A9F15P. Eco: https://www.musikding.de/V3205SD; clock:
+  https://www.op-electronics.com/en/delay-chips/929-mn3102.html e https://electronic-studio.com/MN3102-BBD-clock-generator/driver_1.
+- Pulsanti: https://www.pollin.de/p/einbau-druckschalter-pbs-11a-rund-ein-aus-schwarz-420468 e, a molla,
+  https://www.pollin.de/p/einbau-drucktaster-pbs-11b-rund-schliesser-schwarz-420472; spedizione: https://www.pollin.de/versand-bezahlen.
 - Frontali: modushop.biz, foratura (product_id 490) e stampa. Telaio 3U: 100,04 €. Telaio 1U: 18/12, non riletto.

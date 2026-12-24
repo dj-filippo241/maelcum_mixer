@@ -20,8 +20,9 @@ Restano avvisi di serigrafia (scritte sovrapposte). **Non da ordinare**: vedi so
 - **ONDA: Lorlin CK1026**, 3 vie 4 posizioni con fermo, contatti a saldare, albero 6,35 mm come i pot (datasheet Farnell
   4633463). Foro 9,6 mm; corpo 28,2 mm, 21,1 mm fino ai terminali. Si usa una via sola. La spina antirotazione si taglia,
   oppure un foro da 3,2 mm a 9,5 mm dal centro. Prezzo e disponibilità del CK1026 non letti.
-- **INVERTI: tipo PBS-11A**, con ritenuta (dec. 210). **RIPARTI: lo stesso tipo a molla.** Foro 12, corpo 18,4 mm, lungo 30 in
-  tutto: misure dei venditori, datasheet non letto. Il gemello a molla (PBS-11B) non l'ho trovato in vendita.
+- **INVERTI: PBS-11A**, con ritenuta (dec. 210). **RIPARTI: PBS-11B**, a molla, chiude quando si preme. Stesso corpo per i due
+  (disegno «Serie PBS-11x» di Pollin, D420468-D.pdf, letto il 24/12): filetto M12 × 1, ghiera davanti 17,2 mm, dado 15 mm, 29,2 mm
+  dietro la ghiera coi terminali. Entrano nell'incavo da 34 mm. Dove comprarli: `acquisti/PREVENTIVO.md`.
 
 ## Prima dell'ordine
 
@@ -29,8 +30,8 @@ Restano avvisi di serigrafia (scritte sovrapposte). **Non da ordinare**: vedi so
    La levetta è letta dal datasheet Multicomp Pro 1MD, DPDT: corpo 11,43 × 12,7 mm, 12,85 mm dietro. Codice: 1MD5T1B1M1QE, On-Off-(On),
    letto da Farnell il 24/12.
 2. Le stesse verifiche della FLETCHER sui pezzi in mano: pot, V3205SD, V3102, linguetta dei pot (`pcb/lickshot/NOTE.md`).
-3. Clock dell'eco: V3102D esaurito da op-electronics.com, disponibile da aionfx.com (letto il 24/12). Serve anche alla FLETCHER:
-   prenderne insieme per le due macchine.
+3. Clock dell'eco: MN3102 da op-electronics.com (Italia), 15 pezzi il 24/12 (il gemello V3102D è esaurito). Serve anche alla
+   FLETCHER: prenderne insieme per le due macchine.
 4. Telaio Slim Line 1U, come la FLETCHER (dec. 213): interno da x 33,8 a 448,8, scheda da 48 a 408. La levetta di accensione a x 41 ha circa
    7 mm per lato, fra il fianco e la scheda: provarla in mano prima di forare. Misure del telaio lette per il 2U, per l'1U solo da ricerca.
 5. File per la fabbrica in `fabbrica/`: versi visti nell'anteprima il 24/12. Da riguardare Q2, passato al 2N3904BU onsemi (C124482).

@@ -18,7 +18,7 @@ R = [  # voce, FLETCHER, MOLLY, AEROL, insieme (None = somma), segno
     # FLETCHER e MOLLY: letti su JLCPCB il 24/12 coi file veri, senza IVA (59,31 e 79,58 euro). AEROL: calcolo; +12 $ per il rele' giusto (C397197, 7,99 $ l'uno).
     ("Montaggio e pezzi, 2 copie (il minimo)", 59.31 * IVA, 79.58 * IVA, (695 + 50 + 12 + piedini(546, 22, 4)) * jl, None, "V le prime due, AEROL calcolo; IVA S"),
     ("Spedizione JLCPCB", 30.60 * jl, 30.60 * jl, 40 * jl, 60 * jl, "V le prime due, resto S"),
-    ("Chip dell'eco e il suo clock, da infilare", 17.25, 17.25, 0, None, "V, clock esaurito"),
+    ("Chip dell'eco e il suo clock, da infilare", 17.25, 17.25, 0, None, "V"),
     ("Pot", 22.85, 23.95, 70, None, "V; AEROL S (22, anche doppi e a scatto)"),
     ("Manopole, levette, jack, prese, alimentatore, LED, fili", 27 + 2.35 * IVA, 8 * 1.35 + 2.79 * IVA + 1.25 + 1.55 + 1.95 + 9.65 + 6 + 4 + 4,
      10 * 1.35 + 12 * 2 + 5 * 2.35 * IVA + 12 + 4 + 30 + 12 + 25, None, "levette V, resto P / S"),
