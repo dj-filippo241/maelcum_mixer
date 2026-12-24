@@ -435,3 +435,5 @@ Filippo ha suonato il libretto `proto-max/tutorial-live.html` dopo la Prova 0 pa
 204. **[F — 2026-12-24, «chiamala molly millions»; chiude il nome lasciato aperto dalla dec. 202] La sirena dub si chiama MOLLY MILLIONS.** Viene da William Gibson: Molly è la donna che in *Neuromancer* porta la fletcher, la pistola che dà il nome alla lickshot (dec. 197).
 
 205. **[F — 2026-12-24, «manca un lfo sinusoidale»; precisa la dec. 202] MOLLY MILLIONS: l'LFO ha anche il seno.** Nella prova da suonare le onde sono quattro: triangolo, dente di sega, quadra, seno. Le altre tre le ha messe Claude: restano da confermare all'ascolto.
+
+206. **[F — 2026-12-24, «corta»; chiude la durata dell'eco lasciata aperta dalla dec. 202] MOLLY MILLIONS: eco corta, fino a 0,41 secondi.** Un solo chip di ritardo (V3205D) col suo clock (V3102), come la FLETCHER (dec. 198). Scartata l'eco lunga, fino a 0,82 secondi, che chiedeva due chip in più. Lo schema v0.1 è già così.

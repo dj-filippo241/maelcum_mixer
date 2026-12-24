@@ -22,14 +22,13 @@ Schema: `pcb/molly/molly.py`; da leggere: `pcb/molly/leggibile/molly.pdf`. Prove
 - **Manopole lineari per PITCH e VELOCITÀ.** La curva musicale la fa il THAT 320, quattro transistor nello stesso chip:
   a ogni tratto di corsa corrispondono le stesse ottave, su tutta la gamma.
 - **La voce gira al doppio e si divide per due** (CD4013): la quadra è esatta al 50 %.
-- **Dal trigger in poi è la FLETCHER**: eco con un V3205D, saturazione nel giro, uscita 0 dBu, 12 V da alimentatore a spina.
+- **Dal trigger in poi è la FLETCHER**: eco corta con un V3205D (fino a 0,41 s, dec. 206), saturazione nel giro, uscita 0 dBu, 12 V da alimentatore a spina.
   Cambia il passa-alto: 31 Hz, come nella pagina.
 
 ## 3. Scelte aperte (di Filippo)
 
 1. INVERTI che resta o a molla: non cambia lo schema.
-2. Eco corta o lunga: lo schema ha quella corta (un BBD, fino a 0,41 s). Quella lunga aggiunge un V3205D e un V3102.
-3. Pannello, interruttore di accensione, LED: non ci sono nello schema, a parte i comandi della dec. 202.
+2. Pannello, interruttore di accensione, LED: non ci sono nello schema, a parte i comandi della dec. 202.
 
 ## 4. Limiti noti
 
