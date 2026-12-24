@@ -1,0 +1,44 @@
+"""NASTRO: rimedi contro il residuo di colpo, dai collegamenti veri della scheda (simula.py). Todo 641.
+Uso: <python di KiCad> colpo.py <cartella di lavoro> : scrive i netlist colpo-<rimedio>-<prova>.cir. Poi LTspice e colpo_tab.py.
+Il colpo si misura col passa-basso a 30 Hz (Butterworth a 4 poli) su OUT: quello che muove i coni senza essere musica.
+OUT vale il doppio del segnale nominale solo dentro la GROWL: a 0 dBu fuori, 1,0954 V di picco."""
+import os, re, sys
+import simula as s
+DOVE = sys.argv[1] if len(sys.argv) > 1 else "."
+def cambia(n, a, b, v):     # valore nuovo al pezzo fra a e b
+    q = 0; r = []
+    for x in n:
+        w = x.split()
+        if len(w) == 4 and x[0] in "RC" and {w[1], w[2]} == {a, b}: x = " ".join(w[:3] + [v]); q += 1
+        r.append(x)
+    assert q == 1, (a, b, q); return r
+def serie(n, a, b, v):      # condensatore in serie alla resistenza fra a e b, dal lato a
+    q = 0; r = []
+    for x in n:
+        w = x.split()
+        if len(w) == 4 and x[0] == "R" and w[1] == a and w[2] == b: r += ["Cser%s %s %sX %s" % (a, a, a, v), " ".join([w[0], a + "X", b, w[3]])]; q += 1
+        else: r.append(x)
+    assert q == 1, (a, b, q); return r
+B = [x for x in s.BASE if not x.startswith("VP ")] + ["VP vp 0 PWL(0 0 60m 17)", ".param mf=1 tg=0"]
+def piedi(n, v):            # condensatore sotto le tre resistenze di massa della de-enfasi: in continua guadagno 1
+    r = []
+    for x in n:
+        w = x.split()
+        if len(w) == 4 and re.match(r"ND[345]N$", w[1]) and w[2] == "0": r += ["%s %s %sX %s" % (w[0], w[1], w[1], w[3]), "Cp%s %sX 0 %s" % (w[1], w[1], v)]
+        else: r.append(x)
+    return r
+RIM = {"oggi": B, "c11-10u": cambia(B, "LDRAIN", "LTAC", "10u"), "c11-470n": cambia(B, "LDRAIN", "LTAC", "470n"), "c11-220n": cambia(B, "LDRAIN", "LTAC", "220n"),
+  "diff-1u": serie(B, "DSEL", "DTP", "1u"), "diff-470n": serie(B, "DSEL", "DTP", "470n"), "piedi-1u": piedi(B, "1u"),
+  "diff-c11-470n": serie(cambia(B, "LDRAIN", "LTAC", "470n"), "DSEL", "DTP", "470n")}
+F30 = ["Ef1 q0 0 OUT 0 1", "Rf1 q0 q1 5305", "Rf2 q1 q2 5305", "Cf1 q1 Q3 1.0824u", "Cf2 q2 0 0.9239u", "Ef2 Q3 0 q2 0 1",
+       "Rf3 Q3 q4 5305", "Rf4 q4 q5 5305", "Cf3 q4 LENTO 2.6131u", "Cf4 q5 0 0.3827u", "Ef3 LENTO 0 q5 0 1"]
+def scrivi(f, n): open(os.path.join(DOVE, f + ".cir"), "w").write("\n".join(["* GENERATO da colpo.py"] + n + [".end", ""]))
+if __name__ == "__main__":
+    for k, n in RIM.items():
+        n = n + F30
+        for f in (200, 1000):
+            for a in (1.0954, 3.88):
+                scrivi("colpo-%s-t%d-%g" % (k, f, a), n + [".param tn=1", ".step param tn LIST 0 0.5 1", "Bi IN 0 V=if(time>8,%g*sin(%g*(time-8)),0)" % (a, 6.283185 * f), ".tran 0 8.6 7.9 %g" % (1 / f / 100)] +
+                  [".meas tran m1 AVG V(OUT) FROM .1 TO .2", ".meas tran m2 AVG V(OUT) FROM .2 TO .3", ".meas tran su MAX V(LENTO)", ".meas tran giu MIN V(LENTO)", ".meas tran coda AVG V(OUT) FROM .5 TO .7"])
+        a = [x for x in n if not x.startswith("VP ")] + ["VP vp 0 17", ".param tn=1", ".step param tn LIST 0 0.5 1", "Vi IN 0 AC 1", ".ac dec 60 5 40k"]
+        scrivi("colpo-%s-ac" % k, a + [".meas ac g%d FIND mag(V(OUT)) AT %d" % (x, x) for x in (20, 30, 40, 50, 60, 80, 120, 200, 1000, 5000, 10000, 20000)] + [".meas ac p%d FIND ph(V(OUT)) AT %d" % (x, x) for x in (40, 60)])
