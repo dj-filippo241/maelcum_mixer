@@ -1,0 +1,10 @@
+* RIPARTI a 1,0 s col dente di sega, INVERTI = 1
+.param vel=0.45 onda=1 inv=1 trip=1.0
+.include comune.inc
+.include lfo.inc
+.tran 0 1.4 0 0.5m
+.meas tran prima FIND V(lfo) AT=0.999
+.meas tran dopo FIND V(lfo) AT=1.002
+.meas tran poi FIND V(lfo) AT=1.2
+.save V(ramp) V(lfo) V(lthr)
+.end

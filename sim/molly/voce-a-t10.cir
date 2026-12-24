@@ -1,0 +1,13 @@
+* Voce: il TLC555 gira al doppio della nota. PITCH 0, LFO fermo a 0 volte il suo estremo - a 10 gradi
+.param pit=0 ext=0 tara=322k
+.include comune.inc
+.include voce.inc
+* parte da zero con l alimentazione: fisso, a 0 V spingeva gli ingressi sotto massa e il .op non finiva
+Vx ext1 vmid PWL(0 0 20u {1.5*ext})
+Rx ext1 sumn 47k
+.tran 0 0.12 0
+.meas tran per TRIG V(vcap)=3.2 FALL=8 TARG V(vcap)=3.2 FALL=10
+.meas tran cvv FIND V(cv) AT=0.12
+.temp 10
+.save V(vcap) V(pitb) V(clk) V(cv)
+.end

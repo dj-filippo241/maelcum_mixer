@@ -267,6 +267,14 @@ BLOCKS = {
     "GIRO: PASSA-ALTO 150 Hz E SATURAZIONE (TLC2272)": "LOOP: 150 Hz HIGH-PASS AND SATURATION (TLC2272)",
     "COMANDI DEL PANNELLO (pot orizzontali)": "PANEL CONTROLS (horizontal pots)",
     "FORI DI FISSAGGIO": "MOUNTING HOLES",
+    # MOLLY MILLIONS (sirena)
+    "VELOCITA: corrente esponenziale (THAT 320, Q3 e Q4)": "RATE: exponential current (THAT 320, Q3 and Q4)",
+    "RAMPA DELL'LFO (TLC555) e RIPARTI": "LFO RAMP (TLC555) and RESTART",
+    "ONDE: dente di sega, triangolo, quadra, seno": "WAVES: sawtooth, triangle, square, sine",
+    "ONDA, INVERTI, somma con PITCH": "WAVE, INVERT, sum with PITCH",
+    "VOCE: corrente esponenziale, TLC555 al doppio della nota, CD4013": "VOICE: exponential current, TLC555 at twice the note, CD4013",
+    "TRIGGER: passa-alto 31 Hz e livello": "TRIGGER: 31 Hz high-pass and level",
+    "MANOPOLE": "KNOBS",
     # preamp (preamp/pcb/)
     "CONNETTORI (JST XH, ognuno di misura diversa dove un errore fa danni)": "CONNECTORS (JST XH, different sizes where a wrong plug does damage)",
     "CONNETTORI": "CONNECTORS",
@@ -359,6 +367,10 @@ VALUES = {
     "ingresso DC (cavo)": "DC input (cable)",
     "accensione (cavo)": "power switch (cable)",
     "FIRE (cavo)": "FIRE (cable)",
+    "RIPARTI (cavo)": "RESTART (cable)",
+    "INVERTI (cavo)": "INVERT (cable)",
+    "ONDA (cavo)": "WAVE (cable)",
+    "TRIGGER (cavo)": "TRIGGER (cable)",
     "uscita (cavo)": "output (cable)",
     # preamp
     "ingressi": "inputs",
@@ -417,6 +429,7 @@ TITLE = [
     (r"\(canali:", "(channels:"),
     (r"\(cuffie:", "(headphones:"),
     (r"\(destra:", "(right:"),
+    (r"sirena dub rack", "rack dub siren"),
     (r"\bbozza\b", "draft"),
     (r"core a' 4 poli, CV, RES, overdrive, muto", "4-pole core a', CV, RES, overdrive, mute"),
     (r"parte A: ricevitore, banca, kill", "part A: receiver, band split, kill"),

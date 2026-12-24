@@ -1,0 +1,8 @@
+* LFO, VELOCITA' 0.45: frequenza e quattro onde
+.param vel=0.45 onda=1 inv=0 trip=1e3
+.include comune.inc
+.include lfo.inc
+.tran 0 3 0 1m
+.meas tran per TRIG V(ramp)=3.3 FALL=1 TARG V(ramp)=3.3 FALL=2
+.save V(ramp) V(vmid) V(saw) V(tri) V(sqr) V(sin)
+.end
