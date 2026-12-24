@@ -70,7 +70,8 @@ I medi del GROWL sono fissi a +3 dB (scelta del 18/12/2026).
 | `lista-spesa.csv` | tutti i pezzi sommati, col posto dove vanno |
 | `montaggio.csv` | i valori che cambiano fra i 4 TAGLI e fra le 5 CELLE EQ |
 | `datasheet.md` | i dati controllati sui datasheet |
-| `pannello/pannello.svg`, `.pdf` | proposta del frontale |
+| `pannello/pannello.svg`, `.pdf` | frontale approvato da Filippo il 24/12/2026 («Va bene com'è») |
+| `frontale/` | tabella, disegno quotato e DXF dei fori; piano dei cavetti (todo 643) |
 | `telaio.svg` | posto delle 15 schede nel telaio |
 | `sim/RISULTATI-rumore-catena.md` | rumore dell'intero preamp |
 

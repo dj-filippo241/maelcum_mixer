@@ -1,4 +1,4 @@
-// Prova della pagina in Chrome muto: muove le 22 manopole e le 5 levette. Uso: aprire Chrome --headless=new --mute-audio --remote-debugging-port=9377
+// Prova della pagina in Chrome muto: muove le 22 manopole e le 5 levette. Uso: aprire Chrome --headless=new --mute-audio --autoplay-policy=no-user-gesture-required --remote-debugging-port=9377
 // --user-data-dir=<cartella NUOVA> about:blank, poi: node preamp/prova/prova-chrome.mjs <cartella per le immagini> <indirizzo>. Con un profilo usato le manopole restano a fine corsa.
 import {readFileSync,writeFileSync} from "node:fs";
 const S=process.argv[2],url=process.argv[3];let t;for(let i=0;i<40&&!t;i++){try{t=(await(await fetch("http://127.0.0.1:9377/json")).json()).find(x=>x.type==="page")}catch{}await new Promise(r=>setTimeout(r,250))}
