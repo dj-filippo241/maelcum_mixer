@@ -160,9 +160,9 @@ d.R("SUMC", "CV", "40k2")
 d.C("SUMC", "CV", "6n8 C0G", note="0,27 ms: toglie lo scatto delle onde a gradino, come nella pagina")
 
 d.part("Q", "Transistor_BJT:2N3904", "2N3904", "Package_TO_SOT_THT:TO-92_Inline_Wide",
-       {"B": "LFO", "C": "+9V", "E": "LEDE"}, ref="Q2", note="LED dell'LFO (dec. 207): segue l'onda scelta, INVERTI compreso")
+       {"B": "LFO", "C": "+9V", "E": "LEDE"}, ref="Q2", note="LED dell'LFO (dec. 207): segue l'onda scelta solo a trigger acceso (dec. 208)")
 d.R("LEDE", "LEDA", "1k", note="LED da ~0,5 a ~3,5 mA")
-d.part("D", "Device:LED", "LED 3 mm rosso alta efficienza", "LED_THT:LED_D3.0mm_Horizontal_O3.81mm_Z6.0mm", {1: "AGND", 2: "LEDA"},
+d.part("D", "Device:LED", "LED 3 mm rosso alta efficienza", "LED_THT:LED_D3.0mm_Horizontal_O3.81mm_Z6.0mm", {1: "LEDK", 2: "LEDA"},
        note="sul pannello fra VELOCITA e PROFONDITA")
 
 # ---------------------------------------------------------------- voce (sim/molly/voce.inc)
@@ -190,8 +190,8 @@ d.block = "TRIGGER: passa-alto 31 Hz e livello"
 d.C("VOCE", "HPA", "47n film", FILM, note="31 Hz con 110k, come nella pagina")
 d.R("HPA", "GN", "110k")
 d.R("GN", "COLPO", "19k1", note="0,78 V di plateau = 0 dBu")
-d.part("J", "Connector_Generic:Conn_01x02", "TRIGGER (cavo)", xh(2), {1: "COLPO", 2: "FIREOUT"}, ref="J2",
-       note="levetta ON-OFF-(ON), i due contatti in parallelo (dec. 202)")
+d.part("J", "Connector_Generic:Conn_01x06", "TRIGGER (cavo)", xh(6), {1: "COLPO", 2: "FIREOUT", 5: "LEDK", 6: "AGND"}, ref="J2",
+       note="levetta ON-OFF-(ON) a due vie, i due lati in parallelo: suono (1-2) e LED (5-6), dec. 202 e 208. 6 posti: non si scambia con J1")
 d.R("FIREOUT", "VMIDA", "100k")
 
 # ---------------------------------------------------------------- dalla FLETCHER (pcb/lickshot/lickshot.py)
