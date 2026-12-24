@@ -31,9 +31,8 @@ Restano avvisi di serigrafia (scritte sovrapposte). **Non da ordinare**: vedi so
 2. Le stesse verifiche della FLETCHER sui pezzi in mano: pot, V3205SD, V3102, linguetta dei pot (`pcb/lickshot/NOTE.md`).
 3. Clock dell'eco: V3102D esaurito da op-electronics.com, disponibile da aionfx.com (letto il 24/12). Serve anche alla FLETCHER:
    prenderne insieme per le due macchine.
-4. **Telaio: oggi MOLLY non entra** (controllo del 24/12). Slim Line, 415 mm dentro, fianchi da 10: centrato, l'interno va da x 33,8 a 448,8. La
-   scheda parte da x 32 e ACCENSIONE sta a x 25, sul fianco. Proposta: comandi e scheda 16 mm a destra, il circuito stampato non cambia.
-   Aspetta la scelta di Filippo.
+4. Telaio Slim Line 1U, come la FLETCHER (dec. 213): interno da x 33,8 a 448,8, scheda da 48 a 408. La levetta di accensione a x 41 ha circa
+   7 mm per lato, fra il fianco e la scheda: provarla in mano prima di forare. Misure del telaio lette per il 2U, per l'1U solo da ricerca.
 5. File per la fabbrica in `fabbrica/`: versi visti nell'anteprima il 24/12. Da riguardare Q2, passato al 2N3904BU onsemi (C124482).
 
 Verificato in: Python sì / LTspice sì (parte davanti, valori di oggi) / Live no.

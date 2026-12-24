@@ -30,7 +30,7 @@ Schema: `pcb/molly/molly.py`; da leggere: `pcb/molly/leggibile/molly.pdf`. Prove
 ## 3. Scelte aperte (di Filippo)
 
 1. Forme d'onda e gamme: confermate da Filippo (dec. 212).
-2. Pannello: disposizione approvata (dec. 209), colori e grafica di Filippo.
+2. Pannello: disposizione approvata (dec. 209 e 213), colori e grafica di Filippo.
 
 ## 4. Limiti noti
 

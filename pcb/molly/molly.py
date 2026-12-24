@@ -37,7 +37,7 @@ BCM857 = boxsym("BCM857BS", [("1", "E1", "passive"), ("2", "B1", "passive"), ("3
                 fp=BCM857_FP,
                 desc="2 PNP uguali (VBE entro 2 mV). Pinout Diodes DS37299 Rev. 2-2 (giugno 2023), Pin-Out")
 
-X0, L, H = 32.0, 360.0, 95.0
+X0, L, H = 48.0, 360.0, 95.0   # interno del telaio 33,8-448,8 (dec. 213)
 COM = json.load(open(os.path.join(HERE, "..", "..", "docs", "pannelli", "molly-1u.json")))["comandi"]
 
 

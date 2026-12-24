@@ -4,6 +4,7 @@ Uso:  python3 docs/pannelli/molly_1u.py
 Scrive docs/pannelli/molly-1u.svg SOLO se non esiste: dopo la prima volta il file e' di Filippo.
 Comandi: dec. 202, 205 e 207 (LED dell'LFO e accensione).
 Ogni comando e' un gruppo con un id (PITCH, ONDA...): da quelli si rileggono le posizioni. Unita': millimetri.
+Dopo la prima volta tutto e' stato spostato di 16 mm a destra per entrare nel telaio (dec. 213): vale l'svg, non i numeri qui sotto.
 Misure e colori della FLETCHER (lickshot_1u.py). La disposizione e' provvisoria: la decide Filippo.
 """
 import math, os, sys
