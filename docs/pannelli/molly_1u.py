@@ -53,8 +53,8 @@ def onde(x):
                f"stroke='{INK}' stroke-width='0.35' stroke-linejoin='round'/>")
 
 
-asole = [f"<rect x='{x - 3.25:.2f}' y='{y - 1.6:.2f}' width='6.5' height='3.2' rx='1.6' fill='{C['rack_foro']}' "
-         f"stroke='{C['s_viti']}' stroke-width='0.3'/>" for x in (8.1, W - 8.1) for y in (6.35, H - 6.35)]
+asole = [f"<rect x='{x - 5:.2f}' y='{y - 3.4:.2f}' width='10' height='6.8' rx='3.4' fill='{C['rack_foro']}' "
+         f"stroke='{C['s_viti']}' stroke-width='0.3'/>" for x in (8.75, W - 8.75) for y in (6.35, H - 6.35)]
 gruppo("PANNELLO", f"<rect width='{W}' height='{H}' rx='0.8' fill='{FONDO}' stroke='{C['s_pannello']}' stroke-width='0.4'/>", *asole,
        *[f"<line x1='{x}' y1='2' x2='{x}' y2='{H - 2}' stroke='{C['s_quote']}' stroke-width='0.2' stroke-dasharray='1 1'/>"
          for x in (16.3, W - 16.3)])

@@ -1,18 +1,21 @@
 * --- VELOCITA' (0..1): partitore sulla base di Q4, riferimento Q3 a 4,5 uA
 Rv1 vdd velw {10k*vel+1}
 Rv2 velw 0 {10k*(1-vel)+1}
-Rv3 velw velb 59k
+* valori presi da FLETCHER e AEROL (2026-12-24): meno tipi di pezzo da comprare
+Rv3 velw velx 47k
+Rv3b velx velb 12.7k
 Rv4 velb vmid 1k
-Rv5 vdd velb 105k
+Rv5 vdd velb 100k
 Cv velb vmid 10n
 Q3 lref vmid le QT
 Rl1 lref 0 1Meg
 Cl1 lref ldrv 1n
 Xu4a vmid lref vdd 0 ldrv TLC2272S
-Rl2 ldrv le 2.2k
+Rl2 ldrv le 1k
 Q4 ramp velb le QT
 * --- rampa: 220 nF film, TLC555 come reset
-Ct ramp 0 220n
+Ct ramp 0 100n
+Ctb ramp 0 100n
 Rd ldis ramp 47
 Rth ramp lthr 100k
 Dth lthr vdd D1N4148
@@ -27,7 +30,8 @@ Rrp2 rpa 0 1Meg
 Crp rpa lthr 1n
 * --- quattro onde, +-1,5 V attorno a VMID
 Xu4b ramp sawn vdd 0 saw TLC2272S
-Rs1 sawn 0 30.1k
+Rs1 sawn sawx 20k
+Rs1b sawx 0 10k
 Rs2 saw sawn 10k
 Rr1 saw rn 20k
 Rr2 hw rn 20k
@@ -36,21 +40,22 @@ Dr2 rn ro D1N4148
 Xu5a vmid rn vdd 0 ro TLC2272S
 Rr3 saw tn 20k
 Rr4 hw tn 10k
-Rr5 tn 0 121k
+Rr5 tn trx 110k
+Rr5b trx 0 10k
 Rr6 tn tri 40.2k
 Xu5b vmid tn vdd 0 tri TLC2272S
 Rq1 saw sqp 10k
 Rq2 sqp sqo 1Meg
 Xu6a sqp vmid vdd 0 sqo TLC2272S
-Rq3 sqo sqr 6.8k
-Rq4 sqr vmid 3.57k
+Rq3 sqo sqr 10k
+Rq4 sqr vmid 5.1k
 Rn1 tri snd 10k
 Rn2 snd snx 5.1k
 Dn1 snx vmid D1N4148
 Dn2 vmid snx D1N4148
 Xu6b snd snn vdd 0 sin TLC2272S
-Rn3 snn vmid 10k
-Rn4 sin snn 8.45k
+Rn3 snn vmid 12.7k
+Rn4 sin snn 10k
 * --- ONDA (0 tri, 1 sega, 2 quadra, 3 seno) e INVERTI (1 = chiuso)
 Ro1 tri wsel {if(onda==0,0.1,1e9)}
 Ro2 saw wsel {if(onda==1,0.1,1e9)}

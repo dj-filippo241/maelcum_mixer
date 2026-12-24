@@ -4,16 +4,17 @@ Rp4 vdd pitw {10k*(1-pit)+1}
 Rp5 pitw 0 {10k*pit+1}
 Rp6 pitw sumn 100k
 Rp7 sumn cv 40.2k
-Cp7 sumn cv 6.8n
+Cp7 sumn cv 10n
 Xu7b vmid sumn vdd 0 cv TLC2272S
-Rb1 cv pitb 35.7k
+Rb1 cv pitx 20k
+Rb1b pitx pitb 15k
 Rb2 pitb vmid 1k
 * --- voce: Q1 riferimento, Q2 corrente, TLC555 al doppio, CD4013 per la quadra
 Q1 vref1 vmid ve QT
-Rk1 vref1 0 {698k+tara}
+Rk1 vref1 0 {750k+tara}
 Ck1 vref1 vdrv 1n
 Xu8a vmid vref1 vdd 0 vdrv TLC2272S
-Rk2 vdrv ve 2.2k
+Rk2 vdrv ve 1k
 Q2 vcap pitb ve QT
 Cv2 vcap 0 2.2n
 Rvd vdis vcap 1k

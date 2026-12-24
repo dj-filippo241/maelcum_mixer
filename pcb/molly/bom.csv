@@ -1,22 +1,23 @@
 quantita;valore;impronta;riferimenti;nota
 2;100u 25V;CP_Radial_D8.0mm_P3.50mm;C1 C5;
-1;10n;C_0805_2012Metric;C10;
-2;1n C0G;C_0805_2012Metric;C11 C21;compensazione dell'anello
-1;220n film;C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2;C13;rampa 2,25-4,5 V
-1;1n C0G;C_0805_2012Metric;C16;impulso di 0,1 ms: riparte quando premi, non quando lasci
+1;10n C0G;C_0805_2012Metric;C10;
+2;1n C0G;C_0805_2012Metric;C11 C18;compensazione dell'anello
+1;100n film;C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2;C13;rampa 2,25-4,5 V; due da 100n, come nella FLETCHER
+2;100n film;C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2;C14 C29;
+1;1n C0G;C_0805_2012Metric;C17;impulso di 0,1 ms: riparte quando premi, non quando lasci
 1;330n;C_0805_2012Metric;C2;ingresso del 78L09
-1;6n8 C0G;C_0805_2012Metric;C20;0,27 ms: toglie lo scatto delle onde a gradino, come nella pagina
-1;2n2 C0G;C_0805_2012Metric;C23;
-1;47n film;C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2;C27;31 Hz con 110k, come nella pagina
-1;1u;C_1206_3216Metric;C29;dal dominio 9 V al BBD a 5 V
-18;100n;C_0805_2012Metric;C3 C6 C9 C12 C14 C15 C17 C18 C19 C22 C24 C25 C26 C28 C31 C33 C36 C39;
-1;1u;C_1206_3216Metric;C30;NOTA: tiene pulita la polarizzazione
-1;3u3;C_1206_3216Metric;C32;VGG del BBD: 3,3 uF verso massa, vicino a U20.14 (datasheet V3205D p. 4, schema d'applicazione)
-1;220p C0G;C_0805_2012Metric;C34;C del clock: 50-5 kHz con 22k...282k, cioe 41-405 ms con un BBD (dec. 198; fit MN3102 Fig. 1 scalato con C, RISULTATI-lickshot-v02 §4)
-1;1u;C_1206_3216Metric;C35;accoppiamento dal BBD (3,4 Hz con 47k)
-1;10u 25V;CP_Radial_D5.0mm_P2.00mm;C37;NOTA: elettrolitico col + verso il mix (VDD/2), il jack sta a 0 V
-1;100n film;C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2;C38;passa-alto del giro, 150 Hz
+1;2.2n 1% C0G;C_0805_2012Metric;C20;come nell'AEROL
+1;10n C0G;C_0805_2012Metric;C27;0,4 ms: toglie lo scatto delle onde a gradino, come nella pagina
+1;100n film;C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2;C28;due da 100n in serie = 50n: 29 Hz con 110k
+18;100n;C_0805_2012Metric;C3 C6 C9 C12 C15 C16 C19 C21 C22 C23 C24 C25 C26 C30 C33 C35 C38 C41;
+1;1u;C_1206_3216Metric;C31;dal dominio 9 V al BBD a 5 V
+1;1u;C_1206_3216Metric;C32;NOTA: tiene pulita la polarizzazione
+1;3u3;C_1206_3216Metric;C34;VGG del BBD: 3,3 uF verso massa, vicino a U20.14 (datasheet V3205D p. 4, schema d'applicazione)
+1;220p C0G;C_0805_2012Metric;C36;C del clock: 50-5 kHz con 22k...282k, cioe 41-405 ms con un BBD (dec. 198; fit MN3102 Fig. 1 scalato con C, RISULTATI-lickshot-v02 §4)
+1;1u;C_1206_3216Metric;C37;accoppiamento dal BBD (3,4 Hz con 47k)
+1;10u 25V;CP_Radial_D5.0mm_P2.00mm;C39;NOTA: elettrolitico col + verso il mix (VDD/2), il jack sta a 0 V
 1;10u 25V;CP_Radial_D5.0mm_P2.00mm;C4;
+1;100n film;C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2;C40;passa-alto del giro, 150 Hz
 1;47u 16V;CP_Radial_D5.0mm_P2.00mm;C7;NOTA: serbatoio per le correnti del clock (2800 pF fino a 50 kHz, un BBD: dec. 198)
 1;10u;C_1206_3216Metric;C8;NOTA: filtra il rumore del partitore (1,6 Hz)
 1;1N5819;D_DO-41_SOD81_P10.16mm_Horizontal;D1;protezione contro l'inversione (~0,35 V)
@@ -35,42 +36,40 @@ quantita;valore;impronta;riferimenti;nota
 1;THAT320S14-U;SOIC-14_3.9x8.7mm_P1.27mm;Q1;Q1-Q2 voce, Q3-Q4 LFO; stesso chip, stessa temperatura
 1;2N3904;TO-92_Inline_Wide;Q2;LED dell'LFO (dec. 207): segue l'onda scelta solo a trigger acceso (dec. 208)
 1;47;R_1206_3216Metric;R1;47 ohm + 100 uF: picchi del clock fuori dal ramo dei 9 V
-8;100k;R_0805_2012Metric;R10 R31 R32 R33 R46 R52 R54 R57;
-1;1M;R_0805_2012Metric;R13;
-1;30k1;R_0805_2012Metric;R14;
-3;20k;R_0805_2012Metric;R16 R17 R18;
-16;10k;R_0805_2012Metric;R2 R3 R15 R19 R22 R26 R28 R47 R48 R49 R51 R58 R59 R60 R65 R66;
-1;121k;R_0805_2012Metric;R20;alza il triangolo di 1,5 V
-2;40k2;R_0805_2012Metric;R21 R36;
-1;1M;R_0805_2012Metric;R23;isteresi
-1;6k8;R_0805_2012Metric;R24;
-1;3k57;R_0805_2012Metric;R25;quadra a +-1,5 V
-1;5k1;R_0805_2012Metric;R27;coi diodi arrotonda il triangolo: errore massimo 0,26 ottave a PROFONDITA tutta
-1;8k45;R_0805_2012Metric;R29;
-1;1M;R_0805_2012Metric;R30;tiene fermo il nodo fra una posizione e l'altra
-1;47k;R_0805_2012Metric;R34;PROFONDITA tutta = +-2 ottave
-1;100k;R_0805_2012Metric;R35;PITCH: 5,6 ottave
-1;1k;R_0805_2012Metric;R37;LED da ~0,5 a ~3,5 mA
-1;35k7;R_0805_2012Metric;R38;
-1;59k;R_0805_2012Metric;R4;con 1k: +-74 mV sulla base di Q4, 0,1-30 Hz (300 volte)
-1;698k;R_0805_2012Metric;R40;
-1;110k;R_0805_2012Metric;R44;
-1;19k1;R_0805_2012Metric;R45;0,78 V di plateau = 0 dBu
-6;1k;R_0805_2012Metric;R5 R11 R12 R39 R42 R43;
-1;40k2;R_0805_2012Metric;R50;attenuatore -14 dB (0,2) prima dei BBD
-1;100k;R_0805_2012Metric;R53;carico delle uscite a source follower: RL 100k del datasheet V3205D
-1;22k;R_0805_2012Metric;R55;fisso: 50 kHz a TEMPO zero (41 ms)
-1;47k;R_0805_2012Metric;R56;47k: il cursore del trimmer di cancellazione (~3k) sposta il guadagno di 0,4 dB, non di 1,4
-1;105k;R_0805_2012Metric;R6;centra la gamma: a meta corsa ~1,8 Hz
-1;100;R_0805_2012Metric;R61;
-1;100k;R_0805_2012Metric;R62;scarica: passa-alto 0,17 Hz sul MONO da 1 MOhm
-1;10k7;R_0805_2012Metric;R63;
-1;12k7;R_0805_2012Metric;R64;NOTA: 12,7k/10k = 0,44 (1,1 x 0,4 del netlist) prima dei diodi
-1;15k;R_0805_2012Metric;R67;x2,5 dopo i diodi
-1;1M;R_0805_2012Metric;R7;riferimento 4,5 uA
-2;2k2;R_0805_2012Metric;R8 R41;
-1;47;R_0805_2012Metric;R9;limita la corrente di scarica
-1;500k;Potentiometer_Bourns_3266W_Vertical;RV1;intonazione: a meta PITCH e PROFONDITA zero, 424 Hz (~322k)
+1;47;R_0805_2012Metric;R10;limita la corrente di scarica
+8;100k;R_0805_2012Metric;R11 R41 R42 R43 R50 R56 R58 R61;
+1;1M;R_0805_2012Metric;R14;
+5;20k;R_0805_2012Metric;R15 R22 R25 R26 R27;
+1;15k;R_0805_2012Metric;R16;
+1;750k;R_0805_2012Metric;R18;
+19;10k;R_0805_2012Metric;R2 R3 R23 R24 R28 R29 R32 R34 R36 R39 R51 R52 R53 R55 R62 R63 R64 R69 R70;
+1;110k;R_0805_2012Metric;R30;alza il triangolo di 1,5 V
+2;40k2;R_0805_2012Metric;R31 R46;
+1;1M;R_0805_2012Metric;R33;isteresi
+1;5k1;R_0805_2012Metric;R35;quadra a +-1,5 V
+1;5k1;R_0805_2012Metric;R37;coi diodi arrotonda il triangolo: errore massimo 0,26 ottave a PROFONDITA tutta
+1;12k7;R_0805_2012Metric;R38;
+1;47k;R_0805_2012Metric;R4;
+1;1M;R_0805_2012Metric;R40;tiene fermo il nodo fra una posizione e l'altra
+1;47k;R_0805_2012Metric;R44;PROFONDITA tutta = +-2 ottave
+1;100k;R_0805_2012Metric;R45;PITCH: 5,6 ottave
+1;1k;R_0805_2012Metric;R47;LED da ~0,5 a ~3,5 mA
+1;110k;R_0805_2012Metric;R48;
+1;19k1;R_0805_2012Metric;R49;0,78 V di plateau = 0 dBu
+1;12k7;R_0805_2012Metric;R5;59,7k in due valori gia' in distinta; con 1k: +-74 mV sulla base di Q4, 0,1-30 Hz (300 volte)
+1;40k2;R_0805_2012Metric;R54;attenuatore -14 dB (0,2) prima dei BBD
+1;100k;R_0805_2012Metric;R57;carico delle uscite a source follower: RL 100k del datasheet V3205D
+1;22k;R_0805_2012Metric;R59;fisso: 50 kHz a TEMPO zero (41 ms)
+8;1k;R_0805_2012Metric;R6 R9 R12 R13 R17 R19 R20 R21;
+1;47k;R_0805_2012Metric;R60;47k: il cursore del trimmer di cancellazione (~3k) sposta il guadagno di 0,4 dB, non di 1,4
+1;100;R_0805_2012Metric;R65;
+1;100k;R_0805_2012Metric;R66;scarica: passa-alto 0,17 Hz sul MONO da 1 MOhm
+1;10k7;R_0805_2012Metric;R67;
+1;12k7;R_0805_2012Metric;R68;NOTA: 12,7k/10k = 0,44 (1,1 x 0,4 del netlist) prima dei diodi
+1;100k;R_0805_2012Metric;R7;centra la gamma: a meta corsa ~1,8 Hz
+1;15k;R_0805_2012Metric;R71;x2,5 dopo i diodi
+1;1M;R_0805_2012Metric;R8;riferimento 4,5 uA
+1;500k;Potentiometer_Bourns_3224W_Vertical;RV1;intonazione: a meta PITCH e PROFONDITA zero, 424 Hz (~270k); stesso trimmer della make-up
 1;10k A;Potentiometer_Alpha_RD901F-20_Single_Horizontal;RV10;manopola VOLUME ECO; volume dell'eco
 1;10k B;Potentiometer_Alpha_RD901F-20_Single_Horizontal;RV11;manopola FEEDBACK; giro fino a 1,1
 1;250k B;Potentiometer_Alpha_RD901F-20_Single_Horizontal;RV12;manopola RIPETIZIONI; 41-410 ms, ritardo che cresce in senso orario
@@ -91,10 +90,10 @@ quantita;valore;impronta;riferimenti;nota
 1;TLC555CD;SOIC-8_3.9x4.9mm_P1.27mm;U2;gira al doppio della nota
 1;V3205D;DIP-14_W7.62mm;U20;BBD 1; contenitore speciale lungo 19,2 mm sui fori 1-2, 6-9, 13-14 della DIP-14
 1;V3102;DIP-8_W7.62mm;U22;clock, oscilla da solo: R fra OX2 e OX1, C fra OX3 e OX1 (MN3102 p. 107)
-1;TLC2272CD;SOIC-8_3.9x4.9mm_P1.27mm;U3;A: VDD/2 di LFO e voce; B: VDD/2 dell'audio, separato dai fronti dell'LFO
+1;TLC2272CD;SOIC-8_3.9x4.9mm_P1.27mm;U3;A: VDD/2 dell'audio, separato dai fronti dell'LFO; B: voce a 0 dBu
 1;TLC2272CD;SOIC-8_3.9x4.9mm_P1.27mm;U4;A: anello del riferimento; B: rampa x1,33 = VMID +-1,5 V (dente di sega)
 1;TLC2272CD;SOIC-8_3.9x4.9mm_P1.27mm;U5;A: mezza onda; B: triangolo = 1,5 - 2|rampa|
 1;TLC2272CD;SOIC-8_3.9x4.9mm_P1.27mm;U6;A: comparatore della quadra; B: guadagno del seno
 1;TLC2272CD;SOIC-8_3.9x4.9mm_P1.27mm;U7;A: +1 o -1; B: somma, 0,65 V per ottava, verso opposto
-1;TLC2272CD;SOIC-8_3.9x4.9mm_P1.27mm;U8;A: anello del riferimento; B: voce a 0 dBu
+1;TLC2272CD;SOIC-8_3.9x4.9mm_P1.27mm;U8;A: anello del riferimento; B: VDD/2 di LFO e voce
 1;TLC2272CD;SOIC-8_3.9x4.9mm_P1.27mm;U9;A: buffer dopo VOLUME; B: somma invertente DRY + FB

@@ -10,7 +10,7 @@ def val(s):
     m = re.fullmatch(r"([\d.]+)([knupM]?)([\d]*)", s)
     if not m: return s
     return round(float(m[1] + ("." + m[3] if m[3] else "")) * {"": 1, "k": 1e3, "M": 1e6, "n": 1e-9, "u": 1e-6, "p": 1e-12}[m[2]], 15)
-sim = set(); BLOCCHI = ("VELOCITA:", "RAMPA", "ONDE:", "ONDA,", "VOCE:")
+sim = set(); BLOCCHI = ("NUCLEO:", "ONDE:", "ONDA,")
 for f in ("lfo.inc", "voce.inc"):
     for l in open(os.path.join(Q, f)):
         t = l.split()

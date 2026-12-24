@@ -268,11 +268,9 @@ BLOCKS = {
     "COMANDI DEL PANNELLO (pot orizzontali)": "PANEL CONTROLS (horizontal pots)",
     "FORI DI FISSAGGIO": "MOUNTING HOLES",
     # MOLLY MILLIONS (sirena)
-    "VELOCITA: corrente esponenziale (THAT 320, Q3 e Q4)": "RATE: exponential current (THAT 320, Q3 and Q4)",
-    "RAMPA DELL'LFO (TLC555) e RIPARTI": "LFO RAMP (TLC555) and RESTART",
+    "NUCLEO: correnti esponenziali (THAT 320), rampa dell'LFO, RIPARTI, voce": "CORE: exponential currents (THAT 320), LFO ramp, RESTART, voice",
     "ONDE: dente di sega, triangolo, quadra, seno": "WAVES: sawtooth, triangle, square, sine",
     "ONDA, INVERTI, somma con PITCH": "WAVE, INVERT, sum with PITCH",
-    "VOCE: corrente esponenziale, TLC555 al doppio della nota, CD4013": "VOICE: exponential current, TLC555 at twice the note, CD4013",
     "TRIGGER: passa-alto 31 Hz e livello": "TRIGGER: 31 Hz high-pass and level",
     "MANOPOLE": "KNOBS",
     # preamp (preamp/pcb/)

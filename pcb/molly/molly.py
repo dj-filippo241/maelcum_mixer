@@ -1,4 +1,4 @@
-"""MOLLY MILLIONS: sirena dub in rack, analogica (dec. 202, 204, 205). SOLO SCHEMA, bozza v0.1.
+"""MOLLY MILLIONS: sirena dub in rack, analogica (dec. 202, 204, 205). Scheda unica dietro il pannello, bozza v0.1.
 
 Catena (docs/fase4/molly.md):
  rampa TLC555 (VELOCITA) -> triangolo, sega, quadra, seno -> ONDA -> INVERTI -> PROFONDITA
@@ -7,14 +7,16 @@ Catena (docs/fase4/molly.md):
 
 La parte davanti viene da sim/molly/*.inc: stessi nodi, stessi valori. L'eco, il mix e l'uscita sono
 quelli di pcb/lickshot/lickshot.py, simulati in sim/lickshot/scheda.inc; simboli e pinout arrivano
-da li'. Niente PCB: il pannello non e' disegnato (lo decide Filippo). Valori [PROVVISORIO].
+da li'. Valori [PROVVISORIO]. Scheda orizzontale coi pot sul bordo davanti (y = H), come la FLETCHER: x della
+scheda = x del pannello - X0, posizioni da docs/pannelli/molly-1u.json (molly_fori.py). Note: NOTE.md.
 """
-import os, sys
+import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [os.path.join(HERE, "..", "lickshot"), os.path.join(HERE, "..", "tools")]
 import pcbgen
 from pcbgen import boxsym
-from lickshot import (TLC2272, V3205, V3102, V3205_PAD, POT, POT_FP, SOIC8, SOIC14, DIP14, DIP8, C12, TRIM, xh)
+from lickshot import (TLC2272, V3205, V3102, V3205_PAD, POT, POT_FP, SOIC8, SOIC14, DIP14, DIP8, C12, TRIM, xh, LickDesign,
+                      POT_ANCORA, LED_FP, LED_ANCORA)
 
 FILM = "Capacitor_THT:C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2"
 TLC555 = boxsym("TLC555", [
@@ -36,14 +38,28 @@ THAT320 = boxsym("THAT320", [
     ("10", "E4", "passive"), ("9", "B4", "passive"), ("8", "C4", "passive"), ("11", "SUB2", "passive")],
     ref="Q", fp=SOIC14, desc="4 PNP appaiati THAT 320S14-U. Pinout THAT Doc 600041 Rev 04, Figure 2")
 
-d = pcbgen.Design("molly", HERE, "MOLLY MILLIONS - sirena dub rack (dec. 202-205) - bozza v0.1", board=(280, 95),
+X0, L, H = 32.0, 360.0, 95.0
+COM = json.load(open(os.path.join(HERE, "..", "..", "docs", "pannelli", "molly-1u.json")))["comandi"]
+
+
+def px(nome):
+    return COM[nome]["x"] - X0
+
+
+d = LickDesign("molly", HERE, "MOLLY MILLIONS - sirena dub rack (dec. 202-205) - bozza v0.1", board=(L, H),
                   rev="0.1-bozza")
 d.gnd = "AGND"
+d.route_tries = 6
+d.link_pairs = True
+# incavi nel bordo davanti per i pezzi montati sul pannello. Levetta: corpo 11,4 x 12,85 mm (Multicomp Pro, datasheet
+# 3189193). Commutatore e pulsanti non scelti: incavi larghi, PROVVISORI
+d.tacche = [(px("ONDA") - 15, px("ONDA") + 15, 38), (px("RIPARTI") - 9, px("INVERTI") + 9, 32), (px("TRIGGER") - 9, px("TRIGGER") + 9, 22)]
 d.power_nets("+9V", "+5V", "VIN", "VIN5", "RAW12", "AGND")
 
 
 def pot(nome, reti, val, nota):
     return d.part("RV", POT, val, POT_FP, {"1": reti[0], "2": reti[1], "3": reti[2]},
+                  place=(px(nome.replace(" ", "_")), H, 0), anchor=POT_ANCORA,
                   note="manopola %s; %s" % (nome, nota))
 
 
@@ -59,10 +75,10 @@ def trim(a, w, b, val, note):
 
 
 d.block = "ALIMENTAZIONE 12 V -> +9 V e +5 V"
-d.part("J", "Connector_Generic:Conn_01x04", "ingresso DC (cavo)", xh(4), {1: "RAW12", 4: "AGND"}, ref="J1",
+d.part("J", "Connector_Generic:Conn_01x04", "ingresso DC (cavo)", xh(4), {1: "RAW12", 4: "AGND"}, ref="J1", place=(L - 18, 6, 0),
        note="NOTA: filo verso la presa DC con blocco sul pannello dietro (dec. 189); "
                                 "negativo flottante, la massa arriva dal MONO (RISULTATI §6)")
-d.part("J", "Connector_Generic:Conn_01x02", "accensione (cavo)", xh(2), {1: "RAW12", 2: "SW12"}, ref="J4",
+d.part("J", "Connector_Generic:Conn_01x02", "accensione (cavo)", xh(2), {1: "RAW12", 2: "SW12"}, ref="J4", place=(4.5, 55, 90),
        note="levetta ON/OFF sul pannello (dec. 207)")
 d.part("D", "Diode:1N5819", "1N5819", "Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal", {"A": "SW12", "K": "VIN"},
        note="protezione contro l'inversione (~0,35 V)")
@@ -85,27 +101,28 @@ d.R("+9V", "VMIDR", "10k")
 d.R("VMIDR", "AGND", "10k")
 d.C("VMIDR", "AGND", "10u", C12, note="NOTA: filtra il rumore del partitore (1,6 Hz)")
 
-opa("U3", ("VMIDR", "VMID", "VMID"), ("VMIDR", "VMIDA", "VMIDA"),
-    note="A: VDD/2 di LFO e voce; B: VDD/2 dell'audio, separato dai fronti dell'LFO")
+opa("U3", ("VMIDR", "VMIDA", "VMIDA"), ("VMIDA", "GN", "COLPO"),
+    note="A: VDD/2 dell'audio, separato dai fronti dell'LFO; B: voce a 0 dBu")
 
 # ---------------------------------------------------------------- LFO (sim/molly/lfo.inc)
-d.block = "VELOCITA: corrente esponenziale (THAT 320, Q3 e Q4)"
-d.R("VELW", "VELB", "59k", note="con 1k: +-74 mV sulla base di Q4, 0,1-30 Hz (300 volte)")
+d.block = "NUCLEO: correnti esponenziali (THAT 320), rampa dell'LFO, RIPARTI, voce"   # un blocco solo: tiene corti RAMP, VCAP, PITB, VREF1
+d.R("VELW", "VELX", "47k")
+d.R("VELX", "VELB", "12k7", note="59,7k in due valori gia' in distinta; con 1k: +-74 mV sulla base di Q4, 0,1-30 Hz (300 volte)")
 d.R("VELB", "VMID", "1k")
-d.R("+9V", "VELB", "105k", note="centra la gamma: a meta corsa ~1,8 Hz")
-d.C("VELB", "VMID", "10n")
+d.R("+9V", "VELB", "100k", note="centra la gamma: a meta corsa ~1,8 Hz")
+d.C("VELB", "VMID", "10n C0G")
 d.R("LREF", "AGND", "1M", note="riferimento 4,5 uA")
 d.C("LREF", "LDRV", "1n C0G", note="compensazione dell'anello")
 opa("U4", ("VMID", "LREF", "LDRV"), ("RAMP", "SAWN", "SAW"),
     note="A: anello del riferimento; B: rampa x1,33 = VMID +-1,5 V (dente di sega)")
-d.R("LDRV", "LEM", "2k2")
+d.R("LDRV", "LEM", "1k")
 d.part("Q", THAT320, "THAT320S14-U", SOIC14,
        {"C1": "VREF1", "B1": "VMID", "E1": "VEM", "C2": "VCAP", "B2": "PITB", "E2": "VEM",
         "C3": "LREF", "B3": "VMID", "E3": "LEM", "C4": "RAMP", "B4": "VELB", "E4": "LEM",
         "SUB": "AGND", "SUB2": "AGND"}, ref="Q1", note="Q1-Q2 voce, Q3-Q4 LFO; stesso chip, stessa temperatura")
 
-d.block = "RAMPA DELL'LFO (TLC555) e RIPARTI"
-d.C("RAMP", "AGND", "220n film", FILM, note="rampa 2,25-4,5 V")
+d.C("RAMP", "AGND", "100n film", FILM, note="rampa 2,25-4,5 V; due da 100n, come nella FLETCHER")
+d.C("RAMP", "AGND", "100n film", FILM)
 d.part("U", TLC555, "TLC555CD", SOIC8, {1: "AGND", 2: "RAMP", 6: "LTHR", 7: "LDIS", 5: "LCONT", 4: "+9V", 8: "+9V"},
        ref="U1", note="scarica la rampa; TRIG vince su THRES: durante RIPARTI resta al punto piu basso")
 d.C("+9V", "AGND", "100n")
@@ -114,67 +131,23 @@ d.R("RAMP", "LTHR", "100k")
 d.part("D", "Diode:1N4148W", "1N4148W", "Diode_SMD:D_SOD-123", {"A": "LTHR", "K": "+9V"}, note="ferma l'impulso di RIPARTI")
 d.R("VMID", "LCONT", "1k")
 d.C("LCONT", "AGND", "100n")
-d.part("J", "Connector_Generic:Conn_01x02", "RIPARTI (cavo)", xh(2), {1: "+9V", 2: "RPB"}, ref="J7",
+d.part("J", "Connector_Generic:Conn_01x02", "RIPARTI (cavo)", xh(2), {1: "+9V", 2: "RPB"}, ref="J7", place=(px("RIPARTI"), H - 38, 0),
        note="pulsante normalmente aperto")
 d.R("RPB", "RPA", "1k")
 d.R("RPA", "AGND", "1M")
 d.C("RPA", "LTHR", "1n C0G", note="impulso di 0,1 ms: riparte quando premi, non quando lasci")
 
-d.block = "ONDE: dente di sega, triangolo, quadra, seno"
-d.R("SAWN", "AGND", "30k1")
-d.R("SAW", "SAWN", "10k")
-d.R("SAW", "RECN", "20k")
-d.R("HALF", "RECN", "20k")
-d.part("D", "Diode:1N4148W", "1N4148W", "Diode_SMD:D_SOD-123", {"A": "RECO", "K": "HALF"}, note="raddrizzatore")
-d.part("D", "Diode:1N4148W", "1N4148W", "Diode_SMD:D_SOD-123", {"A": "RECN", "K": "RECO"}, note="raddrizzatore")
-opa("U5", ("VMID", "RECN", "RECO"), ("VMID", "TRN", "TRI"), note="A: mezza onda; B: triangolo = 1,5 - 2|rampa|")
-d.R("SAW", "TRN", "20k")
-d.R("HALF", "TRN", "10k")
-d.R("TRN", "AGND", "121k", note="alza il triangolo di 1,5 V")
-d.R("TRN", "TRI", "40k2")
-d.R("SAW", "SQP", "10k")
-d.R("SQP", "SQO", "1M", note="isteresi")
-opa("U6", ("SQP", "VMID", "SQO"), ("SND", "SNN", "SINE"), note="A: comparatore della quadra; B: guadagno del seno")
-d.R("SQO", "SQR", "6k8")
-d.R("SQR", "VMID", "3k57", note="quadra a +-1,5 V")
-d.R("TRI", "SND", "10k")
-d.R("SND", "SNX", "5k1", note="coi diodi arrotonda il triangolo: errore massimo 0,26 ottave a PROFONDITA tutta")
-d.part("D", "Diode:1N4148W", "1N4148W", "Diode_SMD:D_SOD-123", {"A": "SNX", "K": "VMID"}, note="seno")
-d.part("D", "Diode:1N4148W", "1N4148W", "Diode_SMD:D_SOD-123", {"A": "VMID", "K": "SNX"}, note="seno")
-d.R("SNN", "VMID", "10k")
-d.R("SINE", "SNN", "8k45")
-
-d.block = "ONDA, INVERTI, somma con PITCH"
-d.part("J", "Connector_Generic:Conn_01x05", "ONDA (cavo)", xh(5), {1: "TRI", 2: "SAW", 3: "SQR", 4: "SINE", 5: "WSEL"},
-       ref="J5", note="commutatore 1 via 4 posizioni; 5 = comune")
-d.R("WSEL", "VMID", "1M", note="tiene fermo il nodo fra una posizione e l'altra")
-d.R("WSEL", "INVN", "100k")
-d.R("INVN", "LFO", "100k")
-d.R("WSEL", "INVP", "100k")
-d.part("J", "Connector_Generic:Conn_01x02", "INVERTI (cavo)", xh(2), {1: "INVP", 2: "VMID"}, ref="J6",
-       note="chiuso = onda rovesciata. Pulsante che resta o a molla: stesso circuito, cambia il pezzo")
-opa("U7", ("INVP", "INVN", "LFO"), ("VMID", "SUMC", "CV"), note="A: +1 o -1; B: somma, 0,65 V per ottava, verso opposto")
-d.R("DEPW", "SUMC", "47k", note="PROFONDITA tutta = +-2 ottave")
-d.R("PITW", "SUMC", "100k", note="PITCH: 5,6 ottave")
-d.R("SUMC", "CV", "40k2")
-d.C("SUMC", "CV", "6n8 C0G", note="0,27 ms: toglie lo scatto delle onde a gradino, come nella pagina")
-
-d.part("Q", "Transistor_BJT:2N3904", "2N3904", "Package_TO_SOT_THT:TO-92_Inline_Wide",
-       {"B": "LFO", "C": "+9V", "E": "LEDE"}, ref="Q2", note="LED dell'LFO (dec. 207): segue l'onda scelta solo a trigger acceso (dec. 208)")
-d.R("LEDE", "LEDA", "1k", note="LED da ~0,5 a ~3,5 mA")
-d.part("D", "Device:LED", "LED 3 mm rosso alta efficienza", "LED_THT:LED_D3.0mm_Horizontal_O3.81mm_Z6.0mm", {1: "LEDK", 2: "LEDA"},
-       note="sul pannello fra VELOCITA e PROFONDITA")
-
 # ---------------------------------------------------------------- voce (sim/molly/voce.inc)
-d.block = "VOCE: corrente esponenziale, TLC555 al doppio della nota, CD4013"
-d.R("CV", "PITB", "35k7")
+d.R("CV", "PITX", "20k")
+d.R("PITX", "PITB", "15k")
 d.R("PITB", "VMID", "1k")
-trim("VREF1", "TUNE", "TUNE", "500k", "intonazione: a meta PITCH e PROFONDITA zero, 424 Hz (~322k)")
-d.R("TUNE", "AGND", "698k")
+d.part("RV", "Device:R_Potentiometer_Trim", "500k", "Potentiometer_SMD:Potentiometer_Bourns_3224W_Vertical",
+       {1: "VREF1", 2: "TUNE", 3: "TUNE"}, note="intonazione: a meta PITCH e PROFONDITA zero, 424 Hz (~270k); stesso trimmer della make-up")
+d.R("TUNE", "AGND", "750k")
 d.C("VREF1", "VDRV", "1n C0G", note="compensazione dell'anello")
-opa("U8", ("VMID", "VREF1", "VDRV"), ("VMIDA", "GN", "COLPO"), note="A: anello del riferimento; B: voce a 0 dBu")
-d.R("VDRV", "VEM", "2k2")
-d.C("VCAP", "AGND", "2n2 C0G")
+opa("U8", ("VMID", "VREF1", "VDRV"), ("VMIDR", "VMID", "VMID"), note="A: anello del riferimento; B: VDD/2 di LFO e voce")
+d.R("VDRV", "VEM", "1k")
+d.C("VCAP", "AGND", "2.2n 1% C0G", note="come nell'AEROL")
 d.part("U", TLC555, "TLC555CD", SOIC8, {1: "AGND", 2: "VCAP", 6: "VCAP", 7: "VDIS", 5: "VCONT", 3: "CLK2F", 4: "+9V", 8: "+9V"},
        ref="U2", note="gira al doppio della nota")
 d.C("+9V", "AGND", "100n")
@@ -186,11 +159,60 @@ d.part("U", CD4013, "CD4013BM", SOIC14, {5: "VOCEN", 3: "CLK2F", 6: "AGND", 4: "
        note="divide per due: quadra esatta al 50 %")
 d.C("+9V", "AGND", "100n")
 
+d.block = "ONDE: dente di sega, triangolo, quadra, seno"
+d.R("SAWN", "SAWX", "20k")
+d.R("SAWX", "AGND", "10k")
+d.R("SAW", "SAWN", "10k")
+d.R("SAW", "RECN", "20k")
+d.R("HALF", "RECN", "20k")
+d.part("D", "Diode:1N4148W", "1N4148W", "Diode_SMD:D_SOD-123", {"A": "RECO", "K": "HALF"}, note="raddrizzatore")
+d.part("D", "Diode:1N4148W", "1N4148W", "Diode_SMD:D_SOD-123", {"A": "RECN", "K": "RECO"}, note="raddrizzatore")
+opa("U5", ("VMID", "RECN", "RECO"), ("VMID", "TRN", "TRI"), note="A: mezza onda; B: triangolo = 1,5 - 2|rampa|")
+d.R("SAW", "TRN", "20k")
+d.R("HALF", "TRN", "10k")
+d.R("TRX", "AGND", "10k")
+d.R("TRN", "TRX", "110k", note="alza il triangolo di 1,5 V")
+d.R("TRN", "TRI", "40k2")
+d.R("SAW", "SQP", "10k")
+d.R("SQP", "SQO", "1M", note="isteresi")
+opa("U6", ("SQP", "VMID", "SQO"), ("SND", "SNN", "SINE"), note="A: comparatore della quadra; B: guadagno del seno")
+d.R("SQO", "SQR", "10k")
+d.R("SQR", "VMID", "5k1", note="quadra a +-1,5 V")
+d.R("TRI", "SND", "10k")
+d.R("SND", "SNX", "5k1", note="coi diodi arrotonda il triangolo: errore massimo 0,26 ottave a PROFONDITA tutta")
+d.part("D", "Diode:1N4148W", "1N4148W", "Diode_SMD:D_SOD-123", {"A": "SNX", "K": "VMID"}, note="seno")
+d.part("D", "Diode:1N4148W", "1N4148W", "Diode_SMD:D_SOD-123", {"A": "VMID", "K": "SNX"}, note="seno")
+d.R("SNN", "VMID", "12k7")
+d.R("SINE", "SNN", "10k")
+
+d.block = "ONDA, INVERTI, somma con PITCH"
+d.part("J", "Connector_Generic:Conn_01x05", "ONDA (cavo)", xh(5), {1: "TRI", 2: "SAW", 3: "SQR", 4: "SINE", 5: "WSEL"},
+       ref="J5", place=(px("ONDA"), H - 44, 0), note="commutatore 1 via 4 posizioni; 5 = comune")
+d.R("WSEL", "VMID", "1M", note="tiene fermo il nodo fra una posizione e l'altra")
+d.R("WSEL", "INVN", "100k")
+d.R("INVN", "LFO", "100k")
+d.R("WSEL", "INVP", "100k")
+d.part("J", "Connector_Generic:Conn_01x02", "INVERTI (cavo)", xh(2), {1: "INVP", 2: "VMID"}, ref="J6", place=(px("INVERTI"), H - 38, 0),
+       note="chiuso = onda rovesciata. Pulsante che resta o a molla: stesso circuito, cambia il pezzo")
+opa("U7", ("INVP", "INVN", "LFO"), ("VMID", "SUMC", "CV"), note="A: +1 o -1; B: somma, 0,65 V per ottava, verso opposto")
+d.R("DEPW", "SUMC", "47k", note="PROFONDITA tutta = +-2 ottave")
+d.R("PITW", "SUMC", "100k", note="PITCH: 5,6 ottave")
+d.R("SUMC", "CV", "40k2")
+d.C("SUMC", "CV", "10n C0G", note="0,4 ms: toglie lo scatto delle onde a gradino, come nella pagina")
+
+d.part("Q", "Transistor_BJT:2N3904", "2N3904", "Package_TO_SOT_THT:TO-92_Inline_Wide",
+       {"B": "LFO", "C": "+9V", "E": "LEDE"}, ref="Q2", note="LED dell'LFO (dec. 207): segue l'onda scelta solo a trigger acceso (dec. 208)")
+d.R("LEDE", "LEDA", "1k", note="LED da ~0,5 a ~3,5 mA")
+d.part("D", "Device:LED", "LED 3 mm rosso alta efficienza", LED_FP, {1: "LEDK", 2: "LEDA"},
+       place=(px("LED_LFO"), H + 4.0, 0), anchor=LED_ANCORA,
+       note="sul pannello fra VELOCITA e PROFONDITA")
+
 d.block = "TRIGGER: passa-alto 31 Hz e livello"
-d.C("VOCE", "HPA", "47n film", FILM, note="31 Hz con 110k, come nella pagina")
+d.C("VOCE", "HPX", "100n film", FILM, note="due da 100n in serie = 50n: 29 Hz con 110k")
+d.C("HPX", "HPA", "100n film", FILM)
 d.R("HPA", "GN", "110k")
 d.R("GN", "COLPO", "19k1", note="0,78 V di plateau = 0 dBu")
-d.part("J", "Connector_Generic:Conn_01x06", "TRIGGER (cavo)", xh(6), {1: "COLPO", 2: "FIREOUT", 5: "LEDK", 6: "AGND"}, ref="J2",
+d.part("J", "Connector_Generic:Conn_01x06", "TRIGGER (cavo)", xh(6), {1: "COLPO", 2: "FIREOUT", 5: "LEDK", 6: "AGND"}, ref="J2", place=(px("TRIGGER"), H - 28, 0),
        note="levetta ON-OFF-(ON) a due vie, i due lati in parallelo: suono (1-2) e LED (5-6), dec. 202 e 208. 6 posti: non si scambia con J1")
 d.R("FIREOUT", "VMIDA", "100k")
 
@@ -242,7 +264,7 @@ d.R("MIX", "OUTR", "100")
 d.CP("OUTR", "JOUT", "10u 25V", fp="Capacitor_THT:CP_Radial_D5.0mm_P2.00mm",
      note="NOTA: elettrolitico col + verso il mix (VDD/2), il jack sta a 0 V")
 d.R("JOUT", "AGND", "100k", note="scarica: passa-alto 0,17 Hz sul MONO da 1 MOhm")
-d.part("J", "Connector_Generic:Conn_01x03", "uscita (cavo)", xh(3), {1: "JOUT", 3: "AGND"}, ref="J3",
+d.part("J", "Connector_Generic:Conn_01x03", "uscita (cavo)", xh(3), {1: "JOUT", 3: "AGND"}, ref="J3", place=(L - 42, 6, 0),
        note="NOTA: filo verso il jack mono sul pannello dietro (dec. 187)")
 
 # ---------------------------------------------------------------- giro (giro-att14.cir)
@@ -271,5 +293,52 @@ pot("VOLUME ECO", ("VMIDA", "ECOW", "POST"), "10k A", "volume dell'eco")
 pot("FEEDBACK", ("VMIDA", "RIPW", "GY"), "10k B", "giro fino a 1,1")
 pot("RIPETIZIONI", ("TMPB", "OSC1", "OSC1"), "250k B", "41-410 ms, ritardo che cresce in senso orario")
 
+d.block = "FORI DI FISSAGGIO"
+for k, (x, y) in enumerate(((4, 74), (L - 4, 74), (4, 4), (L - 4, 40), (px("ONDA") + 20, 4), (px("INVERTI") + 40, 4)), 1):
+    d.part("H", "Mechanical:MountingHole", "M3", "MountingHole:MountingHole_3.2mm_M3", {}, ref="H%d" % k, place=(x, y, 0),
+           note="foro senza pad; massa unica dal MONO")
+
+# ---------------------------------------------------------------- nucleo piazzato a mano
+# Attorno al THAT 320: a sinistra gli anelli (U8 voce, U4 LFO), a destra i due TLC555. Il piazzamento automatico
+# lasciava PITB, VCAP e RAMP lunghe 8-29 cm (2026-12-24)
+CHIP = {"Q1": (152, 32, 0), "U8": (139, 22, 180), "U4": (144, 44, 0), "U2": (166, 20, 0), "U1": (171, 42, 0), "U14": (183, 21, 0)}
+DEC = {"U8": (132.5, 24, 90), "U4": (147.5, 38.6, 0), "U2": (170.5, 15.3, 0), "U1": (176, 37, 0), "U14": (183, 14.3, 0)}
+PASS = {("C", "VOCE", "HPX"): (200, 12, 0), ("C", "HPX", "HPA"): (200, 18, 0),
+        ("C", "VREF1", "VDRV"): (145.5, 22.5, 90), ("R", "VDRV", "VEM"): (145.5, 27.5, 0), ("RV", "VREF1", "TUNE"): (146, 14.5, 0),
+        ("R", "TUNE", "AGND"): (153, 14.5, 0), ("R", "PITX", "PITB"): (160, 29.5, 0), ("R", "PITB", "VMID"): (160, 32, 0),
+        ("R", "CV", "PITX"): (165, 29.5, 0), ("C", "VCAP", "AGND"): (159, 24.5, 0), ("R", "VDIS", "VCAP"): (173.5, 19, 90),
+        ("R", "VMID", "VCONT"): (174, 23.5, 0), ("C", "VCONT", "AGND"): (174, 26, 0), ("R", "LDIS", "RAMP"): (171, 36.5, 0),
+        ("R", "RAMP", "LTHR"): (171, 47.8, 0), ("D", "LTHR", "+9V"): (179.5, 44, 0), ("C", "RPA", "LTHR"): (179, 41, 0),
+        ("R", "VMID", "LCONT"): (179, 47, 0), ("C", "LCONT", "AGND"): (179, 49.5, 0), ("R", "RPB", "RPA"): (186, 41, 0),
+        ("R", "RPA", "AGND"): (186, 44, 0), ("C", "LREF", "LDRV"): (137, 43, 90), ("R", "LREF", "AGND"): (137, 39, 0),
+        ("R", "LDRV", "LEM"): (143, 36, 0), ("R", "SAW", "SAWN"): (152, 43.5, 0), ("R", "SAWN", "SAWX"): (152, 46, 0),
+        ("R", "SAWX", "AGND"): (152, 48.5, 0), ("R", "VELB", "VMID"): (160, 34.5, 0), ("C", "VELB", "VMID"): (160, 37, 0),
+        ("R", "VELX", "VELB"): (165, 34.5, 0), ("R", "VELW", "VELX"): (165, 32, 0), ("R", "+9V", "VELB"): (165, 37, 0)}
+PASS = {(k[0], frozenset(k[1:])): v for k, v in PASS.items()}
+film = [(161, 41, 0), (161, 46, 0)]
+for n, p in enumerate(d.parts):
+    k = (p.ref.rstrip("0123456789"), frozenset(p.nets.values()))
+    if p.ref in CHIP:
+        p.place = CHIP[p.ref]
+        if p.ref in DEC:
+            c = next(q for q in d.parts[n + 1:] if q.ref[0] == "C" and set(q.nets.values()) == {"+9V", "AGND"})
+            c.place = DEC[p.ref]
+    elif k in PASS:
+        p.place = PASS.pop(k)
+    elif k == ("C", frozenset(("RAMP", "AGND"))):
+        p.place = film.pop(0)
+assert not PASS and not film, PASS
+
+d.scritte = [("MOLLY MILLIONS v0.1", 60, 4, 2.0), ("J1 DC 12V", L - 18, 12.5, 1.2), ("+", L - 26, 6, 1.5), ("-", L - 10, 6, 1.5),
+             ("J3 OUT", L - 42, 12.5, 1.2), ("S", L - 48.5, 6, 1.2), ("G", L - 35.5, 6, 1.2), ("J4 POWER SW", 8, 46, 1.0),
+             ("J5 ONDA", px("ONDA"), H - 51, 1.0), ("J7 RIPARTI", px("RIPARTI"), H - 45, 1.0),
+             ("J6 INVERTI", px("INVERTI"), H - 45, 1.0), ("J2 TRIGGER", px("TRIGGER"), H - 35, 1.0)]
+
+d.audio_rules = {
+    "sensibili": r"^(SUMN|MKN|MXN|GN|SATN|BBD1IN|HPN|SATD|SUMC|PITB|VELB|VREF1|LREF|RAMP|VCAP)$",
+    "rumorose": r"^(CP[12][AB]|OSC\d|VGG[AB]|CLK2F|VOCEN?|VDIS|LDIS|SQO|RAW12|VIN5?)$",
+    "regolatori": ["U10", "U11"],
+}
+
 if __name__ == "__main__":
-    d.build(pcb=False)      # solo schema: la scheda aspetta il pannello di Filippo
+    d.build(route="--no-route" not in sys.argv)
