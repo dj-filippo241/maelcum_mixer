@@ -20,6 +20,8 @@ def serie(n, a, b, v):      # condensatore in serie alla resistenza fra a e b, d
         else: r.append(x)
     assert q == 1, (a, b, q); return r
 B = [x for x in s.BASE if not x.startswith("VP ")] + ["VP vp 0 17", ".param mf=1 tg=0"]
+SCHEDA = B
+B = [x.replace("LTAP", "LTAC").replace(" LTP ", " 0 ") for x in B if not x.startswith(("RnPT", "Cn_C24", "Cn_C25", "Rn_R46"))]   # la scheda prima dei ponti
 def piedi(n, v):            # condensatore sotto le tre resistenze di massa della de-enfasi: in continua guadagno 1
     r = []
     for x in n:
@@ -34,6 +36,7 @@ def incrocio(n, c, r, c2=None):   # C11 = c e, per i bassi che C11 toglie, LSP (
     m = [x.replace(" 0 LTN NWN ", " LTP LTN NWN ") for x in cambia(n, "LDRAIN", "LTAC", c)]
     return m + ["Rinc LSP LTP " + r, "Cinc LTP 0 " + (c2 or c)]
 RIM.update({"inc-220n": incrocio(B, "220n", "60.4k"), "inc-100n": incrocio(B, "100n", "60.4k"), "inc-47n": incrocio(B, "47n", "60.4k")})
+RIM.update({"ponti-chiusi": SCHEDA, "ponti-aperti": [x.replace("pt=1", "pt=0") for x in SCHEDA]})
 F30 = ["Ef1 q0 0 OUT 0 1", "Rf1 q0 q1 5305", "Rf2 q1 q2 5305", "Cf1 q1 Q3 1.0824u", "Cf2 q2 0 0.9239u", "Ef2 Q3 0 q2 0 1",
        "Rf3 Q3 q4 5305", "Rf4 q4 q5 5305", "Cf3 q4 LENTO 2.6131u", "Cf4 q5 0 0.3827u", "Ef3 LENTO 0 q5 0 1"]
 def scrivi(f, n): open(os.path.join(DOVE, f + ".cir"), "w").write("\n".join(["* GENERATO da colpo.py"] + n + [".end", ""]))
@@ -51,4 +54,4 @@ if __name__ == "__main__":
         n = [x for x in RIM[k]]
         for t in (.5, 1): scrivi("aud-%s-%g" % (k, t), n + [".param tn=%g" % t, 'Vw W 0 wavefile="src.wav" chan=0', "Ew IN 0 W 0 4.5", "Eo OW 0 OUT 0 .05", ".tran 0 7 0 8u", ".options plotwinsize=0", ".save V(OW) V(OUT)", '.wave "aud-%s-%g-out.wav" 24 48000 V(OW)' % (k, t)])
         P = (20, 31.5, 50, 80, 125, 200, 315, 500, 800, 1250, 2000, 3150, 5000, 8000, 12500, 20000)
-        scrivi("rum-" + k, n + [".param tn=1", ".step param tn LIST 0 0.5 1", "Vi IN 0 AC 1", ".noise V(OUT) Vi dec 40 10 30k", ".meas noise g1k FIND V(gain) AT 1000"] + [".meas noise on%d FIND V(onoise) AT %g" % (i + 1, f) for i, f in enumerate(P)])
+        scrivi("rum-" + k, n + [".param tn=1", ".step param tn LIST 0 0.5 1", "Vi IN 0 AC 1", ".noise V(OUT) Vi dec 40 10 30k", ".meas noise g1k FIND V(onoise)/V(inoise) AT 1000"] + [".meas noise on%d FIND V(onoise) AT %g" % (i + 1, f) for i, f in enumerate(P)])

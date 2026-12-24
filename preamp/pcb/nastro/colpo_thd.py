@@ -6,12 +6,12 @@ D = sys.argv[1]
 PASSI = [".param amp=1 tn=1 k=1", ".step param k 1 4 1", ".param amp=table(k,1,1.0954,2,1.0954,3,3.464,4,3.464) tn=table(k,1,.5,2,1,3,.5,4,1)"]
 if sys.argv[-1] != "tabella":
     import colpo as c
-    for nome in ("oggi", "inc-100n", "inc-47n"):
+    for nome in ("oggi", "c11-10u", "inc-220n", "inc-100n", "inc-47n"):
         n = c.RIM[nome] + PASSI[1:]
         for f in (50, 120, 500, 3000, 12000):
             T = 1.6 if f < 200 else .6
             c.scrivi("thd-%s-%d" % (nome, f), n + ["Vi IN 0 SINE(0 {amp} %d)" % f, ".tran 0 %g %g %g" % (T, T - max(2 / f, .02) * 1.01, 1 / (f * 200)), ".four %d 8 V(OUT)" % f])
-        for q in (0, 3.464):
+        for q in (0, 1.0954, 3.464):
             m = c.RIM[nome] + [".param tn=1", ".step param tn LIST .5 1"]
             c.scrivi("duo-%s-%g" % (nome, q), m + ["Bi IN 0 V=1.0954*sin(314.1593*time)+%g*sin(6283.185*time)" % q, ".tran 0 1.6 1.4 5u", ".four 50 5 V(OUT)"])
 else:
