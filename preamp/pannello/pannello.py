@@ -29,7 +29,7 @@ def manopola(nome, x, y, dia, col, eti, scatto=False, capi=None):
     pezzi.append(dict(tipo="manopola", nome=nome, x=round(x, 2), y=y, diametro=dia, scatto=scatto, raggio=r + 1.6))
 def levetta(nome, x, y):
     x += OX; com.append(f'<g id="{xid(nome)}"><circle cx="{x:.2f}" cy="{y}" r="3.4" fill="{C["lev"]}" stroke="{C["leva"]}" stroke-width=".35"/><circle cx="{x:.2f}" cy="{y}" r="1.5" fill="{C["leva"]}"/></g>')
-    testo(x, y - 5, "FISSO", 2.1, "soft"); testo(x, y + 7, "MOLLA", 2.1, "soft"); foro(nome, x, y, 6.5)
+    testo(x, y - 6.5, "FISSO", 2.1, "soft"); testo(x, y + 7, "MOLLA", 2.1, "soft"); foro(nome, x, y, 6.5)
     pezzi.append(dict(tipo="levetta", nome=nome, x=round(x, 2), y=y, raggio=4.5))
 def led(nome, x, y, col):
     x += OX; com.append(f'<circle id="{xid(nome)}" cx="{x:.2f}" cy="{y}" r="1.5" fill="{col}"/>'); foro(nome, x, y, 3.1)

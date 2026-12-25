@@ -21,9 +21,9 @@ for i, (c, r, f, n) in enumerate(((1, 0, "40 - 120 Hz", "SUB"), (2, 0, "120 - 50
 sch(2, 1, "KILL", ["comanda i 5 kill", "kill SUPER e somma finale", "filtro a 60 kHz"], V)
 for i, (c, r) in enumerate(((1, 1), (0, 1), (0, 2), (1, 2), (2, 2))): sch(c, r, f"CELLA EQ {i+1}", [("SUB", "KICK", "MID", "HIGH", "SUPER")[i], "GAIN, POSITION, WIDTH"] , V)
 sch(3, 2, "GROWL", ["filtro a 60 kHz", "saturazione bassi e medi"], V); sch(3, 3, "NASTRO", ["saturazione a nastro", "guadagno finale"], V)
-sch(0, 3, "ALIM", ["da 18 V~ a ±17 V", "per tutte le schede"], V); sch(1, 3, "LED", ["LED delle 5 bande", "meter d'uscita"], V)
+sch(0, 3, "ALIM", ["da 2 x 17,5 V~ a ±17 V", "per tutte le schede"], V); sch(1, 3, "LED", ["LED delle 5 bande", "meter d'uscita"], V)
 # retro
-for x, s in ((95, "IN"), (155, "OUT"), (215, "18 V~")): t(x, 88, s, 15, 700, a="middle")
+for x, s in ((95, "IN"), (155, "OUT"), (215, "2 x 17,5 V~")): t(x, 88, s, 15, 700, a="middle")
 ln("M95 94V168"); ln("M155 168V96"); ln("M215 94V150H44V1005H53")
 # catena audio
 ln(f"M{X[0]+W} 250H{X[1]-2}")

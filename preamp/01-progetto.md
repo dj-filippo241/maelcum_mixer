@@ -15,7 +15,7 @@
 | GROWL, NASTRO | circuiti della scheda LB, schede nuove | simulati |
 | LED delle vie e meter | circuiti del 5-way, scheda LED nuova | simulati |
 | Uscita bilanciata | nuova, più semplice del master: ±17 V bastano | simulata |
-| Alimentazione ±17 V | nuova, da un alimentatore a spina 18 V alternata | simulata |
+| Alimentazione ±17 V | nuova, dallo Yamaha PA-30, 17,5-0-17,5 V alternata (dec. 216) | simulata |
 
 Le schede si rifanno: senza il connettore del mixer (C96), in mono e coi tagli nuovi.
 
@@ -33,7 +33,7 @@ Il produttore fa almeno 5 copie di ogni disegno, e sotto 100 x 100 mm il prezzo 
 | TAGLIO | 4 | un taglio: filtro, compensazione, interruttori, comparatore, kill della banda. Cambiano solo R e C. Disegnata, PASSA (`pcb/taglio/`) |
 | CELLA EQ | 5 | una banda: GAIN, POSITION, WIDTH. 100 x 80 mm. Disegnata, PASSA (`pcb/cella-eq/`) |
 | IO | 1 | ingresso e uscita bilanciati, volume, silenzio all'accensione. Disegnata, PASSA (`pcb/io/`) |
-| ALIM | 1 | da 18 V alternata a ±17 V. Disegnata, PASSA (`pcb/alim/`) |
+| ALIM | 1 | da 17,5-0-17,5 V alternata a ±17 V. Ridisegnata il 25/12, PASSA (`pcb/alim/`) |
 | KILL | 1 | logica dei 5 kill, kill della SUPER, somma finale, filtro a 60 kHz. 100 x 100 mm. Disegnata, PASSA (`pcb/kill/`) |
 | LED | 1 | LED delle bande e meter, coi fili al frontale. Disegnata, PASSA (`pcb/led/`) |
 | GROWL | 1 | alternata, secondo filtro a 60 kHz, GROWL. Disegnata, PASSA (`pcb/growl/`) |
@@ -82,8 +82,8 @@ Mancano i Gerber (esclusi da Filippo il 20/12/2026) e la prova al banco.
 <!-- COSTO -->
 | Voce | Qtà | Totale, IVA esclusa | Fonte | Note |
 |---|---|---|---|---|
-| **Elettronica** | | **233 € – 444 €** | | |
-| OPA1679, 4 amplificatori per chip | 26 | ~23 € | V | 0,77 $ JLCPCB, 24/12; prima OPA1654 a 2,64 $ |
+| **Elettronica** | | **208 € – 383 €** | | |
+| OPA1679, 4 amplificatori per chip | 26 | 23 € – 23 € | V | 0,77 $ JLCPCB, 24/12; prima OPA1654 a 2,64 $ |
 | OPA1612, doppi | 5 | 28 € – 38 € | B | uno per cella EQ |
 | TL072H, doppi | 6 | 2 € – 5 € | S | LED e meter |
 | JFET doppio abbinato LSK389 | 10 | 40 € – 80 € | B | celle dell'EQ |
@@ -102,8 +102,8 @@ Mancano i Gerber (esclusi da Filippo il 20/12/2026) e la prova al banco.
 | potenziometri doppi, GROWL e NASTRO | 2 | 2 € – 5 € | B |  |
 | levette dei kill ON-OFF-(ON) | 5 | 30 € – 60 € | B |  |
 | manopole | 22 | 24 € – 66 € | S |  |
-| **Alimentazione** | | **33 € – 60 €** | | |
-| alimentatore a spina 18 V alternata, 2 A | 1 | 18 € – 32 € | S | letti ~14 € da 1 A e 24,90 $ il ricambio 18 V del dbx 266 |
+| **Alimentazione** | | **68 € – 81 €** | | |
+| alimentatore Yamaha PA-30, 17,5-0-17,5 V alternata, 1,4 A | 1 | 53 € – 53 € | V | Thomann, art. 119282, letto il 24/12/2026 |
 | raddrizzatori, condensatori, regolatori, presa, interruttore | 1 | 15 € – 28 € | S | scheda ALIM |
 | **Circuiti stampati** | | **57 € – 109 €** | | |
 | 8 disegni da 100 x 100 mm, 5 copie l'uno | 8 | 32 € – 64 € | V | confronto prezzi pcbtools.eu: 4 $ a 2 strati, 8 $ a 4 strati |
@@ -120,9 +120,9 @@ Mancano i Gerber (esclusi da Filippo il 20/12/2026) e la prova al banco.
 
 | Totale per un esemplare | IVA esclusa | IVA inclusa |
 |---|---|---|
-| se funziona al primo giro | 604 € – 1.101 € | **737 € – 1.343 €** |
-| con correzioni e ricambi | 681 € – 1.250 € | **831 € – 1.525 €** |
-| **versione scelta**: idem, con EQ a interruttori e kill comuni | 627 € – 1.142 € | **765 € – 1.393 €** |
+| se funziona al primo giro | 614 € – 1.061 € | **749 € – 1.294 €** |
+| con correzioni e ricambi | 691 € – 1.210 € | **843 € – 1.476 €** |
+| **versione scelta**: idem, con EQ a interruttori e kill comuni | 637 € – 1.102 € | **777 € – 1.344 €** |
 
 Risparmi delle due scelte, IVA inclusa: EQ con gli interruttori dei tagli 53 € – 108 €; kill con chip comuni 13 € – 24 €.
 <!-- /COSTO -->

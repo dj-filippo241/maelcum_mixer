@@ -455,3 +455,13 @@ Filippo ha suonato il libretto `proto-max/tutorial-live.html` dopo la Prova 0 pa
 214. **[C — proposta di Claude accettata da Filippo il 2026-12-24, «1»] AEROL: la pagina di prova prende la curva del GAIN della scheda, e Filippo la riascolta.** Prima la pagina calava regolare verso sinistra (-24 dB al 10 %), la scheda resta a -8 dB e sparisce in fondo. Le schede non cambiano; la curva è confermata solo dopo l'ascolto. Scartato per ora: ridisegnare la CELLA EQ sulla curva della pagina.
 
 215. **[F — 2026-12-24, «gain e nastro mi sembravano giusti»; chiude l'ascolto della dec. 214] AEROL: la curva del GAIN della scheda e il NASTRO restano come sono.** GAIN: tabella in `preamp/pcb/cella-eq/NOTE.md`, non più provvisoria. NASTRO: ponticelli PT1 e PT2 **chiusi**, cioè il suono approvato (deduzione di Claude: Filippo non ha nominato una delle tre versioni). Claude consigliava i ponti aperti; restano sulla scheda e si provano quando suona sulle casse.
+
+## Decisioni del 2026-12-25 (risposte di Filippo su Telegram, sera del 24/12, passate dalla sessione «centralino»)
+
+216. **[C — proposta di Claude accettata da Filippo il 2026-12-24, «Si»] AEROL: alimentatore Yamaha PA-30, una spina sola, e scheda ALIM ridisegnata.** Nasce dal suo dubbio: «Mi sembra strano che la alimentazione sia così diversa dallo standard». Il PA-30 dà 35 V alternata con presa centrale (17,5-0-17,5 V) e 1,4 A, come nei mixer Yamaha MG. Scartati: 18 V a uscita singola (non trovato), due spine da 24 V in continua. Ingegneria di Claude: onda intera, un fusibile per avvolgimento, 1,5 ohm prima dei regolatori. Restano: tensione a vuoto da misurare, presa a 3 poli, prova al banco prima dell'ordine.
+
+217. **[F — 2026-12-24, «A»] AEROL: i 15 fori dei LED restano da 3,1 mm, e si allargano se il LED non entra.** Scartato 3,3 mm da subito. Il modello del LED resta da scegliere.
+
+218. **[F — 2026-12-24, «A»] AEROL: il dente dei potenziometri entra in un incavo cieco sul retro del frontale.** 3,2 mm di diametro, 2,5 di profondità, centro 7,8 mm a sinistra del potenziometro visto da davanti. Profondità controllata da Claude: il dente sporge 2,0 mm (disegno Alpha), davanti restano 1,5 mm su 4. Scartato: tagliare il dente da ogni potenziometro.
+
+219. **[F — 2026-12-24, «B»] AEROL: la scritta FISSO sale subito di 1-2 mm.** Misura scelta da Claude: 1,5 mm, uguale sulle cinque levette. Claude consigliava di provare prima una levetta col suo dado.

@@ -68,7 +68,7 @@ def tra(a, ja, b, jb, fili, cosa, nota=""):
 YR = 350 - 25
 def retro(n, j, x, c, fili, cosa, nota): p = punto(n, j); v = abs(p[0] - x) + abs(YR - p[1]) + abs(p[2] - 60); altre.append([n, j, c, "", fili, cosa, round(v), tg(v), nota])
 retro("IO", "J2", 30, "XLR IN", 3, "piedini 2 / 3 / 1", "posto sul retro IPOTIZZATO, x 30"); retro("IO", "J3", 80, "XLR OUT", 3, "piedini 2 / 3 / 1", "posto sul retro IPOTIZZATO, x 80")
-retro("ALIM", "J1", 385, "presa 18 V~", 4, "2 AC + 2 PGND, raddoppiati", "posto sul retro IPOTIZZATO, x 385; un filo passa per l'interruttore")
+retro("ALIM", "J1", 385, "presa PA-30", 4, "AC1, 2 PGND, AC2", "posto sul retro IPOTIZZATO, x 385; AC1 e AC2 passano per l'interruttore a due poli")
 tra("IO", "J5", "TAGLIO 1", "J2", 2, "SEND + massa -> IN")
 for i in (1, 2, 3): tra("TAGLIO %d" % i, "J3", "TAGLIO %d" % (i + 1), "J2", 4, "HP_OUT -> IN, SUM_OUT -> SUM_IN, 2 masse")
 tra("TAGLIO 4", "J3", "KILL", "J2", 4, "HP_OUT -> HP_IN, SUM_OUT -> SUM_IN, 2 masse")

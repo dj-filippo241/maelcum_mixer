@@ -1,6 +1,31 @@
-# ALIM (2026-12-20, todo 641)
+# ALIM (rifatta il 2026-12-25 per lo Yamaha PA-30, dec. 216)
 
-100 x 100 mm, 4 strati, una sola. Da alimentatore a spina 18 V alternata 2 A a **±17 V** regolati. PASSA.
+100 x 100 mm, 4 strati, una sola. Dal **Yamaha PA-30** (35 V alternata con presa centrale = 17,5-0-17,5 V, 1,4 A; manuale MG206C) a **±17 V**
+regolati. PASSA al primo tentativo, 0 errori e 0 aperti. Non provata al banco.
+
+- **Onda intera**: quattro SS310, un fusibile T2A per avvolgimento (F1, F2), 2 x 3300 uF per ramo.
+- **R92 e R93, 1,5 ohm 1 W** fra condensatori e regolatori: tolgono circa mezzo watt a U1, e il calore torna quello di prima.
+- **J1**: AC1, 0, 0, AC2. Girata al contrario funziona lo stesso. L'interruttore vuole **due poli**: con uno solo mezza alimentazione resta viva.
+- Il silenzio (J9) guarda solo AC1. Se salta F1 l'uscita tace; se salta F2 suona, e un avvolgimento lavora da solo (~1,9 A, troppi).
+
+| Conto (`conti.py`), carico massimo | Prima, 18 V~ singolo | Ora |
+|---|---|---|
+| Scarto sui 17 V a rete 90 % | 2,2 V | 2,5 V (LTspice 2,6) |
+| Corrente dell'alimentatore | 1,9 A su 2 | 0,97 A per avvolgimento su 1,4 |
+| Calore di U1 a rete 110 % | 5,4 W | 5,4 W |
+| Silicio a 40 gradi, rack chiuso | 123 su 125 | 123 su 125 |
+
+- **La tensione a vuoto del PA-30 non è pubblicata.** I conti usano +20 % [stima]; provati da +10 a +25 %: corrente 0,94-1,07 A, silicio 119-125 gradi.
+  Appena arriva si misura col tester, e se serve si cambiano R92 e R93.
+- Spegnimento a rete 90 % e carico massimo (`sim-spegni.cir`): il silenzio scatta dopo 22 ms. Il +17 comincia a scendere dopo 13 ms
+  e nel frattempo perde circa 0,8 V (dedotto da V(rin): da 18,7 a 17,9). Soglia del silenzio: 2,83 V (partitore 30k / 20k / 10k della IO);
+  a regime il rivelatore sta sopra 4,4 V, quindi non tace da solo. Al banco: ascoltare se si sente un colpo.
+- **Presa a 3 poli da trovare**: la spina del PA-30 è a tre piedini con ghiera. Modello e piedinatura si leggono sul pezzo; col tester si trova il centro.
+- Prima dell'ordine: PA-30 in mano, tensione a vuoto, prova al banco.
+
+## Versione del 2026-12-20, SUPERATA: 18 V alternata a uscita singola
+
+Una semionda per ramo. Valgono ancora: i 17 V, la massa separata, la barra. Non valgono più: tabella, corrente della spina, J1, F1 da 2,5 A.
 Separata dalla IO: i picchi di corrente dei raddrizzatori (4 A) restano lontani dall'ingresso audio.
 
 **Perché 17 e non 18.** Sulle schede le reti si chiamano ancora `+18V` e `-18V`, ma portano 17 V.

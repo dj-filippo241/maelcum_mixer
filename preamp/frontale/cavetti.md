@@ -68,7 +68,7 @@ Lunghezze indicative: contano il posto delle schede in `telaio.py`, ancora provv
 |---|---|---|---|---|---|---|---|---|
 | IO | J2 | XLR IN |  | 3 | piedini 2 / 3 / 1 | 118 | 220 | posto sul retro IPOTIZZATO, x 30 |
 | IO | J3 | XLR OUT |  | 3 | piedini 2 / 3 / 1 | 102 | 200 | posto sul retro IPOTIZZATO, x 80 |
-| ALIM | J1 | presa 18 V~ |  | 4 | 2 AC + 2 PGND, raddoppiati | 69 | 160 | posto sul retro IPOTIZZATO, x 385; un filo passa per l'interruttore |
+| ALIM | J1 | presa PA-30 |  | 4 | AC1, 2 PGND, AC2 | 70 | 160 | posto sul retro IPOTIZZATO, x 385; AC1 e AC2 passano per l'interruttore a due poli |
 | IO | J5 | TAGLIO 1 | J2 | 2 | SEND + massa -> IN | 133 | 230 |  |
 | TAGLIO 1 | J3 | TAGLIO 2 | J2 | 4 | HP_OUT -> IN, SUM_OUT -> SUM_IN, 2 masse | 154 | 250 |  |
 | TAGLIO 2 | J3 | TAGLIO 3 | J2 | 4 | HP_OUT -> IN, SUM_OUT -> SUM_IN, 2 masse | 154 | 250 |  |
@@ -92,7 +92,7 @@ Lunghezze indicative: contano il posto delle schede in `telaio.py`, ancora provv
 | NASTRO | J6 | IO | J6 | 2 | OUT + massa -> RET | 352 | 470 |  |
 | NASTRO | J6 | LED | J3 | 2 | MET + massa | 135 | 230 |  |
 | KILL | J7 | LED | J2 | 7 | L1-L5 + 2 masse | 450 | 580 | il polo 6 della KILL (LOUT) non va da nessuna parte |
-| ALIM | J9 | IO | J7 | 2 | ACS + massa | 401 | 530 |  |
+| ALIM | J9 | IO | J7 | 2 | ACS + massa | 400 | 530 |  |
 | TAGLIO 4 | J5 | TAGLIO 3 | J5 | 2 | orologio 250 kHz + massa | 133 | 230 | dorsale: un solo J5 per scheda, giunta saldata |
 | TAGLIO 3 | J5 | TAGLIO 2 | J5 | 2 | orologio 250 kHz + massa | 133 | 230 | dorsale: un solo J5 per scheda, giunta saldata |
 | TAGLIO 2 | J5 | TAGLIO 1 | J5 | 2 | orologio 250 kHz + massa | 133 | 230 | dorsale: un solo J5 per scheda, giunta saldata |
@@ -101,19 +101,19 @@ Lunghezze indicative: contano il posto delle schede in `telaio.py`, ancora provv
 | EQ HIGH | J6 | EQ MID | J6 | 2 | orologio 250 kHz + massa | 113 | 210 | dorsale: un solo J6 per scheda, giunta saldata |
 | EQ MID | J6 | EQ KICK | J6 | 2 | orologio 250 kHz + massa | 113 | 210 | dorsale: un solo J6 per scheda, giunta saldata |
 | EQ KICK | J6 | EQ SUB | J6 | 2 | orologio 250 kHz + massa | 113 | 210 | dorsale: un solo J6 per scheda, giunta saldata |
-| ALIM | J2 | TAGLIO 1 | J1 | 5 | +17, 3 masse, -17 | 427 | 550 | abbinamento PROPOSTO: due schede per uscita |
-| ALIM | J2 | TAGLIO 2 | J1 | 5 | +17, 3 masse, -17 | 324 | 440 | abbinamento PROPOSTO: due schede per uscita |
+| ALIM | J2 | TAGLIO 1 | J1 | 5 | +17, 3 masse, -17 | 426 | 550 | abbinamento PROPOSTO: due schede per uscita |
+| ALIM | J2 | TAGLIO 2 | J1 | 5 | +17, 3 masse, -17 | 323 | 440 | abbinamento PROPOSTO: due schede per uscita |
 | ALIM | J3 | TAGLIO 3 | J1 | 5 | +17, 3 masse, -17 | 204 | 310 | abbinamento PROPOSTO: due schede per uscita |
 | ALIM | J3 | TAGLIO 4 | J1 | 5 | +17, 3 masse, -17 | 228 | 340 | abbinamento PROPOSTO: due schede per uscita |
-| ALIM | J4 | EQ SUB | J1 | 5 | +17, 3 masse, -17 | 450 | 580 | abbinamento PROPOSTO: due schede per uscita |
+| ALIM | J4 | EQ SUB | J1 | 5 | +17, 3 masse, -17 | 449 | 580 | abbinamento PROPOSTO: due schede per uscita |
 | ALIM | J4 | EQ KICK | J1 | 5 | +17, 3 masse, -17 | 366 | 490 | abbinamento PROPOSTO: due schede per uscita |
-| ALIM | J5 | EQ MID | J1 | 5 | +17, 3 masse, -17 | 267 | 380 | abbinamento PROPOSTO: due schede per uscita |
-| ALIM | J5 | EQ HIGH | J1 | 5 | +17, 3 masse, -17 | 184 | 290 | abbinamento PROPOSTO: due schede per uscita |
+| ALIM | J5 | EQ MID | J1 | 5 | +17, 3 masse, -17 | 266 | 380 | abbinamento PROPOSTO: due schede per uscita |
+| ALIM | J5 | EQ HIGH | J1 | 5 | +17, 3 masse, -17 | 183 | 290 | abbinamento PROPOSTO: due schede per uscita |
 | ALIM | J6 | EQ SUPER | J1 | 5 | +17, 3 masse, -17 | 214 | 320 | abbinamento PROPOSTO: due schede per uscita |
-| ALIM | J6 | KILL | J1 | 5 | +17, 3 masse, -17 | 385 | 510 | abbinamento PROPOSTO: due schede per uscita |
-| ALIM | J7 | GROWL | J1 | 5 | +17, 3 masse, -17 | 340 | 460 | abbinamento PROPOSTO: due schede per uscita |
-| ALIM | J7 | NASTRO | J1 | 5 | +17, 3 masse, -17 | 237 | 350 | abbinamento PROPOSTO: due schede per uscita |
-| ALIM | J8 | IO | J1 | 5 | +17, 3 masse, -17 | 297 | 410 | abbinamento PROPOSTO: due schede per uscita |
-| ALIM | J8 | LED | J1 | 5 | +17, 3 masse, -17 | 192 | 300 | abbinamento PROPOSTO: due schede per uscita |
+| ALIM | J6 | KILL | J1 | 5 | +17, 3 masse, -17 | 384 | 510 | abbinamento PROPOSTO: due schede per uscita |
+| ALIM | J7 | GROWL | J1 | 5 | +17, 3 masse, -17 | 339 | 460 | abbinamento PROPOSTO: due schede per uscita |
+| ALIM | J7 | NASTRO | J1 | 5 | +17, 3 masse, -17 | 236 | 340 | abbinamento PROPOSTO: due schede per uscita |
+| ALIM | J8 | IO | J1 | 5 | +17, 3 masse, -17 | 296 | 410 | abbinamento PROPOSTO: due schede per uscita |
+| ALIM | J8 | LED | J1 | 5 | +17, 3 masse, -17 | 193 | 300 | abbinamento PROPOSTO: due schede per uscita |
 
 Filo in tutto: circa 57 m.

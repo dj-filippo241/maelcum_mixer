@@ -1,25 +1,33 @@
-* ALIM del PREAMP: alimentatore a spina 18 V alternata 2 A, una semionda per ramo, 2 x 3300 uF, prima dei regolatori
-* Spina: EMF a vuoto 20,7 V efficaci e 1,35 ohm (18 V a 2 A, caduta 13 % [stima]); ku = rete 0,9 / 1 / 1,1
-* Carico: corrente costante, 0,55 A per ramo (conteggio in NOTE.md); 0,02 A = quasi a vuoto
+* ALIM del PREAMP: Yamaha PA-30, 17,5-0-17,5 V alternata 1,4 A, onda intera, 2 x 3300 uF per ramo, 1,5 ohm, prima dei regolatori
+* Spina: a vuoto 21,0 V per avvolgimento (+20 % [stima]) e 2,5 ohm; ku = rete 0,9 / 1 / 1,1
+* Carico: corrente costante, i massimi di conti.py; k=4 quasi a vuoto a rete 110 %
 .model SS310 D(Is=20u N=1.1 Rs=0.06 Cjo=200p Bv=100)
 .step param k LIST 1 2 3 4
 .param ku={if(k==1,.9,if(k==2,1,1.1))}
-.param il={if(k==4,.02,.55)}
-Ve e 0 SINE(0 {20.7*1.4142*ku} 50)
-Rs e ac 1.35
-D1 ac rp SS310
-D2 rm ac SS310
+.param ip={if(k==4,.02,.602)}
+.param im={if(k==4,.02,.481)}
+Ve1 e1 0 SINE(0 {21*1.4142*ku} 50)
+Ve2 0 e2 SINE(0 {21*1.4142*ku} 50)
+Rs1 e1 ac1 2.5
+Rs2 e2 ac2 2.5
+D1 ac1 rp SS310
+D2 ac2 rp SS310
+D3 rm ac1 SS310
+D4 rm ac2 SS310
 Cp rp cp 6600u
 Rcp cp 0 25m
 Cm rm cm 6600u
 Rcm cm 0 25m
-Bp rp 0 I={il}*limit(V(rp)/5,0,1)
-Bm 0 rm I={il}*limit(-V(rm)/5,0,1)
+R92 rp ip 1.5
+R93 rm im 1.5
+Bp ip 0 I={ip}*limit(V(ip)/5,0,1)
+Bm 0 im I={im}*limit(-V(im)/5,0,1)
 .tran 0 1 .8 20u
-.meas tran pmin MIN V(rp)
+.meas tran pmin MIN V(ip)
+.meas tran pav AVG V(ip)
 .meas tran pmax MAX V(rp)
-.meas tran mmin MAX V(rm)
-.meas tran irms RMS I(Rs)
+.meas tran mmin MAX V(im)
+.meas tran mav AVG V(im)
+.meas tran irms RMS I(Rs1)
 .meas tran ipk MAX I(D1)
-.meas tran iav AVG I(D1)
 .end

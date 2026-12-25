@@ -32,18 +32,22 @@ fermo = tot; tot = [t + seg[i % 2] for i, t in enumerate(tot)]
 print("| **totale** | | %s |" % " | ".join("**%.0f**" % t for t in tot))
 print("Limite teorico, tono a +18 dBu su ogni uscita: + %.0f, - %.0f mA" % (fermo[1] + seg[2], fermo[3] + seg[2]))
 
-def spina(ku, il, emf=20.7, rs=1.35, vf=.5, c=6600e-6, f=50):
-    """una semionda per ramo; ritorna minimo e media prima del regolatore, corrente efficace della spina"""
-    vp = vm = 24.; dt = 5e-6; N = int(1 / f / dt); q = s = 0; mn = 99
+VUOTO = 1.20      # tensione a vuoto del PA-30 rispetto ai 17,5 V sotto carico: NON pubblicata, si misura col tester (17 V~ +10...25 % provati, vedi sotto)
+RSER = 1.5        # R92 e R93, fra condensatori e regolatori
+def spina(ku, il, vuoto=None, vf=.5, c=6600e-6, f=50):
+    """Yamaha PA-30, 17,5-0-17,5 V 1,4 A (manuale MG206C): onda intera, un avvolgimento alla volta per ramo.
+    Ritorna minimo e media all'ingresso del regolatore, corrente efficace di un avvolgimento"""
+    emf = 17.5 * (vuoto or VUOTO); rs = (emf - 17.5) / 1.4
+    vp = vm = 24.; dt = 1e-5; N = int(1 / f / dt); q = s = 0; mn = 99
     for k in range(40 * N):
-        e = emf * math.sqrt(2) * ku * math.sin(2 * math.pi * f * k * dt)
-        ip = max(0, (e - vf - vp) / (rs + .06)); im = max(0, (-e - vf - vm) / (rs + .06))
+        e = emf * math.sqrt(2) * ku * math.sin(2 * math.pi * f * k * dt); a = abs(e)
+        ip = max(0, (a - vf - vp) / (rs + .06)); im = max(0, (a - vf - vm) / (rs + .06))
         vp += (ip - il[0]) * dt / c; vm += (im - il[1]) * dt / c
-        if k >= 39 * N: mn = min(mn, vp, vm); q += (ip - im) ** 2; s += vp
+        if k >= 39 * N: mn = min(mn, vp - il[0] * RSER, vm - il[1] * RSER); q += (ip if e > 0 else im) ** 2; s += vp - il[0] * RSER
     return mn, s / N, math.sqrt(q / N)
 def tabella():
     tip, mas = (tot[0] / 1e3, tot[2] / 1e3), (tot[1] / 1e3, tot[3] / 1e3)
-    print("\n| Rete | Carico | minimo prima del regolatore | medio | scarto minimo su 17 V | spina, A efficaci | calore U1 | calore U2 |\n|---|---|---|---|---|---|---|---|")
+    print("\n| Rete | Carico | minimo prima del regolatore | medio | scarto minimo su 17 V | avvolgimento, A efficaci (limite 1,4) | calore U1 | calore U2 |\n|---|---|---|---|---|---|---|---|")
     peggio = 0
     for ku in (.9, 1, 1.1):
         for n, il in (("tipico", tip), ("massimo", mas), ("progetto 0,55 A", (.55, .55))):
@@ -64,3 +68,7 @@ for Ta in (25, 40):
         for n, ku, il in (("100 %, tipico", 1, tip), ("110 %, tipico", 1.1, tip), ("110 %, massimo", 1.1, mas)):
             v = spina(ku, il)[1] - 16.3; print("| %d | %s | %s | %.0f | %.0f | %.0f |" % (Ta, dove, n, *silicio(Ta, h, v * il[0], v * il[1], il)))
 print("\nSenza barra, in aria a 40 gradi: silicio %.0f gradi (65 gradi/W, onsemi): si spegne" % (40 + P * 65))
+print("\n| A vuoto | scarto minimo, rete 90 % massimo | avvolgimento, A | calore U1, rete 110 % massimo | silicio a 40 gradi, rack chiuso |\n|---|---|---|---|---|")
+for v in (1.10, 1.15, 1.20, 1.25):
+    lo = spina(.9, mas, v); hi = spina(1.1, mas, v); w = [(hi[1] - 16.3) * x for x in mas]
+    print("| +%.0f %% | %.1f V | %.2f | %.1f W | %.0f |" % ((v - 1) * 100, lo[0] - 17, max(lo[2], hi[2]), w[0], silicio(40, 8, *w, mas)[2]))

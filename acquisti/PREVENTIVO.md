@@ -11,13 +11,13 @@ fabbrica, frontali e telai li faccio io»). Euro, IVA compresa. Calcolo: `python
 | Spedizione JLCPCB | 35 | 35 | 46 | 69 | V le prime due, resto S |
 | Chip dell'eco e il suo clock, da infilare | 17 | 17 | 0 | 34 | V |
 | Pot | 23 | 24 | 70 | 117 | V; AEROL S (22, anche doppi e a scatto) |
-| Manopole, levette, jack, prese, alimentatore, LED, fili | 30 | 43 | 135 | 207 | levette V, resto P / S |
+| Manopole, levette, jack, prese, alimentatore, LED, fili | 30 | 43 | 158 | 230 | levette e PA-30 V, resto P / S |
 | Spedizioni dei negozi | 35 | 35 | 45 | 50 | S |
-| **Totale** | **260** | **304** | **1476** | **1927** | |
+| **Totale** | **260** | **304** | **1499** | **1950** | |
 
 - **Prezzi letti su JLCPCB coi file veri** (24/12, senza spedizione): FLETCHER 98,12 € (circuiti 38,81 + montaggio e pezzi 59,31);
   MOLLY 122,70 € (43,12 + 79,58). Il sito non dice se l'IVA è compresa: qui è aggiunta per prudenza.
-- Separate 2039, insieme 1927: 112 in meno, tutti di spedizioni. Prima dei valori comuni e dell'OPA1679 la stima era 2136.
+- Separate 2062, insieme 1950: 112 in meno, tutti di spedizioni. Prima dei valori comuni e dell'OPA1679 la stima era 2136.
 - **La fabbrica monta minimo 2 copie**: i pezzi montati sono pagati doppi e resta una seconda serie di schede montate per ogni macchina.
 - **AEROL in 4 pannelli** (`preamp/fabbrica.py`): 4 TAGLIO; 5 EQ e un posto vuoto (200 × 240); KILL, GROWL, IO, LED; NASTRO e ALIM (200 × 100).
   Montaggio 695 $, contro 1.070 una scheda alla volta (`python3 acquisti/montaggio_aerol.py`). Se la fabbrica chiede un sovrapprezzo
@@ -84,8 +84,8 @@ Da guardare prima di caricarli:
 2. Lorlin CK1026: TME ne ha 0, minimo 50 pezzi; RS lo dà a 3,02 £ più IVA (risultato di ricerca, pagina non letta).
 3. Retroamplis è chiuso dal 25/12 al 3/1.
 4. Farnell scrive della partita IVA per gli ordini: controllare se vende a un privato.
-5. AEROL, alimentatore: un 18 V alternata da 2,5-3 A chiuso, con spina europea, non è stato trovato (24/12). Finché manca non si ordina
-   lo stampato di ALIM: con un altro tipo di alimentatore la scheda cambia.
+5. AEROL, alimentatore: scelto lo Yamaha PA-30 (dec. 216), 53 € da Thomann, art. 119282, disponibile il 24/12. ALIM è ridisegnata.
+   Prima di ordinare lo stampato: PA-30 in mano, tensione a vuoto misurata, presa a 3 poli trovata, prova al banco.
 6. Pulsanti di MOLLY: INVERTI = PBS-11A, Pollin (Germania), 0,70 €, disponibile, spedizione in Italia 9,99 €. RIPARTI = PBS-11B:
    esaurito da Pollin il 24/12 in tutti i colori trovati; Lüdeke lo ha ma non spedisce fuori dalla Germania. Si riguarda a gennaio.
 7. Le prove al banco e le verifiche nelle NOTE delle schede. AEROL: prima una scheda TAGLIO sola (`preamp/01-progetto.md`).

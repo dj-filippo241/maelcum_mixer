@@ -18,7 +18,7 @@ o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -30 {2 * L + 60} {P 
 COL = dict(TA="#f6dfa4", EQ="#f6dfa4", IO="#cfe6d2", AL="#f3c9bd")
 for k, (nome, sch) in enumerate(PIANI.items()):
     X = k * (L + 40); o.append(f'<g transform="translate({X} 0)"><text x="0" y="-12" font-size="13" font-weight="700">{nome}</text><rect width="{L}" height="{P}" fill="#f7f7f5" stroke="#222" stroke-width="1.5"/>')
-    o.append(f'<rect width="{L}" height="{FRONTE}" fill="#e8def2"/><text x="{L / 2}" y="27" font-size="10" text-anchor="middle">dietro il frontale: pot, levette, LED</text><rect y="{P - RETRO}" width="{L}" height="{RETRO}" fill="#e6e6e2"/><text x="{L / 2}" y="{P - 16}" font-size="10" text-anchor="middle">{"XLR ingresso e uscita a sinistra, presa 18 V~ a destra" if k == 0 else "retro"}</text>')
+    o.append(f'<rect width="{L}" height="{FRONTE}" fill="#e8def2"/><text x="{L / 2}" y="27" font-size="10" text-anchor="middle">dietro il frontale: pot, levette, LED</text><rect y="{P - RETRO}" width="{L}" height="{RETRO}" fill="#e6e6e2"/><text x="{L / 2}" y="{P - 16}" font-size="10" text-anchor="middle">{"XLR ingresso e uscita a sinistra, presa PA-30 a destra" if k == 0 else "retro"}</text>')
     for i, (n, x, y, a, b) in enumerate(sch):
         if x < 0 or x + a > L or y < FRONTE or y + b > P - RETRO: err.append("fuori: " + n)
         for m, u, v, c, d in sch[i + 1:]:

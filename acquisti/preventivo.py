@@ -21,7 +21,7 @@ R = [  # voce, FLETCHER, MOLLY, AEROL, insieme (None = somma), segno
     ("Chip dell'eco e il suo clock, da infilare", 17.25, 17.25, 0, None, "V"),
     ("Pot", 22.85, 23.95, 70, None, "V; AEROL S (22, anche doppi e a scatto)"),
     ("Manopole, levette, jack, prese, alimentatore, LED, fili", 27 + 2.35 * IVA, 8 * 1.35 + 2.79 * IVA + 1.25 + 1.55 + 1.95 + 9.65 + 6 + 4 + 4,
-     10 * 1.35 + 12 * 2 + 5 * 2.35 * IVA + 12 + 4 + 30 + 12 + 25, None, "levette V, resto P / S"),
+     10 * 1.35 + 12 * 2 + 5 * 2.35 * IVA + 12 + 4 + 53 + 12 + 25, None, "levette e PA-30 V, resto P / S"),
     ("Spedizioni dei negozi", 35, 35, 45, 50, "S"),
 ]
 righe = [(v, a, b, c, a + b + c if t is None else t, s) for v, a, b, c, t, s in R]

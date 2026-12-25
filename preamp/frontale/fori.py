@@ -12,6 +12,8 @@ PEZZI = {"pot": dict(nome="Alpha RV16AF-10", serve=7.0, perche="filetto M7 x 0,7
          "levetta": dict(nome="C&K 7107SYZQE", serve=6.35, perche="foro .250 del datasheet"),
          "LED banda": dict(nome="bicolore 3 mm, NON SCELTO", serve=3.25, perche="corpo 3,0 +-0,25"),
          "LED meter": dict(nome="3 mm, NON SCELTO", serve=3.25, perche="corpo 3,0 +-0,25")}
+# incavo cieco dal RETRO per il dente dei pot (dec. 218): dente 2,8 x 1,2 mm, sporge 2,0, a 7,8 dal centro, a sinistra visto da davanti coi terminali in basso (disegno Alpha p. 2 e 4)
+INC_X, INC_D, INC_P, DENTE, SPESSORE = -7.8, 3.2, 2.5, 2.0, 4.0
 def tipo(n):
     if n.startswith("LED"): return "LED banda"
     if n.startswith("METER"): return "LED meter"
@@ -67,12 +69,18 @@ if __name__ == "__main__":
     for t, p in PEZZI.items():
         q = {f["foro"] for f in fori if f["tipo"] == t}; g = min(q) - p["serve"]
         print("%-11s foro nell'svg %s, serve almeno %s (%s), gioco %+.2f" % (t, sorted(q), p["serve"], p["perche"], g))
+    # incavi: gioco attorno al dente, alluminio che resta, distanza dai fori
+    inc = [(f["nome"], f["x"] + INC_X, f["y"]) for f in fori if f["tipo"].startswith("pot")]; resta = SPESSORE - INC_P
+    vic = min((math.dist((x, y), (f["x"], f["y"])) - INC_D / 2 - f["foro"] / 2, n + " / " + f["nome"]) for n, x, y in inc for f in fori)
+    print("incavi %d: gioco sul dente %.2f di diametro e %.1f in fondo, restano %.1f mm davanti; foro piu' vicino %.2f %s" % (len(inc), INC_D - math.hypot(2.8, 1.2), INC_P - DENTE, resta, *vic))
+    if INC_D < math.hypot(2.8, 1.2) or INC_P < DENTE + .3 or resta < 1 or vic[0] < 1: err.append("incavo del dente sbagliato")
     # 3. tabella
     ordine = sorted(fori, key=lambda f: (f["x"], f["y"]))
     with open(os.path.join(Q, "fori.csv"), "w", newline="") as h:
         w = csv.writer(h, delimiter=";"); w.writerow(["comando", "tipo", "x da sinistra", "y dall'alto", "y dal basso", "diametro foro (svg)", "minimo dal datasheet", "pezzo", "manopola"])
         for f in ordine: w.writerow([f["nome"], f["tipo"], it(f["x"]), it(f["y"]), it(H - f["y"]), it(f["foro"]), it(PEZZI[f["tipo"]]["serve"]), PEZZI[f["tipo"]]["nome"], it(f["sopra"], 0) if f["tipo"].startswith("pot") else ""])
         for k, (x, y, a, b_) in enumerate(asole, 1): w.writerow(["ASOLA_RACK_%d" % k, "asola", it(x + a / 2), it(y + b_ / 2), it(H - y - b_ / 2), "%s x %s" % (it(a, 1), it(b_, 1)), "", "vite rack", ""])
+        for n, x, y in sorted(inc, key=lambda t: t[1:]): w.writerow(["INCAVO_" + n, "incavo cieco DAL RETRO, profondo %s" % it(INC_P, 1), it(x), it(y), it(H - y), it(INC_D), "", "dente antirotazione del pot", ""])
     # 4. DXF 1:1
     e = []
     def lin(a, b, c, d_, l): e.append("0\nLINE\n8\n%s\n10\n%.3f\n20\n%.3f\n11\n%.3f\n21\n%.3f" % (l, a, H - b, c, H - d_))
@@ -82,6 +90,7 @@ if __name__ == "__main__":
         for cx, p, q in ((x + r, 90, 270), (x + a - r, 270, 90)): e.append("0\nARC\n8\nASOLE\n10\n%.3f\n20\n%.3f\n40\n%.3f\n50\n%d\n51\n%d" % (cx, H - y - r, r, p, q))
     LIV = {"pot": "POT", "pot doppio": "POT", "levetta": "LEVETTE", "LED banda": "LED_PROVVISORI", "LED meter": "LED_PROVVISORI"}
     for f in fori: e.append("0\nCIRCLE\n8\n%s\n10\n%.3f\n20\n%.3f\n40\n%.3f" % (LIV[f["tipo"]], f["x"], H - f["y"], f["foro"] / 2))
+    for n, x, y in inc: e.append("0\nCIRCLE\n8\nINCAVI_RETRO_PROF_2.5\n10\n%.3f\n20\n%.3f\n40\n%.3f" % (x, H - y, INC_D / 2))
     open(os.path.join(Q, "fori.dxf"), "w").write("0\nSECTION\n2\nHEADER\n9\n$INSUNITS\n70\n4\n0\nENDSEC\n0\nSECTION\n2\nENTITIES\n" + "\n".join(e) + "\n0\nENDSEC\n0\nEOF\n")
     # 5. disegno quotato
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W + 60}mm" height="{H + 76}mm" viewBox="-30 -32 {W + 60} {H + 76}" font-family="Helvetica,Arial,sans-serif"><rect x="-30" y="-32" width="{W + 60}" height="{H + 76}" fill="#fff"/>']
@@ -120,9 +129,10 @@ if __name__ == "__main__":
             elif f["tipo"] == "levetta": T(x + 4.4, y + .6, "KILL", 2, a="start"); T(x + 4.4, y + 3, b2, 2, a="start")
             else: T(x, y - 5.6, f["nome"].replace("_", " ") if a != "TAGLIO" else "TAGLIO", 2)
             if a == "TAGLIO": T(x, y + 6.6, f["nome"][7:].replace("_", " / "), 2)
+    for n, x, y in inc: o.append(f'<circle cx="{x:.2f}" cy="{y}" r="{INC_D / 2}" fill="none" stroke="#c77a1e" stroke-width=".25" stroke-dasharray=".6 .4"/>')
     T(443.8, 98, "METER 1", 2); T(443.8, 35, "METER 10", 2)
     b0 = H + 24; P(f"M0 {b0}H{W}M0 {b0 - 2}v4M{W} {b0 - 2}v4", w=.25); T(W / 2, b0 - 1.2, it(W, 1), 3, "#b8322a"); P(f"M{W + 21} 0V{H}M{W + 19} 0h4M{W + 19} {H}h4", w=.25); T(W + 20, H / 2, it(H, 1), 3, "#b8322a", rot="-90")
     P(f"M{x0} {b0 + 7}H{x1}M{x0} {b0 + 5}v4M{x1} {b0 + 5}v4", "#2f6db5", .25); T(W / 2, b0 + 6, f"interno del telaio 415 (da x {it(x0, 1)} a x {it(x1, 1)})", 3, "#2f6db5")
     P(f"M0 {b0 + 14}h100M0 {b0 + 12}v4M100 {b0 + 12}v4", "#111", .25); T(102, b0 + 15, "barra di controllo: 100 mm", 2.8, a="start")
-    T(180, b0 + 15, "Fori: 22 pot 7,2 · 5 levette 6,5 · 15 LED 3,1 (provvisori: LED non scelti) · 4 asole rack 10 x 6,8. Tratteggio grigio: manopola. Azzurro: corpo dietro il frontale.", 2.8, a="start")
+    T(0, b0 + 19, "Fori: 22 pot 7,2 · 5 levette 6,5 · 15 LED 3,1 (si allargano se il LED non entra) · 4 asole rack 10 x 6,8. Tratteggio grigio: manopola. Azzurro: corpo dietro. Arancione: incavo cieco DAL RETRO, 3,2 profondo 2,5, 7,8 a sinistra del pot.", 2.8, a="start")
     o.append("</svg>"); open(os.path.join(Q, "fori.svg"), "w").write("\n".join(o)); print("PASSA" if not err else "\n".join(err))

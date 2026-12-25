@@ -19,7 +19,7 @@ box(600, 290, 250, 130, "GROWL e NASTRO", ["prima: secondo filtro a 60 kHz", "co
 box(290, 290, 250, 130, "Livello e LED", ["LED: bande, prima dei kill", "meter: uscita"])
 box(30, 290, 200, 130, "Uscita", ["XLR bilanciato", "silenzio all'avvio", "verso il VENU360"])
 fr("M230 145H288"); fr("M540 145H598"); fr("M850 145H908"); fr("M1035 210V288"); fr("M910 355H852"); fr("M600 355H542"); fr("M290 355H232")
-box(290, 490, 250, 90, "Orologio", ["un triangolo, 9 comparatori:", "4 per i tagli, 5 per l'EQ"], G); box(600, 490, 560, 90, "Alimentazione", ["alimentatore a spina 18 V alternata, poi ±17 V; sulle schede ±4,5 V e +5 V"], B)
+box(290, 490, 250, 90, "Orologio", ["un triangolo, 9 comparatori:", "4 per i tagli, 5 per l'EQ"], G); box(600, 490, 560, 90, "Alimentazione", ["alimentatore a spina 2 x 17,5 V alternata, poi ±17 V; sulle schede ±4,5 V e +5 V"], B)
 fr("M290 535H260V230H330V212", T); fr("M540 535H570V455H1035V422", T)
 o.append('<text x="30" y="540" font-size="13" fill="#333">In giallo: circuiti nuovi a interruttori.</text><text x="30" y="562" font-size="13" fill="#333">Tutto disegnato e simulato, niente provato.</text></svg>')
 open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "blocchi.svg"), "w").write("\n".join(o)); print("blocchi.svg")
