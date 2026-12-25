@@ -100,9 +100,16 @@ Regole di simulazione (ognuna nasce da un errore già pagato; il contesto sta ne
 - TLC2272: il modello TI ufficiale (`sim/lib/tlc2272.lib`, SLOJ080B) con 8 istanze nello stesso circuito non trova il `.op` (Newton, Gmin, source stepping, anche con `.nodeset`). Usare la macro tarata `sim/lib/tlc2272s.inc` (stesso ordine dei pin; taratura in `sim/lickshot/RISULTATI-scheda.md` §1).
 - Superdiodo (rivelatore di picco): la macro `OPDET` di `sim/meter/` ferma solo l'uscita, lo stato del polo corre a ~-1e4 V e sotto ~+3 dBu l'hold non si carica. Usare `OPDETC`/`OPDETN` di `sim/five-way/led-livello.inc` (stato fermato coi diodi). I numeri del meter restano validi: misurati a fondo scala (LED 5-way, 2026-11-11).
 
-## Stato corrente (2026-12-20, decisioni 1-201)
+## Stato corrente (2026-12-25, decisioni 1-219)
 
-**Mixer in pausa dal 2026-11-29 (Filippo). Filone attivo: PREAMP**, unità mono separata al posto del Ligwa, in `preamp/` (indice: `preamp/01-progetto.md`). Cinque bande con tagli continui a manopola, kill, EQ, GROWL, NASTRO; 8 disegni e 15 schede a PASSA, ±17 V da alimentatore a spina, telaio 3U su due piani. Verificato in Python e LTspice, niente al banco. Niente ordini senza un sì di Filippo. Regole:
+**Tre macchine da ordinare a gennaio (#699): FLETCHER, MOLLY MILLIONS e AEROL** (il preamp). Schede saldate in fabbrica, telai e frontali li fa Filippo (dec. 211). Preventivo: `acquisti/PREVENTIVO.md`. File per la fabbrica: `pcb/tools/fabbrica.py` e `preamp/fabbrica.py`; i versi dei pezzi per codice LCSC in `pcb/tools/versi_jlc.py`.
+
+- **MOLLY MILLIONS**, sirena dub in rack 1U (dec. 202-213): `docs/fase4/molly.md`, scheda in `pcb/molly/`, prove in `sim/molly/`, da suonare in `web/sirena/`.
+- **AEROL**: alimentatore Yamaha PA-30, una spina sola (dec. 216), da comprare con l'ordine di gennaio (Filippo 25/12, #710). Finché non è arrivato e misurato, NON ordinare lo stampato ALIM né forare il retro.
+- NON cercare un 18 V alternata a uscita singola sopra 1 A: otto ricerche a vuoto (24/12).
+- `preamp/costo.py` riscrive righe di `01-progetto.md`: dopo ogni lancio guarda il diff.
+
+**Mixer in pausa dal 2026-11-29 (Filippo). Filone attivo: AEROL, il PREAMP**, unità mono separata al posto del Ligwa, in `preamp/` (indice: `preamp/01-progetto.md`). Cinque bande con tagli continui a manopola, kill, EQ, GROWL, NASTRO; 8 disegni e 15 schede a PASSA, ±17 V da alimentatore a spina, telaio 3U su due piani. Verificato in Python e LTspice, niente al banco. Niente ordini senza un sì di Filippo. Regole:
 
 - Le reti si chiamano ancora `+18V` / `-18V` ma portano ±17 V (margine dell'LM317, limite di 36 V degli op-amp): non riportarle a 18.
 - GROWL: MEDI fissi a +3 dB (Filippo, 2026-12-18). La prima scheda li aveva a +6 per errore.
@@ -162,7 +169,7 @@ La coda vive in tre posti, non qui:
 
 ```
 SPECIFICA.md                  specifica consolidata
-docs/01-decisioni-bloccate.md cosa è deciso (201 voci; 103 e 104 revocate)
+docs/01-decisioni-bloccate.md cosa è deciso (219 voci; 103 e 104 revocate)
 docs/02-questioni-aperte.md   cosa manca: liste A/B/C in testa, storico delle voci sotto
 docs/03 … 08                  revisione critica, architettura filtro, benchmark, rumore, review
 docs/09-budget.md             costi per modulo e totale (generato da docs/budget/genera_budget.py)
