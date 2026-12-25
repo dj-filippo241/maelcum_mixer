@@ -20,7 +20,10 @@ regolati. PASSA al primo tentativo, 0 errori e 0 aperti. Non provata al banco.
 - Spegnimento a rete 90 % e carico massimo (`sim-spegni.cir`): il silenzio scatta dopo 22 ms. Il +17 comincia a scendere dopo 13 ms
   e nel frattempo perde circa 0,8 V (dedotto da V(rin): da 18,7 a 17,9). Soglia del silenzio: 2,83 V (partitore 30k / 20k / 10k della IO);
   a regime il rivelatore sta sopra 4,4 V, quindi non tace da solo. Al banco: ascoltare se si sente un colpo.
-- **Presa a 3 poli da trovare**: la spina del PA-30 è a tre piedini con ghiera. Modello e piedinatura si leggono sul pezzo; col tester si trova il centro.
+- **Presa a 3 poli**: la spina è tonda, a tre fori con ghiera a vite, tipo GX. Visto nella foto di un compatibile (Retroamplis ACA-TW38A, 2 x 18 V
+  1,6 A, 39,90 €, uno disponibile il 25/12), non sul PA-30 originale. Misura probabile 12 mm (un'inserzione lo chiama «FX12-3»), **non confermata**:
+  può essere 16. Serve la presa maschio da pannello, 2-3 €. Piedini, da un'inserzione: 1 e 3 alternata, 2 centro.
+  Prima di forare il retro si misura la ghiera, e prima di collegare si controllano i piedini col tester.
 - Prima dell'ordine: PA-30 in mano, tensione a vuoto, prova al banco.
 
 ## Versione del 2026-12-20, SUPERATA: 18 V alternata a uscita singola
