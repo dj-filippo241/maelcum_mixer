@@ -1,0 +1,206 @@
+FLETCHER, a one-voice dub "lickshot" sound generator with a built-in BBD echo, 1U rack. One board, 280 x 95 mm, 4 layers. 12 V DC external supply.
+Chain: LFO (CD4069UB Schmitt trigger + integrator, VELOCITA pot) -> depth pot -> VCO (CD4046B, VCO only, ALTEZZA pitch pot, 64-700 Hz) -> high-pass and gain to 0 dBu -> FIRE switch -> VOLUME -> dry.
+Dry + feedback -> -14 dB pad -> V3205D BBD (4096 stages, MN3205-compatible, 5 V, one V3102 / MN3102 clock driver, 50 kHz down to 5 kHz, 41-405 ms) -> trimmed make-up gain = POST.
+POST -> 150 Hz high-pass -> RIPETIZIONI (feedback, up to 1.1x) -> diode soft clipper -> feedback. Output = dry + LIVELLO ECO x POST, on a mono jack, 0 dBu nominal.
+9 V rail (78L09) for CMOS and TLC2272 op-amps, 5 V rail (78L05) for BBD and clock. VMID = buffered 4.5 V. No anti-alias or reconstruction filter, on purpose (character).
+The V3205D has a special 8-pin body: its pins 1,2,3,4,5,6,7,8 sit in holes 1,2,6,7,8,9,13,14 of a DIP-14 footprint, so U20 pin numbers below are HOLE numbers.
+Pots: ALTEZZA RV5 100k reverse-log, VELOCITA RV6 500k lin, PROFONDITA RV7 10k lin, VOLUME RV8 10k log, TEMPO RV9 250k lin, RIPETIZIONI RV10 10k lin, LIVELLO ECO RV11 10k log. RV1 bias, RV2 clock null, RV3 max time, RV4 loop gain are trimmers.
+
+KiCad files, schematics and notes (in Italian): https://github.com/dj-filippo241/maelcum_mixer
+
+WHAT I NEED
+Please review this as an experienced analog audio engineer would before a production order. The design was made with the help of an AI and nothing has been built or measured yet. I am not an engineer.
+1. List the errors that would stop it working or damage something. For each: the component references and nets involved, why, how sure you are, and the fix.
+2. List the risks that would only show up as noise, hum, oscillation, clicks or heat.
+3. Say what you checked and found correct, and what you could not check from this file.
+Check pinouts against the manufacturer datasheets, not from memory; if you cannot open the datasheet, say so. Do not invent problems: "I found nothing here" is a useful answer.
+
+PIN CONVENTIONS (KiCad): diodes and LEDs pin 1 = cathode, pin 2 = anode. Polarised capacitors pin 1 = positive. SOT-23 MOSFET 1 = gate, 2 = source, 3 = drain.
+2-pin resistors and ceramic capacitors have no polarity. Potentiometers pin 1 = counter-clockwise end, 2 = wiper, 3 = clockwise end. IC, transistor and regulator pins are the manufacturer pin numbers.
+The V3205D is the only exception, explained above if present.
+
+COMPONENTS (reference, value, footprint: pin[function]=net)
+C1 100u 25V, CP_Radial_D8.0mm_P3.50mm: 1=VIN, 2=AGND
+C2 330n, C_0805_2012Metric: 1=VIN, 2=AGND
+C3 100n, C_0805_2012Metric: 1=+9V, 2=AGND
+C4 10u 25V, CP_Radial_D5.0mm_P2.00mm: 1=+9V, 2=AGND
+C5 100u 25V, CP_Radial_D8.0mm_P3.50mm: 1=VIN5, 2=AGND
+C6 100n, C_0805_2012Metric: 1=+5V, 2=AGND
+C7 47u 16V, CP_Radial_D5.0mm_P2.00mm: 1=+5V, 2=AGND
+C8 10u, C_1206_3216Metric: 1=VMIDR, 2=AGND
+C9 100n, C_0805_2012Metric: 1=+9V, 2=AGND
+C10 1u film, C_Rect_L7.2mm_W4.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2: 1=RAMP, 2=INTIN
+C11 100n, C_0805_2012Metric: 1=FIREOUT, 2=LDIN
+C12 1u, C_1206_3216Metric: 1=LDOUT, 2=LDAC
+C13 470n, C_0805_2012Metric: 1=LDEN, 2=AGND
+C14 100n, C_0805_2012Metric: 1=+9V, 2=AGND
+C15 100n, C_0805_2012Metric: 1=+9V, 2=AGND
+C16 100n, C_0805_2012Metric: 1=+9V, 2=AGND
+C17 100n film, C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2: 1=VCOC, 2=VCOC2
+C18 100n film, C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2: 1=VCOOUT, 2=HPA
+C19 100n, C_0805_2012Metric: 1=+9V, 2=AGND
+C20 1u, C_1206_3216Metric: 1=ATT, 2=BBD1IN
+C21 1u, C_1206_3216Metric: 1=BIAS1, 2=AGND
+C22 100n, C_0805_2012Metric: 1=+5V, 2=AGND
+C23 2u2, C_1206_3216Metric: 1=VGGA, 2=AGND
+C24 1u, C_1206_3216Metric: 1=VGGA, 2=AGND
+C25 100n, C_0805_2012Metric: 1=+5V, 2=AGND
+C26 220p C0G, C_0805_2012Metric: 1=OSC3, 2=OSC1
+C27 1u, C_1206_3216Metric: 1=BBD1OUT, 2=MKC
+C28 100n, C_0805_2012Metric: 1=+9V, 2=AGND
+C29 10u 25V, CP_Radial_D5.0mm_P2.00mm: 1=OUTR, 2=JOUT
+C30 100n film, C_Rect_L7.2mm_W3.5mm_P5.00mm_FKS2_FKP2_MKS2_MKP2: 1=POST, 2=HPN
+C31 100n, C_0805_2012Metric: 1=+9V, 2=AGND
+D1 1N5819, D_DO-41_SOD81_P10.16mm_Horizontal: 1=VIN, 2=SW12
+D2 1N4148, D_DO-35_SOD27_P7.62mm_Horizontal: 1=SCH, 2=INTIN
+D3 LED 3 mm rosso alta efficienza, LED_D3.0mm_Horizontal_O3.81mm_Z6.0mm: 1=LEDK, 2=LEDA
+D4 1N4148W, D_SOD-123: 1=LDEN, 2=LDAC
+D5 1N4148W, D_SOD-123: 1=LDAC, 2=AGND
+D6 1N4148W, D_SOD-123: 1=VMID, 2=SATD
+D7 1N4148W, D_SOD-123: 1=SATD, 2=VMID
+J1 ingresso DC (cavo), JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical: 1=RAW12, 2=(not connected), 3=(not connected), 4=AGND
+J2 FIRE (cavo), JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical: 1=COLPO, 2=FIREOUT
+J3 uscita (cavo), JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical: 1=JOUT, 2=(not connected), 3=AGND
+J4 accensione (cavo), JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical: 1=RAW12, 2=SW12
+Q1 2N3904, TO-92_Inline_Wide: 1=LEDE, 2=RAMP, 3=+9V
+Q2 2N3904, TO-92_Inline_Wide: 1=AGND, 2=LDB, 3=LEDK
+R1 47, R_0805_2012Metric: 1=VIN, 2=VIN5
+R2 10k, R_0805_2012Metric: 1=+9V, 2=VMIDR
+R3 10k, R_0805_2012Metric: 1=VMIDR, 2=AGND
+R4 10k, R_0805_2012Metric: 1=RAMP, 2=SCHIN
+R5 22k, R_0805_2012Metric: 1=SCH, 2=SCHIN
+R6 33k, R_0805_2012Metric: 1=SCH, 2=VELA
+R7 10k, R_0805_2012Metric: 1=LEDE, 2=LEDA
+R8 1M, R_0805_2012Metric: 1=LDIN, 2=LDOUT
+R9 100k, R_0805_2012Metric: 1=LDEN, 2=AGND
+R10 100k, R_0805_2012Metric: 1=LDEN, 2=LDB
+R11 10k, R_0805_2012Metric: 1=DEPN, 2=VMID
+R12 5k1, R_0805_2012Metric: 1=DEPN, 2=VCODRV
+R13 10k, R_0805_2012Metric: 1=VCODRV, 2=VCOIN
+R14 10k, R_0805_2012Metric: 1=VCOR, 2=ALTA
+R15 100k, R_0805_2012Metric: 1=HPA, 2=GN
+R16 15k, R_0805_2012Metric: 1=GN, 2=GNMEZ
+R17 2k4, R_0805_2012Metric: 1=GNMEZ, 2=COLPO
+R18 100k, R_0805_2012Metric: 1=FIREOUT, 2=VMID
+R19 10k, R_0805_2012Metric: 1=DRY, 2=SUMN
+R20 10k, R_0805_2012Metric: 1=FB, 2=SUMN
+R21 10k, R_0805_2012Metric: 1=SUMN, 2=SUM
+R22 20k, R_0805_2012Metric: 1=SUM, 2=ATTMEZ
+R23 20k, R_0805_2012Metric: 1=ATTMEZ, 2=ATT
+R24 10k, R_0805_2012Metric: 1=ATT, 2=VMID
+R25 100k, R_0805_2012Metric: 1=BIAS1, 2=BBD1IN
+R26 100k, R_0805_2012Metric: 1=B1O1, 2=AGND
+R27 100k, R_0805_2012Metric: 1=B1O2, 2=AGND
+R28 22k, R_0805_2012Metric: 1=OSC2, 2=TMPA
+R29 47k, R_0805_2012Metric: 1=MKC, 2=MKN
+R30 100k, R_0805_2012Metric: 1=MKN, 2=MKT
+R31 10k, R_0805_2012Metric: 1=DRY, 2=MXN
+R32 10k, R_0805_2012Metric: 1=ECOW, 2=MXN
+R33 10k, R_0805_2012Metric: 1=MXN, 2=MIX
+R34 100, R_0805_2012Metric: 1=MIX, 2=OUTR
+R35 100k, R_0805_2012Metric: 1=JOUT, 2=AGND
+R36 10k, R_0805_2012Metric: 1=HPN, 2=HPMEZ
+R37 680, R_0805_2012Metric: 1=HPMEZ, 2=VMID
+R38 10k, R_0805_2012Metric: 1=RIPW, 2=RIPMEZ
+R39 2k7, R_0805_2012Metric: 1=RIPMEZ, 2=SATD
+R40 10k, R_0805_2012Metric: 1=SATD, 2=VMID
+R41 10k, R_0805_2012Metric: 1=SATN, 2=VMID
+R42 15k, R_0805_2012Metric: 1=SATN, 2=FB
+RV1 10k, Potentiometer_Bourns_3266W_Vertical: 1=+5V, 2=BIAS1, 3=AGND
+RV2 10k, Potentiometer_Bourns_3266W_Vertical: 1=B1O1, 2=BBD1OUT, 3=B1O2
+RV3 10k, Potentiometer_Bourns_3266W_Vertical: 1=TMPA, 2=TMPB, 3=TMPB
+RV4 500k, Potentiometer_Bourns_3224W_Vertical: 1=MKT, 2=POST, 3=POST
+RV5 100k C, Potentiometer_Alpha_RD901F-20_Single_Horizontal: 1=AGND, 2=AGND, 3=ALTA
+RV6 500k B, Potentiometer_Alpha_RD901F-20_Single_Horizontal: 1=INTIN, 2=INTIN, 3=VELA
+RV7 10k B, Potentiometer_Alpha_RD901F-20_Single_Horizontal: 1=VMID, 2=DEPW, 3=RAMPB
+RV8 10k A, Potentiometer_Alpha_RD901F-20_Single_Horizontal: 1=VMID, 2=VOLW, 3=FIREOUT
+RV9 250k B, Potentiometer_Alpha_RD901F-20_Single_Horizontal: 1=TMPB, 2=OSC1, 3=OSC1
+RV10 10k B, Potentiometer_Alpha_RD901F-20_Single_Horizontal: 1=VMID, 2=RIPW, 3=GY
+RV11 10k A, Potentiometer_Alpha_RD901F-20_Single_Horizontal: 1=VMID, 2=ECOW, 3=POST
+U1 CD4069UBM, SOIC-14_3.9x8.7mm_P1.27mm: 1=SCHIN, 2=SCHA, 3=SCHA, 4=SCH, 5=INTIN, 6=RAMP, 7=AGND, 8=LDOUT, 9=LDIN, 10=(not connected), 11=AGND, 12=(not connected), 13=AGND, 14=+9V
+U2 CD4046BM, SOIC-16_3.9x9.9mm_P1.27mm: 1=(not connected), 2=(not connected), 3=AGND, 4=VCOOUT, 5=AGND, 6=VCOC, 7=VCOC2, 8=AGND, 9=VCOIN, 10=(not connected), 11=VCOR, 12=(not connected), 13=(not connected), 14=AGND, 15=(not connected), 16=+9V
+U3 TLC2272CD, SOIC-8_3.9x4.9mm_P1.27mm: 1=VMID, 2=VMID, 3=VMIDR, 4=AGND, 5=RAMP, 6=RAMPB, 7=RAMPB, 8=+9V
+U4 TLC2272CD, SOIC-8_3.9x4.9mm_P1.27mm: 1=VCODRV, 2=DEPN, 3=DEPW, 4=AGND, 5=VMID, 6=GN, 7=COLPO, 8=+9V
+U5 TLC2272CD, SOIC-8_3.9x4.9mm_P1.27mm: 1=DRY, 2=DRY, 3=VOLW, 4=AGND, 5=VMID, 6=SUMN, 7=SUM, 8=+9V
+U6 TLC2272CD, SOIC-8_3.9x4.9mm_P1.27mm: 1=POST, 2=MKN, 3=VMID, 4=AGND, 5=VMID, 6=MXN, 7=MIX, 8=+9V
+U7 TLC2272CD, SOIC-8_3.9x4.9mm_P1.27mm: 1=GY, 2=GY, 3=HPN, 4=AGND, 5=SATD, 6=SATN, 7=FB, 8=+9V
+U10 78L09, TO-92_Inline_Wide: 1=+9V, 2=AGND, 3=VIN
+U11 78L05, TO-92_Inline_Wide: 1=+5V, 2=AGND, 3=VIN5
+U20 V3205D, DIP-14_W7.62mm: 1=AGND, 2=CP2A, 3=(not connected), 4=(not connected), 5=(not connected), 6=B1O1, 7=B1O2, 8=+5V, 9=CP1A, 10=(not connected), 11=(not connected), 12=(not connected), 13=BBD1IN, 14=VGGA
+U22 V3102, DIP-8_W7.62mm: 1=+5V, 2=CP1A, 3=AGND, 4=CP2A, 5=OSC3, 6=OSC2, 7=OSC1, 8=VGGA
+
+NETS (net: pins)
++5V: C7.1 U20.8 U22.1 U11.1 C25.1 C22.1 C6.1 RV1.1
++9V: U4.8 C28.1 U6.8 C16.1 C3.1 U5.8 C9.1 U3.8 C31.1 C14.1 U2.16 Q1.3 U7.8 C15.1 U1.14 R2.1 U10.1 C4.1 C19.1
+AGND: C5.2 U4.4 J1.4 C28.2 C7.2 C13.2 R27.2 J3.3 U20.1 R26.2 U6.4 C16.2 C8.2 C3.2 U22.3 C1.2 U11.2 Q2.1 D5.2 C21.2 U5.4 C9.2 U3.4 C24.2 C31.2 C14.2 U2.3 U2.5 U2.8 U2.14 R9.2 C23.2 C25.2 C22.2 R35.2 U7.4 C15.2 R3.2 U1.7 U1.11 U1.13 U10.2 C4.2 C6.2 RV5.1 RV5.2 C2.2 C19.2 RV1.3
+ALTA: R14.2 RV5.3
+ATT: R23.2 R24.1 C20.1
+ATTMEZ: R23.1 R22.2
+B1O1: U20.6 R26.1 RV2.1
+B1O2: R27.1 U20.7 RV2.3
+BBD1IN: R25.2 U20.13 C20.2
+BBD1OUT: C27.1 RV2.2
+BIAS1: R25.1 C21.1 RV1.2
+COLPO: U4.7 R17.2 J2.1
+CP1A: U20.9 U22.2
+CP2A: U20.2 U22.4
+DEPN: U4.2 R11.1 R12.1
+DEPW: U4.3 RV7.2
+DRY: R31.1 U5.1 U5.2 R19.1
+ECOW: R32.1 RV11.2
+FB: R20.1 R42.2 U7.7
+FIREOUT: RV8.3 C11.1 R18.1 J2.2
+GN: R16.1 U4.6 R15.2
+GNMEZ: R16.2 R17.1
+GY: RV10.3 U7.1 U7.2
+HPA: R15.1 C18.2
+HPMEZ: R36.2 R37.1
+HPN: R36.1 U7.3 C30.2
+INTIN: RV6.1 RV6.2 C10.2 D2.2 U1.5
+JOUT: J3.1 C29.2 R35.1
+LDAC: C12.2 D5.1 D4.2
+LDB: R10.2 Q2.2
+LDEN: R10.1 C13.1 R9.1 D4.1
+LDIN: C11.2 R8.1 U1.9
+LDOUT: C12.1 R8.2 U1.8
+LEDA: R7.2 D3.2
+LEDE: R7.1 Q1.1
+LEDK: Q2.3 D3.1
+MIX: U6.7 R34.1 R33.2
+MKC: C27.2 R29.1
+MKN: R29.2 U6.2 R30.1
+MKT: R30.2 RV4.1
+MXN: U6.6 R32.2 R31.2 R33.1
+OSC1: RV9.2 RV9.3 U22.7 C26.2
+OSC2: U22.6 R28.1
+OSC3: U22.5 C26.1
+OUTR: R34.2 C29.1
+POST: U6.1 RV11.3 RV4.2 RV4.3 C30.1
+RAMP: R4.1 U3.5 C10.1 Q1.2 U1.6
+RAMPB: U3.6 U3.7 RV7.3
+RAW12: J1.1 J4.1
+RIPMEZ: R39.1 R38.2
+RIPW: R38.1 RV10.2
+SATD: R39.2 D6.2 R40.1 D7.1 U7.5
+SATN: R42.1 R41.1 U7.6
+SCH: R5.1 R6.1 D2.1 U1.4
+SCHA: U1.2 U1.3
+SCHIN: R4.2 R5.2 U1.1
+SUM: U5.7 R21.2 R22.1
+SUMN: R20.2 U5.6 R19.2 R21.1
+SW12: J4.2 D1.2
+TMPA: RV3.1 R28.2
+TMPB: RV9.1 RV3.2 RV3.3
+VCOC: C17.1 U2.6
+VCOC2: C17.2 U2.7
+VCODRV: U4.1 R12.2 R13.1
+VCOIN: U2.9 R13.2
+VCOOUT: U2.4 C18.1
+VCOR: U2.11 R14.1
+VELA: R6.2 RV6.3
+VGGA: U20.14 U22.8 C24.1 C23.1
+VIN: R1.1 C1.1 D1.1 U10.3 C2.1
+VIN5: C5.1 R1.2 U11.3
+VMID: U4.5 RV8.1 D6.1 U6.3 U6.5 R40.2 R11.2 R18.2 R24.2 U5.5 U3.1 U3.2 RV11.1 R37.2 RV7.1 RV10.1 D7.2 R41.2
+VMIDR: C8.1 U3.3 R3.1 R2.2
+VOLW: RV8.2 U5.3
