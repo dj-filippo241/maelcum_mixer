@@ -1,0 +1,41 @@
+# Ordine di gennaio: cosa comprare, dove e in che ordine (2026-12-27, todo 699)
+
+Una FLETCHER, una MOLLY MILLIONS, un AEROL. Niente è ordinato: ogni pagamento lo fa Filippo. Prezzi e pezzi completi: `PREVENTIVO.md`.
+
+## Giro 1: i pezzi da avere in mano (dal 4 gennaio)
+
+Vanno misurati **prima** di ordinare le schede: se una misura non torna, cambia lo stampato.
+
+| Negozio | Pezzi | Prezzo | Stato |
+|---|---|---|---|
+| Musikding (Germania) | 3 V3205SD: uno per macchina, uno di scorta | 37,50 € | disponibile, pagina letta il 27/12 |
+| OP Electronics (La Spezia) | 3 MN3102: uno per macchina, uno di scorta | 13,50 € | prezzo letto il 27/12; 15 pezzi il 24/12, oggi il numero non si legge |
+| Retroamplis (Spagna) | 14 pot Alpha `POT-A9F15P`: 1 da 100k C, 1 da 500k B, 2 da 250k B, 6 da 10k B, 4 da 10k A | 46,80 € | chiuso fino al 3/1. Mai `POT-A9F159`: ha l'albero verticale |
+| Thomann | 1 Yamaha PA-30, versione europea, art. 119282 | 53 € | disponibile il 24/12; il 27/12 pagina non letta |
+| Pollin (Germania) | 1 PBS-11A, pulsante INVERTI di MOLLY | 0,70 € | disponibile il 24/12, spedizione 9,99 € |
+| SOS Electronic | PBS-11B, pulsante RIPARTI di MOLLY, codice 44560 | circa 0,82 € + IVA, minimo 3 pezzi | **da verificare**: visto solo in una ricerca del 27/12 (74 pezzi, nero e rosso, a molla). Il sito blocca la lettura |
+
+Spedizioni escluse. La scorta unica dei chip per le due macchine è una proposta: Filippo aveva deciso una scorta per la FLETCHER sola.
+
+## Misure quando arrivano
+
+1. Pot Alpha: passo 2,5 mm, albero a 6,5 mm dal piano, piedino 1 a sinistra, linguetta. `pcb/lickshot/NOTE.md`, «Prima dell'ordine».
+2. V3205SD: 15,24 mm fra i piedini 1 e 4.
+3. PBS-11A e PBS-11B: foro da 12 mm e corpo, contro `docs/pannelli/molly_fori.py`.
+4. PA-30: diametro della ghiera, piedini, tensione a vuoto. `preamp/pcb/alim/NOTE.md`.
+
+## Giro 2: le schede saldate (JLCPCB), dopo le misure
+
+| Macchina | File | Anteprima | Cosa manca |
+|---|---|---|---|
+| FLETCHER | `pcb/lickshot/fabbrica/` | vista il 24/12 | misure 1 e 2 |
+| MOLLY MILLIONS | `pcb/molly/fabbrica/` | vista il 24/12 | misure 1, 2 e 3 |
+| AEROL, TAGLIO, EQ e misto | `preamp/fabbrica/` | **non vista** | verso dei pezzi in anteprima |
+| AEROL, NASTRO e ALIM | `preamp/fabbrica/nastro-alim/` | **non vista** | verso dei pezzi, misura 4 e prova al banco |
+
+Per l'AEROL le note chiedono di provare prima una scheda TAGLIO sola (`PREVENTIVO.md`, «Prima di pagare», punto 7).
+
+## Giro 3: il resto da pannello
+
+Manopole, levette, jack, prese, commutatore ONDA di MOLLY (Lorlin CK1026: prezzo e disponibilità non letti il 27/12, Farnell non risponde), pot dell'AEROL.
+Elenchi: `pcb/lickshot/bom-fuori-scheda.csv`, `pcb/molly/bom-fuori-scheda.csv`, `preamp/lista-spesa.csv`.

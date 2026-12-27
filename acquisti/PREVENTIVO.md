@@ -88,6 +88,7 @@ Da guardare prima di caricarli:
    Prima di ordinare lo stampato: PA-30 in mano, tensione a vuoto misurata, presa a 3 poli trovata, prova al banco.
 6. Pulsanti di MOLLY: INVERTI = PBS-11A, Pollin (Germania), 0,70 €, disponibile, spedizione in Italia 9,99 €. RIPARTI = PBS-11B:
    esaurito da Pollin il 24/12 in tutti i colori trovati; Lüdeke lo ha ma non spedisce fuori dalla Germania. Si riguarda a gennaio.
+   Il 27/12 una ricerca lo dà da SOS Electronic, codice 44560: pagina non letta. Ordine per negozio: `ORDINE-GENNAIO.md`.
 7. Le prove al banco e le verifiche nelle NOTE delle schede. AEROL: prima una scheda TAGLIO sola (`preamp/01-progetto.md`).
 
 ## Fonti lette oggi
