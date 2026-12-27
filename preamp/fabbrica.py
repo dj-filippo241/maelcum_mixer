@@ -7,6 +7,9 @@ Q = os.path.dirname(os.path.abspath(__file__)); CLI = "/Applications/KiCad/KiCad
 import importlib.util; _m = importlib.util.spec_from_file_location("fabbrica_jlc", os.path.join(Q, "..", "pcb", "tools", "fabbrica.py")); _f = importlib.util.module_from_spec(_m); _m.loader.exec_module(_f); posizioni, verso = _f.posizioni, _f.verso
 P = {"taglio": [["TAGLIO 1", "TAGLIO 2"], ["TAGLIO 3", "TAGLIO 4 (MASTER)"]], "eq": [["EQ SUB", "EQ KICK"], ["EQ MID", "EQ HIGH"], ["EQ SUPER", None]],
      "misto": [["KILL", "GROWL"], ["IO", "LED"]], "nastro-alim": [["NASTRO", "ALIM"]]}
+# Sigle delle schede nei file per la fabbrica: una lettera per pannello e un numero. JLCPCB confronta le lettere dei nomi in una riga: con
+# ESUB_R1 ed EKICK_R1 credeva a tipi diversi e toglieva la riga dal montaggio (visto nell'anteprima il 2026-12-27).
+SIGLA = {n: k + str(i) for (k, r) in zip("TEMN", P.values()) for i, n in enumerate([x for riga in r for x in riga if x], 1)}
 norma = lambda v: re.sub(r"(\d+)k(\d+)", r"\1.\2k", v)
 form = lambda f: re.sub(r"(_3\.9x.*|_L?P[\d.]+mm.*|_\d{4}Metric)", "", f)
 COD = {(r["valore"], r["formato"]): r for r in csv.DictReader(open(os.path.join(Q, "codici_jlc.csv")), delimiter=";")}
@@ -65,11 +68,10 @@ def pannello(nome, righe):
             if n:
                 pz = pezzi(n)
                 pos = posizioni(src)
-                tag = {"TAGLIO": "T" + n[7:8], "EQ": n.replace("EQ ", "E")}.get(n.split()[0], n)
                 for r, (val, fp) in pz.items():
                     if fp.startswith(("MountingHole", "PinHeader_1x01")): continue
-                    c = codice(val, fp); D = tag + "_" + r
-                    if not c or not c["lcsc"]: mano.setdefault((val, fp), []).append(D); continue
+                    c = codice(val, fp); D = SIGLA[n] + "_" + r
+                    if not c or not c["lcsc"]: mano.setdefault((val, fp), []).append(n.replace(" ", "_") + "_" + r); continue
                     assert r in pos, (n, r)
                     bom.setdefault((c["lcsc"], c["sigla"], fp, c["tipo"], c["nota"]), []).append(D); q = pos[r]
                     cpl.append([D, "%.4fmm" % (q[0] + x - ox), "%.4fmm" % (q[1] - y + oy), q[2], "%g" % ((q[3] + verso(c["lcsc"], q[4])) % 360)])
