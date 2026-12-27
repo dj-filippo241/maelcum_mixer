@@ -20,3 +20,9 @@ DJ Filippo
 **Allegati (pronti, 1,6 MB in tutto):** i nove file `AI_CLAUDE_OPUS_5.6_*` di questa cartella: otto schemi ridisegnati a mano il 27/12 e un file che spiega
 cosa sono, cosa è stato controllato e i cinque dubbi già noti. Schemi: `revisione/schemi/`, uno script per scheda; `disegna.py` confronta ogni piedino del
 disegno con la scheda e si ferma se uno non torna. Inglese e ridisegno approvati da Filippo il 27/12 («si»).
+
+## Stato (27/12, 18:05)
+
+Presentazione: https://www.diyaudio.com/community/threads/hello-from-dj-filippo.447337/ , testo ampliato coi dati di `docs/10-impianto-horns-and-bricks.md` (sì di
+Filippo). In attesa del moderatore. Finché non è approvata il forum non lascia aprire altre discussioni. Post sulle schede: **autorizzato da Filippo il 27/12**
+(testo sopra e nove allegati), da pubblicare appena la presentazione è approvata. Non cambiarlo senza un altro sì.
