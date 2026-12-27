@@ -31,14 +31,14 @@ Spedizioni escluse. La scorta unica dei chip per le due macchine è una proposta
 | FLETCHER | `pcb/lickshot/fabbrica/` | vista il 24/12 | misure 1 e 2 |
 | MOLLY MILLIONS | `pcb/molly/fabbrica/` | vista il 24/12 | misure 1, 2 e 3 |
 | AEROL, TAGLIO | `preamp/fabbrica/taglio/` | vista il 27/12: versi giusti, tranne OPA1679 che il sito non disegna | niente: R7 (2,49k 0,1 %) cambiata da C880390, quasi esaurita, a C515727 ARG05BTC2491, 9.085 pezzi il 27/12 |
-| AEROL, EQ | `preamp/fabbrica/eq/` | 54 tipi su 54 riconosciuti e disponibili; versi **da guardare da vicino** | anteprima ingrandita, OPA1679 |
-| AEROL, misto | `preamp/fabbrica/misto/` | **non vista** | verso dei pezzi in anteprima |
-| AEROL, NASTRO e ALIM | `preamp/fabbrica/nastro-alim/` | **non vista** | verso dei pezzi, misura 4 e prova al banco |
+| AEROL, EQ | `preamp/fabbrica/eq/` | vista il 27/12: versi giusti | stampato 54,60 $ (200 × 240), non 49,70 |
+| AEROL, misto | `preamp/fabbrica/misto/` | vista il 27/12: versi giusti dopo la correzione dei connettori a 8 e 11 vie | - |
+| AEROL, NASTRO e ALIM | `preamp/fabbrica/nastro-alim/` | vista il 27/12: versi giusti | misura 4 e prova al banco |
 
 Per l'AEROL le note chiedono di provare prima una scheda TAGLIO sola (`PREVENTIVO.md`, «Prima di pagare», punto 7).
 
 Sigle nei file dell'AEROL (dal 27/12): T1-T4 TAGLIO, E1-E5 EQ SUB, KICK, MID, HIGH, SUPER, M1-M4 KILL, GROWL, IO, LED, N1 NASTRO, N2 ALIM. Coi nomi per
-esteso JLCPCB toglieva quasi tutti i pezzi dal montaggio dell'EQ. OPA1679: all'ordine accendere «Confirm Parts Placement», così il verso si conferma prima della produzione.
+esteso JLCPCB toglieva quasi tutti i pezzi dal montaggio dell'EQ. OPA1679 e TL072HIDR non hanno disegno nell'anteprima: all'ordine accendere «Confirm Parts Placement», così il verso si conferma prima della produzione.
 
 ## Giro 3: il resto da pannello
 

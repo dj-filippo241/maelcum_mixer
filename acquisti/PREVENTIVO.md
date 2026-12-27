@@ -55,7 +55,7 @@ AEROL, resistenze all'1 %: rifatte con valori comuni le manopole di TAGLIO 1 e 3
 del 3,2 %), i regolatori locali (4,44 V invece di 4,48), il LED (soglie 0,35-0,48 dB più basse) e un partitore della IO. Restano 17
 sovrapprezzi. Lasciate precise TAGLIO 2 e 4, EQ SUB e MID: coi valori comuni si spostavano di più. Anche quelle allo 0,1 % restano (54).
 
-## File per la fabbrica (FLETCHER e MOLLY caricati solo per il prezzo; AEROL non caricato)
+## File per la fabbrica (caricati solo per prezzo e anteprima, niente ordinato)
 
 | Macchina | Cartella | Pezzi montati |
 |---|---|---|
@@ -68,8 +68,8 @@ In ogni cartella: circuito stampato (`gerber.zip`), elenco pezzi, posizioni, e `
 Da guardare prima di caricarli:
 - **Verso dei pezzi**: corretto codice per codice (`GIRA_COD` in `pcb/tools/fabbrica.py`), misurato con `pcb/tools/versi_jlc.py` contro il
   catalogo. Si riguarda comunque nell'anteprima prima di pagare: un codice cambiato può avere un verso diverso.
-  AEROL, 22 codici non controllati (il catalogo ha bloccato le richieste): connettori a 7, 8 e 11 vie, LED 0805, diodo SOD-323, relè,
-  alcuni chip SOIC ed elettrolitici. Hanno il verso della loro forma; si guardano nell'anteprima quando si carica l'AEROL.
+  AEROL: tutti e quattro i pannelli visti nell'anteprima il 27/12. Girati i connettori a 8 e 11 vie; restano senza disegno OPA1679 e TL072HIDR
+  (`ORDINE-GENNAIO.md`).
 - **AEROL, relè**: il codice era del G6K-2F-Y, che ha i piedini a passo diverso (Omron: 3,2 e 2,2 mm). La scheda vuole il G6K-2F: C397197,
   7,99 $, 30 pezzi disponibili il 24/12. Le due clip del fusibile si saldano a mano.
 - **AEROL, 4 condensatori** (GROWL C4, C5, C13; NASTRO C6): all'1 % non ci sono, il codice nel file è al 5 %. I 6 da 2,7 nF di TAGLIO 4 al 2 %.
