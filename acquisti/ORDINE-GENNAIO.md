@@ -30,7 +30,7 @@ Spedizioni escluse. La scorta unica dei chip per le due macchine è una proposta
 |---|---|---|---|
 | FLETCHER | `pcb/lickshot/fabbrica/` | vista il 24/12 | misure 1 e 2 |
 | MOLLY MILLIONS | `pcb/molly/fabbrica/` | vista il 24/12 | misure 1, 2 e 3 |
-| AEROL, TAGLIO | `preamp/fabbrica/taglio/` | vista il 27/12: versi giusti, tranne OPA1679 che il sito non disegna | R7 (2,49k 0,1 %, C880390): 3 pezzi in magazzino, ne servono 12 |
+| AEROL, TAGLIO | `preamp/fabbrica/taglio/` | vista il 27/12: versi giusti, tranne OPA1679 che il sito non disegna | niente: R7 (2,49k 0,1 %) cambiata da C880390, quasi esaurita, a C515727 ARG05BTC2491, 9.085 pezzi il 27/12 |
 | AEROL, EQ | `preamp/fabbrica/eq/` | 54 tipi su 54 riconosciuti e disponibili; versi **da guardare da vicino** | anteprima ingrandita, OPA1679 |
 | AEROL, misto | `preamp/fabbrica/misto/` | **non vista** | verso dei pezzi in anteprima |
 | AEROL, NASTRO e ALIM | `preamp/fabbrica/nastro-alim/` | **non vista** | verso dei pezzi, misura 4 e prova al banco |
