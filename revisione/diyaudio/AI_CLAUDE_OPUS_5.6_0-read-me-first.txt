@@ -1,0 +1,26 @@
+AI-GENERATED FILE (Claude Opus 5.6). Reference material for DJ Filippo's post: the post is his, this is not.
+
+WHAT IT IS
+Mono dub preamp for a five-way sound system. Order of the boards in the signal path:
+input (2) -> four crossover boards in series (3) -> kill and sum (4) -> five EQ cells (5) -> GROWL saturation (6) -> tape saturation (7) -> output (2). LEDs (8) and power supply (1) serve all of them.
+Rails: +/-17 V from a Yamaha PA-30 (17.5-0-17.5 V AC). Local +/-4.5 V on boards 3, 4 and 5 for the analog switches.
+
+PROMPT
+There is no single prompt: the design grew over many sessions. What was asked for, summarised by the AI: a mono preamp for a sound system, with the
+crossover points on continuous knobs, a kill switch and an EQ for each of the five bands, and two saturation effects.
+
+WHAT WAS CHECKED, AND HOW
+- Each drawing was compared pin by pin with the PCB netlist by a script. This proves that drawing and board agree, NOT that the circuit is right.
+- ERC and DRC in KiCad: no errors.
+- LTspice: crossover sum, EQ, kill, saturation, noise, power supply at mains +/-10 %. Models are idealised in places: the CD74HC4053 charge injection is an assumed 5 pC.
+- Phase margin of the op-amp stages: a linear model with 8 pF input and 4 pF track capacitance.
+NOTHING HAS BEEN BUILT OR MEASURED.
+
+DOUBTS WE ALREADY HAVE
+1. Crossover: 250 kHz residue on the outputs. The gate track is 107 mm long, the virtual-ground nodes 31 to 67 mm.
+2. Clicks when a frequency knob is turned fast.
+3. LM317L minimum load: the divider draws 5.2 mA; onsemi gives 3.5 mA typical, 10 mA maximum.
+4. Ground: it reaches the boards both through the supply cables and through the signal cables.
+5. Heat: U1 on the power supply is calculated at 123 C junction, limit 125, in a closed rack at 40 C ambient with mains +10 %.
+
+FILES (KiCad, netlists, simulations; notes in Italian): https://github.com/dj-filippo241/maelcum_mixer , folder "preamp"

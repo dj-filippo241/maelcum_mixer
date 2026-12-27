@@ -1,0 +1,33 @@
+from disegna import Schema
+s = Schema("in-out", "preamp/pcb/io/io.kicad_pcb", "INPUT / OUTPUT board (IO)")
+s.page("1. Balanced input and INPUT knob", "XLR in, radio filter to chassis, buffered difference amplifier, then the level control (mute to +6 dB).")
+for k, y, x, fb, c, cb, rb, r, d1, d2, u in (("H", 190, "XH", "FB1", "C3", "C4", "R2", "R1", "D1", "D2", "A"), ("C", 480, "XC", "FB2", "C5", "C6", "R4", "R3", "D3", "D4", "B")):
+    s.two(fb, 100, y, 170, y); s.label(x, 100, y); s.wire((170, y), (230, y)); s.two(c, 200, y, 200, y + 70); s.gnd(200, y + 70, "CHASSIS"); s.label("A" + k, 185, y, "u"); s.two(cb, 230, y, 300, y); s.wire((300, y), (360, y)); s.terra(rb, 330, y); s.label("B" + k, 330, y, "u"); s.two(r, 360, y, 430, y); s.wire((430, y), (640, y)); s.label("P" + k, 450, y, "u")
+    s.two(d1, 500, y, 500, y - 60); s.pw("+17V", 500, y - 60); s.two(d2, 500, y + 60, 500, y); s.pw("-17V", 500, y + 60)
+    s.buf(670, y - 10, "U1", u, None, "Q" + k)
+s.wire((590, 190), (590, 300)); s.two("C7", 590, 300, 590, 370); s.wire((590, 370), (590, 480))
+s.op("U1", "C", 1050, 330); s.two("R6", 920, 320, 990, 320); s.label("QC", 920, 320); s.wire((990, 320), (1020, 320)); s.wire((1000, 320), (1000, 220)); s.two("R7", 1000, 272, 1095, 272); s.two("C101", 1000, 220, 1095, 220); s.wire((1095, 220), (1095, 330), (1080, 330)); s.label("VD", 1095, 330, "r")
+s.wire((1020, 340), (1000, 340), (1000, 400)); s.two("R8", 920, 400, 990, 400); s.label("QH", 920, 400); s.wire((990, 400), (1080, 400)); s.terra("R9", 1000, 400); s.terra("C102", 1080, 400); s.label("DP", 1050, 400, "d")
+s.manopola(220, 780, "VD", "VW", "VB", "INPUT\n10k lin (J4)"); s.buf(470, 770, "U1", "D", "VW"); s.wire((515, 770), (570, 770)); s.label("VX", 535, 770, "d"); s.inv(700, 780, "U2", "A", [("R10", None)], ["R11", "C11"]); s.wire((745, 780), (830, 780)); s.label("VB", 775, 780, "u"); s.two("R12", 830, 780, 900, 780); s.label("SEND", 900, 780, "r"); s.two("R13", 400, 880, 470, 880); s.label("VW", 400, 880); s.label("VB", 470, 880, "r")
+s.page("2. Balanced output and mute relay", "RET is the processed signal. The relay grounds both legs until the supplies are stable. Diodes D90-D93 protect against phantom power on the far side.")
+s.inv(260, 250, "U2", "B", [("R14", "RET")], ["R15", "C103"]); s.wire((305, 250), (430, 250)); s.label("OC", 340, 250, "u"); s.inv(560, 260, "U2", "C", [("R16", None)], ["R17", "C104"], "OH"); s.terra("R18", 100, 340, "RET")
+s.two("R20", 760, 200, 830, 200); s.label("OH", 760, 200); s.two("R19", 760, 440, 830, 440); s.label("OC", 760, 440)
+b = s.box("K1", 960, 200, [(4, "NO"), (3, "COM"), (2, "NC"), None, (1, "COIL")], [], nome="G6K-2F DC12, pole H and coil", w=110); s.wire((830, 200), b["4"]); s.label("ZH", 860, 200, "u"); s.label("WH", *b["3"]); s.gnd(*b["2"]) ; s.label("KP", *b["1"])
+b = s.box("K1", 960, 440, [(5, "NO"), (6, "COM"), (7, "NC"), None, (8, "COIL")], [], nome="pole C and coil", w=110); s.wire((830, 440), b["5"]); s.label("ZC", 860, 440, "u"); s.label("WC", *b["6"]); s.gnd(*b["7"]); s.label("KD", *b["8"])
+for w, y, d1, d2, f, c, o in (("WH", 220, "D90", "D91", "FB3", "C14", "YH"), ("WC", 460, "D92", "D93", "FB4", "C15", "YC")):
+    s.label(w, 1130, y); s.wire((1130, y), (1240, y)); s.two(d1, 1180, y, 1180, y - 60); s.pw("+17V", 1180, y - 60); s.two(d2, 1180, y + 60, 1180, y); s.pw("-17V", 1180, y + 60); s.two(f, 1240, y, 1310, y); s.wire((1310, y), (1400, y)); s.two(c, 1355, y, 1355, y + 70); s.gnd(1355, y + 70, "CHASSIS"); s.label(o, 1400, y, "r")
+s.tx(420, 580, "Mute logic: silent at power-up and as soon as the AC input disappears", c="S")
+s.two("R21", 100, 720, 170, 720); s.label("ACS", 100, 720); s.wire((170, 720), (330, 720)); s.terra("R22", 200, 720); s.terra("C16", 270, 720); s.label("ACI", 235, 720, "u"); s.op("U3", "A", 360, 710, pin=(1, 2, 3)); s.wire((310, 700), (330, 700)); s.label("V3", 310, 700)
+s.wire((390, 710), (430, 710)); s.label("TD", 410, 710, "u"); s.two("R27", 430, 710, 500, 710); s.wire((500, 710), (620, 710)); s.two("R26", 540, 640, 540, 710, "l"); s.pw("+17V", 540, 640); s.terra("C17", 540, 710); s.label("TI", 580, 710, "d"); s.op("U3", "B", 650, 700, pin=(7, 6, 5)); s.wire((600, 690), (620, 690)); s.label("V9", 600, 690)
+s.wire((680, 700), (870, 700)); s.two("R28", 740, 630, 740, 700); s.pw("+17V", 740, 630); s.terra("R29", 740, 700); s.terra("C19", 810, 700); s.label("G", 700, 700, "u"); s.fet("Q1", 900, 700); s.gnd(910, 730); s.wire((910, 670), (910, 650), (980, 650)); s.label("KD", 980, 650, "r")
+s.two("R30", 1100, 600, 1100, 670); s.pw("+17V", 1100, 600); s.label("KP", 1100, 670, "r"); s.two("D5", 1100, 740, 1100, 670); s.label("KD", 1100, 740, "r")
+s.two("R23", 1300, 590, 1300, 660); s.pw("+17V", 1300, 590); s.label("V9", 1300, 660, "l"); s.two("R24", 1300, 660, 1300, 730); s.label("V3", 1300, 730, "l"); s.terra("R25", 1300, 730)
+s.page("3. Connectors, chassis link, decoupling")
+for i, (c, n) in enumerate((("J1", "supply ±17 V"), ("J2", "XLR in: 2, 3, 1"), ("J3", "XLR out: 2, 3, 1"), ("J4", "INPUT knob"), ("J5", "to crossover 1"), ("J6", "from NASTRO"), ("J7", "AC present"))): s.conn(c, 120 + 190 * i, 180, n)
+for i in range(5): s.tp("TP%d" % (i + 1), 120 + 190 * i, 340)
+s.two("R5", 1180, 340, 1180, 410); s.gnd(1180, 410); s.label("CHASSIS", 1180, 340, "u"); s.two("C8", 1300, 340, 1300, 410); s.gnd(1300, 410); s.label("CHASSIS", 1300, 340, "u")
+x = 120
+for r, p in (("U1", (4, 11)), ("U2", (4, 11)), ("U3", (8, 4))): x = s.alim(r, x, 480, p) + 50
+s.tx(700, 440, "Unused op-amp, tied off", c="S"); s.buf(700, 520, "U2", "D"); s.wire((670, 530), (660, 530), (660, 545)); s.gnd(660, 545)
+s.resto(120, 700)
+import sys; sys.exit(0 if s.scrivi() else 1)

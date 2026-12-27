@@ -1,0 +1,23 @@
+from disegna import Schema
+s = Schema("eq", "preamp/pcb/cella-eq/cella-eq.kicad_pcb", "EQ CELL board (CELLA EQ), one of five")
+s.page("1. State-variable band filter with electronic tuning", "Two integrators with switched resistors, as on the crossover board: the duty cycle of GATES sets the centre frequency (POSITION knob).\nWIDTH sets the damping: the band-pass BP goes through the 1k pot, a gain stage and back to the input summer.")
+s.inv(260, 270, "U1", "A", [("R5", "IN"), ("R6", "LP"), ("R7", "NDQ")], ["R8", "C101"]); s.wire((305, 270), (440, 270)); s.label("HP", 340, 270, "u")
+s.integ(660, 280, "U1", "B", "R9", None, "U3", "A", "GATES", "C7"); s.wire((705, 280), (760, 280)); s.label("BP", 725, 280, "d")
+s.integ(980, 290, "U1", "C", "R10", None, "U3", "B", "GATES", "C8", "LP")
+s.manopola(200, 640, "BP", "WW", "WB", "WIDTH\n1k log (J4)"); s.terra("R17", 330, 700, "WB"); s.terra("R22", 420, 700, "WW")
+s.ni(640, 610, "U2", "A", "R19", ["R18"], "WW"); s.wire((685, 610), (760, 610)); s.label("DQ", 710, 610, "u")
+s.inv(890, 620, "U2", "B", [("R20", None)], ["R21", "C103"], "NDQ"); s.terra("R16", 1240, 420, "IN")
+s.page("2. GAIN, output summer and pulse-width comparator", "Boost and cut around the direct signal: GW is the wiper of the GAIN knob, RV1 centres it at 0 dB.")
+s.manopola(200, 290, "DQ", "GW", "AGND", "GAIN\n10k lin, detent (J3)"); s.pot("RV1", 420, 290, 3, 1); s.label("DQ", 420, 255, "u"); s.gnd(420, 325); s.two("R23", 460, 290, 530, 290); s.label("CT", 460, 290, "d"); s.label("GW", 530, 290, "r")
+s.inv(860, 260, "U1", "D", [("R11", "IN"), ("R13", "GW"), ("R14", "NDQ")], ["R12", "C102"]); s.wire((905, 260), (950, 260)); s.label("OUTA", 925, 260, "d"); s.two("R15", 950, 260, 1020, 260); s.label("OUT", 1020, 260, "r")
+s.pwm(240, 660, "U4", "A", "R24", "R25", "R26", "R27", "R28", "C16", "R29"); s.tx(150, 656, "POSITION", "end"); s.tx(150, 670, "10k lin (J5)", "end")
+s.page("3. Local ±4.5 V supplies, connectors, decoupling")
+s.reg45(200, 170)
+for i, (c, n) in enumerate((("J1", "supply ±17 V"), ("J2", "audio"), ("J3", "GAIN"), ("J4", "WIDTH"), ("J5", "POSITION"), ("J6", "250 kHz triangle"))): s.conn(c, 620 + 155 * i, 180, n)
+for i in range(5): s.tp("TP%d" % (i + 1), 620 + 155 * i, 340)
+x = 620
+for r, p in (("U1", (4, 11)), ("U2", (8, 4)), ("U3", (16, 7, 8, 6)), ("U4", (8, 4))): x = s.alim(r, x, 440, p) + 40
+s.tx(740, 580, "Unused sections, tied off", c="S"); s.op("U4", "B", 720, 640); s.wire((660, 630), (690, 630)); s.pw("+4V5", 660, 630); s.wire((690, 650), (680, 650), (680, 665)); s.gnd(680, 665)
+b = s.box("U3", 940, 625, [(4, "COM"), (3, "1"), (5, "0"), (9, "S")], [], nome="C section"); s.wire(b["4"], b["9"]); s.gnd(*b["9"])
+s.resto(60, 780)
+import sys; sys.exit(0 if s.scrivi() else 1)

@@ -17,7 +17,6 @@ I'd like all the boards to be checked. The schematics are attached, one file per
 
 DJ Filippo
 
-**Allegati:** uno schema per scheda (TAGLIO, CELLA EQ, KILL, IO, GROWL, NASTRO, LED, ALIM), nomi `AI_CLAUDE_OPUS_5.6_*`.
-**Prima:** ridisegnare gli schemi. Quelli di oggi nascono dalla lista dei collegamenti: il segnale non va da sinistra a destra e il 4053 è un rettangolo.
-Precedente nella stessa sezione: su un ampli fatto con l'IA la prima critica è stata «netlist-turned-schematic»; ridisegnato, ha avuto una revisione vera.
-https://www.diyaudio.com/community/threads/ai-designed-5-x-20-w-tpa3116d2-amp-rev-d-please-tear-it-apart.446607/
+**Allegati (pronti, 1,6 MB in tutto):** i nove file `AI_CLAUDE_OPUS_5.6_*` di questa cartella: otto schemi ridisegnati a mano il 27/12 e un file che spiega
+cosa sono, cosa è stato controllato e i cinque dubbi già noti. Schemi: `revisione/schemi/`, uno script per scheda; `disegna.py` confronta ogni piedino del
+disegno con la scheda e si ferma se uno non torna. Inglese e ridisegno approvati da Filippo il 27/12 («si»).
