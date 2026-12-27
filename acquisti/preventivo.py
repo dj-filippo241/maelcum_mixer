@@ -11,12 +11,15 @@ QUI = os.path.dirname(os.path.abspath(__file__))
 
 # Tutto saldato in fabbrica; telai e frontali li fa Filippo (2026-12-24): qui non ci sono.
 # AEROL: 15 schede in 4 pannelli (preamp/fabbrica.py; prezzo del 200 x 200, 49,70 $ per 5, usato per tutti), montaggio da montaggio_aerol.py: 695 $ per 2 copie.
+# AEROL: euro letti su JLCPCB il 27/12 coi file veri, 5 stampati e 2 montati per pannello, senza IVA (stampato, montaggio e pezzi).
+AEROL = {"TAGLIO": (46.39, 183.71),
+         "EQ": (50.96, 189.96), "KILL GROWL IO LED": (46.39, 209.23), "NASTRO ALIM": (34.91, 123.55)}
 # S: 50 $ di pezzi senza prezzo (LM337LM, C0G). Pezzi coi piedini: 3,58 $ a ordine + 0,0173 $ a punto, 2 copie; pezzi S.
 def piedini(punti, pezzi, ordini=1): return 3.58 * ordini + 2 * punti * .0173 + 2 * pezzi
 R = [  # voce, FLETCHER, MOLLY, AEROL, insieme (None = somma), segno
-    ("Circuiti stampati JLCPCB, 5 per tipo (il minimo)", 41.50 * jl, 46.10 * jl, 4 * 49.70 * jl, None, "V, IVA S"),
-    # FLETCHER e MOLLY: letti su JLCPCB il 24/12 coi file veri, senza IVA (59,31 e 79,58 euro). AEROL: calcolo; +12 $ per il rele' giusto (C397197, 7,99 $ l'uno).
-    ("Montaggio e pezzi, 2 copie (il minimo)", 59.31 * IVA, 79.58 * IVA, (695 + 50 + 12 + piedini(546, 22, 4)) * jl, None, "V le prime due, AEROL calcolo; IVA S"),
+    ("Circuiti stampati JLCPCB, 5 per tipo (il minimo)", 41.50 * jl, 46.10 * jl, sum(x[0] for x in AEROL.values()) * IVA, None, "V, IVA S"),
+    # FLETCHER e MOLLY: letti su JLCPCB il 24/12 coi file veri, senza IVA (59,31 e 79,58 euro). AEROL: tabella sopra.
+    ("Montaggio e pezzi, 2 copie (il minimo)", 59.31 * IVA, 79.58 * IVA, sum(x[1] for x in AEROL.values()) * IVA + 50 * jl, None, "V; AEROL + 50 $ S per i pezzi a mano; IVA S"),
     ("Spedizione JLCPCB", 30.60 * jl, 30.60 * jl, 40 * jl, 60 * jl, "V le prime due, resto S"),
     ("Chip dell'eco e il suo clock, da infilare", 17.25, 17.25, 0, None, "V"),
     ("Pot", 22.85, 23.95, 70, None, "V; AEROL S (22, anche doppi e a scatto)"),

@@ -1,4 +1,4 @@
-# Preventivo: 1 FLETCHER + 1 MOLLY MILLIONS + 1 AEROL (2026-12-24, richiesta di Filippo)
+# Preventivo: 1 FLETCHER + 1 MOLLY MILLIONS + 1 AEROL (2026-12-24, AEROL riletta il 2026-12-27)
 
 Saldato in fabbrica (JLCPCB). **Telai e frontali li fa Filippo: qui non ci sono** (sue parole: «vorrei che mi saldassero le parti in
 fabbrica, frontali e telai li faccio io»). Euro, IVA compresa. Calcolo: `python3 acquisti/preventivo.py`. Cambio BCE del 23/12:
@@ -6,22 +6,22 @@ fabbrica, frontali e telai li faccio io»). Euro, IVA compresa. Calcolo: `python
 
 | Voce | FLETCHER da sola | MOLLY da sola | AEROL da solo | Insieme | Fonte |
 |---|---|---|---|---|---|
-| Circuiti stampati JLCPCB, 5 per tipo (il minimo) | 47 | 53 | 227 | 327 | V, IVA S |
-| Montaggio e pezzi, 2 copie (il minimo) | 72 | 97 | 953 | 1123 | V le prime due, AEROL calcolo; IVA S |
+| Circuiti stampati JLCPCB, 5 per tipo (il minimo) | 47 | 53 | 218 | 318 | V, IVA S |
+| Montaggio e pezzi, 2 copie (il minimo) | 72 | 97 | 919 | 1088 | V; AEROL + 50 $ S per i pezzi a mano; IVA S |
 | Spedizione JLCPCB | 35 | 35 | 46 | 69 | V le prime due, resto S |
 | Chip dell'eco e il suo clock, da infilare | 17 | 17 | 0 | 34 | V |
 | Pot | 23 | 24 | 70 | 117 | V; AEROL S (22, anche doppi e a scatto) |
 | Manopole, levette, jack, prese, alimentatore, LED, fili | 30 | 43 | 158 | 230 | levette e PA-30 V, resto P / S |
 | Spedizioni dei negozi | 35 | 35 | 45 | 50 | S |
-| **Totale** | **260** | **304** | **1499** | **1950** | |
+| **Totale** | **260** | **304** | **1455** | **1907** | |
 
 - **Prezzi letti su JLCPCB coi file veri** (24/12, senza spedizione): FLETCHER 98,12 € (circuiti 38,81 + montaggio e pezzi 59,31);
   MOLLY 122,70 € (43,12 + 79,58). Il sito non dice se l'IVA è compresa: qui è aggiunta per prudenza.
-- Separate 2062, insieme 1950: 112 in meno, tutti di spedizioni. Prima dei valori comuni e dell'OPA1679 la stima era 2136.
+- Separate 2018, insieme 1907: 112 in meno, tutti di spedizioni. Prima dei valori comuni e dell'OPA1679 la stima era 2136.
 - **La fabbrica monta minimo 2 copie**: i pezzi montati sono pagati doppi e resta una seconda serie di schede montate per ogni macchina.
 - **AEROL in 4 pannelli** (`preamp/fabbrica.py`): 4 TAGLIO; 5 EQ e un posto vuoto (200 × 240); KILL, GROWL, IO, LED; NASTRO e ALIM (200 × 100).
-  Montaggio 695 $, contro 1.070 una scheda alla volta (`python3 acquisti/montaggio_aerol.py`). Se la fabbrica chiede un sovrapprezzo
-  per più disegni in un pannello, qui manca. NASTRO e ALIM non sono pronte da ordinare: per questo stanno da sole.
+  **Prezzi letti il 27/12 coi file veri**, senza IVA e spedizione, 5 stampati e 2 montati per pannello (stampato + montaggio e pezzi):
+  TAGLIO 46,39 + 183,71; EQ 50,96 + 189,96; misto 46,39 + 209,23; NASTRO e ALIM 34,91 + 123,55. Insieme 885,10 €. ALIM si ordina dopo il PA-30.
 - I pezzi coi piedini non pagano il sovrapprezzo per tipo: FLETCHER ne paga 5, MOLLY 9 (letto sul sito).
 - L'AEROL a mano costava ~683 senza telaio: la saldatura in fabbrica vale circa 780.
 
