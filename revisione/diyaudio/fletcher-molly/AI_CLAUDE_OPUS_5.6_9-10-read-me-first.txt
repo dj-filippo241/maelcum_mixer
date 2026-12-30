@@ -1,0 +1,29 @@
+AI-GENERATED FILE (Claude Opus 5.6). Reference material for DJ Filippo's post: the post is his, this is not.
+
+WHAT THEY ARE
+FLETCHER (file 9): a lickshot box for a sound system. An LFO moves the pitch of a square-wave oscillator (CD4046), a FIRE switch lets it through, and an analog echo repeats it.
+MOLLY MILLIONS (file 10): a dub siren. Four LFO waves, a wide-range oscillator (0.65 V per octave), a TRIGGER switch, then the same echo as FLETCHER.
+Both: 1U rack, one board, 12 V DC from a plug-in supply, no mains inside, 0 dBu output on a 1/4 in jack.
+The echo is one V3205D bucket-brigade chip (4096 stages) clocked from 50 to 5 kHz: 41 to 405 ms.
+
+PROMPT
+There is no single prompt: the designs grew over many sessions. What was asked for, summarised by the AI: a one-shot laser sound with echo, and a dub siren
+with echo, each in its own 1U rack, built from parts that are still on sale.
+The LFO and oscillator core of FLETCHER (CD4069 + CD4046) is not ours: it comes from the Nold Lickshot (2016), read through the open KiCad project
+Orald-0/lickshot_dub_siren on GitHub (MIT licence). Values were changed.
+
+WHAT WAS CHECKED, AND HOW
+- Each drawing was compared pin by pin with the PCB netlist by a script. This proves that drawing and board agree, NOT that the circuit is right.
+- ERC and DRC in KiCad: no errors.
+- LTspice: FLETCHER depth stage, gain, echo loop, mixer and LED; MOLLY LFO, RESTART, oscillator and LED.
+- NOT simulated: the CD4013 divider, switch bounce, noise, the leakage of the BBD clock into the audio. The TLC555 and the PNP pair are simplified models.
+NOTHING HAS BEEN BUILT OR MEASURED.
+
+DOUBTS WE ALREADY HAVE
+1. BBD: the input bias (trimmer), the insertion gain (+/-4 dB on the data sheet) and the clock residue at 5 kHz are known only once the chip is in the socket.
+2. No anti-alias filter before the BBD and no reconstruction filter after it: a deliberate choice for the sound. At the longest time the clock is 5 kHz, inside the audio band.
+3. The V3102 pinout comes from its Panasonic twin, the MN3102.
+4. MOLLY: no temperature compensation. Between 10 and 40 C the note moves by 3 to 5 semitones at the ends of PITCH, almost nothing at half.
+5. MOLLY: after switch-on the first LFO cycle starts lower than normal, for up to 20 s at the slowest speed.
+
+FILES (KiCad, netlists, simulations; notes in Italian): https://github.com/dj-filippo241/maelcum_mixer , folders "pcb/lickshot", "pcb/molly", "sim/lickshot", "sim/molly"
