@@ -1,4 +1,4 @@
-# Post per diyAudio: testo approvato da Filippo il 2026-12-28 (15:19), pubblicazione DA VERIFICARE
+# Post per diyAudio: testo approvato da Filippo il 2026-12-28 (15:19), PUBBLICATO il 28/12
 
 Sezione: «Review my AI design», https://www.diyaudio.com/community/forums/ai-review/ . Account `dj_filippo`, attivo dal 27/12 alle 18:50. I primi post passano da un
 moderatore. Un post solo per le tre macchine (Filippo, 28/12); il titolo è suo. La versione del 27/12, solo preamp, è nella cronologia di git.
@@ -32,6 +32,12 @@ disegno con la scheda e si ferma se uno non torna.
 - Terzo invio: Yab chiedeva conferma a Filippo («Post thread?»), poi ha smesso di rispondere. **Esito ignoto.**
 - Prima di riprovare: https://www.diyaudio.com/community/find-threads/started . Se il post c'è, anche in attesa del moderatore, non si ripubblica.
 - FLETCHER e MOLLY: i PDF in `leggibile/` sono generati in automatico e si leggono male. Vanno ridisegnati come quelli del preamp e aggiunti alla stessa discussione.
+
+## Stato (30/12, 16:05)
+
+- Discussione online dal 28/12: https://www.diyaudio.com/community/threads/preamp-lickshot-and-dub-siren-designs-ai-aided.447371/ (il terzo invio era riuscito).
+- 30/12, 14:05, risposta di wintermute (moderatore): non vede i gerber; l'alimentatore a prima vista gli sembra a posto, ma si dice arrugginito e non giudica il resto; consiglia di fare e provare prima il solo alimentatore, e i circuiti su breadboard.
+- 30/12, 16:01, risposta di Filippo (testo approvato), in attesa del moderatore: link ai gerber su GitHub, schemi di FLETCHER e MOLLY allegati (`fletcher-molly/`), e l'impegno a costruire e provare per prima la sola scheda di alimentazione del preamp.
 
 ## Consigli di Parterre confrontati con gli schemi (28/12)
 
