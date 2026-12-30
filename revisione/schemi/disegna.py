@@ -148,6 +148,21 @@ class Schema:
         else: s.ln((x - 30, y), (x - 12, y)); s.ln((x - 12, y - 14), (x - 12, y + 14)); [s.ln((x - 6, y + k - 4), (x - 6, y + k + 4)) for k in (-12, 0, 12)]; s.ln((x - 6, y), (x + 10, y), (x + 10, y + 12)); s.ln((x + 2, y - 4), (x - 5, y), (x + 2, y + 4))
         s.ln((x - 6, y - 12), (x + 10, y - 12), (x + 10, y - 30)); s.ln((x - 6, y + 12), (x + 10, y + 12), (x + 10, y + 30)); s.tx(x + 18, y - 2, ref, "start", "r"); s.tx(x + 18, y + 11, s.val(ref), "start")
         for X, Y, k in ((x - 30, y, 0), (x + 10, y - 30, 1), (x + 10, y + 30, 2)): s.term(X, Y, ref, str(pin[k]))
+    def npn(s, ref, x, y):
+        """transistor NPN TO-92 (1 = E, 2 = B, 3 = C): base (x-30, y), collettore (x+10, y-30), emettitore (x+10, y+30)"""
+        s.ln((x - 30, y), (x - 6, y)); s.ln((x - 6, y - 15), (x - 6, y + 15)); s.ln((x - 6, y - 7), (x + 10, y - 18), (x + 10, y - 30)); s.ln((x - 6, y + 7), (x + 10, y + 18), (x + 10, y + 30)); s.ln((x + 1, y + 17), (x + 9, y + 17), (x + 5, y + 10))
+        s.tx(x + 20, y - 2, ref, "start", "r"); s.tx(x + 20, y + 11, s.val(ref), "start")
+        for X, Y, k in ((x - 30, y, "2"), (x + 10, y - 30, "3"), (x + 10, y + 30, "1")): s.term(X, Y, ref, k)
+    def pnp(s, ref, x, y, pin, lato=1):
+        """meta' di un doppio PNP, pin = (base, collettore, emettitore): base (x-30, y), emettitore (x+10, y-30), collettore (x+10, y+30); lato -1 = specchiato"""
+        L = lambda *q: s.ln(*[(x + a * lato, y + b) for a, b in q]); L((-30, 0), (-6, 0)); L((-6, -15), (-6, 15)); L((-6, -7), (10, -18), (10, -30)); L((-6, 7), (10, 18), (10, 30)); L((-3, -14), (-5, -8), (2, -8))
+        a = "start" if lato > 0 else "end"; s.tx(x + 18 * lato, y + 4, ref, a, "r"); s.tx(x + 18, y + 17, s.val(ref), a) if lato > 0 else None
+        for X, Y, k in ((-30, 0, 0), (10, 30, 1), (10, -30, 2)): s.term(x + X * lato, y + Y, ref, pin[k]); s.tx(x + (X + (6 if k == 0 else 6)) * lato, y + Y * .8 - (4 if k == 0 else 0), pin[k], c="p")
+    def porta(s, ref, u, x, y, i, o):
+        """invertitore CMOS: ingresso (x-30, y), uscita (x+30, y)"""
+        s.ln((x - 30, y), (x - 18, y)); s.ln((x - 18, y - 16), (x + 12, y), (x - 18, y + 16), (x - 18, y - 16)); s.p.g.append('<circle class="o" cx="%g" cy="%g" r="4"/>' % (x + 16, y)); s.ln((x + 20, y), (x + 30, y))
+        s.tx(x - 3, y - 20, ref + u, c="r"); s.term(x - 30, y, ref, str(i)); s.term(x + 30, y, ref, str(o)); s.tx(x - 24, y - 4, str(i), c="p"); s.tx(x + 27, y - 4, str(o), c="p")
+    def comando(s, x, y, t): s.tx(x - 14, y + 26, t, "end", "S")
     def manopola(s, x, y, a, w, b, testo):
         """potenziometro sul pannello, collegato col connettore: solo etichette"""
         s.ln((x, y - 35), (x, y - 17)); s.ln((x, y + 17), (x, y + 35)); s.ln((x - 6, y - 17), (x + 6, y - 17), (x + 6, y + 17), (x - 6, y + 17), (x - 6, y - 17)); s.ln((x + 40, y), (x + 8, y)); s.ln((x + 14, y - 4), (x + 7, y), (x + 14, y + 4))

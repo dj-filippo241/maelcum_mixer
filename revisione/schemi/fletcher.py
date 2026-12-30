@@ -1,0 +1,32 @@
+from disegna import Schema
+from eco import alimentazione, eco
+s = Schema("fletcher", "pcb/lickshot/lickshot.kicad_pcb", "FLETCHER board: lickshot with analog echo", en={"LED 3 mm rosso alta efficienza": "red, high eff.", "Q1": "2N3904"})
+alimentazione(s)
+s.page("2. LFO and LED", "U1A and U1B are a Schmitt trigger, U1C is an integrator: together they make the falling ramp of each shot (D2 gives the fast rise).\nThe LED follows the ramp, but only while FIRE is pressed: U1D amplifies the sound after the switch, D4 and C13 detect it, Q2 closes the LED to ground.")
+s.label("RAMP", 100, 300); s.two("R4", 100, 300, 170, 300); s.wire((170, 300), (250, 300)); s.porta("U1", "A", 280, 300, 1, 2); s.wire((310, 300), (370, 300)); s.porta("U1", "B", 400, 300, 3, 4); s.wire((430, 300), (520, 300))
+s.wire((210, 300), (210, 220)); s.two("R5", 210, 220, 480, 220); s.wire((480, 220), (480, 300)); s.label("SCH", 497, 300, "d")
+s.two("R6", 520, 300, 590, 300); s.wire((590, 300), (690, 300)); s.pot("RV6", 690, 335, 3, 1); s.comando(690, 335, "SPEED"); s.wire((730, 335), (730, 370), (690, 370)); s.wire((730, 370), (890, 370))
+s.wire((520, 300), (520, 440), (580, 440)); s.two("D2", 660, 440, 580, 440); s.wire((660, 440), (760, 440), (760, 370))
+s.porta("U1", "C", 920, 370, 5, 6); s.wire((830, 370), (830, 290)); s.two("C10", 830, 290, 1000, 290); s.wire((1000, 290), (1000, 370), (950, 370)); s.wire((1000, 370), (1150, 370)); s.label("RAMP", 1060, 370, "u")
+s.npn("Q1", 1180, 370); s.pw("+9V", 1190, 340); s.two("R7", 1190, 400, 1190, 470); s.two("D3", 1190, 470, 1190, 540); s.wire((1190, 540), (1190, 650)); s.npn("Q2", 1180, 680); s.gnd(1190, 710)
+y = 680
+s.label("FIREOUT", 100, y); s.two("C11", 100, y, 170, y); s.wire((170, y), (250, y)); s.porta("U1", "D", 280, y, 9, 8); s.wire((210, y), (210, 600)); s.two("R8", 210, 600, 360, 600); s.wire((360, 600), (360, y)); s.wire((310, y), (400, y))
+s.two("C12", 400, y, 470, y); s.wire((470, y), (560, y)); s.two("D5", 515, y + 70, 515, y); s.gnd(515, y + 70); s.two("D4", 560, y, 630, y); s.wire((630, y), (880, y)); s.terra("C13", 690, y); s.terra("R9", 780, y); s.label("LDEN", 735, y, "u"); s.two("R10", 880, y, 950, y); s.wire((950, y), (1150, y))
+s.page("3. Depth, oscillator, FIRE and volume", "The ramp moves the pitch of a CD4046 used only as an oscillator (square wave). U4B brings it to 0 dBu, then the FIRE switch lets it through.\nC18 stops the DC. R18 keeps the VOLUME knob at VMID when FIRE is open.")
+s.buf(150, 260, "U3", "B", "RAMP"); s.wire((195, 260), (300, 260)); s.label("RAMPB", 245, 260, "u"); s.pot("RV7", 300, 295, 3, 1); s.comando(300, 295, "DEPTH"); s.label("VMID", 300, 330, "d")
+s.op("U4", "A", 520, 285); s.wire((340, 295), (490, 295)); s.label("DEPW", 400, 295, "d"); s.wire((490, 275), (460, 275), (460, 200)); s.two("R12", 460, 200, 565, 200); s.wire((565, 200), (565, 285), (550, 285)); s.two("R11", 460, 200, 460, 130); s.label("VMID", 460, 130, "l")
+s.wire((565, 285), (610, 285)); s.two("R13", 610, 285, 680, 285); s.wire((680, 285), (790, 285))
+s.box("U2", 860, 285, [("9", "VCO in"), ("6", "C"), ("7", "C"), ("11", "R1"), ("5", "INH"), ("3", "COMP"), ("14", "SIG")], [("4", "OUT")], w=110)
+s.wire((790, 305), (700, 305)); s.two("C17", 700, 305, 700, 375, "l"); s.wire((790, 325), (740, 325), (740, 375), (700, 375)); s.wire((790, 345), (760, 345), (760, 420)); s.two("R14", 760, 420, 760, 490, "l"); s.pot("RV5", 760, 525, 3, 1); s.comando(760, 525, "PITCH"); s.wire((800, 525), (800, 560), (760, 560)); s.gnd(760, 560)
+s.wire((790, 365), (790, 385), (790, 405), (790, 430)); s.gnd(790, 430)
+s.wire((930, 285), (960, 285)); s.two("C18", 960, 285, 1030, 285); s.two("R15", 1050, 285, 1120, 285); s.wire((1030, 285), (1050, 285)); s.wire((1120, 285), (1200, 285)); s.op("U4", "B", 1230, 295)
+s.wire((1150, 285), (1150, 200)); s.two("R16", 1150, 200, 1220, 200); s.two("R17", 1220, 200, 1290, 200); s.wire((1290, 200), (1290, 295), (1260, 295)); s.wire((1200, 305), (1185, 305), (1185, 330)); s.label("VMID", 1185, 330, "d"); s.wire((1290, 295), (1340, 295)); s.label("COLPO", 1340, 295, "r")
+s.conn("J2", 120, 740, "FIRE switch"); s.label("FIREOUT", 360, 740); s.wire((360, 740), (560, 740)); s.two("R18", 430, 740, 430, 810); s.label("VMID", 430, 810, "d"); s.pot("RV8", 560, 775, 3, 1); s.comando(560, 775, "VOLUME"); s.label("VMID", 560, 810, "d")
+s.wire((600, 775), (670, 775)); s.label("VOLW", 632, 775, "d"); s.buf(700, 765, "U5", "A", None, "DRY")
+s.tx(700, 860, "DRY goes to the echo (sheet 4) and to the output mixer (sheet 5)", "start", "S")
+eco(s, 4)
+s.page("6. Supply pins and decoupling", "U1E and U1F are not used: their inputs (pins 11 and 13) are tied to ground.")
+x = 120
+for r, p in (("U1", (14, 7, 11, 13)), ("U2", (16, 8)), ("U3", (8, 4)), ("U4", (8, 4)), ("U5", (8, 4)), ("U6", (8, 4)), ("U7", (8, 4)), ("U22", (1, 3))): x = s.alim(r, x, 250, p) + 60
+s.resto(120, 480)
+import sys; sys.exit(0 if s.scrivi() else 1)
