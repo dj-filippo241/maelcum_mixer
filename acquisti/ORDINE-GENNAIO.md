@@ -13,7 +13,7 @@ Vanno misurati **prima** di ordinare le schede: se una misura non torna, cambia 
 | Retroamplis (Spagna) | 14 pot Alpha `POT-A9F15P`: 1 da 100k C, 1 da 500k B, 2 da 250k B, 6 da 10k B, 4 da 10k A | 46,80 € | chiuso fino al 3/1. Mai `POT-A9F159`: ha l'albero verticale |
 | Thomann | 1 Yamaha PA-30, versione europea, art. 119282 | 53 € | disponibile il 24/12; il 27/12 pagina non letta |
 | Pollin (Germania) | 1 PBS-11A, pulsante INVERTI di MOLLY | 0,70 € | disponibile il 24/12, spedizione 9,99 € |
-| SOS Electronic | PBS-11B, pulsante RIPARTI di MOLLY, codice 44560 | circa 0,82 € + IVA, minimo 3 pezzi | **da verificare**: visto solo in una ricerca del 27/12 (74 pezzi, nero e rosso, a molla). Il sito blocca la lettura |
+| SOS Electronic | PBS-11B, pulsante RIPARTI di MOLLY, codice 44560 | 0,81 € + IVA, minimo 3 pezzi | pagina letta il 30/12: 31 pezzi, a molla, nero e rosso, 1 A 250 V. La scheda dice foro 15 mm, la descrizione 12 mm: vale la misura 3. Spedizione non letta |
 
 Spedizioni escluse. La scorta unica dei chip per le due macchine è una proposta: Filippo aveva deciso una scorta per la FLETCHER sola.
 
@@ -42,5 +42,5 @@ esteso JLCPCB toglieva quasi tutti i pezzi dal montaggio dell'EQ. OPA1679 e TL07
 
 ## Giro 3: il resto da pannello
 
-Manopole, levette, jack, prese, commutatore ONDA di MOLLY (Lorlin CK1026: prezzo e disponibilità non letti il 27/12, Farnell non risponde), pot dell'AEROL.
+Manopole, levette, jack, prese, commutatore ONDA di MOLLY (Lorlin CK1026: RS Italia, codice 320-203, 4,02 € + IVA, 2 pezzi pronti da un'altra sede, spedizione gratis da 60 €; pagina letta il 30/12), pot dell'AEROL.
 Elenchi: `pcb/lickshot/bom-fuori-scheda.csv`, `pcb/molly/bom-fuori-scheda.csv`, `preamp/lista-spesa.csv`.
